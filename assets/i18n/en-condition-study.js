@@ -391,132 +391,48 @@
     '已勾选 {0} 至 {1}，手动填写；取消勾选后匹配 {2} 天。': 'Ticked {0} to {1}, entered by hand; after unticking it matches {2} {2?day:days}.',
     '已勾选 {0} 至 {1}，范围随参照日；取消勾选后匹配 {2} 天。': 'Ticked {0} to {1}, range follows the reference day; after unticking it matches {2} {2?day:days}.',
     '勾选后按参照日读数取 {0} 至 {1}，匹配 {2} 天。': 'When ticked, the reference reading {0} to {1} is used, matching {2} {2?day:days}.',
-    // Condition study: best combo for the reference date
-    '最佳组合': 'Best combination',
-    '{0} 收盘满足的条件中，扣除偶然性后胜率最高的一组': 'Of the conditions the {0} close meets, the set with the highest win rate once luck is allowed for',
-    '正在比较 {0} 收盘满足的条件…': 'Comparing the conditions the {0} close meets…',
-    '已比较 {0} / {1} 组': 'Compared {0} / {1} sets',
-    '正在用 {0} 以前的历史检验…': 'Checking on the history before {0}…',
-    '挑选依据': 'Ranked by',
-    '{0}日后胜率': 'Win rate after {0} {0?day:days}',
-    '{0}周后胜率': 'Win rate after {0} {0?week:weeks}',
-    '{0}个月后胜率': 'Win rate after {0} {0?month:months}',
-    '半年后胜率': 'Win rate after half a year',
-    '{0}年后胜率': 'Win rate after {0} {0?year:years}',
-    // The description under the chips, for each horizon unit and each way most days moved.
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}日后上涨，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} rose after {3} {3?day:days}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}周后上涨，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} rose after {3} {3?week:weeks}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}个月后上涨，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} rose after {3} {3?month:months}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}年后上涨，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} rose after {3} {3?year:years}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在半年后上涨，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} rose after half a year, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}日后上涨，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} rose after {2} {2?day:days}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}周后上涨，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} rose after {2} {2?week:weeks}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}个月后上涨，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} rose after {2} {2?month:months}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}年后上涨，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} rose after {2} {2?year:years}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在半年后上涨，占多数；涨跌中位数 {2}%，最低 {3}%，最高 {4}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} rose after half a year, a majority; median change {2}%, lowest {3}%, highest {4}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}日后下跌，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} fell after {3} {3?day:days}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}周后下跌，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} fell after {3} {3?week:weeks}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}个月后下跌，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} fell after {3} {3?month:months}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在{3}年后下跌，占多数；涨跌中位数 {4}%，最低 {5}%，最高 {6}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} fell after {3} {3?year:years}, a majority; median change {4}%, lowest {5}%, highest {6}%.',
-    '历史上同时满足这 {0} 项的 {1} 天中，{2} 天在半年后下跌，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {1} past {1?day:days} meeting these {0} conditions, {2} fell after half a year, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}日后下跌，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} fell after {2} {2?day:days}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}周后下跌，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} fell after {2} {2?week:weeks}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}个月后下跌，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} fell after {2} {2?month:months}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在{2}年后下跌，占多数；涨跌中位数 {3}%，最低 {4}%，最高 {5}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} fell after {2} {2?year:years}, a majority; median change {3}%, lowest {4}%, highest {5}%.',
-    '历史上满足这一项的 {0} 天中，{1} 天在半年后下跌，占多数；涨跌中位数 {2}%，最低 {3}%，最高 {4}%。':
-      'Of the {0} past {0?day:days} meeting this condition, {1} fell after half a year, a majority; median change {2}%, lowest {3}%, highest {4}%.',
-    '这组条件的胜率': 'Win rate with these conditions',
+    // Condition study: what stands out at the reference date
+    '这一天的特别之处': 'What stands out about this day',
+    '{0} 收盘处在历史最少见 {1}% 的读数，与历史上同样情形之后的涨跌':
+      'Readings of the {0} close among the least common {1}% of their history, and how the market moved after the same situations',
+    '正在找出 {0} 收盘的特别之处…': 'Finding what stands out about the {0} close…',
+    '{0} 的读数回看不足，看不出哪些少见。': 'The {0} readings lack enough history to tell which are unusual.',
+    '{0} 收盘没有一项读数处在历史最少见的 {1}%。': 'None of the {0} readings is among the least common {1}% of its history.',
+    '{0} 收盘有 {1} 项读数处在历史最少见的 {2}%，但都没有至少 {3} 天已有结果、分成 {4} 段以上互不重叠的时期。':
+      '{1} {1?reading:readings} of the {0} close {1?is:are} among the least common {2}% of {1?its:their} history, but none has at least {3} {3?day:days} with results in {4} or more periods that do not overlap.',
+    '最接近的历史情形': 'Closest past situation',
+    '历史上同时满足这 {0} 项的有 {1} 天，分成后续期间互不重叠的 {2} 段；涨跌最低 {3}%，最高 {4}%。':
+      '{1} past {1?day:days} met all {0} conditions, in {2} {2?period:periods} whose results do not overlap; the lowest change was {3}% and the highest {4}%.',
+    '历史上满足这一项的有 {0} 天，分成后续期间互不重叠的 {1} 段；涨跌最低 {2}%，最高 {3}%。':
+      '{0} past {0?day:days} met this condition, in {1} {1?period:periods} whose results do not overlap; the lowest change was {2}% and the highest {3}%.',
+    '各段首日': 'First day of each period',
+    '这组条件的上涨占比': 'Share up with these conditions',
     '上涨 {0} / {1} 天': 'Rose in {0} / {1} {1?day:days}',
-    '下跌 {0} / {1} 天': 'Fell in {0} / {1} {1?day:days}',
-    '后续期间互不重叠的 {0} 天': '{0} {0?day:days} whose periods do not overlap',
     '不设条件的上涨占比': 'Share up with no conditions',
-    '不设条件的下跌占比': 'Share down with no conditions',
-    '新数据检验 · 通过': 'Check on later data · passed',
-    '新数据检验 · 优势不明显': 'Check on later data · edge unclear',
-    '新数据检验 · 未通过': 'Check on later data · failed',
-    '新数据检验 · 样本不足': 'Check on later data · too few samples',
-    '新数据检验 · 无法检验': 'Check on later data · not possible',
-    '只用 {0} 以前的历史，没有一组有至少 {1} 天已有结果、其中 {2} 天的后续期间互不重叠。':
-      'On the history before {0} alone, no set has at least {1} {1?day:days} with results, {2} of them with periods that do not overlap.',
-    '只用 {0} 以前的历史挑选，挑出的组合在之后还没有已有结果的交易日。': 'Picking on the history before {0} alone gives a set with no trading days with results after that date yet.',
-    '只用 {0} 以前的历史挑选，挑出的也是这一组；它在之后的 {1} 天中 {2} 天上涨，胜率 {3}%，同期不设条件时上涨占比 {4}%。':
-      'Picking on the history before {0} alone gives this same set; after that date {2} of its {1} {1?day:days} rose, a win rate of {3}%, against a share up of {4}% with no conditions over the same years.',
-    '只用 {0} 以前的历史挑选，挑出的也是这一组；它在之后的 {1} 天中 {2} 天下跌，胜率 {3}%，同期不设条件时下跌占比 {4}%。':
-      'Picking on the history before {0} alone gives this same set; after that date {2} of its {1} {1?day:days} fell, a win rate of {3}%, against a share down of {4}% with no conditions over the same years.',
-    '只用 {0} 以前的历史挑选，挑出的组合看涨；它在之后的 {1} 天中 {2} 天上涨，胜率 {3}%，同期不设条件时上涨占比 {4}%。':
-      'Picking on the history before {0} alone gives another set, one calling a rise; after that date {2} of its {1} {1?day:days} rose, a win rate of {3}%, against a share up of {4}% with no conditions over the same years.',
-    '只用 {0} 以前的历史挑选，挑出的组合看跌；它在之后的 {1} 天中 {2} 天下跌，胜率 {3}%，同期不设条件时下跌占比 {4}%。':
-      'Picking on the history before {0} alone gives another set, one calling a fall; after that date {2} of its {1} {1?day:days} fell, a win rate of {3}%, against a share down of {4}% with no conditions over the same years.',
-    '高出的部分在误差范围内。': 'The difference is within the margin of error.',
-    '上方的胜率多半来自挑选本身。': 'Most of the win rate above comes from the picking itself.',
-    '其中后续期间互不重叠的只有 {0} 天，不足以检验。': 'Only {0} of them {0?has a period:have periods} that do not overlap, too few to check.',
-    '{0} 以前挑出的组合': 'Set picked before {0}',
     '用这组条件': 'Use these conditions',
     '✓ 已使用这组条件': '✓ Using these conditions',
-    '比较了 {0} 组条件：{1} 个单项范围、{2} 组两项组合、{3} 组在领先组合上加一项或换回看天数。':
-      'Compared {0} {0?set:sets} of conditions: {1} single {1?range:ranges}, {2} {2?pair:pairs} of ranges and {3} {3?set:sets} that add a range to a leading set or try it at another lookback.',
-    '{0} 的读数回看不足，无法挑选组合。': 'The {0} readings lack enough history to pick a set.',
-    '覆盖 {0} 读数的范围中，没有一组有至少 {1} 天已有结果、其中 {2} 天的后续期间互不重叠。':
-      'No set of ranges covering the {0} readings has at least {1} {1?day:days} with results, {2} of them with periods that do not overlap.',
-    '最佳组合如何挑选': 'How the best combination is picked',
-    '胜率是满足一组条件的历史交易日中，与多数同向（即中位数的涨跌方向）的占比：多数上涨时是上涨占比，多数下跌时是下跌占比。':
-      'The win rate is the share of a set\'s past days that moved the same way as most of them (the way their median moved): the share up when most rose, the share down when most fell.',
-    '看涨和看跌的组合一起比较。': 'Sets that call a rise and sets that call a fall are compared together.',
-    '每个范围都覆盖参照日的读数。': 'Every range covers the reference day\'s reading.',
-    '门槛从读数往两侧取：离读数 {0}–{1} 个步长，越远越疏；读数上下浮动 {2}%–{3}%；往历史两端再数过 {4}%–{5}% 的读数；读数有正有负时另加 {6}。':
-      'Thresholds are taken on both sides of the reading: {0}–{1} steps away, sparser farther out; the reading plus or minus {2}%–{3}% of itself; the readings a further {4}%–{5}% of the history toward either end; and {6} when readings can be positive or negative.',
-    '任一下门槛（或不设）与任一上门槛（或不设）组成一个范围，最多覆盖 {0}% 的历史。':
-      'Any lower threshold (or none) and any upper threshold (or none) make a range that covers at most {0}% of the history.',
-    '下方条件中参照日有读数的每一项都参与（观察期各项除外）。':
-      'Every condition below with a reading on the reference day takes part, except the observation-period ones.',
-    '近 N 日涨跌（N = {0}–{1}，另加 {2}、{3}、{4}、{5}）、距近 N 日最高收盘（N = {6}–{7}，另加 {8}、{9}、{10}、{11}）和近 {12} 日跌超 X% 的天数（X = {13}–{14}，每 {15} 一档）每个回看天数都单独算。':
-      'The rise or fall over the last N days (N = {0}–{1}, plus {2}, {3}, {4} and {5}), the distance from the highest close of the last N days (N = {6}–{7}, plus {8}, {9}, {10} and {11}) and the days in the last {12} with a fall of more than X% (X = {13}–{14}, in steps of {15}) are counted at every lookback.',
-    '每个范围单独算一次；不同指标的范围两两组合各算一次，其中近 N 日涨跌取 {0} 个回看天数、距近 N 日最高收盘取 {1} 个、大跌门槛取 {2} 个；再从每种项数最好的 {3} 组逐项加入，最多 {4} 项；最后把领先的 {5} 组的回看天数逐个换遍。':
-      'Each range is counted alone; every pair of ranges of two different readings is counted too, at {0} lookbacks for the N-day rise or fall, {1} for the distance from the N-day high and {2} big-drop thresholds; then ranges are added one at a time to the best {3} sets of each size, up to {4} ranges; last, every lookback is tried in the {5} leading sets.',
-    '按当前的历史范围和观察期计数。': 'Counts use the current history range and observation period.',
-    '比较的组合很多，总有一些碰巧走势一致，所以排序比的不是胜率本身，而是扣除偶然性后的下限。':
-      'With this many sets compared, some moved the same way by luck alone, so sets are ranked not by the win rate itself but by a lower bound that allows for luck.',
-    '下限按比较的组数从严计算：比较 N 组时，每组按双侧 {0} ÷ N 取 z。':
-      'The bound is stricter the more sets are compared: with N sets, z is set for a two-sided {0} ÷ N.',
-    '本次最多比较 {0} 组，z = {1}。': 'This search compares at most {0} {0?set:sets}, so z = {1}.',
-    '天数少、或各天的后续期间大多重叠，扣得更多：样本量按后续期间互不重叠的天数计。':
-      'Few days, or days whose periods mostly overlap, lower it further: the sample size is the number of days whose periods do not overlap.',
-    '每组至少要有 {0} 天已有结果，其中后续期间互不重叠的至少 {1} 天；每多一项，须比少这一项时高出 {2} 个百分点。':
-      'Each set needs at least {0} {0?day:days} with results, {1} of them not overlapping; each added range has to lift the bound {2} percentage {2?point:points} above the set without it.',
-    '新数据检验如何计算': 'How the check on later data works',
-    '新数据检验': 'Check on later data',
-    '最佳组合是在全部历史上比较大量组合后挑出的最好一组，挑选本身会让它的历史胜率偏高。':
-      'The best combination is the best of a great many sets compared on the whole history, so the picking itself pushes its past win rate too high.',
-    '检验只用 {0} 以前已走完的历史，按同样规则挑一组、定下涨跌方向，再统计它在 {1} 及以后按这个方向的胜率；这段历史挑选时没有用到。':
-      'The check picks a set and its direction by the same rules on the history finished before {0} alone, then counts its win rate in that direction from {1} on, a part of the history the pick never saw.',
-    '通过：胜率的 {0}% 置信下限高于 {1}%，也高于同期不设条件时同方向的占比。':
-      'Passed: the lower end of the {0}% confidence interval of its win rate is above {1}% and above the share moving the same way with no conditions over the same years.',
-    '优势不明显：胜率高于这两者，但在误差范围内。': 'Edge unclear: the win rate is above both, but within the margin of error.',
-    '未通过：胜率没有同时高于这两者。': 'Failed: the win rate is not above both.',
-    '设了参照日时，最佳组合比较覆盖参照日读数的每个范围（三类可调回看的指标逐个回看天数都算）、不同指标范围的两两组合，以及由领先组合逐项扩展的三项及以上组合，门槛跟着读数取；每组至少 {0} 天已有结果、其中后续期间互不重叠的至少 {1} 天，按所选期限胜率扣除偶然性后的下限排序，比较的组数越多扣得越严。':
-      'With a reference date, the best combination compares every range covering the reference readings (at every lookback of the three readings that take one), every pair of ranges of two different readings, and sets of three or more grown from the leading ones, with thresholds that follow the readings; each set needs at least {0} {0?day:days} with results, {1} of them with periods that do not overlap, and sets are ranked by a lower bound of the win rate at the chosen horizon that allows for luck, stricter the more sets are compared.',
-    '胜率是与多数同向（中位数的涨跌方向）的天数占比，看涨、看跌一起比较。':
-      'The win rate is the share of days that moved the same way as most of them (the way their median moved); sets calling a rise or a fall are compared together.',
-    '新数据检验只用前一半历史挑选，统计挑出的组合在后一半的表现。': 'The check on later data picks on the first half of the history alone and counts how its pick did on the second half.',
+    '每一项单独看': 'Each reading on its own',
+    '读数': 'Reading',
+    '处在历史': 'Where it sits in history',
+    '天数': 'Days',
+    '涨跌中位数': 'Median change',
+    '不设条件': 'No conditions',
+    '最低的 {0}%': 'Lowest {0}%',
+    '最高的 {0}%': 'Highest {0}%',
+    '{0} 段': '{0} {0?period:periods}',
+    '特别之处如何找出': 'How the readings that stand out are found',
+    '参照日的每一项读数（观察期各项除外），若历史上同样偏低或同样偏高的交易日不超过 {0}%，就算一项特别之处。近 N 日涨跌、距近 N 日最高收盘和近 {1} 日跌超 X% 的天数，每个回看天数都单独看。':
+      'A reading of the reference day (other than the observation-period ones) stands out when no more than {0}% of past trading days were as low, or as high. The rise or fall over the last N days, the distance from the highest close of the last N days and the days in the last {1} with a fall of more than X% are read at every lookback.',
+    '同一类读数（涨跌、距高点回撤、均线、波动率、大跌天数）中，较长的回看不到较短的 {0} 倍时只取更少见的一个，每类最多 {1} 个。':
+      'Within one kind of reading (rise or fall, distance from a high, moving averages, volatility, big-drop days), of two lookbacks less than {0} times apart only the less common is used, and at most {1} per kind.',
+    '每项的范围包含参照日读数，只朝少见的一端延伸，门槛按该项的步长逐档放宽，最多覆盖历史的 {0}%；须有至少 {1} 天已有结果，分成后续期间互不重叠的至少 {2} 段。':
+      'Each range holds the reference reading and reaches only toward the uncommon end; its threshold widens one step of the reading at a time and covers at most {0}% of the history. A range needs at least {1} {1?day:days} with results, in at least {2} {2?period:periods} whose results do not overlap.',
+    '最接近的历史情形从这些范围中取最多 {0} 项（每项指标一个范围），选同时满足的交易日最少的一组；天数相同时取段数多的，再取项数少的。':
+      'The closest past situation takes up to {0} of these ranges (one per reading) and is the set the fewest trading days meet; of sets with as many days, the one with more periods is taken, then the one with fewer ranges.',
+    '挑选只看读数，不看之后的涨跌，所以这些交易日的涨跌没有因挑选而偏高或偏低，可以直接与不设条件时比较。':
+      'The search looks only at the readings, never at what came after, so the picking does not push the results up or down and they compare directly with no conditions.',
+    '设了参照日时，「这一天的特别之处」列出参照日处在历史最少见 {0}% 的读数，每项看历史上同样少见的交易日之后的涨跌；最接近的历史情形取其中最多 {1} 项，是同时满足的交易日最少、但至少有 {2} 天已有结果并分成 {3} 段以上互不重叠时期的一组。挑选只看读数，不看之后的涨跌。':
+      'With a reference date, “What stands out about this day” lists its readings among the least common {0}% of their history and how the market moved after days just as uncommon; the closest past situation takes up to {1} of them and is the set the fewest trading days meet, with at least {2} {2?day:days} with results in {3} or more periods that do not overlap. The search looks only at the readings, never at what came after.',
     // Ranges with a unit, as they appear inside the sentences above.
     '≥ {0} 天': '≥ {0} {0?day:days}',
     '≤ {0} 天': '≤ {0} {0?day:days}',

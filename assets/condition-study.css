@@ -29,7 +29,7 @@
 .cs-info-pop p{margin:0 0 6px}
 .cs-info-pop p:last-child{margin-bottom:0}
 .cs-info-fit{display:block;padding-top:7px;border-top:1px solid #e3e9df;color:#2d4c37}
-/* Best combo for the reference date: its two controls on one row, then the ranges with their shares right beside them. */
+/* What stands out at the reference date: the horizon, the closest past situation with its shares beside it, then each reading on its own. */
 .cs-best{margin:0 0 16px;padding:16px 20px 14px;border:1px solid var(--ds-border);border-radius:12px;background:#fff}
 .cs-best-title h2{display:inline;font-size:17px;vertical-align:middle}
 .cs-best-title .cs-info{margin-left:8px;vertical-align:middle}
@@ -55,29 +55,28 @@
 .cs-best-stats dd b{display:block;color:#1f3d2a;font-size:28px;font-weight:650;line-height:1.15}
 .cs-best-stats dd small{display:block;margin-top:1px;color:var(--ds-muted);font-size:11.5px}
 .cs-best-stats .is-base dd b{color:#5e7062;font-weight:550}
-/* The check on the later half of the history: a verdict, the counts behind it, and the earlier pick when it differs. */
-.cs-best-check{margin-top:14px;padding:10px 14px;border-radius:9px;background:#f6f8f4;box-shadow:inset 3px 0 0 #b9c7b2}
-.cs-best-check p{margin:0;font-size:13px;color:#3b4f42}
-.cs-best-check p:first-child{display:flex;align-items:center;gap:6px}
-.cs-best-check b{color:#2d4c37;font-weight:650}
-.cs-best-check-text{margin-top:3px!important}
-.cs-best-check.is-pass{background:#eef6ea;box-shadow:inset 3px 0 0 #4f8a5b}
-.cs-best-check.is-fail{background:#faf3ef;box-shadow:inset 3px 0 0 #c08a6f}
-.cs-best-check.is-fail b{color:#8c3f33}
-.cs-best-pick{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;color:var(--ds-muted);font-size:12px}
-.cs-best-pick .cs-best-list li{padding:4px 9px;font-size:12px;background:#fff}
 .cs-best-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
 .cs-best-foot .btn[aria-pressed=true]{background:#e8f0e2;border-color:#c8d7bf;color:#2d4c37}
-.cs-best-note{margin:0;color:var(--ds-muted);font-size:12px}
 .cs-best-empty{margin:12px 0 0;color:#8c3f33;font-size:13px}
 .cs-best-empty.cs-best-wait{color:var(--ds-muted)}
-/* While the comparison runs: how far it has got, as a bar and as a count of the sets compared. */
+/* While the search runs: how far it has got. */
 .cs-best-progress{max-width:460px;height:4px;margin-top:10px;border-radius:2px;background:#e3e9df;overflow:hidden}
 .cs-best-progress span{display:block;height:100%;border-radius:2px;background:#4f8a5b;transition:width .2s linear}
-.cs-best-count{min-height:18px;margin:5px 0 0;color:var(--ds-muted);font-size:12px;font-variant-numeric:tabular-nums}
-.cs-best-check.is-pending .cs-best-progress{margin-top:8px}
-/* About the height of a filled card, so the page below does not jump when the comparison finishes. */
+/* About the height of a filled card, so the page below does not jump when the search finishes. */
 .cs-best.is-pending{min-height:330px}
+.cs-best h3{margin:0 0 8px;color:#263b32;font-size:13.5px;font-weight:650}
+.cs-best-starts{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:6px 0 0;color:var(--ds-muted);font-size:12px}
+.cs-best-starts time{color:#3b4f42;font-variant-numeric:tabular-nums}
+/* Each unusual reading on its own, then every close for comparison. */
+.cs-best-each{margin-top:18px;padding-top:14px;border-top:1px solid #e3e9df}
+.cs-best-table{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cs-best-table th,.cs-best-table td{padding:6px 14px 6px 0;text-align:right;vertical-align:baseline}
+.cs-best-table th:first-child,.cs-best-table td:first-child{text-align:left}
+.cs-best-table thead th{color:var(--ds-muted);font-size:12px;font-weight:500;border-bottom:1px solid #e3e9df}
+.cs-best-table tbody th{color:#263b32;font-weight:500}
+.cs-best-table small{margin-left:6px;color:var(--ds-muted);font-size:11.5px}
+.cs-best-table tbody tr+tr th,.cs-best-table tbody tr+tr td{border-top:1px solid #f0f3ee}
+.cs-best-table .is-base th,.cs-best-table .is-base td{border-top:1px solid #d4dfce;color:#5e7062}
 .cs-conditions{background:#f8faf6;border:1px solid var(--ds-border);border-radius:12px;padding:16px 20px 18px;margin:0 0 16px}
 .cs-conditions-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:12px}
 .cs-conditions-title{flex:1 1 420px;min-width:0}

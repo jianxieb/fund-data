@@ -29,13 +29,13 @@ const vixFor = (series, skip = 40) => series.filter((_, i) => i !== skip).map(([
 const element = tag => ({ tag, className:'', textContent:'', children:[], append(...nodes) { this.children.push(...nodes); } });
 const text = node => node.textContent || node.children.map(text).filter(Boolean).join(' ');
 const pct = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
-const moves = { up:'上涨', down:'下跌' };
-const short = { dd252:'距252日高点', r21:'近21日', r5:'近5日', r1:'当日', ma200:'距200日线', vix:'VIX', vol21:'波动率', r3:'近3日', r63:'近63日' };
+const short ={ dd252:'距252日高点', r21:'近21日', r5:'近5日', r1:'当日', ma200:'距200日线', vix:'VIX', vol21:'波动率', r3:'近3日', r63:'近63日' };
 
 function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2600, seed)), badIdentity = false, dividends = 'excluded', fail = false,
-  vix = vixFor(series), vixMode = 'ok', highsMode = 'ok' } = {}) {
+  vix = vixFor(series), vixMode = 'ok', highsMode = 'ok', slow = false } = {}) {
   const assets = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, kind:'index', currency:'USD', basis:'price_index' }));
   if (badIdentity) assets[0].basis = 'etf_price';
+  let ticks = 0;
   const location = { hash }, listeners = {}, downloads = [], modals = [], renders = [], state = { fail, fetches:[] }, nodes = {}, paints = [];
   const vixRow = { id:'index:^VIX', code:'^VIX', basis:'implied_volatility_index', status:'available', first:vix[0][0], asOf:vix.at(-1)[0],
     historyUrl:'data/condition-study/VIX-0123456789abcdef.json', sha256:'0'.repeat(64), ...(vixMode === 'stale' ? { refreshMissing:'source timed out' } : {}) };
@@ -66,8 +66,10 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
       history:async () => { if (state.fail) throw new Error('缺少日线 <503>'); return { dividends, series }; } } },
     document:{ addEventListener:(type, listener) => { listeners[type] = listener; }, createElement:element,
       querySelector:selector => sources[selector] ? { dataset:{ src:sources[selector] } } : nodes[selector] || null },
-    // The best combo starts after the page has drawn; here only a test that waits for it lets it start.
+    // The card on what stands out starts its search after the page has drawn; here only a test that waits for it lets it start.
     requestAnimationFrame:run => paints.push(run),
+    // `slow`: a clock that moves on 30 ms each time it is read, so every slice of a search takes one step.
+    ...(slow ? { Date:class extends Date { static now() { return ticks += 30; } } } : {}),
     location, URLSearchParams, setTimeout, fetch, innerWidth:1600, innerHeight:900, scrollX:0, scrollY:1000,
     history:{ replaceState:(_, __, next) => { location.hash = next; } } };
   vm.createContext(context);
@@ -111,8 +113,8 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
     return ui.view(H);
   }
   const flush = () => { for (const run of paints.splice(0)) run(); };
-  // The best combo runs in slices after each draw: this lets it run until its card has the pick and its check, and shows
-  // `seen` every page drawn on the way.
+  // The search runs in slices after each draw: this lets it run until its card is filled in, and shows `seen` every page
+  // drawn on the way.
   async function done(seen = () => {}) {
     for (let i = 0; i < 5000; i++) {
       flush();
@@ -121,7 +123,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
       if (!html.includes('aria-busy="true"')) return html;
       await new Promise(resolve => setTimeout(resolve, 3));
     }
-    throw new Error('the best combo did not finish');
+    throw new Error('the search did not finish');
   }
   const first = ui.view(H);
   const data = C.compute(series, ['ok', 'stale'].includes(vixMode) ? { vix } : {});
@@ -926,151 +928,145 @@ test('old 指数大跌 links open here with the same settings', async () => {
   assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
 });
 
-test('a reference date shows its best combo; applying it types its ranges and lookbacks and adds its horizon to the results', async () => {
+// The card on what stands out at the reference date, from its opening tag to the conditions.
+const cardOf = html => html.slice(html.indexOf('<section class="cs-best'), html.indexOf('<section class="cs-conditions'));
+const typed = list => C.metrics.filter(m => list[m.id]).map(m => m.id + '=' + C.formatRange(list[m.id])).join('&');
+const rareText = r => (r.side === 'low' ? '最低的 ' : '最高的 ') + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
+
+test('a reference date shows what stands out there; applying the closest past situation types its ranges and lookbacks and adds its horizon', async () => {
   const f = fixture();
   let html = await f.settle();
-  assert.ok(!html.includes('cs-best'), 'no best combo without a reference date');
+  assert.ok(!html.includes('cs-best'), 'no card without a reference date');
   f.click('action', 'latest');
-  // The page draws first and says the comparison is running; the card fills in after it, then adds the check.
+  // The page draws first and says the search is running; the card fills in after it.
   const pending = f.renders.at(-1);
   assert.ok(pending.includes('<section class="cs-best is-pending" aria-labelledby="cs-best-title" aria-busy="true">'));
-  assert.ok(pending.includes('<p class="cs-best-empty cs-best-wait" role="status">正在比较 ' + f.data.asOf + ' 收盘满足的条件…</p>' +
-    '<div class="cs-best-progress" aria-hidden="true"><span id="cs-best-bar" style="width:0.0%"></span></div><p class="cs-best-count" id="cs-best-count"></p>'));
-  assert.ok(pending.includes('<div id="cs-best">挑选依据：1个月后胜率</div>') && pending.includes('cs-conditions'), 'the rest of the page is already there');
-  // The bar and the count move while it runs, without drawing the page again; the page is drawn when the pick is ready
-  // and when its check is.
-  const bar = f.nodes['#cs-best-bar'] = { style:{} }, count = f.nodes['#cs-best-count'] = { textContent:'' }, seen = [], drawn = f.renders.length;
-  html = await f.done(page => seen.push(page));
-  const b = C.best(f.view, { ref:f.data.last }), s = b.summary, move = moves[b.dir], k = b.check, n = v => v.toLocaleString('zh-CN');
-  assert.equal(count.textContent.replace(/已比较 [\d,]+ \/ /, ''), n(b.plan.total) + ' 组');
-  assert.match(bar.style.width, /^\d+(\.\d)?%$/);
-  assert.equal(f.renders.length - drawn, 2);
-  const waiting = seen.find(page => page.includes('cs-best-check is-pending'));
-  assert.ok(waiting && waiting.includes('aria-busy="true"') && waiting.includes('<p class="cs-best-check-text" role="status">正在用 ' + k.split + ' 以前的历史检验…</p>'),
-    'the pick shows while its check runs');
+  assert.ok(pending.includes('<p class="cs-best-empty cs-best-wait" role="status">正在找出 ' + f.data.asOf + ' 收盘的特别之处…</p>' +
+    '<div class="cs-best-progress" aria-hidden="true"><span id="cs-best-bar" style="width:0.0%"></span></div>'));
+  assert.ok(pending.includes('<div id="cs-best">期限：1个月</div>') && pending.includes('cs-conditions'), 'the rest of the page is already there');
+  const drawn = f.renders.length;
+  html = await f.done();
+  assert.equal(f.renders.length - drawn, 1, 'the page is drawn again once, when the result is ready');
+  const s = C.special(f.view, { ref:f.data.last }), p = s.pick, base = s.baseline, n = v => v.toLocaleString('zh-CN');
+  assert.ok(p && p.n >= 10 && p.periods >= 5 && s.list.length > 1, 'the fixture has a pick and several readings');
   assert.ok(html.includes('<section class="cs-best" aria-labelledby="cs-best-title" aria-busy="false">'));
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
-  const card = html.slice(html.indexOf('<section class="cs-best"'), html.indexOf('<section class="cs-conditions'));
-  assert.ok(card.includes('<h2 id="cs-best-title">最佳组合</h2>'));
-  assert.ok(card.includes('<p>' + f.data.asOf + ' 收盘满足的条件中，扣除偶然性后胜率最高的一组</p>'));
-  assert.ok(card.includes('<div id="cs-best">挑选依据：1个月后胜率</div>'));
-  assert.ok(!card.includes('data-cs-scene') && !card.includes('限定情形'), 'no situation to choose');
-  for (const it of b.items) assert.ok(card.includes('<li><span>' + itemName(it) + '</span><b>'), it.id);
-  const size = b.items.length;
-  assert.ok(card.includes('历史上' + (size > 1 ? '同时满足这 ' + size + ' 项' : '满足这一项') + '的 ' + s.n + ' 天中，' + b.wins + ' 天在1个月后' + move + '，占多数；涨跌中位数 ' +
-    pct(s.median) + '，最低 ' + pct(s.min) + '，最高 ' + pct(s.max) + '。'));
-  // Every number says what it is: the win rate in the way most days moved, beside how often every close moved that way.
-  assert.ok(card.includes('<dt>这组条件的胜率</dt><dd><b>' + b.winPct.toFixed(1) + '%</b><small>' + move + ' ' + b.wins + ' / ' + s.n + ' 天</small>' +
-    (b.apart < s.n ? '<small>后续期间互不重叠的 ' + b.apart + ' 天</small>' : '') + '</dd>'));
-  assert.ok(card.includes('<dt>不设条件的' + move + '占比</dt><dd><b>' + b.basePct.toFixed(1) + '%</b><small>全部交易日</small></dd>'));
-  assert.ok(card.includes('胜率是满足一组条件的历史交易日中，与多数同向（即中位数的涨跌方向）的占比'), 'the explanation says what the win rate is');
-  assert.ok(card.includes('本次最多比较 ' + n(b.plan.total) + ' 组，z = ' + b.z.toFixed(2) + '。'), 'and how strict the bound was for this many sets');
-  // The check says in words what it did and what came out.
-  const verdicts = { pass:'通过', weak:'优势不明显', fail:'未通过', few:'样本不足', none:'无法检验' };
-  assert.ok(card.includes('<div class="cs-best-check is-' + k.verdict + '"><p><b>新数据检验 · ' + verdicts[k.verdict] + '</b>'));
-  assert.ok(k.n > 0, 'the fixture has results after the middle close');
-  assert.ok(card.includes('只用 ' + k.split + ' 以前的历史挑选，' + (k.same ? '挑出的也是这一组' : '挑出的组合看' + (k.dir === 'up' ? '涨' : '跌')) + '；它在之后的 ' + k.n + ' 天中 ' +
-    k.wins + ' 天' + moves[k.dir] + '，胜率 ' + k.winPct.toFixed(1) + '%，同期不设条件时' + moves[k.dir] + '占比 ' + k.baseline.toFixed(1) + '%。'));
-  assert.equal(card.includes('class="cs-best-pick"'), !k.same, 'the earlier pick is shown only when it differs');
-  if (!k.same) for (const it of k.items) assert.ok(card.slice(card.indexOf('class="cs-best-pick"')).includes('<li><span>' + itemName(it) + '</span>'), it.id);
-  assert.ok(card.includes('检验只用 ' + k.split + ' 以前已走完的历史，按同样规则挑一组、定下涨跌方向'));
-  const c = b.compared;
-  assert.ok(card.includes('比较了 ' + n(c.singles + c.pairs + c.more) + ' 组条件：' + n(c.singles) + ' 个单项范围、' + n(c.pairs) + ' 组两项组合、' + n(c.more) +
-    ' 组在领先组合上加一项或换回看天数。'));
+  const card = cardOf(html);
+  assert.ok(card.includes('<h2 id="cs-best-title">这一天的特别之处</h2>'));
+  assert.ok(card.includes('<p>' + f.data.asOf + ' 收盘处在历史最少见 10% 的读数，与历史上同样情形之后的涨跌</p>'));
+  assert.ok(card.includes('<div id="cs-best">期限：1个月</div>'));
+  assert.ok(card.includes('<h3>最接近的历史情形</h3>'));
+  for (const it of p.items) assert.ok(card.includes('<li><span>' + itemName(it) + '</span><b>'), it.id);
+  const k = p.items.length;
+  assert.ok(card.includes((k > 1 ? '历史上同时满足这 ' + k + ' 项的有 ' : '历史上满足这一项的有 ') + n(p.n) + ' 天，分成后续期间互不重叠的 ' + p.periods +
+    ' 段；涨跌最低 ' + pct(p.summary.min) + '，最高 ' + pct(p.summary.max) + '。'));
+  assert.ok(card.includes('<p class="cs-best-starts"><span>各段首日</span>' + p.starts.map(d => '<time>' + d + '</time>').join('') + '</p>'));
+  // Every number says what it is: how often these days rose, beside how often every close rose.
+  assert.ok(card.includes('<dt>这组条件的上涨占比</dt><dd><b>' + p.summary.upPct.toFixed(1) + '%</b><small>上涨 ' + p.up + ' / ' + n(p.n) + ' 天</small><small>中位数 ' +
+    pct(p.summary.median) + '</small></dd>'));
+  assert.ok(card.includes('<dt>不设条件的上涨占比</dt><dd><b>' + base.upPct.toFixed(1) + '%</b><small>全部交易日</small><small>中位数 ' + pct(base.median) + '</small></dd>'));
+  // Each unusual reading on its own, the least common first, then every close.
+  assert.deepEqual([...card.matchAll(/<tr><th scope="row">([^<]*)<\/th>/g)].map(x => x[1]), s.list.map(itemName));
+  for (const r of s.list) assert.ok(card.includes('<td>' + rareText(r) + '</td>'), r.id);
+  const r0 = s.list[0];
+  assert.ok(card.includes('<td>' + n(r0.n) + '<small>' + r0.periods + ' 段</small></td><td>' + r0.summary.upPct.toFixed(1) + '%<small>' + r0.up + ' / ' + n(r0.n) + '</small></td>'));
+  assert.ok(card.includes('<tr class="is-base"><th scope="row">不设条件<small>全部交易日</small></th><td></td><td></td><td></td><td>' + n(base.n) + '</td><td>' +
+    base.upPct.toFixed(1) + '%</td>'));
+  assert.ok(card.includes('挑选只看读数，不看之后的涨跌'), 'the explanation says the pick never sees the results');
+  assert.doesNotMatch(card, /胜率|新数据检验|最佳组合|已比较/, 'no win rate, check or count of sets left');
   assert.ok(card.includes('data-cs-action="best" aria-pressed="false">用这组条件</button>'));
 
   f.click('action', 'best');
   html = await f.settle();
-  const typed = list => C.metrics.filter(m => list[m.id]).map(m => m.id + '=' + C.formatRange(list[m.id])).join('&');
-  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(b.params) + typed(b.conditions));
+  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(p.params) + typed(p.conditions));
   assert.ok(html.includes('data-cs-action="best" aria-pressed="true">✓ 已使用这组条件</button>'), 'the card stays and knows it is in use');
-  for (const it of b.items) assert.ok(checked(html, it.id) && rowOf(html, it.id).includes('>手动填写<'), it.id);
-  for (const it of b.items.filter(x => x.param)) assert.ok(rowOf(html, it.id).includes('data-cs-param="' + it.param + '" value="' + it.lookback + '"'), it.id + ' at its lookback');
+  for (const it of p.items) assert.ok(checked(html, it.id) && rowOf(html, it.id).includes('>手动填写<'), it.id);
+  for (const it of p.items.filter(x => x.param)) assert.ok(rowOf(html, it.id).includes('data-cs-param="' + it.param + '" value="' + it.lookback + '"'), it.id + ' at its lookback');
   const month = html.match(/<tr><th scope="row">1个月<small>21 个交易日<\/small><\/th><td>(\d+)(?:<small>[^<]*<\/small>)?<\/td><td><strong><span[^>]*>[^<]*<\/span><\/strong><\/td><td><span[^>]*>[^<]*<\/span><\/td><td>([\d.]+%)<\/td>/);
-  assert.deepEqual([Number(month[1]), month[2]], [s.n, s.upPct.toFixed(1) + '%'], 'the results table shows the same share');
+  assert.deepEqual([Number(month[1]), month[2]], [p.n, p.summary.upPct.toFixed(1) + '%'], 'the results table shows the same days and share');
 
-  // Another horizon picks again without touching the conditions; applying adds that horizon to the results.
+  // Another horizon searches again without touching the conditions; applying adds that horizon to the results.
   f.ui.choose('best', '2');
   html = await f.done();
-  assert.equal(f.location.hash, '#condition-study?date=latest&best=2&' + lookbacks(b.params) + typed(b.conditions));
-  assert.ok(html.includes('<div id="cs-best">挑选依据：2日后胜率</div>'));
-  const two = C.best(f.view, { ref:f.data.last, horizon:2 });
-  assert.ok(two.items);
-  assert.ok(html.includes(' 天在2日后' + moves[two.dir] + '，占多数；'));
+  assert.equal(f.location.hash, '#condition-study?date=latest&best=2&' + lookbacks(p.params) + typed(p.conditions));
+  assert.ok(html.includes('<div id="cs-best">期限：2日</div>'));
+  const two = C.special(f.view, { ref:f.data.last, horizon:2 }).pick;
+  assert.ok(two && cardOf(html).includes('<small>上涨 ' + two.up + ' / ' + n(two.n) + ' 天</small>'));
   f.click('action', 'best');
   await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&h=2,5,21,63,252&best=2&' + lookbacks({ ...b.params, ...two.params }) + typed(two.conditions));
+  assert.equal(f.location.hash, '#condition-study?date=latest&h=2,5,21,63,252&best=2&' + lookbacks({ ...p.params, ...two.params }) + typed(two.conditions));
 });
 
-test('in a falling market the best combo calls a fall: its win rate is its share down, beside how often every close fell', async () => {
+test('in a falling market the card shows the share up as it is, beside how often every close rose', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(walk(2600, 2, -.0015)) });
-  const html = await f.done();
-  const b = C.best(f.view, { ref:f.data.last }), s = b.summary;
-  assert.equal(b.dir, 'down');
-  const card = html.slice(html.indexOf('<section class="cs-best"'), html.indexOf('<section class="cs-conditions'));
-  assert.ok(card.includes(' 天中，' + b.wins + ' 天在1个月后下跌，占多数；涨跌中位数 ' + pct(s.median) + '，'));
-  assert.ok(card.includes('<dt>这组条件的胜率</dt><dd><b>' + b.winPct.toFixed(1) + '%</b><small>下跌 ' + b.wins + ' / ' + s.n + ' 天</small>'));
-  assert.ok(card.includes('<dt>不设条件的下跌占比</dt><dd><b>' + b.basePct.toFixed(1) + '%</b><small>全部交易日</small></dd>'));
-  assert.ok(!card.includes('上涨 ' + b.wins), 'the falls are not called rises');
+  const card = cardOf(await f.done());
+  const s = C.special(f.view, { ref:f.data.last }), p = s.pick;
+  assert.ok(p && s.baseline.upPct < 50, 'most closes fell');
+  assert.ok(card.includes('<dt>这组条件的上涨占比</dt><dd><b>' + p.summary.upPct.toFixed(1) + '%</b><small>上涨 ' + p.up + ' / ' + p.n + ' 天</small>'));
+  assert.ok(card.includes('<dt>不设条件的上涨占比</dt><dd><b>' + s.baseline.upPct.toFixed(1) + '%</b>'));
+  assert.ok(!card.includes('下跌占比') && !card.includes('胜率'), 'no share is turned around');
 });
 
-test('a setting changed before the comparison finishes shows only the pick for the new setting, and a run left part way resumes', async () => {
-  const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+test('a setting changed before the search finishes shows only the result for the new setting, and a run left part way resumes', async () => {
+  // A clock that moves on 30 ms each time it is read, so every slice of a run takes one step.
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', slow:true });
   await f.settle();
-  const count = f.nodes['#cs-best-count'] = { textContent:'' };
-  f.nodes['#cs-best-bar'] = { style:{} };
+  const bar = f.nodes['#cs-best-bar'] = { style:{} }, moved = () => parseFloat(bar.style.width) > 0;
   // The one-month run gets part way first.
-  for (let i = 0; i < 2000 && !count.textContent; i++) { f.flush(); await f.settle(); }
-  assert.ok(count.textContent, 'the run has started counting');
+  for (let i = 0; i < 2000 && !moved(); i++) { f.flush(); await f.settle(); }
+  assert.ok(moved(), 'the run has started');
   f.ui.choose('best', '5');
   f.ui.choose('best', '63');
-  assert.ok(f.renders.at(-1).includes('正在比较 '), 'still comparing right after the change');
+  assert.ok(f.renders.at(-1).includes('正在找出 '), 'still searching right after the change');
   let html = await f.done();
-  const b = C.best(f.view, { ref:f.data.last, horizon:63 });
-  assert.ok(html.includes('<div id="cs-best">挑选依据：3个月后胜率</div>'));
-  assert.ok(html.includes('<small>' + moves[b.dir] + ' ' + b.wins + ' / ' + b.summary.n + ' 天</small>') && html.includes(' 天在3个月后' + moves[b.dir] + '，占多数；'));
-  assert.ok(!html.includes('正在比较 '));
-  // Back to one month: the run picks up where it stopped and gives the same pick as a run from the start.
+  const three = C.special(f.view, { ref:f.data.last, horizon:63 }).pick;
+  assert.ok(html.includes('<div id="cs-best">期限：3个月</div>') && cardOf(html).includes('<small>上涨 ' + three.up + ' / ' + three.n + ' 天</small>'));
+  assert.ok(!html.includes('正在找出 '));
+  // Back to one month: the run picks up where it stopped and gives the same result as a run from the start.
   f.ui.choose('best', '21');
-  const kept = f.renders.at(-1).match(/id="cs-best-count">已比较 ([\d,]+) \/ [\d,]+ 组</);
-  assert.ok(kept && Number(kept[1].replace(/,/g, '')) > 0, 'it kept its place');
+  const kept = f.renders.at(-1).match(/id="cs-best-bar" style="width:([\d.]+)%"/);
+  assert.ok(kept && Number(kept[1]) > 0, 'it kept its place');
   html = await f.done();
-  const month = C.best(f.view, { ref:f.data.last });
-  assert.ok(html.includes('<small>' + moves[month.dir] + ' ' + month.wins + ' / ' + month.summary.n + ' 天</small>') && html.includes(' 天在1个月后'));
+  const month = C.special(f.view, { ref:f.data.last }).pick;
+  assert.ok(cardOf(html).includes('<small>上涨 ' + month.up + ' / ' + month.n + ' 天</small>'));
   // Leaving the page stops a run; coming back carries on.
   f.ui.choose('best', '10');
   f.location.hash = '#overview';
   f.flush();
   await new Promise(resolve => setTimeout(resolve, 60));
-  const stopped = count.textContent;
+  const stopped = bar.style.width;
   await new Promise(resolve => setTimeout(resolve, 60));
-  assert.equal(count.textContent, stopped, 'no counting while away');
+  assert.equal(bar.style.width, stopped, 'no progress while away');
   f.location.hash = '#condition-study?date=latest&best=10&mode=manual';
   html = await f.done();
-  assert.ok(html.includes('<div id="cs-best">挑选依据：2周后胜率</div>') && html.includes('aria-busy="false"'));
+  assert.ok(html.includes('<div id="cs-best">期限：2周</div>') && html.includes('aria-busy="false"'));
 });
 
 test('a situation in an old address is ignored and dropped at the next change', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&scene=below200&mode=manual' });
-  let html = await f.done();
-  const b = C.best(f.view, { ref:f.data.last });
+  const html = await f.done();
+  const p = C.special(f.view, { ref:f.data.last }).pick;
   assert.ok(!html.includes('data-cs-scene'));
-  assert.ok(html.includes('<small>' + moves[b.dir] + ' ' + b.wins + ' / ' + b.summary.n + ' 天</small>'), 'the same pick as without a situation');
+  assert.ok(cardOf(html).includes('<small>上涨 ' + p.up + ' / ' + p.n + ' 天</small>'), 'the same result as without a situation');
   f.ui.choose('best', '5');
   await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&best=5&mode=manual');
 });
 
-test('the best combo names what is missing when nothing qualifies, and unknown values fall back', async () => {
-  // One-year results leave fewer than 20 separate periods in about ten years of history.
-  const f = fixture({ hash:'#condition-study?date=latest&best=252' });
-  const html = await f.done();
-  assert.ok(html.includes('<p class="cs-best-empty" role="status">覆盖 ' + f.data.asOf + ' 读数的范围中，没有一组有至少 20 天已有结果、其中 20 天的后续期间互不重叠。</p>'));
-  assert.ok(html.includes('<div id="cs-best">挑选依据：1年后胜率</div>'));
-  assert.ok(!html.includes('data-cs-action="best"') && !html.includes('cs-best-check'), 'nothing to apply or check');
+test('the card names what is missing when nothing qualifies, and unknown values fall back', async () => {
+  // Two-year results leave fewer than five separate periods in about seven years of history.
+  const f = fixture({ hash:'#condition-study?date=latest&best=504', series:sessions(walk(1800, 2)) });
+  const html = await f.done(), s = C.special(f.view, { ref:f.data.last, horizon:504 });
+  assert.equal(s.reason, 'samples');
+  assert.ok(html.includes('<p class="cs-best-empty" role="status">' + f.data.asOf + ' 收盘有 ' + s.standing + ' 项读数处在历史最少见的 10%，但都没有至少 10 天已有结果、分成 5 段以上互不重叠的时期。</p>'));
+  assert.ok(html.includes('<div id="cs-best">期限：2年</div>'));
+  assert.ok(!html.includes('data-cs-action="best"') && !html.includes('cs-best-table'), 'nothing to apply or list');
   f.click('action', 'best');
   await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&best=252');
-  const g = fixture({ hash:'#condition-study?date=latest&best=7' });
-  assert.ok((await g.settle()).includes('<div id="cs-best">挑选依据：1个月后胜率</div>'), 'an unknown horizon falls back to one month');
+  assert.equal(f.location.hash, '#condition-study?date=latest&best=504');
+  // Without VIX, the first close has no reading at all.
+  const g = fixture({ hash:'#condition-study?date=' + f.data.first + '&mode=manual', vixMode:'down' });
+  assert.ok((await g.done()).includes('<p class="cs-best-empty" role="status">' + f.data.first + ' 的读数回看不足，看不出哪些少见。</p>'));
+  const u = fixture({ hash:'#condition-study?date=latest&best=7' });
+  assert.ok((await u.settle()).includes('<div id="cs-best">期限：1个月</div>'), 'an unknown horizon falls back to one month');
 });
