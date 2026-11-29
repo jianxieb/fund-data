@@ -34,7 +34,7 @@
     return '<div class="event-menu-field"><span>' + esc(label) + '</span>' +
       selectMenu(id, label, choices, value, 'event-study-menu', 'event-study-choice') + '</div>';
   }
-  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'market-history': '历史分位', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', strategy: '投入策略', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
+  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'market-history': '历史分位', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
   const funds = M.dedupeFunds(window.FUNDS, window.EXTRA);
   const policy = window.SCREEN_POLICY || { shortlist: [], byCode: {}, rules: [], counts: {} };
   const VIEW = 'changheng.research-view.v2';
@@ -54,15 +54,13 @@
     screen: { minA3: defaults.minA3, minA5: defaults.minA5, minA10: null },
     fundSort: 'default', descending: true, selected: new Set(),
     stockIncludeExcluded: false, stockPotential: false, stockMarket: 'us', stockTab: 'quality', stockQuery: '', stockCategory: 'all', stockView: 'financials', stockSort: 'default', stockDesc: true, holdingSymbol: 'BRK-B', hideGrowthBoards: false, reportCode: null, reportQuery: '',
-    stratPanel: 'initial', stratView: 'results', stratYear: '2010', stratAsset: 'SPY', stratMethod: 'lump_sum', stratMethods: { initial: 'lump_sum', dca: 'dca_month', combined: 'combined_lump_sum' },
-    stratCompare: 'assets', stratMetric: 'amount', leverage: true, showLeverageAssets: false, chartHidden: new Set(),
     buyFamily: 'sp', buyYears: 5, buyPlan: 'lump', buyBasis: 'nav', buyLumpAmount: 100000, buyMonthlyAmount: 3000,
     buyView: 'comparison', buyTaxProduct: 'QQQI',
     buyFees: { usCommission: 0.02, usMinimum: 1, fxSpread: 0.15,
       exchangeCommission: 0.025, exchangeMinimum: 5, subscription: 0.12, redemption: 0 },
     buyFundFees: { '050025': { subscription: 0.12, redemption: 0 }, '270042': { subscription: 0.13, redemption: 0 }, '040046': { subscription: 0.12, redemption: 0 } }
   };
-  let lastFocus = null, toastTimer, searchTimer, activeCurve = null, strategyFeeLoading = false, strategyFeeError = false;
+  let lastFocus = null, toastTimer, searchTimer;
   const lazyLists = new Map(), loadedCounts = new Map();
   function stockRows(rows, rowHtml) { return rows.map(rowHtml).join(''); }
   let loadObservers = [];
@@ -179,7 +177,6 @@
       ['financial-events', 'HISTORICAL EVENTS', '历史事件', '沿时间线观察重大事件的市场结果，分析政策、信用与能源冲击的传导。', ['15个历史阶段', '实际收益叠图', '事件后回报']],
       ['global-finance', 'GLOBAL FINANCE', '金融传导', '从美元、通胀与利率出发，理解政策怎样影响黄金、债券、股票与生活。', ['传导关系', '政策现场', '计算实验']],
       ['stocks', 'COMPANY RESEARCH', '个股深入', companyCount + '，结合财务、业务证据与深入报告研究长期经营能力。', ['业务与盈利', '估值口径', '收益与股息']],
-      ['strategy', 'INVESTING RHYTHM', '投入策略', '同一资产，比较一次投入、分批投入和定投对账户结果的影响。', ['资金年化', '本金风险', '实际路径']],
       ['buy-location', 'INVESTMENT CHANNELS', '投资渠道', '比较海外ETF与境内渠道的历史税后结果，分别查看税种、分红实例与账户扣缴。', ['渠道成本', '税种与抵免', '银行与券商']],
       ['money-flow', 'CROSS-BORDER MONEY', '跨境资金', '沿内地银行、香港银行、买股账户和回款路径，逐步查看费用与可用余额。', ['汇款与换汇', '账户费用', '回款与消费']],
       ['return-comparison', 'RETURN EXPLORER', '收益对比', '指数、基金、个股的同区间收益曲线、回报柱状图与逐年表现。', ['跨资产叠图', '年化标注', '逐年收益']],
@@ -645,180 +642,6 @@
       '<header class="report-header"><div class="eyebrow">COMPANY RESEARCH / ' + esc(report.code) + '</div><h1>' + esc(report.name) + stockBoardBadge(report.code) + '</h1><p class="report-business">' + esc(report.business) + '</p><div class="report-dates"><span>研究 ' + esc(report.asOf) + '</span><span>行情 ' + esc(report.marketAsOf) + '</span><span>财报 ' + esc(report.reportPeriod) + '</span><b>' + reportGroupLabel(report.groups) + '</b></div></header>' +
       currentNote + '<div class="report-layout"><nav class="report-toc" aria-label="报告章节">' + report.sections.map((s, i) => action('<span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(s.title), 'report-section', '', 'data-value="' + esc(s.id) + '"')).join('') + '</nav><article class="report-article" aria-label="' + esc(report.name) + '深入分析">' + report.sections.map(section).join('') + (report.archivePath ? '<details class="report-archive"><summary>原版报告与修订记录</summary><p>原版日期为2026-09-02，已在文首追加更正；历史正文不代表当前结论。</p><a href="' + esc(report.archivePath) + '" download>下载原版与更正记录</a></details>' : '') + '</article></div>';
   }
-  function curveCard(title, subtitle, entries, dates, metric, startDate) {
-    const palette = ['#35654a', '#b58a46', '#557b9b', '#b36b5d', '#756c9b', '#698b6b', '#b78673', '#6e91a6', '#998a54'];
-    const format = value => metric === 'amount' ? '$' + money(value) : pct(value, 2);
-    const axisFormat = value => metric === 'amount' ? '$' + (value >= 1000000 ? money(value / 1000000, 1) + 'm' : value >= 1000 ? money(value / 1000, 0) + 'k' : money(value)) : pct(value, 0, false);
-    const valid = entries.map((entry, i) => ({ ...entry, color: palette[i % palette.length] }))
-      .filter(entry => Array.isArray(entry.values) && entry.values.length === dates.length && entry.values.every(v => M.finite(v) && (metric === 'amount' ? v > 0 : v > -100)));
-    const visible = valid.filter(entry => !state.chartHidden.has(entry.key));
-    const legend = '<div class="curve-legend">' + valid.map((entry, i) => (entry.experimental && (i === 0 || !valid[i - 1].experimental) ? '<div class="curve-legend-divider">杠杆 ETF 实验</div>' : '') + action('<i style="background:' + entry.color + '"></i><span>' + esc(entry.label) + '</span><b class="num">' + format(entry.values.at(-1)) + '</b>', 'chart-line', 'curve-key' + (entry.experimental ? ' experimental' : '') + (state.chartHidden.has(entry.key) ? ' is-hidden' : ''), 'data-value="' + esc(entry.key) + '" aria-pressed="' + !state.chartHidden.has(entry.key) + '" aria-label="' + esc(entry.label + '曲线') + '"')).join('') + '</div>';
-    if (!dates.length || !valid.length) return '<section class="card curve-card"><div class="card-head"><div><h2>' + title + '</h2><p>' + subtitle + '</p></div></div><div class="card-body muted">当前起点没有可绘制的历史路径。</div></section>';
-    if (!visible.length) { activeCurve = null; return '<section class="card curve-card"><div class="card-head"><div><h2>' + title + '</h2><p>' + subtitle + '</p></div></div><div class="curve-empty">点击图例以显示曲线</div>' + legend + '</section>'; }
-    const allValues = visible.flatMap(entry => entry.values);
-    let scaleY, ticks = [];
-    const logarithmic = metric === 'amount' && state.stratCompare === 'assets';
-    const annualizedLow = metric === 'annualized' ? Math.min(0, ...allValues) : 0;
-    const annualizedHigh = metric === 'annualized' ? Math.max(0, ...allValues) : 0;
-    const compressedAnnualized = metric === 'annualized' && (annualizedHigh > 250 || annualizedHigh - annualizedLow > 400);
-    if (logarithmic) {
-      const minExp = Math.floor(Math.log2(Math.min(...allValues))), maxExp = Math.max(minExp + 1, Math.ceil(Math.log2(Math.max(...allValues))));
-      scaleY = value => 276 - (Math.log2(value) - minExp) / (maxExp - minExp) * 242;
-      const step = Math.max(1, Math.ceil((maxExp - minExp) / 6));
-      for (let exponent = minExp; exponent <= maxExp; exponent += step) {
-        const value = 2 ** exponent, y = scaleY(value);
-        ticks.push('<line x1="59" x2="888" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="curve-grid"/><text x="49" y="' + (y + 4).toFixed(1) + '" text-anchor="end" class="curve-axis">' + axisFormat(value) + '</text>');
-      }
-    } else if (compressedAnnualized) {
-      const transform = value => Math.sign(value) * Math.log1p(Math.abs(value) / 20);
-      const candidates = [-100, -50, -20, 0, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
-      const minTick = candidates.filter(value => value <= annualizedLow).at(-1) ?? -100;
-      const maxTick = candidates.find(value => value >= annualizedHigh) ?? Math.ceil(annualizedHigh / 10000) * 10000;
-      const low = transform(minTick), high = transform(maxTick);
-      scaleY = value => 276 - (transform(value) - low) / (high - low) * 242;
-      const tickValues = candidates.filter(value => value >= minTick && value <= maxTick);
-      if (!tickValues.includes(maxTick)) tickValues.push(maxTick);
-      for (const value of tickValues) {
-        const y = scaleY(value);
-        ticks.push('<line x1="59" x2="888" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="curve-grid"/><text x="49" y="' + (y + 4).toFixed(1) + '" text-anchor="end" class="curve-axis">' + axisFormat(value) + '</text>');
-      }
-    } else {
-      const low = metric === 'amount' ? 0 : Math.min(0, ...allValues), high = Math.max(0, ...allValues);
-      const rough = Math.max(0.1, (high - low) / 5), magnitude = 10 ** Math.floor(Math.log10(rough));
-      const step = [1, 2, 5, 10].map(n => n * magnitude).find(n => n >= rough) || magnitude * 10;
-      const minTick = Math.floor(low / step) * step, maxTick = Math.max(minTick + step, Math.ceil(high / step) * step);
-      scaleY = value => 276 - (value - minTick) / (maxTick - minTick) * 242;
-      for (let value = minTick; value <= maxTick + step / 2; value += step) {
-        const y = scaleY(value);
-        ticks.push('<line x1="59" x2="888" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="curve-grid"/><text x="49" y="' + (y + 4).toFixed(1) + '" text-anchor="end" class="curve-axis">' + axisFormat(value) + '</text>');
-      }
-    }
-    const times = dates.map(d => Date.parse(d + 'T00:00:00Z'));
-    const requestedStart = Date.parse(startDate + 'T00:00:00Z');
-    const originTime = metric === 'annualized' && Number.isFinite(requestedStart) && requestedStart < times[0] ? requestedStart : times[0];
-    const span = Math.max(1, times.at(-1) - originTime);
-    const scaleXTime = time => 59 + (time - originTime) / span * 829;
-    const scaleX = i => scaleXTime(times[i]);
-    activeCurve = { dates, times, entries: visible, scaleY, metric, originTime };
-    const xTicks = [0, 0.25, 0.5, 0.75, 1]
-      .map((fraction, i) => {
-        const time = originTime + span * fraction;
-        return '<text x="' + scaleXTime(time).toFixed(1) + '" y="303" text-anchor="' + (i === 0 ? 'start' : i === 4 ? 'end' : 'middle') + '" class="curve-axis">' + new Date(time).toISOString().slice(0, 7) + '</text>';
-      }).join('');
-    const unavailableWidth = scaleX(0) - 59;
-    const unavailable = metric === 'annualized' && unavailableWidth > 0 ? '<rect x="59" y="34" width="' + unavailableWidth.toFixed(1) + '" height="242" class="curve-unavailable"/><line x1="' + scaleX(0).toFixed(1) + '" x2="' + scaleX(0).toFixed(1) + '" y1="34" y2="276" class="curve-unavailable-edge"/>' : '';
-    const paths = visible.map(entry => {
-      const path = entry.values.map((v, i) => (i ? 'L' : 'M') + scaleX(i).toFixed(1) + ',' + scaleY(v).toFixed(1)).join(' ');
-      const intro = metric === 'annualized' && originTime < times[0]
-        ? '<path d="M59,' + scaleY(0).toFixed(1) + ' L' + scaleX(0).toFixed(1) + ',' + scaleY(entry.values[0]).toFixed(1) + '" fill="none" stroke="' + entry.color + '" stroke-width="2" stroke-dasharray="2 3" opacity=".7"/>'
-        : '';
-      return intro + '<path d="' + path + '" fill="none" stroke="' + entry.color + '" stroke-width="2.5"' + (entry.experimental ? ' stroke-dasharray="7 4"' : '') + ' stroke-linejoin="round" stroke-linecap="round"><title>' + esc(entry.label + ' · 期末' + format(entry.values.at(-1))) + '</title></path>';
-    }).join('');
-    return '<section class="card curve-card"><div class="card-head"><div><h2>' + title + '</h2><p>' + subtitle + '</p></div></div><div class="curve-body">' +
-      '<div class="curve-plot"><svg class="curve-svg" viewBox="0 0 920 320" role="img" aria-label="' + esc(title + '；悬浮或点击查看具体交易日与' + (metric === 'amount' ? '账户金额' : '资金加权年化')) + '">' + unavailable + ticks.join('') + xTicks + (metric === 'annualized' ? '<line x1="59" x2="888" y1="' + scaleY(0).toFixed(1) + '" y2="' + scaleY(0).toFixed(1) + '" class="curve-base"/>' : '') + paths + '<g class="curve-hover-layer" hidden><line class="curve-hover-line" y1="34" y2="276"/>' + visible.map(entry => '<circle class="curve-hover-dot" data-key="' + esc(entry.key) + '" r="4" fill="' + entry.color + '"/>').join('') + '</g></svg><div class="curve-tooltip" hidden></div></div>' + legend +
-      '</div><div class="panel-foot"><span>' + (metric === 'amount' ? '实际账户金额，含每次新增投入 · 每周实际交易日取样 · ' + (logarithmic ? '对数' : '线性') + '刻度' : '未满一年按剩余时间零收益补足；满一年后按实际现金流计算 XIRR · ' + (compressedAnnualized ? '高波动时采用不等距刻度' : '线性刻度')) + '；悬浮读取数值，图例可切换曲线。</span></div></section>';
-  }
-  function showCurvePoint(event, plot) {
-    if (!activeCurve || !activeCurve.entries.length) return;
-    const svg = plot.querySelector('svg'), rect = svg.getBoundingClientRect();
-    const position = Math.max(59, Math.min(888, (event.clientX - rect.left) / rect.width * 920));
-    const times = activeCurve.times, target = activeCurve.originTime + (position - 59) / 829 * (times.at(-1) - activeCurve.originTime);
-    const layer = svg.querySelector('.curve-hover-layer'), tooltip = plot.querySelector('.curve-tooltip');
-    if (activeCurve.metric === 'annualized' && target < times[0]) {
-      layer.setAttribute('hidden', '');
-      tooltip.innerHTML = '<strong>' + new Date(activeCurve.originTime).toISOString().slice(0, 10) + ' → ' + esc(activeCurve.dates[0]) + '</strong><span class="curve-tooltip-caption">起点 0% 仅是绘图基线；虚线连接首个真实月末 XIRR</span>';
-      tooltip.hidden = false;
-    } else {
-      let lo = 0, hi = times.length - 1;
-      while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (times[mid] < target) lo = mid + 1; else hi = mid; }
-      const index = lo > 0 && Math.abs(times[lo - 1] - target) < Math.abs(times[lo] - target) ? lo - 1 : lo;
-      const x = 59 + (times[index] - activeCurve.originTime) / Math.max(1, times.at(-1) - activeCurve.originTime) * 829;
-      layer.removeAttribute('hidden');
-      const line = layer.querySelector('.curve-hover-line'); line.setAttribute('x1', x); line.setAttribute('x2', x);
-      for (const dot of layer.querySelectorAll('.curve-hover-dot')) {
-        const entry = activeCurve.entries.find(item => item.key === dot.dataset.key);
-        if (!entry) continue;
-        const y = activeCurve.scaleY(entry.values[index]);
-        dot.setAttribute('cx', x); dot.setAttribute('cy', y);
-      }
-      tooltip.innerHTML = '<strong>' + esc(activeCurve.dates[index]) + '</strong><span class="curve-tooltip-caption">' + (activeCurve.metric === 'amount' ? '账户金额 · 美元' : M.yearsBetween(new Date(activeCurve.originTime).toISOString().slice(0, 10), activeCurve.dates[index]) < 1 ? '资金加权收益 · 未满一年补零收益' : '资金加权年化 · XIRR') + '</span>' +
-        activeCurve.entries.map(entry => '<div><i style="background:' + entry.color + '"></i><span>' + esc(entry.label) + '</span><b class="num">' + (activeCurve.metric === 'amount' ? '$' + money(entry.values[index], 2) : pct(entry.values[index], 2)) + '</b></div>').join('');
-      tooltip.hidden = false;
-    }
-    const plotRect = plot.getBoundingClientRect(), px = event.clientX - plotRect.left;
-    const left = px < plotRect.width / 2 ? px + 15 : px - tooltip.offsetWidth - 15;
-    tooltip.style.left = Math.max(5, Math.min(plotRect.width - tooltip.offsetWidth - 5, left)) + 'px';
-    tooltip.style.top = Math.max(5, Math.min(plotRect.height - tooltip.offsetHeight - 5, event.clientY - plotRect.top - tooltip.offsetHeight / 2)) + 'px';
-  }
-  function strategies() {
-    const rootMeta = window.STRATEGY_META || {}, definitions = window.STRATEGY_DEFS || [], assets = window.STRATEGY_ASSETS || [];
-    const summaries = rootMeta.windows && rootMeta.windows.length ? rootMeta.windows : [{ year: 2010, start: rootMeta.start, end: rootMeta.end, assets: assets.map(a => a.c) }];
-    if (!summaries.some(item => String(item.year) === state.stratYear) ||
-        (state.stratYear !== '2010' && !(window.STRATEGY_WINDOWS || {})[state.stratYear])) state.stratYear = '2010';
-    const archived = state.stratYear === '2010' ? null : (window.STRATEGY_WINDOWS || {})[state.stratYear];
-    const actual = archived || { start: rootMeta.start, end: rootMeta.end, assets: assets.map(a => a.c), results: window.STRATEGY_RESULTS || [], curves: window.STRATEGY_CURVES || {} };
-    const selected = state.annualFeeBasis === 'net' ? actual : (window.STRATEGY_FEE_ESTIMATES || {})[state.stratYear];
-    if (!selected) {
-      if (!strategyFeeLoading && !strategyFeeError) {
-        strategyFeeLoading = true;
-        const script = document.createElement('script');
-        script.src = $('#strategy-fee-source').dataset.src;
-        script.onload = () => { strategyFeeLoading = false; strategyFeeError = !(window.STRATEGY_FEE_ESTIMATES || {})[state.stratYear]; render(); };
-        script.onerror = () => { strategyFeeLoading = false; strategyFeeError = true; render(); };
-        document.head.append(script);
-      }
-      return head('INVESTING RHYTHM', '投入策略', '比较同一资产的投入节奏。') + feeControl() + '<p class="notice">' + (strategyFeeError ? '扣费前逐笔模拟加载失败 · ' + action('重试加载', 'strategy-fees-retry', 'text-link small') : '正在加载扣费前逐笔模拟…') + '</p>';
-    }
-    const meta = { ...rootMeta, start: selected.start, end: selected.end };
-    const available = new Set(selected.assets || []), ordinary = assets.filter(a => a.lev === '1x' && available.has(a.c));
-    const leveraged = assets.filter(a => a.lev !== '1x' && available.has(a.c));
-    const curves = selected.curves || { dates: [], account: {}, irrDates: [], irr: {} };
-    const dates = state.stratMetric === 'amount' ? curves.dates || [] : curves.irrDates || [];
-    if (!available.has(state.stratAsset)) state.stratAsset = ordinary[0]?.c || leveraged[0]?.c;
-    const methods = definitions.filter(d => d.panel === state.stratPanel);
-    if (!methods.some(d => d.id === state.stratMethod)) state.stratMethod = methods[0] && methods[0].id;
-    const metricSeries = state.stratMetric === 'amount' ? curves.account : curves.irr;
-    const seriesFor = (asset, method) => ((metricSeries || {})[asset] || {})[method];
-    const across = [...ordinary, ...(state.leverage ? leveraged : [])].map(a => ({ key: 'asset:' + a.c, label: a.g + ' · ' + a.c + (a.lev === '1x' ? '' : ' · ' + a.lev), experimental: a.lev !== '1x', values: seriesFor(a.c, state.stratMethod) }));
-    const byMethod = methods.map(d => ({ key: 'method:' + d.id, label: d.name, values: seriesFor(state.stratAsset, d.id) }));
-    const rows = (selected.results || []).filter(r => r.p === state.stratPanel && r.a === state.stratAsset);
-    const amountSpread = rows.length ? Math.max(...rows.map(r => r.end)) - Math.min(...rows.map(r => r.end)) : 0;
-    const annualSpread = rows.length ? Math.max(...rows.map(r => r.irr)) - Math.min(...rows.map(r => r.irr)) : 0;
-    const verified = meta.modelVersion >= 2 && meta.initialCashIncluded;
-    const controls = '<div class="strategy-control-bar"><div class="segmented" aria-label="资金来源">' + [['initial', '仅初始本金'], ['dca', '仅定期投入'], ['combined', '本金＋定期投入']].map(([id, label]) => action(label, 'strategy-panel', state.stratPanel === id ? 'active' : '', 'data-value="' + id + '" aria-pressed="' + (state.stratPanel === id) + '"')).join('') + '</div>' +
-      '<div class="strategy-year-picker"><span>回测起点</span><div class="strategy-year-buttons">' + summaries.map(item => action(item.year + '起', 'strategy-year', String(item.year) === state.stratYear ? 'active' : '', 'data-value="' + item.year + '" aria-pressed="' + (String(item.year) === state.stratYear) + '"')).join('') + '</div></div>' + feeControl() + '</div>';
-    const context = '<p class="strategy-context' + (verified ? '' : ' warn') + '">实际共同交易日 ' + esc(meta.start) + ' → ' + esc(meta.end) + ' · ' + available.size + '只ETF有完整同期间行情 · ' + feeBasisLabel() + ' · ' + (verified ? '现金计入账户' : '模型待核验') + ' · 暂未计入交易税费</p>';
-    const assetCard = a => {
-      const enabled = available.has(a.c), first = (rootMeta.assetStarts || {})[a.c];
-      const detail = enabled ? a.lev === '1x' ? '普通 ETF' : '每日目标杠杆' : first ? first.slice(0, 4) + '年起' : '当前不可选';
-      return action('<span class="strategy-asset-multiple">' + esc(a.lev) + '</span><strong>' + esc(a.c) + '</strong><small>' + esc(detail) + '</small>', 'strategy-asset', 'strategy-asset-card' + (a.lev === '1x' ? '' : ' leveraged') + (state.stratAsset === a.c ? ' active' : '') + (enabled ? '' : ' unavailable'), 'data-value="' + esc(a.c) + '" aria-label="' + esc(a.g + ' ' + a.c + ' ' + a.lev + ' ' + detail) + '" aria-pressed="' + (state.stratAsset === a.c) + '"' + (enabled ? '' : ' disabled'));
-    };
-    const baseAssets = assets.filter(a => a.lev === '1x');
-    const assetFamilies = baseAssets.map(base => '<div class="strategy-asset-family"><div class="strategy-family-title"><strong>' + esc(base.g) + '</strong><span>1×' + (state.showLeverageAssets && leveraged.length ? ' / 2× / 3×' : '') + '</span></div>' +
-      [base, ...(state.showLeverageAssets && leveraged.length ? assets.filter(a => a.g === base.g && a.lev !== '1x') : [])].map(assetCard).join('') + '</div>').join('');
-    const assetShelf = '<section class="strategy-asset-shelf"><div class="strategy-asset-heading"><div><h2>研究标的</h2><p>按市场或行业归类，选择普通、2×、3× ETF。</p></div><span>' + esc(state.stratAsset || '') + ' · ' + esc(state.stratYear) + '起</span></div>' +
-      (leveraged.length ? '<div class="strategy-leverage-tools">' + action((state.showLeverageAssets ? '收起' : '展开') + ' 2× / 3× 杠杆 ETF <b>' + leveraged.length + '只</b>', 'strategy-leverage-picker', 'strategy-leverage-toggle' + (state.showLeverageAssets ? ' active' : ''), 'aria-expanded="' + state.showLeverageAssets + '"') + '<span>每日目标倍数，不是长期收益倍数；半导体组仅按行业归类</span></div>' : '<p class="strategy-unavailable">该起点没有可用于完整同期间比较的杠杆 ETF。</p>') +
-      '<div class="strategy-asset-families">' + assetFamilies + '</div></section>';
-    const sharedRisk = state.stratPanel === 'dca' && rows.length > 0 && rows.every(r => r.mdd === rows[0].mdd && r.uw === rows[0].uw && r.exp === rows[0].exp);
-    const profitCell = r => '<span class="' + (r.end < r.inv ? 'negative' : 'positive') + '">' + (r.end >= r.inv ? '+' : '−') + '$' + money(Math.abs(r.end - r.inv)) + '</span>';
-    const funding = state.stratPanel === 'initial' ? '初始本金 $' + money(meta.initial) : state.stratPanel === 'combined' ? '初始本金 $' + money(meta.initial) + ' ＋ 次月起每月 $' + money(meta.monthly) : '基础月度预算 $' + money(meta.monthly);
-    const results = '<div class="card strategy-results-card"><div class="table-caption"><span>' + esc(state.stratAsset) + ' · ' + funding + ' · 美元</span><span>比较投入额、账面盈亏、年化与风险</span></div>' +
-      '<div class="table-wrap" tabindex="0" aria-label="投入策略结果表，可横向滚动"><table class="research-table strategy-results-table"><thead><tr><th>投入方式</th><th>累计投入</th><th>期末资产</th><th title="期末资产减累计投入，未扣交易税费">账面盈亏</th><th title="资金加权年化收益率">年化收益 XIRR</th><th>最差账面盈亏</th><th>低于本金最长<span class="strategy-th-unit">交易日</span></th><th>最大回撤</th><th>最长回撤时间<span class="strategy-th-unit">交易日</span></th><th>平均仓位</th><th>交易次数</th></tr></thead><tbody>' +
-      rows.map(r => { const def = definitions.find(d => d.id === r.s); return '<tr><td>' + (def ? esc(def.name) : esc(r.s)) + '</td><td>$' + money(r.inv) + '</td><td>$' + money(r.end) + '</td><td>' + profitCell(r) + '</td><td>' + pc(verified ? r.irr : null) + '</td><td>' + pc(meta.modelVersion >= 5 ? r.worst_paid : null, 1) + '</td><td>' + money(meta.modelVersion >= 5 ? r.below_paid : null) + '</td><td>' + pc(verified ? r.mdd : null, 1) + '</td><td>' + money(r.uw) + '</td><td>' + pct(r.exp, 1, false) + '</td><td>' + r.tr + '</td></tr>'; }).join('') + '</tbody></table></div><div class="panel-foot"><span>最差账面盈亏按每日账户金额相对当日累计投入计算；最长天数按连续交易日。净值回撤剔除新增入金。' + (sharedRisk ? ' 满仓持有同一 ETF 时，净值风险与仓位相同；账户亏损和 XIRR 仍因入金节奏而变。' : '') + '</span>' + (leveraged.some(a => a.c === state.stratAsset) ? '<a class="text-link" href="docs/strategy-leverage-audit.md" target="_blank" rel="noopener">核对杠杆收益 ↗</a>' : '') + '</div></div>' +
-      '<details class="strategy-rules"><summary>查看投入方式的计算规则</summary><div class="rule-list">' + methods.map((d, i) => '<div class="rule-item"><span class="rule-number">0' + (i + 1) + '</span><div><h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p></div></div>').join('') + '</div></details>';
-    const chartAssetChip = a => action(esc(a.g) + ' <strong>' + esc(a.c) + '</strong>', 'strategy-asset', 'strategy-curve-asset' + (state.stratAsset === a.c ? ' active' : ''), 'data-value="' + esc(a.c) + '" aria-pressed="' + (state.stratAsset === a.c) + '"');
-    const chartAssets = '<div class="strategy-curve-assets"><span>研究标的</span><div>' + ordinary.map(chartAssetChip).join('') +
-      (leveraged.length ? action(state.showLeverageAssets || leveraged.some(a => a.c === state.stratAsset) ? '收起杠杆 ETF' : '杠杆 ETF（' + leveraged.length + '）', 'strategy-leverage-picker', 'strategy-curve-more') : '') +
-      (state.showLeverageAssets || leveraged.some(a => a.c === state.stratAsset) ? leveraged.map(chartAssetChip).join('') : '') + '</div></div>';
-    const chart = '<div class="strategy-curve-toolbar"><div class="strategy-curve-modes"><div class="segmented" aria-label="比较对象">' + action('比较标的', 'strategy-compare', state.stratCompare === 'assets' ? 'active' : '', 'data-value="assets" aria-pressed="' + (state.stratCompare === 'assets') + '"') + action('比较投入方式', 'strategy-compare', state.stratCompare === 'methods' ? 'active' : '', 'data-value="methods" aria-pressed="' + (state.stratCompare === 'methods') + '"') + '</div><div class="segmented" aria-label="曲线指标">' + action('账户金额', 'strategy-metric', state.stratMetric === 'amount' ? 'active' : '', 'data-value="amount" aria-pressed="' + (state.stratMetric === 'amount') + '"') + action('年化收益', 'strategy-metric', state.stratMetric === 'annualized' ? 'active' : '', 'data-value="annualized" aria-pressed="' + (state.stratMetric === 'annualized') + '"') + '</div></div>' +
-      (state.stratCompare === 'assets' ? '<div class="strategy-curve-choices"><div class="strategy-method-control"><span>统一投入方式</span>' + selectMenu('strategy-chart-method', '统一投入方式', methods.map(d => [d.id, d.name]), state.stratMethod) + '</div>' + (leveraged.length ? '<label class="check-label"><input id="show-leverage" type="checkbox"' + (state.leverage ? ' checked' : '') + '>显示杠杆 ETF（' + leveraged.length + '只）</label>' : '') + '</div>' : chartAssets) + '</div>' +
-      curveCard(state.stratCompare === 'assets' ? '同图比较可用标的' : esc(state.stratAsset) + ' · 投入方式对比', state.stratCompare === 'assets' ? '同一投入方式、相同交易区间' : '同一标的、相同交易区间 · 期末金额差 $' + money(amountSpread) + '，XIRR 差 ' + money(annualSpread, 2) + ' 个百分点', state.stratCompare === 'assets' ? across : byMethod, dates, state.stratMetric, meta.start) +
-      '<p class="note">账户金额包含投入本金；投入总额不同的方式需结合 XIRR 比较。杠杆 ETF 仅作路径实验，其每日倍数不等于长期倍数。</p>';
-    return head('INVESTING RHYTHM', '投入策略', '比较同一资产的投入节奏，以及不同标的在同一条件下的历史路径。') +
-      '<div class="tabs strategy-view-tabs" role="tablist" aria-label="投入策略视图">' + action('结果表', 'strategy-view', state.stratView === 'results' ? 'active' : '', 'data-value="results" role="tab" aria-selected="' + (state.stratView === 'results') + '"') + action('曲线对比', 'strategy-view', state.stratView === 'curves' ? 'active' : '', 'data-value="curves" role="tab" aria-selected="' + (state.stratView === 'curves') + '"') + '</div>' +
-      controls + context + (state.stratView === 'results' ? assetShelf + results : chart) +
-      '<p class="note">来源：' + esc(meta.source || '待核验') + '。历史回测受起点影响；零成本是假设，不能理解为可实现净收益。</p>';
-  }
   function currentBuyData() {
     const data = window.BUY_LOCATION_DATA;
     return data ? { ...data, products: data.products.map(p => {
@@ -1129,7 +952,7 @@
     }
   }
   function render() {
-    const renderers = { overview: home, indices, 'market-history': marketHistory, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, strategy: strategies, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
+    const renderers = { overview: home, indices, 'market-history': marketHistory, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
     const focus = captureFocus(document.activeElement);
     document.title = '长衡 · ' + (state.route === 'overview' ? '全球投资研究工作台' : titles[state.route]);
     $$('[data-route]').forEach(a => { const active = a.dataset.route === (state.route === 'reports' ? 'stocks' : ['midterm-study','ma-study'].includes(state.route) ? 'condition-study' : state.route); a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1145,6 +968,8 @@
     if (hash === 'potential') { state.stockPotential = true; history.replaceState(null, '', '#stocks'); }
     // The former 指数大跌 page is now part of 行情条件; its links open the same study there.
     if (hash === 'drop-study') { history.replaceState(null, '', window.ChanghengConditionStudy.legacy(location.hash)); hash = 'condition-study'; }
+    // The former 投入策略 page is now 组合模拟 → 多策略对比; its links open that tab.
+    if (hash === 'strategy') { history.replaceState(null, '', '#portfolio'); hash = 'portfolio'; window.ChanghengPortfolio.selectTab('strategies'); }
     if (hash === 'main') { $('#main').focus(); return; }
     if (hash === 'us') { state.fundTab = 'all'; state.poolCategory = 'overseas'; }
     if (hash === 'cn') state.fundTab = 'equity';
@@ -1169,7 +994,6 @@
       if (target === 'funds') { state.fundTab = tab; state.poolCategory = 'all'; state.fundFacets.clear(); state.fundSectors.clear(); state.channel = 'all'; state.purchasable = false; loadedCounts.delete('funds'); }
       if (target === 'indices') state.indexTab = tab;
       if (target === 'stocks') { state.stockPotential = false; state.stockMarket = 'cn'; state.stockTab = tab; state.stockSort = 'default'; }
-      if (target === 'strategy') { state.stratPanel = tab; state.stratView = 'results'; }
       if (location.hash === '#' + target) { event.preventDefault(); render(); }
       return;
     }
@@ -1192,7 +1016,6 @@
     if (['fund-tab', 'fund-facet', 'fund-sector', 'fund-channel', 'fund-reset', 'fund-sort', 'fund-sort-reset', 'screen-reset', 'menu-choice', 'go-index-funds', 'find-index-funds'].includes(act)) loadedCounts.delete('funds');
     if (['cross-type', 'cross-region', 'cross-channel', 'cross-premium', 'cross-reset', 'cross-sort', 'cross-basis'].includes(act)) loadedCounts.delete('cross');
     switch (act) {
-      case 'strategy-fees-retry': strategyFeeError = false; break;
       case 'etf-differences': openEtfDifferences(); return;
       case 'overseas-category':
       case 'overseas-style': {
@@ -1215,7 +1038,6 @@
           case 'benchmark-currency': state.benchmarkCurrency = val; break;
           case 'fund-category': state.poolCategory = val; break;
           case 'fund-channel': state.channel = val; break;
-          case 'strategy-chart-method': state.stratMethod = val; state.stratMethods[state.stratPanel] = val; state.chartHidden.clear(); break;
           default: return;
         }
         break;
@@ -1223,7 +1045,6 @@
         const target = button.dataset.route || 'funds';
         if (target === 'funds') { state.fundTab = val; state.poolCategory = 'all'; state.fundFacets.clear(); state.fundSectors.clear(); state.channel = 'all'; state.purchasable = false; loadedCounts.delete('funds'); state.fundSort = 'default'; }
         if (target === 'indices') { state.indexTab = val; state.indexSort = 'default'; }
-        if (target === 'strategy') { state.stratPanel = val; state.stratCompare = val === 'dca' ? 'methods' : 'assets'; state.stratView = 'results'; }
         if (target === 'buy-location') state.buyFamily = val;
         go(target); return;
       }
@@ -1321,19 +1142,6 @@
       case 'screen-rules': openModal(modalTitle('长期权益，如何筛选', '规则生成日期 ' + esc(policy.asof || '未记录')) + '<div class="rule-list">' + (policy.rules || []).map((r, i) => '<div class="rule-item"><span class="rule-number">0' + (i + 1) + '</span><p>' + esc(r) + '</p></div>').join('') + '</div><p class="notice">原“综合分”保留为历史研究分；它不是未来概率，也不用于当前默认排序。完整研究池保留检索，研究候选不代表购买建议。</p>'); return;
       case 'stock-sort': ({sort:state.stockSort, descending:state.stockDesc} = M.cycleSort(state.stockSort, state.stockDesc, val)); break;
       case 'stock-detail': openStock(code); return;
-      case 'strategy-panel': state.stratMethods[state.stratPanel] = state.stratMethod; state.stratPanel = val; state.stratMethod = state.stratMethods[val]; state.chartHidden.clear(); break;
-      case 'strategy-year': state.stratYear = val; state.chartHidden.clear(); break;
-      case 'strategy-asset':
-        state.stratAsset = val;
-        if ((window.STRATEGY_ASSETS || []).some(a => a.c === val && a.lev !== '1x')) state.showLeverageAssets = true;
-        break;
-      case 'strategy-leverage-picker':
-        state.showLeverageAssets = !state.showLeverageAssets;
-        if (!state.showLeverageAssets && (window.STRATEGY_ASSETS || []).some(a => a.c === state.stratAsset && a.lev !== '1x')) state.stratAsset = 'SPY';
-        break;
-      case 'strategy-view': state.stratView = val; break;
-      case 'strategy-compare': state.stratCompare = val; state.chartHidden.clear(); break;
-      case 'strategy-metric': state.stratMetric = val; break;
       case 'buy-tax-product': if (['QQQI', 'QQQ', 'SPY', 'KO'].includes(val)) state.buyTaxProduct = val; break;
       case 'buy-tab': if (window.ChanghengInvestmentTax.tabs.some(([id]) => id === val)) state.buyView = val; break;
       case 'buy-basis': state.buyBasis = val; break;
@@ -1354,7 +1162,6 @@
           r.usDividendTax, r.cnDividendTax, r.capitalTax, r.terminal, r.totalReturn, r.xirr, feeBasisLabel(), r.annualFeeRate, r.error, JSON.stringify({ ...window.ChanghengInvestmentTax.historyFees(state.buyFees), fundFees: state.buyFundFees, annualFeeOverrides: state.annualFeeOverrides })])]), 'text/csv;charset=utf-8');
         return;
       }
-      case 'chart-line': state.chartHidden.has(val) ? state.chartHidden.delete(val) : state.chartHidden.add(val); break;
       case 'export-quality': download('长衡-数据质量.json', JSON.stringify(window.DATA_QUALITY || {}, null, 2)); return;
       default: return;
     }
@@ -1435,20 +1242,10 @@
        state.fundSort = 'default'; render(); return;
     }
     if (el.id === 'purchasable') { state.purchasable = el.checked; loadedCounts.delete('funds'); renderFundResults(); }
-    else if (el.id === 'show-leverage') { state.leverage = el.checked; render(); }
   });
-  document.addEventListener('pointermove', e => { const plot = e.target.closest('.curve-plot'); if (plot) showCurvePoint(e, plot); });
   document.addEventListener('pointermove', e => window.ChanghengPortfolio.showPoint(e));
   document.addEventListener('pointerdown', e => window.ChanghengPortfolio.showPoint(e));
-  document.addEventListener('pointerdown', e => { const plot = e.target.closest('.curve-plot'); if (plot) showCurvePoint(e, plot); });
-  document.addEventListener('pointerout', e => {
-    window.ChanghengPortfolio.hidePoint(e);
-    const plot = e.target.closest('.curve-plot');
-    if (!plot || plot.contains(e.relatedTarget)) return;
-    const layer = plot.querySelector('.curve-hover-layer'), tooltip = plot.querySelector('.curve-tooltip');
-    if (layer) layer.setAttribute('hidden', '');
-    if (tooltip) tooltip.hidden = true;
-  });
+  document.addEventListener('pointerout', e => window.ChanghengPortfolio.hidePoint(e));
   // Native <dialog> backdrop clicks target the dialog itself. Require both
   // pointer-down and click outside its rectangle so an inside drag is safe.
   const dialog = $('#dialog');

@@ -1454,6 +1454,18 @@ function comparisonUiFixture() {
   return { ...f, comparisons, singleRuns, fetches };
 }
 
+test('old 投入策略 links open 多策略对比, and an unknown tab leaves the workspace where it was', () => {
+  const f = uiFixture();
+  const selected = (html, id) => new RegExp('id="portfolio-tab-' + id + '"[^>]*aria-selected="true"').test(html);
+  assert.ok(selected(f.ui.view(f.helpers), 'settings'));
+  f.ui.selectTab('strategy');
+  assert.ok(selected(f.ui.view(f.helpers), 'settings'));
+  f.ui.selectTab('strategies');
+  const html = f.ui.view(f.helpers);
+  assert.ok(selected(html, 'strategies'));
+  assert.match(html, /data-action="portfolio-compare-dimension"[^>]*>本金投入方式/);
+});
+
 test('advanced strategy comparison loads all rule evidence and displays independent funded results', async () => {
   const f = comparisonUiFixture();
   await f.action('tab', { value: 'strategies' });

@@ -970,6 +970,7 @@
     '新合约与现货走势可能不同，回报因此偏离': 'The new contract may move differently from spot, so the return diverges',
     '示例：远月比近月贵的市场中，长期滚动做多可能承受负展期影响，即便新闻中的现货价格变化不大。': 'Example: in a market where later months cost more than the near month, a long position rolled over a long time can bear a negative roll effect even if the spot price in the news barely changes.',
     '展期影响不是在换仓当天凭空扣除一笔固定手续费；曲线会变化，结果需看完整持有过程。': 'The roll effect is not a fixed fee deducted out of the blue on the day of the switch; the curve changes, and the result has to be judged over the whole holding period.',
+    '期限曲线': 'Term-structure curve',
     '合约规则': 'Contract rules',
     '现货、展期及抵押品收益': 'Spot, roll and collateral yield',
     '经济周期是产出、就业和需求围绕长期趋势的波动。软着陆指通胀降温而经济避免明显衰退的情形，它不是一个在事前就能确认的结果。': 'The economic cycle is the fluctuation of output, employment and demand around a long-term trend. A soft landing is a case in which inflation cools and the economy avoids a visible recession; it is not an outcome that can be confirmed in advance.',

@@ -32,7 +32,6 @@
     '历史事件': 'Historical events',
     '事件后表现': 'Post-event performance',
     '持有期研究': 'Holding-period study',
-    '投入策略': 'Investing strategies',
     '投资渠道': 'Investment channels',
     '跨境资金': 'Cross-border money flow',
     '收益对比': 'Return comparison',
@@ -42,6 +41,13 @@
     '中期选举后表现': 'Performance after US midterm elections',
     '均线穿越后表现': 'Performance after moving-average crossovers',
     '深入报告': 'In-depth reports',
-    '全球投资研究工作台': 'Global Investment Research Workbench'
+    '全球投资研究工作台': 'Global Investment Research Workbench',
+
+    // Wording several pages share
+    '年费已计入': 'annual fees included',
+    '待核验': 'to be verified',
+    '投入方式': 'Investing method',
+    '累计投入': 'Total invested',
+    '最大回撤': 'Max drawdown'
   };
 });

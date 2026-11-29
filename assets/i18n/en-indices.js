@@ -211,7 +211,6 @@
     // Index watch: remaining labels
     '跨境基金研究表': 'Cross-border fund research table',
     '基金数据表': 'Fund data table',
-    '投入策略结果表': 'Investing strategy results table',
     '购买渠道收益对比表': 'Purchase channel return comparison table',
     '基金对比表': 'Fund comparison table',
     '报告数据表': 'Report data table',

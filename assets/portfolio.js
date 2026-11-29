@@ -2044,5 +2044,7 @@
     document.getElementById('portfolio-cursor')?.setAttribute('visibility', 'hidden');
     document.getElementById('portfolio-point')?.setAttribute('visibility', 'hidden');
   }
-  window.ChanghengPortfolio = { view, handleAction, handleInput, handleChange, showPoint, hidePoint, method };
+  // Chooses the workspace tab shown on the next render; old 投入策略 links land on 多策略对比.
+  function selectTab(tab) { if (workspaceTabs.some(([id]) => id === tab)) workspaceTab = tab; }
+  window.ChanghengPortfolio = { view, handleAction, handleInput, handleChange, showPoint, hidePoint, method, selectTab };
 })();
