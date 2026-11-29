@@ -14,6 +14,8 @@
   let dailyDay = '', additionBudget = 10000;
   let comparison = null, comparisonKey = '', comparisonError = '', comparing = false, comparisonRunId = 0;
   let comparisonView = { tab: 'performance', metric: 'return', day: '', hidden: new Set() };
+  // 多策略对比 compares principal methods or recurring methods; the other choice's last result waits here.
+  let comparisonDimension = 'initial', parkedComparisons = {};
   // Saved 方案 live beside the working draft and are compared on the draft's window and currency.
   const Scenarios = window.ChanghengPortfolioScenarios;
   let scenarios = Scenarios?.load() || [], scenarioName = '', scenarioRun = null, scenarioKey = '', scenarioError = '', scenarioRunId = 0;
@@ -42,8 +44,11 @@
   const typeName = { stock: '个股', fund: '基金', etf: 'ETF' };
   const config = () => ({ ...draft, feeBasis: 'net', feeOverrides: {} });
   const signature = () => JSON.stringify(config());
-  const comparisonConfig = () => ({ ...config(), initialMethod: 'lump_sum', benchmarkId: '' });
-  const comparisonSignature = () => JSON.stringify(comparisonConfig());
+  const comparisonConfig = () => {
+    const plan = P.comparisonDimensions[comparisonDimension];
+    return { ...config(), [plan.field]: plan.baseline[0], benchmarkId: '' };
+  };
+  const comparisonSignature = () => JSON.stringify([comparisonDimension, comparisonConfig()]);
   const scenarioSignature = () => JSON.stringify([scenarios, draft.years, draft.start, draft.end, draft.currency]);
   const rollingSignature = () => JSON.stringify([config(), rollingYears]);
   const searchSignature = () => JSON.stringify(['search', config(), rollingYears]);
@@ -59,6 +64,7 @@
         'data-value="' + id + '" aria-pressed="' + (id === draft.dividendPolicy) + '"')).join('') + '</div></div>';
   }
   function update() { H.render(); }
+  const isBusy = () => running || comparing || exportingPdf || !!rollingProgress || !!stabilityProgress || !!searchProgress;
   function draftNotice() {
     if (workspaceTab === 'strategies') return comparison && comparisonKey !== comparisonSignature() ? '参数已改动，当前显示上次对比结果。' : '';
     if (workspaceTab === 'scenarios') return scenarioRun && scenarioKey !== scenarioSignature() ? '方案或区间已改动，当前显示上次对比结果。' : '';
@@ -253,7 +259,7 @@
       if (position.weight == null || typeof position.weight === 'string' && !position.weight.trim()) position.weight = 0;
     }
     persist();
-    const params = JSON.parse(JSON.stringify(comparisonConfig())), originalKey = comparisonSignature(), token = ++comparisonRunId;
+    const params = JSON.parse(JSON.stringify(comparisonConfig())), dimension = comparisonDimension, originalKey = comparisonSignature(), token = ++comparisonRunId;
     const failed = message => message + (comparison ? '。仍显示上次对比结果。' : '');
     try { P.validateConfig(params, new Set(catalog.assets.map(a => a.id))); }
     catch (e) { comparisonError = failed(e.message); update(); return; }
@@ -278,7 +284,7 @@
       // Let the loading state paint before computing the independent ledgers.
       await new Promise(resolve => setTimeout(resolve, 0));
       if (token !== comparisonRunId || originalKey !== comparisonSignature()) return;
-      const computed = P.simulateStrategies(input);
+      const computed = P.simulateStrategies(input, dimension);
       if (computed.error || comparison && !computed.strategies.some(item => item.result)) {
         comparisonError = failed(computed.error || computed.strategies.map(item => item.label + '：' + item.error).join('；'));
         return;
@@ -322,7 +328,7 @@
     return new Promise(resolve => { const channel = new MessageChannel(); channel.port1.onmessage = () => resolve(); channel.port2.postMessage(0); });
   }
   async function runStability() {
-    if (!comparison || running || comparing || rollingProgress || stabilityProgress || !catalog) return;
+    if (!comparison || comparison.dimension === 'contribution' || running || comparing || rollingProgress || stabilityProgress || !catalog) return;
     const target = comparison, years = rollingYears, token = ++stabilityRunId;
     const current = () => token === stabilityRunId && comparison === target;
     const items = [target.baseline, ...target.strategies].filter(item => item?.result);
@@ -1544,7 +1550,7 @@
       return btn(name + (id === 'holdings' && draft.positions.length ? '<span class="portfolio-tab-count">' + draft.positions.length + '</span>' : ''), 'tab', 'portfolio-tab',
         'id="portfolio-tab-' + id + '" data-value="' + id + '" role="tab" aria-controls="portfolio-panel-' + id + '" aria-selected="' + active + '" tabindex="' + (active ? '0' : '-1') + '"');
     }).join('');
-    const busy = running || comparing || exportingPdf || !!rollingProgress || !!stabilityProgress || !!searchProgress;
+    const busy = isBusy();
     const primary = workspaceTab === 'scenarios'
       ? btn(comparing ? '正在对比…' : '开始对比', 'run', 'btn primary', busy || !scenarios.length ? 'disabled' : '')
       : workspaceTab === 'rolling' && draft.positions.length
@@ -1560,7 +1566,7 @@
   function workspaceContent() {
     if (workspaceTab === 'settings') return settings();
     if (workspaceTab === 'results') return results();
-    if (workspaceTab === 'strategies') return window.ChanghengPortfolioComparison.view(comparison, { ...comparisonView, error: comparisonError, stability: stabilityState() }, H);
+    if (workspaceTab === 'strategies') return window.ChanghengPortfolioComparison.view(comparison, { ...comparisonView, dimension: comparisonDimension, busy: isBusy(), error: comparisonError, stability: stabilityState() }, H);
     if (workspaceTab === 'rolling') return Rolling.view({ years: rollingYears, run: rollingRun, progress: rollingProgress, error: rollingError }, H);
     if (workspaceTab === 'search') return Search.view({ years: rollingYears, run: searchRun, progress: searchProgress, error: searchError, ...searchView }, H);
     if (workspaceTab === 'scenarios') return Scenarios.view({ scenarios, name: scenarioName || Scenarios.nextName(scenarios), run: scenarioRun, view: scenarioView,
@@ -1707,8 +1713,17 @@
         document.getElementById('portfolio-compare-tab-' + val)?.focus({ preventScroll: true });
         return;
       case 'compare-metric':
-        if (!['return', 'drawdown', 'amount'].includes(val)) return;
+        if (!['return', 'drawdown', 'amount', 'principal'].includes(val)) return;
         comparisonView.metric = val; break;
+      case 'compare-dimension': {
+        if (!P.comparisonDimensions[val] || val === comparisonDimension || isBusy()) return;
+        parkedComparisons[comparisonDimension] = { comparison, comparisonKey, comparisonView };
+        const parked = parkedComparisons[val];
+        comparison = parked?.comparison || null; comparisonKey = parked?.comparisonKey || '';
+        comparisonView = parked?.comparisonView || { tab: 'performance', metric: 'return', day: '', hidden: new Set() };
+        comparisonDimension = val; comparisonError = '';
+        break;
+      }
       case 'compare-toggle':
         if (![comparison?.baseline, ...(comparison?.strategies || [])].some(item => item?.id === val && item.result)) return;
         if (comparisonView.hidden.has(val)) comparisonView.hidden.delete(val); else comparisonView.hidden.add(val);

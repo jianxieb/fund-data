@@ -26,13 +26,15 @@ function fixture(config = {}) {
   } };
 }
 
-test('advanced strategy comparison runs independent full-budget accounts with identical settings', () => {
+test('principal comparison runs every other principal method as an independent full-budget account with identical settings', () => {
   const input = fixture(), before = JSON.stringify(input), comparison = P.simulateStrategies(input);
   assert.equal(comparison.error, undefined);
-  assert.equal(comparison.strategies.length, 10);
+  assert.equal(comparison.dimension, 'initial');
+  assert.deepEqual(comparison.strategies.map(row => row.id), P.initialMethods.map(([id]) => id).filter(id => id !== 'lump_sum'));
+  assert.equal(comparison.strategies.length, 13);
   assert.equal(comparison.start, input.config.start); assert.equal(comparison.end, input.config.end);
   assert.equal(JSON.stringify(input), before);
-  assert.ok(comparison.strategies.every(row => !/^(lump_sum|tranche_)/.test(row.id)));
+  for (const id of ['tranche_6', 'tranche_12', 'tranche_24']) assert.ok(comparison.strategies.some(row => row.id === id), id);
   for (const row of comparison.strategies) {
     assert.equal(row.error, undefined, row.label + ': ' + row.error);
     const expected = P.simulate({ ...input, config: { ...input.config, initialMethod: row.id, benchmarkId: '' } });
@@ -135,9 +137,10 @@ test('a valuation-only day cannot advance a moving-average strategy out of warmu
   assert.equal(P.strategyStatus(result, input.days[201]).status, 'ready');
 });
 
-test('the comparison carries a lump-sum baseline beside the ten strategies, never among them', () => {
+test('the comparison carries a lump-sum baseline beside the other principal methods, never among them', () => {
   const input = fixture(), comparison = P.simulateStrategies(input);
-  assert.equal(comparison.strategies.length, 10);
+  assert.equal(comparison.strategies.length, 13);
+  assert.ok(comparison.strategies.every(row => row.id !== 'lump_sum'));
   assert.equal(comparison.baseline.id, 'lump_sum'); assert.equal(comparison.baseline.label, '一次性投入');
   assert.deepEqual(comparison.baseline.result, P.simulate({ ...input, config: { ...input.config, initialMethod: 'lump_sum', benchmarkId: '' } }));
   assert.equal(comparison.baseline.result.start, comparison.start); assert.equal(comparison.baseline.result.end, comparison.end);
@@ -146,6 +149,30 @@ test('the comparison carries a lump-sum baseline beside the ten strategies, neve
   const unfunded = fixture({ positions: [{ id: 'us:TQQQ', weight: 30 }] }); delete unfunded.histories['us:TQQQ'];
   const failed = P.simulateStrategies(unfunded).baseline;
   assert.equal(failed.result, undefined); assert.ok(failed.error);
+});
+
+test('ongoing methods are compared on the same principal plan, each read against 每月定投', () => {
+  const input = fixture({ initialMethod: 'tranche_6', rebalance: 'none' });
+  // A 40% slide puts the target mix in drawdown and under its 200-day line, so the multiplier methods pay in more.
+  for (const id of ['us:USD', 'us:TQQQ']) input.histories[id].series = input.histories[id].series.map(([day, value], i) => [day, i >= 600 && i < 680 ? value * .6 : value]);
+  const before = JSON.stringify(input), comparison = P.simulateStrategies(input, 'contribution');
+  assert.equal(comparison.error, undefined);
+  assert.equal(JSON.stringify(input), before);
+  assert.equal(comparison.dimension, 'contribution');
+  assert.deepEqual(comparison.strategies.map(row => row.id), ['dca_quarter', 'dca_year', 'dca_drawdown', 'dca_ma_trend', 'dca_ma_contrarian']);
+  assert.equal(comparison.baseline.id, 'dca_month'); assert.equal(comparison.baseline.label, '每月定投');
+  for (const row of [comparison.baseline, ...comparison.strategies]) {
+    assert.equal(row.error, undefined, row.label + ': ' + row.error);
+    assert.deepEqual(row.result, P.simulate({ ...input, config: { ...input.config, contributionMethod: row.id, benchmarkId: '' } }));
+    assert.equal(row.result.config.initialMethod, 'tranche_6');
+    assert.equal(row.result.start, comparison.start); assert.equal(row.result.end, comparison.end);
+  }
+  const paid = id => comparison.strategies.find(row => row.id === id).result.contributed, monthly = comparison.baseline.result.contributed;
+  assert.ok(paid('dca_drawdown') > monthly && paid('dca_ma_contrarian') > monthly && paid('dca_ma_trend') < monthly);
+  const unfunded = P.simulateStrategies(fixture({ monthly: 0 }), 'contribution');
+  assert.match(unfunded.error, /每月追加预算为0/); assert.equal(unfunded.errorField, 'monthly');
+  assert.deepEqual(unfunded.strategies, []); assert.equal(unfunded.baseline, null);
+  assert.match(P.simulateStrategies(input, 'weights').error, /对比项目无效/);
 });
 
 test('every advanced strategy runs with a band and none rebuys a parked TQQQ sleeve through it', () => {

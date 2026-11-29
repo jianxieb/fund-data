@@ -1422,7 +1422,7 @@ function comparisonUiFixture() {
   const comparisons = [], singleRuns = [], fetches = [];
   const model = { ...P,
     simulate(input) { const result = P.simulate(input); singleRuns.push(result); return result; },
-    simulateStrategies(input) { const result = P.simulateStrategies(input); comparisons.push(result); return result; }
+    simulateStrategies(...args) { const result = P.simulateStrategies(...args); comparisons.push(result); return result; }
   };
   const f = uiFixture(input => {
     Object.assign(input.config, { currency: 'USD', initialMethod: 'lump_sum', monthly: 0, rebalance: 'none', transactionFee: 0,
@@ -1461,9 +1461,10 @@ test('advanced strategy comparison loads all rule evidence and displays independ
   await f.action('run');
   const compared = f.comparisons.at(-1);
   assert.equal(compared.error, undefined);
-  assert.equal(compared.strategies.length, 10);
+  assert.equal(compared.strategies.length, 13);
   assert.ok(compared.strategies.every(row => row.result && !row.error), JSON.stringify(compared.strategies.filter(row => row.error)));
-  assert.ok(compared.strategies.every(row => !['lump_sum', 'tranche_6', 'tranche_12', 'tranche_24'].includes(row.id)));
+  assert.ok(compared.strategies.every(row => row.id !== 'lump_sum'));
+  for (const id of ['tranche_6', 'tranche_12', 'tranche_24']) assert.ok(compared.strategies.some(row => row.id === id), id);
   assert.ok(compared.strategies.every(row => row.result.config.initial === 100000 && row.result.config.monthly === 0));
   assert.ok(compared.strategies.every(row => row.result.start === '2025-06-03' && row.result.end === '2026-01-08'));
   const branch10 = compared.strategies.find(row => row.id === 'opportunity_discount_10');
@@ -1475,7 +1476,7 @@ test('advanced strategy comparison loads all rule evidence and displays independ
   assert.doesNotMatch(html, /NaN|undefined|本次对比未完成/);
   const base = compared.baseline.result;
   assert.ok(base && compared.baseline.id === 'lump_sum');
-  for (const heading of ['较一次性投入', '年化波动', '收益回撤比']) assert.ok(html.includes('<th scope="col">' + heading + '</th>'), heading);
+  for (const heading of ['较一次性投入', '相对本金最深亏损', '年化波动', '收益回撤比']) assert.ok(html.includes('<th scope="col">' + heading + '</th>'), heading);
   assert.ok(html.indexOf('portfolio-compare-baseline') < html.indexOf(compared.strategies[0].label), 'the baseline row comes first');
   assert.match(html, /portfolio-compare-baseline[\s\S]*?<td class="num">基准<\/td>/);
   assert.ok(html.includes('一次性投入（基准）'), 'the chart legend names the baseline');
@@ -1497,13 +1498,14 @@ test('advanced strategy comparison loads all rule evidence and displays independ
   assert.equal(shortRow[8], '', 'a period under one year must not be exported as annualized return');
   assert.equal(Number(shortRow[9]), branch10.result.totalReturn);
   // The configuration JSON column contains `","` itself, so the appended columns are read from the end of each line.
-  const lines = exported[1].split(/\r?\n/), tail = line => line.split('","').slice(-4).map(cell => cell.replace(/"$/, ''));
-  assert.deepEqual(tail(lines[0]), ['年化波动%', '收益回撤比', '较一次性投入年化差（百分点）', '较一次性投入累计差（百分点）']);
+  const lines = exported[1].split(/\r?\n/), tail = line => line.split('","').slice(-5).map(cell => cell.replace(/"$/, ''));
+  assert.deepEqual(tail(lines[0]), ['年化波动%', '收益回撤比', '较一次性投入年化差（百分点）', '较一次性投入累计差（百分点）', '相对本金最深亏损%']);
   assert.ok(lines[1].startsWith('"lump_sum","一次性投入（基准）","已完成"'));
   const added = tail(lines.find(line => line.startsWith('"opportunity_discount_10",')));
   assert.equal(Number(added[0]), branch10.result.volatility);
   assert.equal(added[1], '', 'no ratio under one year'); assert.equal(added[2], '', 'no annualized difference under one year');
   assert.equal(Number(added[3]), branch10.result.totalReturn - base.totalReturn);
+  assert.equal(Number(added[4]), P.principalRisk(branch10.result.curve).deepestLoss);
   await f.action('compare-toggle', { value: 'lump_sum' });
   assert.doesNotMatch(f.ui.view(f.helpers), /data-comparison-line="lump_sum"/);
 });
@@ -1560,7 +1562,7 @@ test('a missing VIX source stays local to dependent comparison rows and does not
   f.context.fetch = async (url, options) => url === 'data/portfolio/entry-context.json' ? { ok: false, status: 503 } : fetch(url, options);
   await f.action('tab', { value: 'strategies' }); await f.action('run');
   const compared = f.comparisons.at(-1);
-  assert.equal(compared.strategies.length, 10);
+  assert.equal(compared.strategies.length, 13);
   for (const id of ['drawdown_ladder', 'ma200_hold', 'cash_topup', 'qqq_bear_confirm', 'relative_strength_rotation']) {
     const row = compared.strategies.find(row => row.id === id);
     assert.ok(row.result && !row.error, id + ': ' + row.error);
@@ -1582,7 +1584,7 @@ test('an unavailable shared period renders every comparison failure and cannot r
   await f.action('tab', { value: 'strategies' }); await f.action('run');
   const failed = f.comparisons.at(-1);
   assert.equal(failed.start, null); assert.equal(failed.end, null);
-  assert.equal(failed.strategies.length, 10);
+  assert.equal(failed.strategies.length, 13);
   assert.ok(failed.strategies.every(row => !row.result && /结束日超过共同历史末日/.test(row.error)));
   let html = f.ui.view(f.helpers);
   for (const row of failed.strategies) assert.ok(html.includes(row.label), row.label);
@@ -1638,6 +1640,50 @@ test('多策略对比 adds a start-date stability column only on request, each r
   assert.ok(view().includes('data-action="portfolio-compare-stability"'), 'a different period can be measured again');
   await f.action('run');
   assert.doesNotMatch(view(), /<th scope="col">起点稳定性/, 'a new comparison drops the old column');
+});
+
+test('多策略对比 compares ongoing methods against 每月定投 by money-weighted return and keeps the principal comparison', async () => {
+  const dimensions = [], runs = [];
+  const model = { ...P, simulateStrategies(...args) { dimensions.push(args[1]); const run = P.simulateStrategies(...args); runs.push(run); return run; } };
+  const f = uiFixture(input => Object.assign(input.config, { rebalance: 'none' }), model);
+  const view = () => f.ui.view(f.helpers);
+  await f.action('tab', { value: 'strategies' });
+  assert.match(view(), /data-action="portfolio-compare-dimension" data-value="initial" aria-pressed="true"/);
+  await f.action('run');
+  assert.deepEqual(dimensions, ['initial']);
+  await f.action('compare-dimension', { value: 'contribution' });
+  let html = view();
+  assert.match(html, /data-value="contribution" aria-pressed="true"/);
+  assert.match(html, /分别运行各持续投入方式，与每月定投对照/);
+  assert.doesNotMatch(html, /portfolio-compare-table/, 'the principal result waits until that comparison is chosen again');
+  await f.action('run');
+  assert.deepEqual(dimensions, ['initial', 'contribution']);
+  html = view();
+  for (const heading of ['资金年化 XIRR', '较每月定投', '相对本金最深亏损', '最大回撤']) assert.ok(html.includes('<th scope="col">' + heading + '</th>'), heading);
+  for (const hidden of ['年化波动', '收益回撤比']) assert.ok(!html.includes('<th scope="col">' + hidden + '</th>'), hidden);
+  assert.doesNotMatch(html, /data-action="portfolio-compare-stability"|data-value="states"|role="tablist" aria-label="多策略对比分区"/);
+  assert.match(html, /每月定投（基准）/);
+  assert.match(html, /data-action="portfolio-compare-metric" data-value="amount" aria-pressed="true"/);
+  assert.match(html, /data-value="principal"/); assert.doesNotMatch(html, /data-action="portfolio-compare-metric" data-value="return"/);
+  const comparison = runs.at(-1), base = comparison.baseline.result, yearly = comparison.strategies.find(row => row.id === 'dca_year').result;
+  assert.ok([base, ...comparison.strategies.map(row => row.result)].every(r => r.config.initialMethod === 'lump_sum' && r.config.monthly === 3000));
+  // The same money paid in on other dates: only the money-weighted return can tell the two apart.
+  assert.equal(yearly.contributed, base.contributed);
+  const gap = yearly.xirr - base.xirr;
+  assert.ok(Math.abs(gap) > .005, 'the fixture must separate the yearly timing');
+  assert.ok(html.includes((gap > .005 ? '+' : '') + (Math.abs(gap) < .005 ? 0 : gap).toFixed(2) + ' 个百分点'));
+  await f.action('compare-export');
+  const lines = f.downloads.at(-1)[1].split(/\r?\n/), tail = line => line.split('","').slice(-3).map(cell => cell.replace(/"$/, ''));
+  assert.deepEqual(tail(lines[0]), ['较每月定投资金年化差（百分点）', '较每月定投累计投入收益差（百分点）', '相对本金最深亏损%']);
+  assert.ok(lines[1].startsWith('"dca_month","每月定投（基准）","已完成"'));
+  assert.equal(Number(tail(lines.find(line => line.startsWith('"dca_year",')))[0]), gap);
+  await f.action('compare-dimension', { value: 'initial' });
+  html = view();
+  assert.ok(html.includes('<th scope="col">较一次性投入</th>'), 'the principal comparison returns without rerunning');
+  assert.equal(dimensions.length, 2);
+  f.monthly(0);
+  await f.action('compare-dimension', { value: 'contribution' }); await f.action('run');
+  assert.match(view(), /每月追加预算为0，没有持续投入可比较。仍显示上次对比结果。/);
 });
 
 test('stopping the stability run leaves the comparison as it was', async () => {

@@ -83,7 +83,13 @@
     ['dca_month', '每月定投'], ['dca_quarter', '每季度定投'], ['dca_year', '每年定投'],
     ['dca_drawdown', '回撤倍数定投'], ['dca_ma_trend', '均线顺势定投'], ['dca_ma_contrarian', '均线逆势定投']
   ];
-  const comparisonMethods = initialMethods.filter(([id]) => !['lump_sum', 'tranche_6', 'tranche_12', 'tranche_24'].includes(id));
+  // 多策略对比 changes one choice and keeps the other as configured: every principal method against
+  // 一次性投入, or every recurring method against 每月定投.
+  const comparisonDimensions = {
+    initial: { field: 'initialMethod', baseline: initialMethods[0], methods: initialMethods.slice(1) },
+    contribution: { field: 'contributionMethod', baseline: contributionMethods[0], methods: contributionMethods.slice(1) }
+  };
+  const comparisonMethods = comparisonDimensions.initial.methods;
   function strategyConfig(config) {
     const strategy = { initialMethod: config.initialMethod ?? 'lump_sum', contributionMethod: config.contributionMethod ?? 'dca_month' };
     if (/^entry_(option|volatility|breadth|composite)$/.test(strategy.initialMethod)) failStrategy('原研究投入方式已撤回：未证明优于一次性投入，请重新选择本金投入方式');
@@ -319,17 +325,19 @@
   }
   // Each row owns the entire configured account. These are parallel scenarios,
   // not sleeves sharing money or votes controlling a combined trade.
-  function simulateStrategies(input) {
-    const config = input?.config;
+  function simulateStrategies(input, dimension = 'initial') {
+    const config = input?.config, plan = comparisonDimensions[dimension];
     try {
-      validateConfig({ ...config, initialMethod: 'lump_sum' }, new Set((input?.catalog?.assets || []).map(a => a.id)));
+      if (!plan) fail('对比项目无效');
+      validateConfig({ ...config, [plan.field]: plan.baseline[0] }, new Set((input?.catalog?.assets || []).map(a => a.id)));
+      if (dimension === 'contribution' && !(config.monthly > 0)) throw Object.assign(new Error('每月追加预算为0，没有持续投入可比较'), { field: 'monthly' });
     } catch (error) {
-      return { config, start: null, end: null, strategies: [], baseline: null, error: error.message,
+      return { config, dimension, start: null, end: null, strategies: [], baseline: null, error: error.message,
         ...(error.field ? { errorField: error.field } : {}) };
     }
     let start = null, end = null;
     const row = (id, label) => {
-      const result = simulate({ ...input, config: { ...config, initialMethod: id, benchmarkId: '' } });
+      const result = simulate({ ...input, config: { ...config, [plan.field]: id, benchmarkId: '' } });
       if (result.error) return { id, label, error: result.error, ...(result.errorField ? { errorField: result.errorField } : {}) };
       if (start !== null && (result.start !== start || result.end !== end)) {
         return { id, label, error: '实际回测区间与其他策略不一致，无法按同一区间比较' };
@@ -337,10 +345,10 @@
       start = result.start; end = result.end;
       return { id, label, result };
     };
-    const strategies = comparisonMethods.map(([id, label]) => row(id, label));
-    // The same account bought once and held: the reference every row is read against.
-    const baseline = row('lump_sum', '一次性投入');
-    return { config: JSON.parse(JSON.stringify(config)), start, end, strategies, baseline };
+    const strategies = plan.methods.map(([id, label]) => row(id, label));
+    // The same account bought once and held, or funded every month: the reference every row is read against.
+    const baseline = row(...plan.baseline);
+    return { config: JSON.parse(JSON.stringify(config)), dimension, start, end, strategies, baseline };
   }
   // Saved setups compared on one window and currency. Each keeps its own account;
   // nothing is aligned, summed or ranked.
@@ -1487,5 +1495,5 @@
     }
     return config;
   }
-  return { simulate, simulateWindows, simulateStrategies, simulateScenarios, rollingStarts, rollingWindow, rollingSummary, rollingStability, niceAxis, stepDecimals, searchCandidates, rollingPath, searchWindow, blendWindow, searchEvaluate, searchSummary, searchRank, searchPick, referenceTrend, strategyStatus, riskAnalysis, riskRatios, holdingCorrelation, comparisonMethods, compareBenchmark, chartIndicators, chartReferences, validateHistory, validateConfig, sanitizeDraft, allocation, accountAllocation, additionAllocation, amountFromWeight, weightFromAmount, at, annualReturn, holdingXirr, addYears, taxConfig, taxRates, currencyInfo, strategyConfig, strategyNames, initialMethods, contributionMethods, dividendPolicies, opportunityDefinitions: Systematic?.opportunityDefinitions || {} };
+  return { simulate, simulateWindows, simulateStrategies, simulateScenarios, rollingStarts, rollingWindow, rollingSummary, rollingStability, niceAxis, stepDecimals, searchCandidates, rollingPath, searchWindow, blendWindow, searchEvaluate, searchSummary, searchRank, searchPick, referenceTrend, strategyStatus, riskAnalysis, riskRatios, principalRisk, holdingCorrelation, comparisonMethods, comparisonDimensions, compareBenchmark, chartIndicators, chartReferences, validateHistory, validateConfig, sanitizeDraft, allocation, accountAllocation, additionAllocation, amountFromWeight, weightFromAmount, at, annualReturn, holdingXirr, addYears, taxConfig, taxRates, currencyInfo, strategyConfig, strategyNames, initialMethods, contributionMethods, dividendPolicies, opportunityDefinitions: Systematic?.opportunityDefinitions || {} };
 });

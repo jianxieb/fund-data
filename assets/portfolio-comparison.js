@@ -22,14 +22,23 @@
   }
   function percent(value, H) { return finite(value) ? H.pct(Math.abs(value) < .005 ? 0 : value, 2, false) : '—'; }
   function signedAmount(value, H) { return finite(value) ? (value > .005 ? '+' : '') + amount(Math.abs(value) < .005 ? 0 : value, H) : '—'; }
+  // Recurring methods fund the same holdings, so their time-weighted returns coincide; they are read by
+  // money-weighted return instead. 方案对比 reuses the chart and has no dimension.
+  const recurring = comparison => comparison?.dimension === 'contribution';
+  const baselineName = comparison => P.comparisonDimensions[recurring(comparison) ? 'contribution' : 'initial'].baseline[1];
   function returnBasis(comparison, annual) {
+    const fullYear = !!comparison.start && !!comparison.end && comparison.end >= P.addYears(comparison.start, 1);
+    if (recurring(comparison)) return annual && fullYear ? '资金年化 XIRR' : '累计投入收益';
     if (!annual) return '累计收益';
     if (!comparison.start || !comparison.end) return '年化收益';
-    return comparison.end >= P.addYears(comparison.start, 1) ? '年化收益' : '区间收益';
+    return fullYear ? '年化收益' : '区间收益';
   }
-  function returnValue(result, annual) {
-    return annual && result.end >= P.addYears(result.start, 1) ? result.annualReturn : result.totalReturn;
+  function returnValue(result, annual, moneyWeighted = false) {
+    const fullYear = result.end >= P.addYears(result.start, 1);
+    if (moneyWeighted) return annual && fullYear ? result.xirr : result.contributed > 0 ? result.profit / result.contributed * 100 : null;
+    return annual && fullYear ? result.annualReturn : result.totalReturn;
   }
+  const METRICS = { initial: [['return', '收益率'], ['drawdown', '回撤'], ['amount', '账户资产']], contribution: [['amount', '账户资产'], ['principal', '相对本金']] };
   function colorFor(index) { return colors[index % colors.length]; }
   function action(H, label, name, classes, extra = '') { return H.action(label, 'portfolio-compare-' + name, classes || 'btn', extra); }
   function colorOf(comparison, item) { return item === comparison.baseline ? BASELINE_COLOR : colorFor(comparison.strategies.indexOf(item)); }
@@ -57,40 +66,51 @@
       '<small>' + (isBase ? '基准' : s.beatLumpSum ? '胜过一次性投入 ' + s.beatLumpSum.wins + ' / ' + s.beatLumpSum.of : '') + '</small></td>';
   }
   function performanceTable(comparison, H, stability = null) {
-    const { unit } = P.currencyInfo(comparison.config), base = baselineOf(comparison)?.result;
+    const { unit } = P.currencyInfo(comparison.config), base = baselineOf(comparison)?.result, money = recurring(comparison);
+    const value = r => returnValue(r, H.annual, money), baseValue = base ? value(base) : null;
+    const columns = [
+      ['总投入本金 / ' + unit, r => '<td class="num">' + amount(r.contributed, H) + '</td>'],
+      [returnBasis(comparison, H.annual), r => '<td class="num ' + (value(r) < 0 ? 'negative' : 'positive') + '">' + percent(value(r), H) + '</td>'],
+      ['较' + baselineName(comparison), (r, isBase) => {
+        const gap = base && !isBase ? value(r) - baseValue : null;
+        const difference = isBase ? '基准' : !finite(gap) ? '—' : (gap > .005 ? '+' : '') + (Math.abs(gap) < .005 ? 0 : gap).toFixed(2) + ' 个百分点';
+        return '<td class="num' + (!finite(gap) ? '' : gap > .005 ? ' positive' : gap < -.005 ? ' negative' : '') + '">' + difference + '</td>';
+      }],
+      ['盈亏 / ' + unit, r => '<td class="num ' + (r.profit < 0 ? 'negative' : 'positive') + '">' + signedAmount(r.profit, H) + '</td>'],
+      ['相对本金最深亏损', r => { const loss = P.principalRisk(r.curve).deepestLoss; return '<td class="num' + (loss < -.005 ? ' negative' : '') + '">' + percent(loss, H) + '</td>'; }],
+      ['最大回撤', r => '<td class="num">' + percent(r.mdd, H) + '</td>'],
+      ...(money ? [] : [['年化波动', r => '<td class="num">' + percent(r.volatility, H) + '</td>'],
+        ['收益回撤比', r => { const ratio = P.riskRatios(r).drawdown; return '<td class="num">' + (ratio.value === null ? '<span class="portfolio-compare-missing">' + H.esc(ratio.missing) + '</span>' : ratio.value.toFixed(2)) + '</td>'; }]]),
+      ['期末资产 / ' + unit, r => '<td class="num">' + amount(r.value, H) + '</td>']
+    ];
     const rows = rowsOf(comparison).map(item => {
       const r = item.result, isBase = item === comparison.baseline, name = strategyName(item, colorOf(comparison, item), H);
-      if (!r || r.error) return '<tr class="portfolio-compare-unavailable"><th scope="row">' + name + '</th><td colspan="' + (stability ? 9 : 8) + '"><span class="portfolio-compare-failure">' + H.esc(item.error || r?.error || '未取得本策略结果') + '</span></td></tr>';
-      const value = returnValue(r, H.annual), gainClass = value < 0 ? 'negative' : 'positive', profitClass = r.profit < 0 ? 'negative' : 'positive';
-      const gap = base && !isBase ? value - returnValue(base, H.annual) : null, ratio = P.riskRatios(r).drawdown;
-      const difference = isBase ? '基准' : !finite(gap) ? '—' : (gap > .005 ? '+' : '') + (Math.abs(gap) < .005 ? 0 : gap).toFixed(2) + ' 个百分点';
+      if (!r || r.error) return '<tr class="portfolio-compare-unavailable"><th scope="row">' + name + '</th><td colspan="' + (columns.length + (stability ? 1 : 0)) + '"><span class="portfolio-compare-failure">' + H.esc(item.error || r?.error || '未取得本策略结果') + '</span></td></tr>';
       return '<tr' + (isBase ? ' class="portfolio-compare-baseline"' : '') + '><th scope="row">' + name + (r.start !== comparison.start || r.end !== comparison.end ? '<span class="portfolio-compare-period">' + H.esc(r.start) + ' 至 ' + H.esc(r.end) + '</span>' : '') + '</th>' +
-        '<td class="num">' + amount(r.contributed, H) + '</td><td class="num ' + gainClass + '">' + percent(value, H) + '</td>' +
-        '<td class="num' + (!finite(gap) ? '' : gap > .005 ? ' positive' : gap < -.005 ? ' negative' : '') + '">' + difference + '</td>' +
-        '<td class="num ' + profitClass + '">' + signedAmount(r.profit, H) + '</td><td class="num">' + percent(r.mdd, H) + '</td><td class="num">' + percent(r.volatility, H) + '</td>' +
-        '<td class="num">' + (ratio.value === null ? '<span class="portfolio-compare-missing">' + H.esc(ratio.missing) + '</span>' : ratio.value.toFixed(2)) + '</td><td class="num">' + amount(r.value, H) + '</td>' +
-        (stability ? stabilityCell(item, isBase, stability, H) : '') + '</tr>';
+        columns.map(([, cell]) => cell(r, isBase)).join('') + (stability ? stabilityCell(item, isBase, stability, H) : '') + '</tr>';
     }).join('');
-    return '<section class="card portfolio-compare-table-card" aria-label="各策略模拟结果"><div class="table-wrap" role="region" aria-label="策略收益与风险对比" tabindex="0"><table class="portfolio-compare-table"><thead><tr><th scope="col">策略</th><th scope="col">总投入本金 / ' + unit + '</th><th scope="col">' + returnBasis(comparison, H.annual) + '</th><th scope="col">较一次性投入</th><th scope="col">盈亏 / ' + unit + '</th><th scope="col">最大回撤</th><th scope="col">年化波动</th><th scope="col">收益回撤比</th><th scope="col">期末资产 / ' + unit + '</th>' + (stability ? '<th scope="col">起点稳定性<small>持有' + stability.years + '年 · 年化</small></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+    return '<section class="card portfolio-compare-table-card" aria-label="各策略模拟结果"><div class="table-wrap" role="region" aria-label="策略收益与风险对比" tabindex="0"><table class="portfolio-compare-table"><thead><tr><th scope="col">策略</th>' +
+      columns.map(([heading]) => '<th scope="col">' + heading + '</th>').join('') + (stability ? '<th scope="col">起点稳定性<small>持有' + stability.years + '年 · 年化</small></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
   function plotValue(point, result, metric, annual) {
     if (metric === 'amount') return point.value;
     if (metric === 'drawdown') return point.drawdown;
+    if (metric === 'principal') return point.contributed > 0 ? (point.value / point.contributed - 1) * 100 : null;
     return annual ? point.annualReturn : point.totalReturn;
   }
   // The same chart serves 多策略对比 and 方案对比; the options only rename its actions and labels.
   function plot(comparison, state, H, options = {}) {
-    const prefix = options.prefix || 'compare', noun = options.noun || '策略';
-    const items = (baselineOf(comparison) ? [comparison.baseline] : []).concat(successful(comparison)), metric = ['return', 'drawdown', 'amount'].includes(state.metric) ? state.metric : 'return';
+    const prefix = options.prefix || 'compare', noun = options.noun || '策略', metrics = METRICS[recurring(comparison) ? 'contribution' : 'initial'];
+    const items = (baselineOf(comparison) ? [comparison.baseline] : []).concat(successful(comparison)), metric = metrics.some(([key]) => key === state.metric) ? state.metric : metrics[0][0];
     if (!items.length) return '';
     const hidden = state.hidden || new Set(), visible = items.filter(item => !hidden.has(item.id));
     const basis = returnBasis(comparison, H.annual), annual = H.annual && basis === '年化收益';
-    const name = metric === 'amount' ? '账户资产' : metric === 'drawdown' ? '回撤' : basis;
+    const name = metric === 'amount' ? '账户资产' : metric === 'drawdown' ? '回撤' : metric === 'principal' ? '相对本金' : basis;
     const legend = items.map(item => {
       const selected = !hidden.has(item.id), label = item === comparison.baseline ? item.label + '（基准）' : item.label;
       return '<label class="portfolio-compare-legend-item' + (selected ? '' : ' is-hidden') + '"><input id="portfolio-' + prefix + '-toggle-' + H.esc(item.id) + '" type="checkbox" data-action="portfolio-' + prefix + '-toggle" data-value="' + H.esc(item.id) + '"' + (selected ? ' checked' : '') + ' aria-label="显示' + H.esc(label) + '曲线"><i style="background:' + colorOf(comparison, item) + '"></i><span>' + H.esc(label) + '</span></label>';
     }).join('');
-    const metricControl = '<div class="segmented" role="group" aria-label="' + noun + '对比曲线内容">' + [['return', '收益率'], ['drawdown', '回撤'], ['amount', '账户资产']].map(([key, label]) => H.action(label, 'portfolio-' + prefix + '-metric', key === metric ? 'active' : '', 'data-value="' + key + '" aria-pressed="' + (key === metric) + '"')).join('') + '</div>';
+    const metricControl = '<div class="segmented" role="group" aria-label="' + noun + '对比曲线内容">' + metrics.map(([key, label]) => H.action(label, 'portfolio-' + prefix + '-metric', key === metric ? 'active' : '', 'data-value="' + key + '" aria-pressed="' + (key === metric) + '"')).join('') + '</div>';
     let figure = '<p class="portfolio-compare-chart-empty">勾选' + noun + '以显示曲线。</p>';
     if (visible.length) {
       const W = 1120, HH = 330, left = 80, right = W - 25, top = 20, bottom = HH - 38;
@@ -184,39 +204,52 @@
     return '<section class="portfolio-compare-states" aria-label="同日各策略状态"><div class="portfolio-compare-section-head"><h2>各策略状态</h2>' + controls + '</div>' +
       '<div class="card"><div class="table-wrap" role="region" aria-label="同日策略状态对比表" tabindex="0"><table class="portfolio-compare-table portfolio-compare-state-table"><thead><tr><th scope="col">策略</th><th scope="col">证券持仓 / ' + unit + '</th><th scope="col">现金 / ' + unit + '</th><th scope="col">当日状态</th><th scope="col">下一共同交易日</th></tr></thead><tbody>' + rows + '</tbody></table></div></div></section>';
   }
+  function dimensionControl(state, H) {
+    const active = state.dimension === 'contribution' ? 'contribution' : 'initial';
+    return '<div class="portfolio-compare-dimension"><span id="portfolio-compare-dimension-label">对比</span><div class="segmented" role="group" aria-labelledby="portfolio-compare-dimension-label">' +
+      [['initial', '本金投入方式'], ['contribution', '持续投入方式']].map(([key, label]) => H.action(label, 'portfolio-compare-dimension', key === active ? 'active' : '',
+        'data-value="' + key + '" aria-pressed="' + (key === active) + '"' + (state.busy ? ' disabled' : ''))).join('') + '</div></div>';
+  }
   function view(comparison, state = {}, H) {
-    const error = state.error ? '<p class="portfolio-compare-error negative" role="alert">' + H.esc(state.error) + '</p>' : '';
-    if (!comparison) return error + '<section class="card portfolio-compare-placeholder"><h2>多策略对比</h2><p>使用当前持仓、本金和回测条件，分别运行高级策略并查看收益与状态。</p><p>点击“开始对比”生成结果。</p></section>';
-    const tab = state.tab === 'states' ? 'states' : 'performance', items = successful(comparison), { unit, name } = P.currencyInfo(comparison.config);
+    const error = state.error ? '<p class="portfolio-compare-error negative" role="alert">' + H.esc(state.error) + '</p>' : '', dimension = dimensionControl(state, H);
+    if (!comparison) return dimension + error + '<section class="card portfolio-compare-placeholder"><h2>多策略对比</h2><p>' + (state.dimension === 'contribution' ? '使用当前持仓、本金和回测条件，分别运行各持续投入方式，与每月定投对照。' : '使用当前持仓、本金和回测条件，分别运行各本金投入方式，与一次性投入对照。') + '</p><p>点击“开始对比”生成结果。</p></section>';
+    // Daily signals and start-date stability belong to principal methods; recurring methods show results only.
+    const money = recurring(comparison), tab = !money && state.tab === 'states' ? 'states' : 'performance', items = successful(comparison), { unit, name } = P.currencyInfo(comparison.config);
     const current = items[0]?.result;
     const holdings = (current?.holdings || []).map(holding => (holding.code || holding.name) + ' ' + percent(holding.targetWeight, H));
     if (current?.cashWeight > 0) holdings.push('现金 ' + percent(current.cashWeight, H));
-    const tabs = [['performance', '收益对比'], ['states', '策略状态']].map(([key, label]) => action(H, label, 'tab', 'portfolio-result-tab', 'id="portfolio-compare-tab-' + key + '" data-value="' + key + '" role="tab" aria-selected="' + (tab === key) + '" aria-controls="portfolio-compare-pane-' + key + '" tabindex="' + (tab === key ? '0' : '-1') + '"')).join('');
+    const tabs = money ? '' : '<div class="portfolio-result-tabs" role="tablist" aria-label="多策略对比分区">' + [['performance', '收益对比'], ['states', '策略状态']].map(([key, label]) => action(H, label, 'tab', 'portfolio-result-tab', 'id="portfolio-compare-tab-' + key + '" data-value="' + key + '" role="tab" aria-selected="' + (tab === key) + '" aria-controls="portfolio-compare-pane-' + key + '" tabindex="' + (tab === key ? '0' : '-1') + '"')).join('') + '</div>';
     const tools = '<div class="portfolio-compare-tools">' + (tab === 'performance' ? H.annualControl || '' : '') + action(H, tab === 'states' ? '导出所选日状态 CSV' : '导出对比结果 CSV', tab === 'states' ? 'export-states' : 'export', 'portfolio-result-link', !items.length ? 'disabled' : '') + '</div>';
     const contribution = P.contributionMethods.find(([id]) => id === comparison.config.contributionMethod)?.[1] || '每月定投';
+    const principal = P.initialMethods.find(([id]) => id === comparison.config.initialMethod)?.[1] || '一次性投入';
     const rebalance = comparison.config.rebalance === 'band' ? '偏离' + comparison.config.rebalanceBand + '个百分点再平衡' :
       { none: '不再平衡', month: '每月再平衡', quarter: '每季再平衡', year: '每年再平衡' }[comparison.config.rebalance] || '不再平衡';
-    const header = '<div class="portfolio-compare-context"><p><strong>' + H.esc(comparison.start || '—') + ' 至 ' + H.esc(comparison.end || '—') + '</strong><span>' + name + '计价</span><span>初始本金 ' + amount(comparison.config.initial, H) + ' ' + unit + '</span></p><p>' + (comparison.config.monthly > 0 ? '<span>' + H.esc(contribution) + ' · 基础月预算 ' + amount(comparison.config.monthly, H) + ' ' + unit + '</span>' : '<span>不追加资金</span>') + '<span>' + rebalance + '</span></p>' +
+    const funding = money
+      ? '<span>' + (comparison.config.initial > 0 ? H.esc(principal) + ' · ' : '') + '初始本金 ' + amount(comparison.config.initial, H) + ' ' + unit + '</span></p><p><span>基础月预算 ' + amount(comparison.config.monthly, H) + ' ' + unit + '</span>'
+      : '<span>初始本金 ' + amount(comparison.config.initial, H) + ' ' + unit + '</span></p><p>' + (comparison.config.monthly > 0 ? '<span>' + H.esc(contribution) + ' · 基础月预算 ' + amount(comparison.config.monthly, H) + ' ' + unit + '</span>' : '<span>不追加资金</span>');
+    const header = '<div class="portfolio-compare-context"><p><strong>' + H.esc(comparison.start || '—') + ' 至 ' + H.esc(comparison.end || '—') + '</strong><span>' + name + '计价</span>' + funding + '<span>' + rebalance + '</span></p>' +
       (holdings.length ? '<p>' + H.esc(holdings.join(' · ')) + '</p>' : '') + '</div>';
     const notice = comparison.catalogRefresh?.available === false ? '<p class="portfolio-warning">' + H.esc(comparison.catalogRefresh.missing) + '</p>' : '';
-    return '<div class="portfolio-comparison">' + error + header + '<div class="portfolio-compare-nav"><div class="portfolio-result-tabs" role="tablist" aria-label="多策略对比分区">' + tabs + '</div>' + tools + '</div>' + notice +
-      '<div id="portfolio-compare-pane-' + tab + '" role="tabpanel" aria-labelledby="portfolio-compare-tab-' + tab + '" class="portfolio-compare-content">' + (tab === 'states' ? states(comparison, state, H) : stabilityBar(state.stability, H) + performanceTable(comparison, H, state.stability?.run || null) + plot(comparison, state, H)) + '</div></div>';
+    return '<div class="portfolio-comparison">' + dimension + error + header + '<div class="portfolio-compare-nav">' + tabs + tools + '</div>' + notice +
+      '<div id="portfolio-compare-pane-' + tab + '"' + (money ? '' : ' role="tabpanel" aria-labelledby="portfolio-compare-tab-' + tab + '"') + ' class="portfolio-compare-content">' + (tab === 'states' ? states(comparison, state, H) : (money ? '' : stabilityBar(state.stability, H)) + performanceTable(comparison, H, money ? null : state.stability?.run || null) + plot(comparison, state, H)) + '</div></div>';
   }
   function summaryCsv(comparison, stability = null) {
-    const code = P.currencyInfo(comparison.config).code, base = baselineOf(comparison)?.result;
+    const code = P.currencyInfo(comparison.config).code, base = baselineOf(comparison)?.result, money = recurring(comparison), reference = baselineName(comparison);
     const rows = [['策略ID', '策略', '模拟状态', '缺项', '实际开始日', '实际结束日', '计价币种', '总投入本金' + code, '组合年化收益%', '组合累计收益%', '税后盈亏' + code, '最大回撤%', '期末账户资产' + code, '期末现金' + code, '资金年化XIRR%', '资金年化缺项', '配置JSON',
-      '年化波动%', '收益回撤比', '较一次性投入年化差（百分点）', '较一次性投入累计差（百分点）',
+      '年化波动%', '收益回撤比', ...(money ? ['较' + reference + '资金年化差（百分点）', '较' + reference + '累计投入收益差（百分点）'] : ['较' + reference + '年化差（百分点）', '较' + reference + '累计差（百分点）']), '相对本金最深亏损%',
       ...(stability ? ['起点稳定性持有年数', '起点个数', '起点中位年化%', '最差起点年化%', '胜过一次性投入起点数', '可比起点数'] : [])]];
     const stable = id => {
       const s = stability?.byId[id];
       return stability ? [stability.years, s?.count ?? '', s?.annual?.median ?? '', s?.annual?.min ?? '', s?.beatLumpSum?.wins ?? '', s?.beatLumpSum?.of ?? ''] : [];
     };
+    const gap = (a, b) => finite(a) && finite(b) ? a - b : '';
     for (const item of rowsOf(comparison)) {
       const r = item.result, isBase = item === comparison.baseline, label = isBase ? item.label + '（基准）' : item.label;
-      if (!r || r.error) { rows.push([item.id, label, '未完成', item.error || r?.error || '缺结果', '', '', code, '', '', '', '', '', '', '', '', '', JSON.stringify({ ...comparison.config, initialMethod: item.id }), '', '', '', '', ...stable(item.id)]); continue; }
+      if (!r || r.error) { rows.push([item.id, label, '未完成', item.error || r?.error || '缺结果', '', '', code, '', '', '', '', '', '', '', '', '', JSON.stringify({ ...comparison.config, [money ? 'contributionMethod' : 'initialMethod']: item.id }), '', '', '', '', '', ...stable(item.id)]); continue; }
       const fullYear = r.end >= P.addYears(r.start, 1), compared = !!base && !isBase;
       rows.push([item.id, label, '已完成', '', r.start, r.end, code, r.contributed, fullYear ? r.annualReturn : '', r.totalReturn, r.profit, r.mdd, r.value, r.cash, r.xirr, r.xirrMissing, JSON.stringify(r.config),
-        r.volatility, P.riskRatios(r).drawdown.value ?? '', compared && fullYear ? r.annualReturn - base.annualReturn : '', compared ? r.totalReturn - base.totalReturn : '', ...stable(item.id)]);
+        r.volatility, P.riskRatios(r).drawdown.value ?? '', compared && fullYear ? gap(returnValue(r, true, money), returnValue(base, true, money)) : '',
+        compared ? gap(returnValue(r, false, money), returnValue(base, false, money)) : '', P.principalRisk(r.curve).deepestLoss, ...stable(item.id)]);
     }
     return M.csv(rows);
   }

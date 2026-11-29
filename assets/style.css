@@ -947,6 +947,8 @@ html[data-input-mode=keyboard] .sidebar a:focus-visible{outline:2px solid var(--
 .portfolio-compare-context{display:grid;gap:7px;margin-bottom:17px;color:#536755;font-size:14px;overflow-wrap:anywhere}
 .portfolio-compare-context>p{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 20px}
 .portfolio-compare-context strong{font-size:16px;color:var(--ink);font-weight:550}
+.portfolio-compare-dimension{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:16px;font-size:14px;color:var(--ink)}
+.portfolio-compare-dimension>span:first-child{font-weight:600}
 .portfolio-compare-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
 .portfolio-compare-tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-left:auto}
 .portfolio-compare-tools .portfolio-result-link{font-size:14px;min-height:39px}
