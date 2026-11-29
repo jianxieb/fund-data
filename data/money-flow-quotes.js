@@ -6,27 +6,27 @@ window.MONEY_FLOW_QUOTES = {
         "HKD": {
           "buy": 0.84863,
           "sell": 0.85203,
-          "asOf": "2026-11-28 11:56:47"
+          "asOf": "2026-11-29 11:04:38"
         },
         "USD": {
           "buy": 6.63922,
           "sell": 6.6815,
-          "asOf": "2026-11-28 11:56:47"
+          "asOf": "2026-11-29 11:04:38"
         },
         "EUR": {
           "buy": 7.25096,
           "sell": 7.3092,
-          "asOf": "2026-11-28 11:56:47"
+          "asOf": "2026-11-29 11:04:38"
         },
         "GBP": {
           "buy": 8.68403,
           "sell": 8.75379,
-          "asOf": "2026-11-28 11:56:47"
+          "asOf": "2026-11-29 11:04:38"
         },
         "JPY": {
           "buy": 0.041559,
           "sell": 0.0418928,
-          "asOf": "2026-11-28 11:56:47"
+          "asOf": "2026-11-29 11:04:38"
         }
       },
       "source": "https://fx.cmbchina.com/hq/"
@@ -36,27 +36,27 @@ window.MONEY_FLOW_QUOTES = {
         "EUR": {
           "buy": 7.2513,
           "sell": 7.3045,
-          "asOf": "2026-11-28 10:30:00"
+          "asOf": "2026-11-29 10:30:00"
         },
         "GBP": {
           "buy": 8.6875,
           "sell": 8.752,
-          "asOf": "2026-11-28 10:30:00"
+          "asOf": "2026-11-29 10:30:00"
         },
         "HKD": {
           "buy": 0.8485,
           "sell": 0.8519,
-          "asOf": "2026-11-28 10:30:00"
+          "asOf": "2026-11-29 10:30:00"
         },
         "JPY": {
           "buy": 0.041548,
           "sell": 0.041869,
-          "asOf": "2026-11-28 10:30:00"
+          "asOf": "2026-11-29 10:30:00"
         },
         "USD": {
           "buy": 6.6449,
           "sell": 6.6728,
-          "asOf": "2026-11-28 10:30:00"
+          "asOf": "2026-11-29 10:30:00"
         }
       },
       "source": "https://www.boc.cn/sourcedb/whpj/"
@@ -96,27 +96,27 @@ window.MONEY_FLOW_QUOTES = {
         "USD": {
           "buy": 6.6426,
           "sell": 6.6773,
-          "asOf": "2026-11-28 10:19:58"
+          "asOf": "2026-11-29 09:29:00"
         },
         "EUR": {
           "buy": 7.2727,
           "sell": 7.3215,
-          "asOf": "2026-11-28 10:19:58"
+          "asOf": "2026-11-29 09:29:00"
         },
         "GBP": {
           "buy": 8.6915,
           "sell": 8.7525,
-          "asOf": "2026-11-28 10:19:58"
+          "asOf": "2026-11-29 09:29:00"
         },
         "JPY": {
           "buy": 0.041638,
           "sell": 0.041955,
-          "asOf": "2026-11-28 10:19:58"
+          "asOf": "2026-11-29 09:29:00"
         },
         "HKD": {
           "buy": 0.8491,
           "sell": 0.8525,
-          "asOf": "2026-11-28 11:01:20"
+          "asOf": "2026-11-29 09:29:00"
         }
       },
       "source": "https://ebank1.ccb.com/chn/forex/exchange-quotations.shtml"
@@ -221,31 +221,31 @@ window.MONEY_FLOW_QUOTES = {
         "EUR": {
           "buy": 7.2523,
           "sell": 7.3106,
-          "asOf": "2026-11-28 11:56:48",
+          "asOf": "2026-11-29 11:04:39",
           "timeBasis": "observed"
         },
         "GBP": {
           "buy": 8.6875,
           "sell": 8.7572,
-          "asOf": "2026-11-28 11:56:48",
+          "asOf": "2026-11-29 11:04:39",
           "timeBasis": "observed"
         },
         "HKD": {
           "buy": 0.8487,
           "sell": 0.8519,
-          "asOf": "2026-11-28 11:56:48",
+          "asOf": "2026-11-29 11:04:39",
           "timeBasis": "observed"
         },
         "USD": {
           "buy": 6.6449,
           "sell": 6.6701,
-          "asOf": "2026-11-28 11:56:48",
+          "asOf": "2026-11-29 11:04:39",
           "timeBasis": "observed"
         },
         "JPY": {
           "buy": 0.0416,
           "sell": 0.0419,
-          "asOf": "2026-11-28 11:56:48",
+          "asOf": "2026-11-29 11:04:39",
           "timeBasis": "observed"
         }
       },
@@ -283,19 +283,19 @@ window.MONEY_FLOW_QUOTES = {
     }
   },
   "unit": "CNY per 1 foreign currency",
-  "capturedAt": "2026-11-28T03:56:46+00:00",
+  "capturedAt": "2026-11-29T03:04:37+00:00",
   "offshoreUsd": {
     "bochk": {
       "quotes": {
         "CNH": {
           "bidPerUsd": 6.61742,
           "askPerUsd": 6.69299,
-          "asOf": "2026-11-28 11:52:59"
+          "asOf": "2026-11-29 11:02:56"
         },
         "HKD": {
           "bidPerUsd": 7.8061,
           "askPerUsd": 7.8563,
-          "asOf": "2026-11-28 11:52:59"
+          "asOf": "2026-11-29 11:02:56"
         }
       },
       "source": "https://www.bochk.com/whk/rates/exchangeRatesUSD/exchangeRatesUSD-input.action?lang=cn",
@@ -306,12 +306,12 @@ window.MONEY_FLOW_QUOTES = {
         "HKD": {
           "bidPerUsd": 7.804,
           "askPerUsd": 7.863,
-          "asOf": "2026-11-28 11:51:00"
+          "asOf": "2026-11-29 02:11:00"
         },
         "CNH": {
           "bidPerUsd": 6.57123611,
           "askPerUsd": 6.74067724,
-          "asOf": "2026-11-28 11:51:00",
+          "asOf": "2026-11-29 02:11:00",
           "path": "via-HKD",
           "legs": {
             "usdBuy": 7.804,
@@ -403,19 +403,23 @@ window.MONEY_FLOW_QUOTES = {
   "refreshFailures": {
     "icbc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-11-28T03:56:46+00:00"
+      "attemptedAt": "2026-11-29T03:04:37+00:00"
     },
     "abc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-11-28T03:56:46+00:00"
+      "attemptedAt": "2026-11-29T03:04:37+00:00"
     },
     "comm": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-11-28T03:56:46+00:00"
+      "attemptedAt": "2026-11-29T03:04:37+00:00"
     },
     "icbc-asia": {
       "error": "CalledProcessError: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '8.0', 'https://papi.icbc.com.cn/rest/currencies/asia/foreign']' returned non-zero exit status 3",
-      "attemptedAt": "2026-11-28T03:56:46+00:00"
+      "attemptedAt": "2026-11-29T03:04:37+00:00"
+    },
+    "ibkr": {
+      "error": "ValueError: IBKR quote unavailable or incomplete",
+      "attemptedAt": "2026-11-29T03:04:37+00:00"
     }
   }
 };
