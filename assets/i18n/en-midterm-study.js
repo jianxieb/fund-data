@@ -112,6 +112,7 @@
     '（收盘 ÷ 均线 − {0}）': '(close ÷ average − {0})',
     '近 {0} 日穿越次数': 'Crossings in the last {0} days',
     '上穿与下穿合计': 'crossings above and below combined',
+    '最近穿越：': 'Latest crossing:',
     '最近匹配：': 'Latest match:',
     '{0} 上穿均线': '{0} crossed above the average',
     '· 收盘 {0} · 均线 {1}': '· close {0} · average {1}',

@@ -71,15 +71,25 @@
       (st.minCrossings!=null?'<span>最近 '+st.window+' 个交易日合计至少 '+st.minCrossings+' 次</span><button type="button" class="text-link" data-ma-action="clear-repeat">清除次数条件</button>':'')+
       '</div>';
   }
+  function crossing(label,e) {
+    return '<p>'+label+'<button type="button" class="text-link" data-ma-event="'+e.date+'">'+e.date+' '+directions[e.direction]+'</button> · 收盘 '+price(e.close)+' · 均线 '+price(e.ma)+'</p>';
+  }
+  // The latest crossing is a fact about the market and ignores the direction and count filters; the latest match
+  // follows them. When the filters already land on the latest crossing it is listed once.
+  function latestLines() {
+    const crossed=active.latest, matched=active.latestMatching;
+    return (crossed?crossing('最近穿越：',crossed):'')+
+      (!matched?'<p>当前条件没有匹配的历史穿越事件。</p>':matched===crossed?'':crossing('最近匹配：',matched));
+  }
   function current() {
-    const c=active.current, latest=active.latestMatching;
+    const c=active.current;
     if(!c) return '';
     const cell=(label,value,sub)=>'<div><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
     return '<section class="ma-current" aria-label="当前指数与均线"><div class="ma-current-head"><h2>'+markets[st.market][0]+' · 当前与 '+st.period+'MA 的位置</h2><span>'+c.date+' 收盘</span></div><div class="ma-current-values">'+
       cell('指数收盘',price(c.close),'美元价格指数')+cell(st.period+' 日均线',price(c.ma),c.ma==null?'不足 '+st.period+' 个连续收盘':sides[c.side]||'位置待核对')+
       cell('收盘距均线',pct(c.distancePct),'（收盘 ÷ 均线 − 1）')+
       cell('近 '+st.window+' 日穿越次数',c.rollingCrosses==null?'—':c.rollingCrosses+' 次',c.windowComplete?'上穿与下穿合计':'缺完整窗口的穿越记录')+
-      '</div><p class="ma-latest">'+(latest?'最近匹配：<button type="button" class="text-link" data-ma-event="'+latest.date+'">'+latest.date+' '+directions[latest.direction]+'</button> · 收盘 '+price(latest.close)+' · 均线 '+price(latest.ma):'当前条件没有匹配的历史穿越事件。')+'</p></section>';
+      '</div><div class="ma-latest">'+latestLines()+'</div></section>';
   }
   function periodCell(h) { return '<th scope="row">'+terms[h]+'<small>'+h+' 个交易日</small></th>'; }
   function maturity(s) { return '<span>'+s.n+'</span>'+((s.pending||s.missing)?'<small>'+[s.pending?s.pending+' 次未到期':'',s.missing?s.missing+' 次缺行情':''].filter(Boolean).join(' · ')+'</small>':''); }
@@ -187,7 +197,7 @@
   });
   document.addEventListener('click',event=>{
     const date=event.target.closest('[data-ma-event]')?.dataset.maEvent;
-    if(date&&active) {const row=active.events.find(e=>e.date===date);if(row) detail(row);return;}
+    if(date&&active) {const row=active.latest?.date===date?active.latest:active.events.find(e=>e.date===date);if(row) detail(row);return;}
     const button=event.target.closest('[data-ma-action]');if(!button||button.disabled) return;
     const action=button.dataset.maAction;
     if(action==='retry') {cache.delete(readState().market);results.clear();H.render();}

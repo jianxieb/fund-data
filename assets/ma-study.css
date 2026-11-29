@@ -17,6 +17,8 @@
 .ma-current-values strong{display:block;font-size:clamp(25px,2vw,34px);color:#294534;line-height:1.5}
 .ma-current-values small{font-size:11px}
 .ma-latest{padding-top:10px;margin:0;border-top:1px solid #d6e1d1;font-size:12px;color:#536956}
+.ma-latest p{margin:0}
+.ma-latest p+p{margin-top:4px}
 .ma-latest .text-link{font-size:12px}
 .ma-table th,.ma-table td{padding:10px 16px;text-align:right}
 .ma-table tr>:first-child{text-align:left}

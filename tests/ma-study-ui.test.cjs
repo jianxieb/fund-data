@@ -54,6 +54,30 @@ test('MA study presents all horizons and risk measures, and an event opens an ac
   assert.match(modal,/已观察 \d+ \/ 252 个交易日/);
 });
 
+test('the current block names the latest crossing even when the direction filter hides it',async()=>{
+  // End the series just after a downward crossing, so the default 上穿 view has a newer crossing it does not list.
+  let length=700;
+  while(D.study(prices(length)).latest.direction!=='down') length++;
+  const series=prices(length),study=D.study(series);
+  assert.equal(study.latestMatching.direction,'up');
+  assert.ok(study.latest.date>study.latestMatching.date);
+  const f=fixture({series});let html=await f.settle();
+  assert.match(html,new RegExp('最近穿越：[^]*?'+study.latest.date+' 下穿均线'));
+  assert.match(html,new RegExp('最近匹配：[^]*?'+study.latestMatching.date+' 上穿均线'));
+  // The hidden crossing still opens its own result, with every horizon.
+  f.click('event',study.latest.date);
+  const modal=f.modals.at(-1);
+  assert.ok(modal.includes(study.latest.date));assert.match(modal,/实际期末日/);
+  // Once the filter shows the latest crossing, it is listed once rather than twice.
+  f.ui.choose('direction','both');html=await f.settle();
+  assert.equal(html.split('最近穿越：').length-1,1);
+  assert.doesNotMatch(html,/最近匹配：/);
+  // A count condition nothing satisfies still reports the latest crossing, and says that none matched.
+  const none=fixture({series,hash:'#ma-study?window=20&minCrossings=20'});html=await none.settle();
+  assert.match(html,new RegExp('最近穿越：[^]*?'+study.latest.date));
+  assert.match(html,/当前条件没有匹配的历史穿越事件/);
+});
+
 test('custom window and N persist, invalid input stays unapplied, and filters can yield an honest empty state',async()=>{
   const f=fixture();await f.settle();
   f.ui.choose('period','250');f.ui.choose('direction','both');f.ui.choose('repeat','min');
