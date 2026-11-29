@@ -20,7 +20,7 @@ def read_snapshot():
     script = """
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const context={}; vm.createContext(context);
-for(const name of ['snapshot.js','strategy-fees.js','indices.js','screening.js','overseas-stocks.js','portfolio/catalog.js','update-status.js']) {
+for(const name of ['snapshot.js','indices.js','screening.js','overseas-stocks.js','portfolio/catalog.js','update-status.js']) {
   const file=path.join(process.argv[1],name);
   if(fs.existsSync(file)) vm.runInContext(fs.readFileSync(file,'utf8'),context,{timeout:1000});
 }
@@ -68,7 +68,7 @@ def audit(snapshot, today=None):
     # observations can still be published alongside successful updates.
     labels = {'fund_batch': '基金批量净值接口', 'funds': '海外基金', 'research_funds': '扩展基金', 'stocks': 'A股',
               'overseas_stocks': '美股', 'indices': '国内指数', 'portfolio': '标的行情',
-              'strategy': '投入策略', 'crossborder': '跨境基金', 'bank_fx': '银行参考牌价',
+              'crossborder': '跨境基金', 'bank_fx': '银行参考牌价',
               'market_history': '市场历史', 'fund_actions': '基金分红记录',
               'etf_distributions': 'ETF分配记录', 'return_indices': '指数比较',
               'financial_events': '金融事件历史'}
@@ -198,136 +198,6 @@ def audit(snapshot, today=None):
             issue(sd, 'stock_valuation_retained', 'warning', row['valuationRefreshError'], row.get('c'))
         if age_days(row.get('latest'), today) not in range(0, 11):
             issue(sd, 'stale_stock', 'warning', '股票历史日期缺失或超过10日', row.get('c'))
-
-    strategy = snapshot.get('STRATEGY_RESULTS', [])
-    meta = snapshot.get('STRATEGY_META', {})
-    td = dataset('strategy', '买入策略实验', strategy, meta.get('end'))
-    if meta.get('modelVersion', 1) < 2 or not meta.get('initialCashIncluded'):
-        issue(td, 'legacy_cashflow_model', 'error', '旧模型将分批投入的期初资金当未来现金流，收益和风险结果已隔离')
-    if meta.get('basis') != 'provider_adjusted_close':
-        issue(td, 'unknown_adjusted_close', 'unverified', '旧第三方close字段无法证明为复权收盘价')
-    curves = snapshot.get('STRATEGY_CURVES') or {}
-    curve_dates, curve_series = curves.get('dates') or [], curves.get('series') or {}
-    def check_strategy_metric_curves(curve_data, rows, scope):
-        account_dates = curve_data.get('dates') or []
-        irr_dates = curve_data.get('irrDates') or []
-        try:
-            first_irr_age = (date.fromisoformat(irr_dates[0]) - date.fromisoformat(account_dates[0])).days
-        except (IndexError, ValueError, TypeError):
-            first_irr_age = -1
-        new_curve = meta.get('modelVersion', 1) >= 6
-        valid_first_age = first_irr_age == 0 if new_curve else 28 <= first_irr_age <= 62
-        if not irr_dates or irr_dates != sorted(set(irr_dates)) or \
-                irr_dates[-1] != account_dates[-1] or \
-                not valid_first_age:
-            issue(td, 'strategy_irr_dates', 'error', '年化曲线须包含模型要求的真实起止日及月末交易日', scope)
-        invalid, invalid_paid_risk = [], []
-        for row in rows:
-            key = '%s/%s' % (row.get('a'), row.get('s'))
-            amounts = ((curve_data.get('account') or {}).get(row.get('a')) or {}).get(row.get('s'))
-            rates = ((curve_data.get('irr') or {}).get(row.get('a')) or {}).get(row.get('s'))
-            if not account_dates or not isinstance(amounts, list) or len(amounts) != len(account_dates) or \
-                    any(not finite(value) or value <= 0 for value in amounts) or \
-                    not finite(row.get('end')) or abs(amounts[-1] - row['end']) > 0.02:
-                invalid.append(key + ' 金额')
-            if not irr_dates or not isinstance(rates, list) or len(rates) != len(irr_dates) or \
-                    any(not finite(value) or value <= -100 for value in rates) or \
-                    not finite(row.get('curveIrr') if new_curve else row.get('irr')) or \
-                    abs(rates[-1] - (row['curveIrr'] if new_curve else row['irr'])) > 0.01:
-                invalid.append(key + ' 年化')
-            if meta.get('modelVersion', 1) >= 5 and (
-                    not finite(row.get('worst_paid')) or not -100 < row['worst_paid'] <= 0 or
-                    type(row.get('below_paid')) is not int or row['below_paid'] < 0):
-                invalid_paid_risk.append(key)
-        if invalid:
-            issue(td, 'strategy_metric_curves', 'error', '金额或年化曲线与结果表不一致', {'scope': scope, 'series': invalid})
-        if invalid_paid_risk:
-            issue(td, 'strategy_paid_risk', 'error', '账户低于累计投入本金的风险字段缺失或无效',
-                  {'scope': scope, 'series': invalid_paid_risk})
-
-    if strategy:
-        if not curve_dates or curve_dates[0] != meta.get('start') or curve_dates[-1] != meta.get('end') \
-                or curve_dates != sorted(set(curve_dates)):
-            issue(td, 'curve_dates', 'error', '策略曲线缺少与回测相同的真实起止日期，或日期重复、乱序')
-        malformed, mismatched_ends = [], []
-        for row in strategy:
-            values = (curve_series.get(row.get('a')) or {}).get(row.get('s'))
-            if not isinstance(values, list) or len(values) != len(curve_dates) \
-                    or any(not finite(v) or v <= 0 for v in values) \
-                    or (values and abs(values[0] - 100) > 1e-3):
-                malformed.append('%s/%s' % (row.get('a'), row.get('s')))
-            elif row.get('p') == 'initial' and finite(row.get('inv')) and row['inv'] > 0 \
-                    and finite(row.get('end')) and abs(values[-1] - row['end'] / row['inv'] * 100) > 0.01:
-                mismatched_ends.append('%s/%s' % (row.get('a'), row.get('s')))
-        if malformed:
-            issue(td, 'curve_series', 'error', '策略曲线与结果不一致，缺少同长的正值单位净值序列', malformed)
-        if mismatched_ends:
-            issue(td, 'curve_end_mismatch', 'error', '期初资金实验的曲线终值与期末账户资产不一致', mismatched_ends)
-        if meta.get('modelVersion', 1) >= 3 and curve_dates:
-            check_strategy_metric_curves(curves, strategy, '2010')
-    windows = snapshot.get('STRATEGY_WINDOWS') or {}
-    summaries = meta.get('windows') or []
-    if summaries:
-        expected_years = {str(item['year']) for item in summaries if str(item.get('year')) != '2010'}
-        if set(windows) != expected_years:
-            issue(td, 'strategy_windows_missing', 'error', '可选起点的曲线快照与窗口元数据不一致')
-        definitions = snapshot.get('STRATEGY_DEFS') or []
-        for summary in summaries:
-            year = str(summary.get('year'))
-            if year == '2010':
-                if summary.get('start') != meta.get('start') or summary.get('end') != meta.get('end') or summary.get('records') != len(strategy):
-                    issue(td, 'default_window_mismatch', 'error', '2010窗口元数据与默认回测不一致')
-                continue
-            item = windows.get(year) or {}
-            rows = item.get('results') or []
-            dates = (item.get('curves') or {}).get('dates') or []
-            series = (item.get('curves') or {}).get('series') or {}
-            assets = item.get('assets') or []
-            if not dates or dates[0] != item.get('start') or dates[-1] != item.get('end') \
-                    or dates != sorted(set(dates)) or item.get('start') != summary.get('start') \
-                    or item.get('end') != summary.get('end'):
-                issue(td, 'window_curve_dates', 'error', '可选起点的日期缺失、重复或与窗口元数据不符', year)
-            keys = {(row.get('a'), row.get('s')) for row in rows}
-            expected = {(asset, definition.get('id')) for asset in assets for definition in definitions}
-            if keys != expected or len(rows) != len(expected) or len(rows) != summary.get('records'):
-                issue(td, 'window_results', 'error', '可选起点的资产与投入方式组合不完整', year)
-            malformed = []
-            for row in rows:
-                values = (series.get(row.get('a')) or {}).get(row.get('s'))
-                if not isinstance(values, list) or len(values) != len(dates) \
-                        or any(not finite(v) or v <= 0 for v in values) \
-                        or (values and abs(values[0] - 100) > 1e-3):
-                    malformed.append('%s/%s' % (row.get('a'), row.get('s')))
-                elif row.get('p') == 'initial' and finite(row.get('inv')) and row['inv'] > 0 \
-                        and finite(row.get('end')) and abs(values[-1] - row['end'] / row['inv'] * 100) > 0.01:
-                    malformed.append('%s/%s end' % (row.get('a'), row.get('s')))
-            if malformed:
-                issue(td, 'window_curve_series', 'error', '可选起点的曲线与回测结果不一致', {'year': year, 'series': malformed})
-            if meta.get('modelVersion', 1) >= 3 and dates:
-                check_strategy_metric_curves(item.get('curves') or {}, rows, year)
-    if meta.get('modelVersion', 1) >= 7:
-        fee_estimates = snapshot.get('STRATEGY_FEE_ESTIMATES') or {}
-        for summary in meta.get('windows') or []:
-            year = str(summary['year'])
-            estimate = fee_estimates.get(year) or {}
-            actual_rows = strategy if year == '2010' else (windows.get(year) or {}).get('results') or []
-            gross_rows = estimate.get('results') or []
-            actual_by_key = {(r.get('a'), r.get('s')): r for r in actual_rows}
-            gross_by_key = {(r.get('a'), r.get('s')): r for r in gross_rows}
-            if actual_by_key.keys() != gross_by_key.keys() or len(gross_rows) != len(actual_rows) or \
-                    estimate.get('start') != summary.get('start') or estimate.get('end') != summary.get('end'):
-                issue(td, 'fee_estimate_coverage', 'error', '扣费前估算缺完整同期间资产与策略组合', year)
-            elif any(gross_by_key[key].get('inv') != row.get('inv') or
-                     gross_by_key[key].get('tr') != row.get('tr') for key, row in actual_by_key.items()):
-                issue(td, 'fee_estimate_cashflow', 'error', '年费情景改变了原有投入本金或交易次数', year)
-            if gross_rows:
-                check_strategy_metric_curves(estimate.get('curves') or {}, gross_rows, '年费估算/' + year)
-    checks.append({'id': 'strategy_curves', 'status': 'pass' if not any(i['severity'] == 'error' for i in td['issues']) else 'fail',
-                   'scope': '核对全部起点的实际日期、资产与策略组合、曲线长度、正值与首日基准；不证明上游行情正确'})
-    td['notes'] = [
-        '起点不同会改变回测表现与可比标的；不同预算策略不可只按期末金额排序',
-        '杠杆ETF目标是单日倍数，长期路径与指数倍数不同；仅作为独立实验',
-    ]
 
     extra = snapshot.get('EXTRA', [])
     ed = dataset('domestic_funds', '扩展基金研究池', extra)

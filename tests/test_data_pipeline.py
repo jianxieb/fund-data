@@ -1,4 +1,3 @@
-import hashlib
 import json
 import tempfile
 import unittest
@@ -339,346 +338,6 @@ class Benchmarks(unittest.TestCase):
         self.assertEqual(rows['纳斯达克100指数']['usd'], [None] * 5)
 
 
-class PublishedStrategyHistory(unittest.TestCase):
-    def published_fixture(self, root, **changes):
-        path = Path(root) / 'data/portfolio/us/SPY-test.json'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        history = {'id': 'us:SPY', 'currency': 'USD', 'basis': 'provider_adjusted_close',
-                   'dividends': 'reinvested', 'first': '2024-01-02', 'asOf': '2025-01-02',
-                   'series': [['2024-01-02', 100], ['2025-01-02', 110]], **changes}
-        path.write_text(json.dumps(history), encoding='utf-8')
-        row = {key: history[key] for key in ('id', 'currency', 'basis', 'first', 'asOf')}
-        row.update({'code': 'SPY', 'status': 'available', 'observations': len(history['series']),
-                    'historyUrl': 'data/portfolio/us/SPY-test.json',
-                    'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
-        (path.parent.parent / 'catalog.js').write_text('var PORTFOLIO_CATALOG=' + json.dumps({'assets': [row]}) + ';')
-        return path
-
-    def test_published_history_records_exact_file_and_can_replay_without_current_catalog(self):
-        with tempfile.TemporaryDirectory() as root, patch.object(strategy, 'HERE', root), \
-                patch.object(strategy, 'ASSETS', [{'c': 'SPY'}]):
-            path = self.published_fixture(root)
-            with patch.object(strategy, 'load_history', side_effect=AssertionError('must not use or refresh cache')):
-                raw, proof = strategy.load_published_history()
-                self.assertEqual(raw, {'SPY': {'2024-01-02': 100, '2025-01-02': 110}})
-                self.assertEqual(proof['assets'][0]['sha256'], hashlib.sha256(path.read_bytes()).hexdigest())
-                (path.parent.parent / 'catalog.js').write_text('changed catalog')
-                replay, _ = strategy.load_published_history(proof)
-                self.assertEqual(replay, raw)
-
-    def test_published_history_rejects_tampered_file(self):
-        with tempfile.TemporaryDirectory() as root, patch.object(strategy, 'HERE', root), \
-                patch.object(strategy, 'ASSETS', [{'c': 'SPY'}]):
-            path = self.published_fixture(root)
-            path.write_text(path.read_text() + ' ')
-            with self.assertRaisesRegex(ValueError, '哈希'):
-                strategy.load_published_history()
-
-    def test_published_history_rejects_wrong_currency_basis_and_identity_even_with_valid_hash(self):
-        for changes in ({'currency': 'CNY'}, {'basis': 'unadjusted_close'}, {'id': 'us:QQQ'}):
-            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as root, \
-                    patch.object(strategy, 'HERE', root), patch.object(strategy, 'ASSETS', [{'c': 'SPY'}]):
-                self.published_fixture(root, **changes)
-                with self.assertRaises(ValueError):
-                    strategy.load_published_history()
-
-    def test_published_history_rejects_duplicate_dates_and_invalid_values(self):
-        for series in ([['2024-01-02', 100], ['2024-01-02', 110]],
-                       [['2024-01-02', 100], ['2025-01-02', 0]]):
-            with self.subTest(series=series), tempfile.TemporaryDirectory() as root, \
-                    patch.object(strategy, 'HERE', root), patch.object(strategy, 'ASSETS', [{'c': 'SPY'}]):
-                self.published_fixture(root, series=series)
-                with self.assertRaises(ValueError):
-                    strategy.load_published_history()
-
-
-class StrategyAccounting(unittest.TestCase):
-    def test_initial_capital_and_new_income_are_separate_cash_flows(self):
-        result = strategy.simulate(['2025-01-02', '2025-02-03', '2025-03-03'],
-                                   [100, 200, 100], {0: 100}, initial_capital=100,
-                                   contributions={1: 100, 2: 100},
-                                   sample_indices=[0, 1, 2], annualized_indices=[0, 1, 2])
-        self.assertEqual(result['invested'], 300)
-        self.assertEqual(result['account_curve'], [100, 300, 250])
-        self.assertEqual(result['curve'], [100, 200, 100])
-        self.assertEqual(result['mdd'], -50)
-        self.assertEqual(result['cash'], 0)
-        self.assertEqual(result['trades'], 3)
-
-    def test_monthly_income_does_not_reclassify_undeployed_initial_cash(self):
-        result = strategy.simulate(['2025-01-02', '2025-02-03'], [100, 50],
-                                   {0: 50, 1: 50}, initial_capital=100,
-                                   contributions={1: 20}, sample_indices=[0, 1])
-        self.assertEqual(result['invested'], 120)
-        self.assertEqual(result['account_curve'], [100, 95])
-        self.assertEqual(result['curve'], [100, 75])
-        self.assertEqual(result['cash'], 0)
-
-    def test_combined_timing_preserves_income_as_cash_until_signal(self):
-        with patch.object(strategy, 'TRADING_COST', .01):
-            result = strategy.simulate(['2025-01-02', '2025-02-03', '2025-03-03'],
-                                       [100, 80, 100], {0: 100}, exposure=[0, 0, 1],
-                                       initial_capital=100, contributions={1: 20, 2: 20},
-                                       sample_indices=[0, 1, 2])
-        self.assertEqual(result['invested'], 140)
-        self.assertEqual(result['account_curve'][:2], [100, 120])
-        self.assertAlmostEqual(result['end_value'], 140 / 1.01)
-        self.assertEqual(result['trades'], 1)
-        self.assertGreaterEqual(result['minimum_cash'], 0)
-
-    def test_combined_definitions_start_additions_next_month_and_match_curve_endpoints(self):
-        dates = ['2025-01-15', '2025-01-31', '2025-02-03', '2025-03-03']
-        rows, curves = strategy.build_results(dates, {'SPY': [100] * 4}, assets=[{'c': 'SPY'}])
-        combined = [row for row in rows if row['p'] == 'combined']
-        self.assertEqual(len(combined), 6)
-        for row in combined:
-            self.assertEqual(row['inv'], strategy.INITIAL_CAPITAL + 2 * strategy.MONTHLY_CONTRIBUTION)
-            self.assertEqual(row['end'], row['inv'])
-            self.assertEqual(curves['account']['SPY'][row['s']][0], strategy.INITIAL_CAPITAL)
-            self.assertEqual(curves['account']['SPY'][row['s']][-1], row['end'])
-
-    def test_missing_moving_average_is_not_a_downtrend(self):
-        for contrarian in (False, True):
-            events = strategy.dca_ma_events([100] * 200, [0, 20, 199], contrarian)
-            self.assertEqual(list(events.values()), [strategy.MONTHLY_CONTRIBUTION] * 3)
-        self.assertEqual(strategy.previous_ma_signal([100] * 200), [1] * 200)
-
-    def test_moving_average_uses_window_prior_history_without_same_day_lookahead(self):
-        history = list(range(1, 201))
-        # The first decision sees the previous close 200 above its 100.5 mean;
-        # the current close 1 can only change the following day's order.
-        self.assertEqual(strategy.previous_ma_signal([1, 1000], prior_prices=history), [1, 0])
-        self.assertEqual(strategy.previous_ma_signal([1000, 1], prior_prices=history), [1, 1])
-
-    def test_partial_moving_average_history_switches_only_after_two_hundred_prior_closes(self):
-        self.assertEqual(strategy.previous_ma_signal([80, 100], prior_prices=[100] * 199), [1, 0])
-        self.assertEqual(strategy.previous_ma_signal([100, 100], prior_prices=[100] * 200), [0, 0])
-
-    def test_moving_average_contributions_share_the_same_warmed_signal(self):
-        history = [200] * 199 + [100]
-        dates, prices = ['2025-01-02', '2025-02-03'], [100, 300]
-        inputs = strategy.strategy_inputs(prices, dates, history)
-        self.assertEqual(inputs['ma200_hold'][1], [0, 0])
-        self.assertEqual(inputs['dca_ma_trend'][0], {0: 500, 1: 500})
-        self.assertEqual(inputs['dca_ma_contrarian'][0], {0: 2000, 1: 2000})
-
-    def test_window_warmup_is_same_asset_strictly_before_start_and_limited_to_200(self):
-        days = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(205)]
-        raw = {'SPY': dict(zip(days, range(1, 206))), 'QQQ': {days[199]: 9, days[200]: 999}}
-        warmup = strategy.window_warmup(raw, days[201:], [{'c': 'SPY'}, {'c': 'QQQ'}])
-        self.assertEqual(warmup['SPY'], list(range(2, 202)))
-        self.assertEqual(warmup['QQQ'], [9, 999])
-
-    def test_scheduled_cash_deployment_precedes_same_close_signal(self):
-        prices = [100] * 38
-        prices[36] = 50
-        events = strategy.drawdown_ladder_events(prices, list(range(38)), 100)
-        self.assertEqual(events[36], 75)
-        self.assertNotIn(37, events)
-
-    def test_drawdown_thresholds_include_exact_ten_twenty_and_thirty_percent(self):
-        for price, multiplier, tranches in ((90, 1.5, 1), (80, 2.0, 2), (70, 3.0, 3)):
-            with self.subTest(price=price):
-                self.assertEqual(strategy.drawdown_multiplier(price / 100 - 1), multiplier)
-                events = strategy.drawdown_ladder_events([100, price, price], [0], 100)
-                self.assertEqual(events, {0: 25, 2: tranches * 25})
-                # The contribution uses the previous close, not its execution price.
-                dca = strategy.dca_drawdown_events([100, price, 150], [0, 2])
-                self.assertEqual(dca[2], strategy.MONTHLY_CONTRIBUTION * multiplier)
-
-    def test_drawdown_threshold_tolerance_does_not_trigger_above_boundary(self):
-        for threshold, before, at_or_below in ((.1, 1.0, 1.5), (.2, 1.5, 2.0), (.3, 2.0, 3.0)):
-            with self.subTest(threshold=threshold):
-                self.assertEqual(strategy.drawdown_multiplier(-threshold + 1e-9), before)
-                self.assertEqual(strategy.drawdown_multiplier(-threshold - 1e-9), at_or_below)
-        events = strategy.drawdown_ladder_events([100, 90.000001, 90.000001], [0], 100)
-        self.assertEqual(events, {0: 25})
-
-    def test_initial_cash_is_part_of_the_portfolio_before_deployment(self):
-        result = strategy.simulate(['2025-01-01', '2026-01-01'], [100, 50], {0: 50, 1: 50}, initial_capital=100)
-        self.assertEqual(result['invested'], 100)
-        self.assertEqual(result['end_value'], 75)
-        self.assertAlmostEqual(result['mdd'], -25)
-        self.assertAlmostEqual(result['avg_exposure'], 75)
-
-    def test_costs_cannot_create_unintended_borrowing(self):
-        with patch.object(strategy, 'TRADING_COST', 0.01):
-            result = strategy.simulate(['2025-01-01', '2026-01-01'], [100, 100], {0: 100}, exposure=[1, 1], initial_capital=100)
-        self.assertGreaterEqual(result['minimum_cash'], 0)
-        self.assertAlmostEqual(result['end_value'], 100 / 1.01)
-        self.assertEqual(result['trades'], 1)
-
-    def test_frequency_comparison_has_equal_partial_year_budgets(self):
-        dates = ['2025-%02d-03' % m for m in range(3, 10)]
-        inputs = strategy.strategy_inputs([100] * len(dates), dates)
-        totals = [sum(inputs[name][0].values()) for name in ('dca_month', 'dca_quarter', 'dca_year')]
-        self.assertEqual(totals, [7000] * 3)
-
-    def test_last_close_signal_is_not_executed_at_the_same_close(self):
-        events = strategy.drawdown_ladder_events([100, 100, 50], [0], 100)
-        self.assertNotIn(2, events)
-
-    def test_cashflows_do_not_hide_market_drawdown(self):
-        result = strategy.simulate(['2025-01-01', '2026-01-01'], [100, 50], {0: 100, 1: 100})
-        self.assertAlmostEqual(result['mdd'], -50)
-        self.assertEqual(result['end_value'], 150)
-
-    def test_curve_uses_actual_month_end_dates_and_keeps_final_observation(self):
-        dates = ['2025-01-02', '2025-01-31', '2025-02-03', '2025-02-28', '2025-03-03']
-        self.assertEqual(strategy.monthly_sample_indices(dates), [0, 1, 3, 4])
-
-    def test_weekly_curve_uses_actual_last_trading_day_and_both_endpoints(self):
-        dates = ['2025-01-02', '2025-01-03', '2025-01-06', '2025-01-07',
-                 '2025-01-10', '2025-01-13']
-        self.assertEqual(strategy.weekly_sample_indices(dates), [0, 1, 4, 5])
-
-    def test_earlier_windows_exclude_etfs_without_history_yet(self):
-        dates = [(date(1999, 1, 1) + timedelta(days=i)).isoformat() for i in range(1827)]
-        dates = [day for day in dates if date.fromisoformat(day).weekday() < 5]
-        raw = {
-            'SPY': {day: 100 for day in dates},
-            'QQQ': {day: 100 for day in dates if day >= '1999-03-10'},
-            'SOXX': {day: 100 for day in dates if day >= '2001-07-13'},
-        }
-        with patch.object(strategy, 'END_DATE', '2003-12-31'):
-            early_dates, _, early_assets = strategy.window_history(raw, 1999)
-            later_dates, _, later_assets = strategy.window_history(raw, 2001)
-        self.assertEqual(early_dates[0], '1999-03-10')
-        self.assertEqual([item['c'] for item in early_assets], ['SPY', 'QQQ'])
-        self.assertEqual(later_dates[0], '2001-07-13')
-        self.assertEqual([item['c'] for item in later_assets], ['SPY', 'QQQ', 'SOXX'])
-
-    def test_curve_excludes_external_contributions_from_unit_value(self):
-        dates = ['2025-01-02', '2025-02-03', '2025-03-03']
-        sample = strategy.monthly_sample_indices(dates)
-        result = strategy.simulate(dates, [100, 100, 100], {0: 100, 1: 100, 2: 100}, sample_indices=sample)
-        self.assertEqual(result['invested'], 300)
-        self.assertEqual(result['end_value'], 300)
-        self.assertEqual(result['curve'], [100, 100, 100])
-        self.assertEqual(result['account_curve'], [100, 200, 300])
-
-    def test_account_and_xirr_curves_show_dca_timing_difference(self):
-        dates = ['2025-01-02', '2025-07-02', '2026-01-05']
-        prices = [100, 150, 200]
-        early = strategy.simulate(dates, prices, {0: 200}, sample_indices=[0, 1, 2], annualized_indices=[2])
-        split = strategy.simulate(dates, prices, {0: 100, 1: 100}, sample_indices=[0, 1, 2], annualized_indices=[2])
-        self.assertEqual(early['curve'], split['curve'])
-        self.assertNotEqual(early['account_curve'], split['account_curve'])
-        self.assertNotEqual(early['irr_curve'], split['irr_curve'])
-        self.assertAlmostEqual(early['irr_curve'][-1], early['irr'], places=3)
-        self.assertAlmostEqual(split['irr_curve'][-1], split['irr'], places=3)
-
-    def test_xirr_curve_includes_short_holding_periods(self):
-        dates = ['2025-01-02', '2025-01-31', '2025-02-28', '2026-01-05']
-        results, curves = strategy.build_results(dates, {'SPY': [100, 110, 105, 120]},
-                                                 assets=[{'c': 'SPY'}])
-        self.assertEqual(curves['irrDates'][0], '2025-01-02')
-        self.assertEqual(curves['irr']['SPY']['lump_sum'][:3], [0.0, 10.0, 5.0])
-        snapshot = {'STRATEGY_META': {'modelVersion': 6, 'initialCashIncluded': True,
-                                      'basis': 'provider_adjusted_close',
-                                      'start': dates[0], 'end': dates[-1]},
-                    'STRATEGY_RESULTS': results, 'STRATEGY_CURVES': curves}
-        report = data_quality.audit(snapshot, date(2026, 1, 5))
-        issues = next(d for d in report['datasets'] if d['id'] == 'strategy')['issues']
-        self.assertNotIn('strategy_irr_dates', {item['code'] for item in issues})
-
-    def test_first_year_curve_extends_zero_return_without_annualizing_short_gain(self):
-        flows = [(datetime(2025, 1, 2), -100), (datetime(2025, 2, 2), 105)]
-        self.assertAlmostEqual(strategy.xirr(flows, minimum_years=1), 0.05, places=10)
-        self.assertGreater(strategy.xirr(flows), 0.7)
-        loss = [(datetime(2025, 1, 2), -100), (datetime(2025, 2, 2), 95)]
-        self.assertAlmostEqual(strategy.xirr(loss, minimum_years=1), -0.05, places=10)
-
-    def test_padded_curve_keeps_dca_cashflow_timing_and_does_not_create_profit(self):
-        flat = [(datetime(2025, 1, 2), -100), (datetime(2025, 2, 2), -100),
-                (datetime(2025, 2, 2), 200)]
-        self.assertAlmostEqual(strategy.xirr(flat, minimum_years=1), 0, places=10)
-        flows = flat[:-1] + [(datetime(2025, 2, 2), 210)]
-        self.assertLess(strategy.xirr(flows, minimum_years=1), 0.06)
-        self.assertGreater(strategy.xirr(flows, minimum_years=1), 0.05)
-
-    def test_one_year_padding_does_not_change_mature_xirr(self):
-        flows = [(datetime(2024, 1, 2), -100), (datetime(2025, 7, 2), -100),
-                 (datetime(2026, 1, 2), 250)]
-        self.assertEqual(strategy.xirr(flows, minimum_years=1), strategy.xirr(flows))
-
-    def test_short_period_xirr_does_not_count_new_principal_as_profit(self):
-        dates = ['2025-01-02', '2025-01-31', '2025-02-28']
-        result = strategy.simulate(dates, [100, 100, 100], {0: 100, 2: 100},
-                                   sample_indices=[0, 1, 2], annualized_indices=[1, 2])
-        self.assertEqual(result['account_curve'], [100, 100, 200])
-        self.assertEqual(result['irr_curve'], [0.0, 0.0])
-
-    def test_contribution_timing_changes_account_loss_not_fully_invested_nav_drawdown(self):
-        dates = ['2025-01-02', '2025-02-03', '2025-03-03', '2025-04-01']
-        prices = [100, 50, 70, 100]
-        early = strategy.simulate(dates, prices, {0: 200})
-        split = strategy.simulate(dates, prices, {0: 100, 1: 100})
-        self.assertEqual(early['mdd'], split['mdd'])
-        self.assertEqual(early['mdd'], -50.0)
-        self.assertEqual(early['worst_paid'], -50.0)
-        self.assertEqual(split['worst_paid'], -25.0)
-        self.assertEqual(early['below_paid'], 2)
-        self.assertEqual(split['below_paid'], 1)
-
-    def test_quality_rejects_account_curve_not_matching_result(self):
-        snapshot = {'STRATEGY_META': {'modelVersion': 3, 'initialCashIncluded': True,
-                                      'basis': 'provider_adjusted_close', 'start': '2025-01-02', 'end': '2026-01-05'},
-                    'STRATEGY_RESULTS': [{'a': 'SPY', 's': 'lump_sum', 'p': 'initial', 'inv': 100,
-                                          'end': 150, 'irr': 50}],
-                    'STRATEGY_CURVES': {'dates': ['2025-01-02', '2026-01-05'],
-                                        'series': {'SPY': {'lump_sum': [100, 150]}},
-                                        'account': {'SPY': {'lump_sum': [100, 140]}},
-                                        'irrDates': ['2026-01-05'],
-                                        'irr': {'SPY': {'lump_sum': [50]}}}}
-        report = data_quality.audit(snapshot, date(2026, 1, 5))
-        findings = next(d for d in report['datasets'] if d['id'] == 'strategy')['issues']
-        self.assertIn('strategy_metric_curves', {finding['code'] for finding in findings})
-
-    def test_quality_rejects_curve_with_wrong_period(self):
-        snapshot = {'STRATEGY_META': {'modelVersion': 2, 'initialCashIncluded': True,
-                                      'basis': 'provider_adjusted_close', 'start': '2025-01-02', 'end': '2025-03-03'},
-                    'STRATEGY_RESULTS': [{'a': 'SPY', 's': 'lump_sum'}],
-                    'STRATEGY_CURVES': {'dates': ['2025-01-02', '2025-02-03'],
-                                        'series': {'SPY': {'lump_sum': [100, 110]}}}}
-        report = data_quality.audit(snapshot, date(2025, 3, 3))
-        findings = next(d for d in report['datasets'] if d['id'] == 'strategy')['issues']
-        self.assertIn('curve_dates', {finding['code'] for finding in findings})
-
-    def test_quality_rejects_curve_that_disagrees_with_initial_account(self):
-        snapshot = {'STRATEGY_META': {'modelVersion': 2, 'initialCashIncluded': True,
-                                      'basis': 'provider_adjusted_close', 'start': '2025-01-02', 'end': '2025-03-03'},
-                    'STRATEGY_RESULTS': [{'a': 'SPY', 's': 'lump_sum', 'p': 'initial', 'inv': 100, 'end': 150}],
-                    'STRATEGY_CURVES': {'dates': ['2025-01-02', '2025-03-03'],
-                                        'series': {'SPY': {'lump_sum': [100, 120]}}}}
-        report = data_quality.audit(snapshot, date(2025, 3, 3))
-        findings = next(d for d in report['datasets'] if d['id'] == 'strategy')['issues']
-        self.assertIn('curve_end_mismatch', {finding['code'] for finding in findings})
-
-    def test_quality_rejects_corrupt_optional_year_curve(self):
-        snapshot = {
-            'STRATEGY_META': {'modelVersion': 2, 'initialCashIncluded': True,
-                              'basis': 'provider_adjusted_close', 'start': '2025-01-02', 'end': '2025-03-03',
-                              'windows': [
-                                  {'year': 1999, 'start': '2025-01-02', 'end': '2025-03-03', 'records': 1},
-                                  {'year': 2010, 'start': '2025-01-02', 'end': '2025-03-03', 'records': 1},
-                              ]},
-            'STRATEGY_DEFS': [{'id': 'lump_sum'}],
-            'STRATEGY_RESULTS': [{'a': 'SPY', 's': 'lump_sum', 'p': 'initial', 'inv': 100, 'end': 110}],
-            'STRATEGY_CURVES': {'dates': ['2025-01-02', '2025-03-03'],
-                                'series': {'SPY': {'lump_sum': [100, 110]}}},
-            'STRATEGY_WINDOWS': {'1999': {
-                'start': '2025-01-02', 'end': '2025-03-03', 'assets': ['SPY'],
-                'results': [{'a': 'SPY', 's': 'lump_sum', 'p': 'initial', 'inv': 100, 'end': 110}],
-                'curves': {'dates': ['2025-01-02', '2025-03-03'],
-                           'series': {'SPY': {'lump_sum': [100]}}},
-            }},
-        }
-        report = data_quality.audit(snapshot, date(2025, 3, 3))
-        findings = next(d for d in report['datasets'] if d['id'] == 'strategy')['issues']
-        self.assertIn('window_curve_series', {finding['code'] for finding in findings})
-
-
 class FreshnessAndOffline(unittest.TestCase):
     def test_scale_without_its_own_date_is_marked_unverified(self):
         rows = [{'c': '000001', 'sz': 5.4, 'navdate': '2026-09-21'},
@@ -781,8 +440,9 @@ class FreshnessAndOffline(unittest.TestCase):
 
     def test_offline_entrypoint_preserves_offline_for_every_network_job(self):
         commands = refresh.commands(True)
-        for name in ('funds', 'indices', 'stocks', 'strategy'):
+        for name in ('funds', 'indices', 'stocks', 'portfolio'):
             self.assertIn('--offline', commands[name])
+        self.assertNotIn('strategy', commands)
 
     def test_failed_refresh_restores_published_data_but_keeps_failure_log(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -826,28 +486,28 @@ class FreshnessAndOffline(unittest.TestCase):
             self.assertFalse(result['publishedRollback'])
             self.assertEqual(published.read_text(encoding='utf-8'), 'new snapshot')
 
-    def test_failed_strategy_refresh_restores_net_and_fee_scenarios_together(self):
+    def test_failed_multi_file_refresh_restores_every_output_together(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / 'data'
-            data.mkdir()
-            net, fees = data / 'snapshot.js', data / 'strategy-fees.js'
-            net.write_text('previous net snapshot', encoding='utf-8')
-            fees.write_text('previous fee scenario', encoding='utf-8')
+            (data / 'portfolio').mkdir(parents=True)
+            catalog, snapshot, screening = data / 'portfolio/catalog.js', data / 'snapshot.js', data / 'screening.js'
+            for path in (catalog, snapshot, screening):
+                path.write_text('previous ' + path.name, encoding='utf-8')
 
             def partial_run(*_args, **_kwargs):
-                net.write_text('new net snapshot', encoding='utf-8')
-                fees.write_text('incomplete fee scenario', encoding='utf-8')
+                catalog.write_text('incomplete catalog', encoding='utf-8')
+                snapshot.write_text('new snapshot', encoding='utf-8')
                 return subprocess.CompletedProcess(['fake'], 3, stdout='partial', stderr='')
 
             with patch.object(refresh, 'ROOT', root), patch.object(refresh, 'DATA', data), \
                     patch.object(refresh.subprocess, 'run', side_effect=partial_run), \
                     patch.object(refresh, 'write_status'):
-                result = refresh.execute('strategy', ['fake'], 5, offline=True)
+                result = refresh.execute('portfolio', ['fake'], 5, offline=True)
             self.assertEqual(result['exitCode'], 3)
             self.assertTrue(result['publishedRollback'])
-            self.assertEqual(net.read_text(encoding='utf-8'), 'previous net snapshot')
-            self.assertEqual(fees.read_text(encoding='utf-8'), 'previous fee scenario')
+            for path in (catalog, snapshot, screening):
+                self.assertEqual(path.read_text(encoding='utf-8'), 'previous ' + path.name)
 
     def test_timed_out_refresh_restores_published_data(self):
         with tempfile.TemporaryDirectory() as directory:

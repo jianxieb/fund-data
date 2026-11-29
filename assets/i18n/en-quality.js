@@ -41,7 +41,6 @@
     '股票观察清单': 'Stock watchlist',
     '历史收益已重算 {0} / {1}': 'Historical returns recomputed {0} / {1}',
     '历史收益已复算 {0} / {1}': 'Historical returns recomputed {0} / {1}',
-    '买入策略实验': 'Buying strategy experiments',
     '扩展基金研究池': 'Extended fund research pool',
     '申赎费率缺项': 'Subscription/redemption fees missing',
     '规模日期未核': 'Size date not verified',

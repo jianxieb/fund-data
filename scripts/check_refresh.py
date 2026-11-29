@@ -12,16 +12,15 @@ import data_quality
 from data_status import DATA, ROOT
 
 
-EXPECTED_STEPS = ('funds', 'research_funds', 'indices', 'stocks', 'overseas_stocks', 'screening', 'strategy', 'portfolio', 'quality')
+EXPECTED_STEPS = ('funds', 'research_funds', 'indices', 'stocks', 'overseas_stocks', 'screening', 'portfolio', 'quality')
 IDENTITIES = {'FUNDS': 'c', 'EXTRA': 'c', 'STOCKS': 'c', 'INDEX_DATA': 'c',
-              'OVERSEAS_STOCKS': 'symbol', 'BM': 'n', 'STRATEGY_ASSETS': 'c'}
+              'OVERSEAS_STOCKS': 'symbol', 'BM': 'n'}
 DATED_FIELDS = {'FUNDS': ('navdate', 'returnAsOf', 'riskAsOf', 'szdate'),
                 'EXTRA': ('navdate', 'returnAsOf', 'riskAsOf', 'szdate'),
                 'STOCKS': ('priceAsOf', 'returnAsOf', 'riskAsOf', 'valuationAsOf', 'fundamentalsAsOf'),
                 'OVERSEAS_STOCKS': ('priceAsOf', 'returnAsOf', 'riskAsOf', 'valuationAsOf', 'fundamentalsAsOf'),
                 'INDEX_DATA': ('asof',), 'BM': ('asOf',)}
-TOP_LEVEL_DATES = (('META', 'navdate'), ('INDEX_META', 'asof'),
-                   ('STRATEGY_META', 'end'))
+TOP_LEVEL_DATES = (('META', 'navdate'), ('INDEX_META', 'asof'))
 
 
 def baseline_snapshot(ref='HEAD'):
@@ -55,7 +54,7 @@ def check_results(report, quality):
         else:
             expected = tuple(declared)
     if report.get('status') not in ('completed', 'partial') or tuple(item.get('dataset') for item in steps) != expected:
-        problems.append('刷新报告不是完整九阶段成功结果')
+        problems.append('刷新报告不是全部阶段的成功结果')
     for item in steps:
         if item.get('exitCode') != 0 or item.get('status') != 'completed':
             retained = report.get('dailyMode') and item.get('retainedPrevious') and item.get('dataset') != 'quality'

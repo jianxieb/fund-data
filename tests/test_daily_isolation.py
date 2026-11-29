@@ -6,13 +6,11 @@ import sys
 import tempfile
 import threading
 import unittest
-from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
 import refresh
 import data_quality
-import strategy_backtest
 from data_status import atomic_text, file_transaction, replace_snapshot_blocks
 from scripts import build_portfolio_data, build_return_indices, check_refresh, post_refresh
 
@@ -31,7 +29,7 @@ def increment(path, name):
 
 
 class DailyIsolationTests(unittest.TestCase):
-    def test_targeted_repair_is_explicit_and_does_not_claim_all_nine_stages(self):
+    def test_targeted_repair_is_explicit_and_does_not_claim_every_stage(self):
         steps = [dict(dataset=name, status='completed', exitCode=0) for name in ('research_funds', 'portfolio', 'quality')]
         report = {'scope': 'targeted', 'datasets': [s['dataset'] for s in steps], 'status': 'completed', 'steps': steps}
         self.assertEqual(check_refresh.check_results(report, {'summary': {'errors': 0}}), [])
@@ -72,7 +70,7 @@ class DailyIsolationTests(unittest.TestCase):
                 saved = json.loads(path.read_text().split('=', 1)[1].rstrip(';'))
                 self.assertEqual([r['asOf'] for r in saved['assets']], ['2026-10-27', '2026-10-26'])
                 steps = [dict(dataset=name, status='completed', exitCode=0) for name in check_refresh.EXPECTED_STEPS]
-                steps[7] = result
+                steps[check_refresh.EXPECTED_STEPS.index('portfolio')] = result
                 report = {'dailyMode': True, 'status': 'partial', 'steps': steps}
                 self.assertTrue(check_refresh.check_results(report, {'summary': {'errors': 0}}))
                 report['portfolioSync'] = {'exitCode': 0}
@@ -106,23 +104,6 @@ class DailyIsolationTests(unittest.TestCase):
         self.assertIn('2026-10-23', issue['message'])
         self.assertIn('timed out', issue['message'])
         self.assertEqual(issue['severity'], 'warning')
-
-    def test_strategy_commit_rereads_fund_updates_that_arrived_during_calculation(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            directory = Path(temporary)
-            (directory / 'data').mkdir()
-            path = directory / 'snapshot.js'
-            path.write_text(block('FUNDS', 'old fund') + block('META', 'meta') + block('STRATEGY', 'old strategy'))
-            @contextmanager
-            def concurrent_fund_update(_):
-                path.write_text(path.read_text().replace('old fund', 'new fund'))
-                yield
-            with patch.object(strategy_backtest, 'HTML', str(path)), patch.object(strategy_backtest, 'HERE', str(directory)), \
-                    patch.object(strategy_backtest, 'file_transaction', side_effect=concurrent_fund_update):
-                strategy_backtest.write_html([], ['2026-10-23', '2026-10-26'], {}, [], [], {})
-            self.assertIn('new fund', path.read_text())
-            self.assertNotIn('old strategy', path.read_text())
-            self.assertTrue((directory / 'data/strategy-fees.js').exists())
 
     def test_retained_source_failure_names_the_missing_source_in_quality_view(self):
         report = data_quality.audit({'UPDATE_STATUS': {'datasets': {

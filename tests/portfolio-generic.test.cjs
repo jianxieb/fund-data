@@ -166,6 +166,20 @@ test('principal waiting in a tranche plan earns interest and is still released i
   close(r.cashInterest, expected); close(r.profit, expected); close(r.cash, expected);
 });
 
+test('a before-fee estimate credits each tranche from its own purchase day and leaves principal waiting in cash untouched', () => {
+  const input = account([{ values: flat(200) }], { positions: [{ id: 'stock:A', weight: 100 }], initial: 600, initialMethod: 'tranche_6' });
+  Object.assign(input.catalog.assets[0], { feesEmbedded: true, expenseRatio: 2 });
+  close(P.simulate(input).value, 600);
+  const gross = P.simulate({ ...input, config: { ...input.config, feeBasis: 'gross_estimate' } });
+  assert.equal(gross.error, undefined);
+  assert.deepEqual(gross.plan.initial.map(p => p.amount), [100, 100, 100, 100, 100, 100]);
+  const regained = (from, to) => Math.pow(1 - 0.02 / YEAR, -(Date.parse(to) - Date.parse(from)) / 86400000);
+  for (const p of gross.curve) {   // flat prices: only held shares regain the fee, for the days they were held
+    const bought = gross.plan.initial.filter(step => step.day <= p.day);
+    close(p.value, bought.reduce((sum, step) => sum + step.amount * regained(step.day, p.day), 0) + 600 - 100 * bought.length, 1e-6);
+  }
+});
+
 test('the cash rate is validated, defaults to zero, and an unset configuration reproduces the earlier ledger', () => {
   const input = account([{ values: flat(40) }], half);
   for (const cashRate of [-0.1, 20.1, NaN, '2']) assert.match(P.simulate({ ...input, config: { ...input.config, cashRate } }).error, /现金年利率须在0至20%之间/);

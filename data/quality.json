@@ -589,19 +589,6 @@
       "status": "checked"
     },
     {
-      "id": "strategy",
-      "label": "买入策略实验",
-      "asOf": "2026-11-27",
-      "dateRange": null,
-      "records": 162,
-      "issues": [],
-      "notes": [
-        "起点不同会改变回测表现与可比标的；不同预算策略不可只按期末金额排序",
-        "杠杆ETF目标是单日倍数，长期路径与指数倍数不同；仅作为独立实验"
-      ],
-      "status": "checked"
-    },
-    {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
       "asOf": "2026-11-27",
@@ -3482,11 +3469,6 @@
       "id": "fund_schema",
       "status": "pass",
       "scope": "只检查字段、数值范围、重复代码及日期；不证明收益数值正确"
-    },
-    {
-      "id": "strategy_curves",
-      "status": "pass",
-      "scope": "核对全部起点的实际日期、资产与策略组合、曲线长度、正值与首日基准；不证明上游行情正确"
     }
   ],
   "scope": "结构校验、计算逻辑回归和部分官方资料核对；不是对全部历史数值的独立审计。"

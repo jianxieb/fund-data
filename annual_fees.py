@@ -29,9 +29,3 @@ def addback_factor(rate_percent, start, end):
     if days < 0:
         raise ValueError('费率估算区间无效')
     return math.exp(-days * math.log1p(-rate_percent / 100 / 365.2425))
-
-
-def before_fee_prices(dates, prices, symbol):
-    product = ETFS[symbol]
-    rate = product.get('feeAddbackRate', product['expenseRatio'])
-    return [price * addback_factor(rate, dates[0], day) for day, price in zip(dates, prices)]

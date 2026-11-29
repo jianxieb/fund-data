@@ -17,7 +17,7 @@ MEANINGFUL_PATHS = (
     ':(top,glob)data/verification*.json', ':(top,glob)data/*reconciliation.json', 'data/portfolio', 'data/return-comparison',
     'data/financial-events-history.json', 'data/drop-study', 'data/condition-study',
 )
-# These files configure/render the browser calculator. Neither the nine refresh
+# These files configure/render the browser calculator. Neither the refresh
 # collectors nor their post-refresh builders read them; the full test suite does.
 CLIENT_ONLY_FILES = frozenset(('assets/money-flow.js', 'assets/money-flow-model.js',
                                'data/money-flow.js'))

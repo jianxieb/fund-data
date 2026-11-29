@@ -1,30 +1,6 @@
 {
   "schemaVersion": 1,
   "datasets": {
-    "strategy": {
-      "status": "success",
-      "attemptedAt": "2026-11-28T03:56:07+00:00",
-      "asOf": "2026-11-27",
-      "records": 432,
-      "basis": "provider_adjusted_close",
-      "mode": "online",
-      "execution": {
-        "exitCode": 0,
-        "seconds": 25.94
-      },
-      "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2026-11-28T03:56:07+00:00",
-        "asOf": "2026-11-27",
-        "records": 432,
-        "basis": "provider_adjusted_close",
-        "mode": "online",
-        "execution": {
-          "exitCode": 0,
-          "seconds": 25.94
-        }
-      }
-    },
     "funds": {
       "status": "partial",
       "attemptedAt": "2026-11-28T03:55:04+00:00",

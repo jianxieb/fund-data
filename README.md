@@ -103,7 +103,7 @@ python3 scripts/build_financial_events.py --check
 | 定位与产品演进 | [当前定位与决策沿革](docs/product-decisions.md)、[第二轮全站评审](docs/project-review-2026-10-16.md) |
 | 市场与机制 | [历史分位](docs/market-history-method.md)、[金融传导](docs/global-finance-method.md)、[历史事件](docs/financial-events-method.md)、[美债ETF](docs/treasury-etfs.md) |
 | 基金与公司 | [跨境指数基金](docs/crossborder-funds-method.md)、[长期优质与高质成长](docs/stock-quality-method.md)、[美股研究](docs/overseas-stocks.md)、[股息口径](docs/stock-dividend-method.md) |
-| 历史与方案 | [持有期研究](docs/holding-period-method.md)、[策略曲线](docs/strategy-curves.md)、[策略独立账本复核](docs/strategy-leverage-audit.md)、[组合模拟](docs/portfolio-method.md)、[收益对比](docs/return-comparison-method.md) |
+| 历史与方案 | [持有期研究](docs/holding-period-method.md)、[组合模拟](docs/portfolio-method.md)、[收益对比](docs/return-comparison-method.md) |
 | 渠道与资金 | [买入渠道](docs/buy-location-method.md)、[ETF现金分配与再投](docs/etf-distributions.md)、[跨境资金方法](docs/money-flow-method.md)、[跨境资金需求与验收清单](docs/money-flow-requirements.md) |
 | 数据与维护 | [维护指南](docs/maintenance.md)、[自动更新](docs/automatic-update-plan.md)、[数据链路审计](docs/data-pipeline-audit.md)、[新环境验证](docs/fresh-clone-validation.md) |
 

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from data_status import DATA, ROOT, atomic_text, now_iso, write_status, file_transaction, replace_snapshot_blocks
 
-DATASETS = ('funds', 'research_funds', 'indices', 'stocks', 'overseas_stocks', 'screening', 'strategy', 'portfolio', 'quality')
+DATASETS = ('funds', 'research_funds', 'indices', 'stocks', 'overseas_stocks', 'screening', 'portfolio', 'quality')
 PUBLISHED_OUTPUTS = {
     'funds': ('snapshot.js',),
     'research_funds': ('snapshot.js', 'screening-validation.json'),
@@ -19,13 +19,12 @@ PUBLISHED_OUTPUTS = {
     'stocks': ('snapshot.js',),
     'overseas_stocks': ('overseas-stocks.js', 'us-financial-history.json'),
     'screening': ('screening.js',),
-    'strategy': ('snapshot.js', 'strategy-fees.js'),
     'portfolio': ('portfolio/catalog.js', 'snapshot.js', 'screening.js'),
     'benchmark_sync': ('snapshot.js',),
     'portfolio_sync': ('snapshot.js',),
 }
 SNAPSHOT_BLOCKS = {'funds': ('FUNDS', 'META', 'BM', 'CHG'), 'research_funds': ('EXTRA',),
-                   'stocks': ('STOCKS',), 'strategy': ('STRATEGY',), 'portfolio': ('FUNDS', 'EXTRA'),
+                   'stocks': ('STOCKS',), 'portfolio': ('FUNDS', 'EXTRA'),
                    'benchmark_sync': ('BM', 'META'), 'portfolio_sync': ('FUNDS', 'EXTRA')}
 
 
@@ -68,7 +67,6 @@ def commands(offline=False):
         # Daily policy regeneration is offline. A whole-market screen is a separate
         # expensive research job, not a daily download of all 1,268 legacy candidates.
         'screening': [sys.executable, str(ROOT / 'screens' / 'fund_screen.py'), 'policy'],
-        'strategy': [sys.executable, str(ROOT / 'strategy_backtest.py'), *(flag if offline else ['--refresh'])],
         'portfolio': [sys.executable, str(ROOT / 'scripts' / 'build_portfolio_data.py'), *(flag if offline else ['--refresh'])],
         'quality': [sys.executable, str(ROOT / 'data_quality.py'), '--strict'],
     }
@@ -220,7 +218,7 @@ def main():
             return step
         if args.daily and not args.offline:
             for phase in (('funds', 'indices', 'stocks', 'overseas_stocks'),
-                          ('strategy', 'portfolio'), ('research_funds', 'screening'), ('quality',)):
+                          ('portfolio',), ('research_funds', 'screening'), ('quality',)):
                 names = [name for name in phase if name in selected]
                 with ThreadPoolExecutor(max_workers=max(1, len(names))) as pool:
                     futures = {pool.submit(run_one, name): name for name in names}
@@ -228,7 +226,7 @@ def main():
                         results[futures[future]] = future.result()
                 if 'portfolio' in names and results['portfolio']['exitCode'] == 0:
                     from scripts.build_portfolio_data import prune
-                    prune()  # Strategy readers have finished using the previous catalog.
+                    prune()  # The portfolio phase has finished with the previous catalog.
                 if 'portfolio' in names:
                     if results['portfolio'].get('checkpointValidated'):
                         run['portfolioSync'] = execute('portfolio_sync',
