@@ -32,7 +32,7 @@ const pct = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.a
 const short ={ dd252:'距252日高点', r21:'近21日', r5:'近5日', r1:'当日', ma200:'距200日线', vix:'VIX', vol21:'波动率', r3:'近3日', r63:'近63日' };
 
 function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2600, seed)), badIdentity = false, dividends = 'excluded', fail = false,
-  vix = vixFor(series), vixMode = 'ok', highsMode = 'ok', slow = false } = {}) {
+  vix = vixFor(series), vixMode = 'ok', highsMode = 'ok', slow = false, peerFail = false } = {}) {
   const assets = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, kind:'index', currency:'USD', basis:'price_index' }));
   if (badIdentity) assets[0].basis = 'etf_price';
   let ticks = 0;
@@ -63,12 +63,13 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   const context = {
     window:{ Changheng:M, ChanghengConditionStudyModel:C, ChanghengResearchHistory:{
       indexCatalog:async () => assets,
-      history:async () => { if (state.fail) throw new Error('缺少日线 <503>'); return { dividends, series }; } } },
+      // `peerFail`: only the S&P 500 file fails, so the Nasdaq-100 study runs without its other index.
+      history:async row => { if (state.fail || (peerFail && row?.code === '^GSPC')) throw new Error('缺少日线 <503>'); return { dividends, series }; } } },
     document:{ addEventListener:(type, listener) => { listeners[type] = listener; }, createElement:element,
       querySelector:selector => sources[selector] ? { dataset:{ src:sources[selector] } } : nodes[selector] || null },
-    // The card on what stands out starts its search after the page has drawn; here only a test that waits for it lets it start.
+    // The card on the reference date's situations starts its run after the page has drawn; here only a test that waits for it lets it start.
     requestAnimationFrame:run => paints.push(run),
-    // `slow`: a clock that moves on 30 ms each time it is read, so every slice of a search takes one step.
+    // `slow`: a clock that moves on 30 ms each time it is read, so every slice of a run takes one step.
     ...(slow ? { Date:class extends Date { static now() { return ticks += 30; } } } : {}),
     location, URLSearchParams, setTimeout, fetch, innerWidth:1600, innerHeight:900, scrollX:0, scrollY:1000,
     history:{ replaceState:(_, __, next) => { location.hash = next; } } };
@@ -113,8 +114,8 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
     return ui.view(H);
   }
   const flush = () => { for (const run of paints.splice(0)) run(); };
-  // The search runs in slices after each draw: this lets it run until its card is filled in, and shows `seen` every page
-  // drawn on the way.
+  // The card's run goes in slices after each draw: this lets it run until the card is filled in, and shows `seen` every
+  // page drawn on the way.
   async function done(seen = () => {}) {
     for (let i = 0; i < 5000; i++) {
       flush();
@@ -123,7 +124,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
       if (!html.includes('aria-busy="true"')) return html;
       await new Promise(resolve => setTimeout(resolve, 3));
     }
-    throw new Error('the search did not finish');
+    throw new Error('the run did not finish');
   }
   const first = ui.view(H);
   const data = C.compute(series, ['ok', 'stale'].includes(vixMode) ? { vix } : {});
@@ -934,145 +935,205 @@ test('old 指数大跌 links open here with the same settings', async () => {
   assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
 });
 
-// The card on what stands out at the reference date, from its opening tag to the conditions.
-const cardOf = html => html.slice(html.indexOf('<section class="cs-best'), html.indexOf('<section class="cs-conditions'));
+// The card on the reference date's situations, from its opening tag to the conditions.
+const cardOf = html => html.slice(html.indexOf('<section class="cs-ev'), html.indexOf('<section class="cs-conditions'));
 const typed = list => C.metrics.filter(m => list[m.id]).map(m => m.id + '=' + C.formatRange(list[m.id])).join('&');
-const rareText = r => ({ low:'最低的 ', high:'最高的 ', near:'同侧最接近 0 的 ' }[r.side]) + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
+const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)].map(x => x[1]);
+// What the card shows, written out from the model's result: the names, the summary, and each situation's two rows.
+const terms = { 5:'1周', 21:'1个月', 63:'3个月', 252:'1年' };
+function situationName(e, peer = '标普500') {
+  const t = e.tier;
+  return {
+    up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
+    dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
+    up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
+    up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
+    upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
+    recovered:'单日跌 ' + t + '% 以上后 21 个交易日内已收复跌前收盘', unrecovered:'单日跌 ' + t + '% 以上后已过 21–63 个交易日仍未收复跌前收盘',
+    pullback:t === 30 ? '距 252 日最高收盘回撤 30% 以上' : '距 252 日最高收盘回撤 ' + t + '%–' + { 5:10, 10:20, 20:30 }[t] + '%',
+    high:t === 'ever' ? '收盘创历史新高' : '收盘创 252 日新高',
+    crossUp:'3 个交易日内升破 ' + t + ' 日均线', crossDown:'3 个交易日内跌破 ' + t + ' 日均线',
+    above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
+    golden:'50 日线升破 200 日线后 ' + t + ' 个交易日内', death:'50 日线跌破 200 日线后 ' + t + ' 个交易日内',
+    vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
+    vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
+    beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+    beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
+    rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下', ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
+    beforeMidterm:'中期选举前 6 周内', afterMidterm:'中期选举后 6 周内', term:'总统任期第 ' + t + ' 年', month:t + ' 月'
+  }[e.family];
+}
+const pct1 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const verdictTags = { ret:{ higher:['更高', 'is-good'], lower:['更低', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] },
+  dip:{ higher:['更浅', 'is-good'], lower:['更深', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] } };
+function cellHtml(c, kind) {
+  const blank = '<span class="cs-ev-tag is-none" aria-hidden="true"></span>', j = c[kind];
+  if (!c.n) return '<td class="cs-ev-cell">' + (kind === 'ret' ? blank + '<span class="cs-ev-val">—</span><small>无历史</small>' : '') + '</td>';
+  const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? c.periods + ' 段' : '';
+  const note = [kind === 'ret' ? '上涨 ' + Math.round(c.upPct) + '%' : '', few].filter(Boolean).join(' · ');
+  const tag = j ? '<span class="cs-ev-tag ' + verdictTags[kind][j.verdict][1] + '">' + verdictTags[kind][j.verdict][0] + '</span>' : blank;
+  return '<td class="cs-ev-cell">' + tag + '<span class="cs-ev-val">' + pct1(kind === 'ret' ? c.median : c.low) + '</span>' + (note ? '<small>' + note + '</small>' : '') + '</td>';
+}
+function rowsHtml(name, cells, use, anchor = '信号日') {
+  const n = Math.max(...Object.values(cells).map(c => c.n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base', hs = [5, 21, 63, 252];
+  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
+    '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
+    '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
+}
+const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+// Horizons in a row read as one stretch.
+function stretch(list) {
+  const all = [5, 21, 63, 252], runs = [];
+  for (const h of list) if (runs.length && all.indexOf(h) === all.indexOf(runs.at(-1).at(-1)) + 1) runs.at(-1).push(h); else runs.push([h]);
+  return runs.map(r => r.length > 1 ? terms[r[0]] + '至' + terms[r.at(-1)] : terms[r[0]]).join('、');
+}
+function summaryHtml(s) {
+  const words = { ret:{ higher:'涨得更多', lower:'涨得更少' }, dip:{ lower:'跌得更深', higher:'回落更浅' } }, items = [], same = [], unclear = [], hs = [5, 21, 63, 252];
+  for (const e of s.events) {
+    const parts = [];
+    for (const kind of ['ret', 'dip']) for (const v of Object.keys(words[kind])) {
+      const list = hs.filter(h => e.cells[h][kind].verdict === v);
+      if (list.length) parts.push(words[kind][v] + '（' + stretch(list) + '）');
+    }
+    if (parts.length) { items.push('<li><b>' + situationName(e) + '</b>：' + parts.join('，') + '</li>'); continue; }
+    const blind = hs.filter(h => e.cells[h].ret.verdict === 'unclear' || e.cells[h].dip.verdict === 'unclear');
+    if (blind.length === hs.length) unclear.push(situationName(e));
+    else same.push(situationName(e) + (blind.length ? '（' + stretch(blind) + '看不清）' : ''));
+  }
+  return '<div class="cs-ev-summary">' + (items.length ? '<p>历史上之后与平常明显不同：</p><ul>' + items.join('') + '</ul>' : '<p>历史上之后没有一项与平常明显不同。</p>') +
+    (same.length ? '<p class="cs-ev-rest"><b>与平常差不多：</b>' + same.join('、') + '</p>' : '') +
+    (unclear.length ? '<p class="cs-ev-rest"><b>历史太少，看不清：</b>' + unclear.join('、') + '</p>' : '') + '</div>';
+}
 
-test('a reference date shows what stands out there; applying the closest past situation types its ranges and lookbacks and adds its horizon', async () => {
+test('a reference date lists the situations of that close beside every trading day; using one types its ranges and lookbacks', async () => {
   const f = fixture();
   let html = await f.settle();
-  assert.ok(!html.includes('<section class="cs-best') && !html.includes('id="cs-best"'), 'no card without a reference date');
+  assert.ok(!html.includes('<section class="cs-ev'), 'no card without a reference date');
   f.click('action', 'latest');
-  // The page draws first and says the search is running; the card fills in after it.
+  // The page draws first and says the run is going; the card fills in after it.
   const pending = f.renders.at(-1);
-  assert.ok(pending.includes('<section class="cs-best is-pending" aria-labelledby="cs-best-title" aria-busy="true">'));
-  assert.ok(pending.includes('<p class="cs-best-empty cs-best-wait" role="status">正在找出 ' + f.data.asOf + ' 收盘的特别之处…</p>' +
-    '<div class="cs-best-progress" aria-hidden="true"><span id="cs-best-bar" style="width:0.0%"></span></div>'));
-  assert.ok(pending.includes('<div id="cs-best">期限：1个月</div>') && pending.includes('cs-conditions'), 'the rest of the page is already there');
+  assert.ok(pending.includes('<section class="cs-ev is-pending" aria-labelledby="cs-ev-title" aria-busy="true">'));
+  assert.ok(pending.includes('<p class="cs-ev-wait" role="status">正在比较 ' + f.data.asOf + ' 收盘碰上的情形…</p>' +
+    '<div class="cs-ev-progress" aria-hidden="true"><span id="cs-events-bar" style="width:0.0%"></span></div>'));
+  assert.ok(pending.includes('cs-conditions'), 'the rest of the page is already there');
   const drawn = f.renders.length;
   html = await f.done();
   assert.equal(f.renders.length - drawn, 1, 'the page is drawn again once, when the result is ready');
-  const s = C.special(f.view, { ref:f.data.last }), p = s.pick, base = s.baseline, n = v => v.toLocaleString('zh-CN');
-  assert.ok(p && p.n >= 10 && p.periods >= 5 && s.list.length > 1, 'the fixture has a pick and several readings');
-  assert.ok(html.includes('<section class="cs-best" aria-labelledby="cs-best-title" aria-busy="false">'));
+  const s = C.events(f.view, { ref:f.data.last });
+  assert.ok(s.events.length >= 3, 'the fixture has several situations');
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
   const card = cardOf(html);
-  assert.ok(card.includes('<h2 id="cs-best-title">这一天的特别之处</h2>'));
-  assert.ok(card.includes('<p>' + f.data.asOf + ' 收盘处在历史最少见 10% 的读数，与历史上同样情形之后的涨跌</p>'));
-  assert.ok(card.includes('<div id="cs-best">期限：1个月</div>'));
-  assert.ok(card.includes('<h3>最接近的历史情形</h3>'));
-  for (const it of p.items) assert.ok(card.includes('<li><span>' + itemName(it) + '</span><b>'), it.id);
-  const k = p.items.length;
-  assert.ok(card.includes((k > 1 ? '历史上同时满足这 ' + k + ' 项的有 ' : '历史上满足这一项的有 ') + n(p.n) + ' 天，分成后续期间互不重叠的 ' + p.periods +
-    ' 段；涨跌最低 ' + pct(p.summary.min) + '，最高 ' + pct(p.summary.max) + '。'));
-  assert.ok(card.includes('<p class="cs-best-starts"><span>各段首日</span>' + p.starts.map(d => '<time>' + d + '</time>').join('') + '</p>'));
-  // Every number says what it is: how often these days rose, beside how often every close rose.
-  assert.ok(card.includes('<dt>这组条件的上涨占比</dt><dd><b>' + p.summary.upPct.toFixed(1) + '%</b><small>上涨 ' + p.up + ' / ' + n(p.n) + ' 天</small><small>中位数 ' +
-    pct(p.summary.median) + '</small></dd>'));
-  assert.ok(card.includes('<dt>不设条件的上涨占比</dt><dd><b>' + base.upPct.toFixed(1) + '%</b><small>全部交易日</small><small>中位数 ' + pct(base.median) + '</small></dd>'));
-  // Each unusual reading on its own, the least common first, then every close.
-  assert.deepEqual([...card.matchAll(/<tr><th scope="row">([^<]*)<\/th>/g)].map(x => x[1]), s.list.map(itemName));
-  for (const r of s.list) assert.ok(card.includes('<td>' + rareText(r) + '</td>'), r.id);
-  const r0 = s.list[0];
-  assert.ok(card.includes('<td>' + n(r0.n) + '<small>' + r0.periods + ' 段</small></td><td>' + r0.summary.upPct.toFixed(1) + '%<small>' + r0.up + ' / ' + n(r0.n) + '</small></td>'));
-  assert.ok(card.includes('<tr class="is-base"><th scope="row">不设条件<small>全部交易日</small></th><td></td><td></td><td></td><td>' + n(base.n) + '</td><td>' +
-    base.upPct.toFixed(1) + '%</td>'));
-  assert.ok(card.includes('挑选只看读数，不看之后的涨跌'), 'the explanation says the pick never sees the results');
-  assert.doesNotMatch(card, /胜率|新数据检验|最佳组合|已比较/, 'no win rate, check or count of sets left');
-  assert.ok(card.includes('data-cs-action="best" aria-pressed="false">用这组条件</button>'));
+  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天碰上的情形</h2>'));
+  assert.ok(card.includes('<p>' + f.data.asOf + ' 收盘符合的常见情形，与全部交易日比较之后的表现</p>'));
+  assert.ok(card.includes(summaryHtml(s)), 'the summary names each clear difference and the rest');
+  assert.ok(card.includes('<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th><th scope="col">1周</th><th scope="col">1个月</th>' +
+    '<th scope="col">3个月</th><th scope="col">1年</th></tr></thead>'));
+  // Every trading day first, then each situation with its two rows, in the model's order.
+  const rows = rowsHtml('全部交易日', s.normal, null) + s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false))).join('');
+  assert.ok(card.includes('<tbody>' + rows + '</tbody>'), 'the rows are the model\'s, verdict first');
+  assert.deepEqual(keysOf(html), s.events.map(e => e.key));
+  assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何比较"'));
+  assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次，才算明显不同。'));
+  assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形/, 'nothing of the earlier cards is left');
 
-  f.click('action', 'best');
+  // Using a situation: its ranges become the typed conditions, with its lookbacks, and the results count the same days.
+  const e = s.events.find(x => Object.keys(x.params).length) || s.events.reduce((a, b) => b.cells[21].n < a.cells[21].n ? b : a);
+  f.ui.view(f.H);
+  const press = target => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? target : null } });
+  press({ dataset:{ csSituation:e.key } });
   html = await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(p.params) + typed(p.conditions));
-  assert.ok(html.includes('data-cs-action="best" aria-pressed="true">✓ 已使用这组条件</button>'), 'the card stays and knows it is in use');
-  for (const it of p.items) assert.ok(checked(html, it.id) && rowOf(html, it.id).includes('>手动填写<'), it.id);
-  for (const it of p.items.filter(x => x.param)) assert.ok(rowOf(html, it.id).includes('data-cs-param="' + it.param + '" value="' + it.lookback + '"'), it.id + ' at its lookback');
-  const month = html.match(/<tr><th scope="row">1个月<small>21 个交易日<\/small><\/th><td>(\d+)(?:<small>[^<]*<\/small>)?<\/td><td><strong><span[^>]*>[^<]*<\/span><\/strong><\/td><td><span[^>]*>[^<]*<\/span><\/td><td>([\d.]+%)<\/td>/);
-  assert.deepEqual([Number(month[1]), month[2]], [p.n, p.summary.upPct.toFixed(1) + '%'], 'the results table shows the same days and share');
-
-  // Another horizon searches again without touching the conditions; applying adds that horizon to the results.
-  f.ui.choose('best', '2');
-  html = await f.done();
-  assert.equal(f.location.hash, '#condition-study?date=latest&best=2&' + lookbacks(p.params) + typed(p.conditions));
-  assert.ok(html.includes('<div id="cs-best">期限：2日</div>'));
-  const two = C.special(f.view, { ref:f.data.last, horizon:2 }).pick;
-  assert.ok(two && cardOf(html).includes('<small>上涨 ' + two.up + ' / ' + n(two.n) + ' 天</small>'));
-  f.click('action', 'best');
-  await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&h=2,5,21,63,252&best=2&' + lookbacks({ ...p.params, ...two.params }) + typed(two.conditions));
+  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(e.params) + typed(e.conditions));
+  assert.ok(cardOf(html).includes(useButton(e.key, true)), 'the card stays and knows which situation is in use');
+  assert.ok(s.events.filter(x => x.key !== e.key).every(x => cardOf(html).includes(useButton(x.key, false))));
+  for (const id of Object.keys(e.conditions)) assert.ok(checked(html, id) && rowOf(html, id).includes('>手动填写<'), id);
+  for (const id of Object.keys(e.conditions).filter(id => C.byId[id].param))
+    assert.ok(rowOf(html, id).includes('data-cs-param="' + C.byId[id].param + '" value="' + e.params[C.byId[id].param] + '"'), id + ' at its lookback');
+  const month = html.match(/<tr><th scope="row">1个月<small>21 个交易日<\/small><\/th><td>([\d,]+)(?:<small>[^<]*<\/small>)?<\/td><td><strong><span[^>]*>[^<]*<\/span><\/strong><\/td><td><span[^>]*>[^<]*<\/span><\/td><td>([\d.]+%)<\/td>/);
+  assert.deepEqual([month[1], month[2]], [e.cells[21].n.toLocaleString('zh-CN'), e.cells[21].upPct.toFixed(1) + '%'], 'the results table shows the same days and share');
+  // Typed ranges and lookbacks leave the card as it was: it does not depend on them.
+  assert.ok(cardOf(html).includes(summaryHtml(s)));
 });
 
-test('in a falling market the card shows the share up as it is, beside how often every close rose', async () => {
+test('in a falling market every share up is shown as it is', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(walk(2600, 2, -.0015)) });
-  const card = cardOf(await f.done());
-  const s = C.special(f.view, { ref:f.data.last }), p = s.pick;
-  assert.ok(p && s.baseline.upPct < 50, 'most closes fell');
-  assert.ok(card.includes('<dt>这组条件的上涨占比</dt><dd><b>' + p.summary.upPct.toFixed(1) + '%</b><small>上涨 ' + p.up + ' / ' + p.n + ' 天</small>'));
-  assert.ok(card.includes('<dt>不设条件的上涨占比</dt><dd><b>' + s.baseline.upPct.toFixed(1) + '%</b>'));
+  const card = cardOf(await f.done()), s = C.events(f.view, { ref:f.data.last });
+  assert.ok(s.normal[21].upPct < 50, 'most months fell');
+  assert.ok(card.includes(rowsHtml('全部交易日', s.normal, null)));
   assert.ok(!card.includes('下跌占比') && !card.includes('胜率'), 'no share is turned around');
 });
 
-test('a setting changed before the search finishes shows only the result for the new setting, and a run left part way resumes', async () => {
-  // A clock that moves on 30 ms each time it is read, so every slice of a run takes one step.
+test('a two-day reversal and a quick recovery are named in full', async () => {
+  // A fall of 3.5% the day before the latest close, then a rise of 4% back above the close before the fall.
+  const closes = walk(2600, 2), n = closes.length;
+  closes[n - 2] = Number((closes[n - 3] * .965).toFixed(2));
+  closes[n - 1] = Number((closes[n - 2] * 1.04).toFixed(2));
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
+  const card = cardOf(await f.done()), s = C.events(f.view, { ref:f.data.last });
+  for (const key of ['dropRally:3', 'recovered:3']) {
+    const e = s.events.find(x => x.key === key);
+    assert.ok(e, key + ' is one of the situations');
+    assert.ok(card.includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false))), key + ' reads ' + situationName(e));
+  }
+});
+
+test('a setting changed before the run finishes shows only the result for the new setting, and a run left part way resumes', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', slow:true });
   await f.settle();
-  const bar = f.nodes['#cs-best-bar'] = { style:{} }, moved = () => parseFloat(bar.style.width) > 0;
-  // The one-month run gets part way first.
+  const bar = f.nodes['#cs-events-bar'] = { style:{} }, moved = () => parseFloat(bar.style.width) > 0;
+  // The latest close's run gets part way first.
   for (let i = 0; i < 2000 && !moved(); i++) { f.flush(); await f.settle(); }
   assert.ok(moved(), 'the run has started');
-  f.ui.choose('best', '5');
-  f.ui.choose('best', '63');
-  assert.ok(f.renders.at(-1).includes('正在找出 '), 'still searching right after the change');
+  const [a, b] = [f.data.last - 300, f.data.last - 600].map(i => f.data.dates[i]);
+  await f.setDate(a);
+  await f.setDate(b);
+  assert.ok(f.renders.at(-1).includes('正在比较 ' + b + ' 收盘碰上的情形…'), 'still running right after the change');
   let html = await f.done();
-  const three = C.special(f.view, { ref:f.data.last, horizon:63 }).pick;
-  assert.ok(html.includes('<div id="cs-best">期限：3个月</div>') && cardOf(html).includes('<small>上涨 ' + three.up + ' / ' + three.n + ' 天</small>'));
-  assert.ok(!html.includes('正在找出 '));
-  // Back to one month: the run picks up where it stopped and gives the same result as a run from the start.
-  f.ui.choose('best', '21');
-  const kept = f.renders.at(-1).match(/id="cs-best-bar" style="width:([\d.]+)%"/);
+  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last - 600 }).events.map(e => e.key));
+  assert.ok(cardOf(html).includes('<p>' + b + ' 收盘符合的常见情形') && !html.includes('正在比较 '));
+  // Back to the latest close: the run picks up where it stopped and gives the same card as a run from the start.
+  f.click('action', 'latest');
+  const kept = f.renders.at(-1).match(/id="cs-events-bar" style="width:([\d.]+)%"/);
   assert.ok(kept && Number(kept[1]) > 0, 'it kept its place');
   html = await f.done();
-  const month = C.special(f.view, { ref:f.data.last }).pick;
-  assert.ok(cardOf(html).includes('<small>上涨 ' + month.up + ' / ' + month.n + ' 天</small>'));
+  const fresh = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  assert.equal(cardOf(html), cardOf(await fresh.done()));
   // Leaving the page stops a run; coming back carries on.
-  f.ui.choose('best', '10');
+  await f.setDate(a);
+  for (let i = 0; i < 2000 && parseFloat(bar.style.width || '0') === 0; i++) { f.flush(); await f.settle(); }
   f.location.hash = '#overview';
   f.flush();
   await new Promise(resolve => setTimeout(resolve, 60));
   const stopped = bar.style.width;
   await new Promise(resolve => setTimeout(resolve, 60));
   assert.equal(bar.style.width, stopped, 'no progress while away');
-  f.location.hash = '#condition-study?date=latest&best=10&mode=manual';
+  f.location.hash = '#condition-study?date=' + a + '&mode=manual';
   html = await f.done();
-  assert.ok(html.includes('<div id="cs-best">期限：2周</div>') && html.includes('aria-busy="false"'));
+  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last - 300 }).events.map(e => e.key));
 });
 
-test('a situation in an old address is ignored and dropped at the next change', async () => {
-  const f = fixture({ hash:'#condition-study?date=latest&scene=below200&mode=manual' });
+test('settings of earlier cards in an old address are ignored and dropped at the next change', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&best=5&scene=below200&mode=manual' });
   const html = await f.done();
-  const p = C.special(f.view, { ref:f.data.last }).pick;
-  assert.ok(!html.includes('data-cs-scene'));
-  assert.ok(cardOf(html).includes('<small>上涨 ' + p.up + ' / ' + p.n + ' 天</small>'), 'the same result as without a situation');
-  f.ui.choose('best', '5');
+  assert.ok(!html.includes('data-cs-scene') && !html.includes('id="cs-best"'));
+  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last }).events.map(e => e.key), 'the same card as without them');
+  f.ui.choose('era', 'exclude_dotcom');
   await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&best=5&mode=manual');
+  assert.equal(f.location.hash, '#condition-study?date=latest&era=exclude_dotcom&mode=manual');
 });
 
-test('the card names what is missing when nothing qualifies, and unknown values fall back', async () => {
-  // Two-year results leave fewer than five separate periods in about seven years of history.
-  const f = fixture({ hash:'#condition-study?date=latest&best=504', series:sessions(walk(1800, 2)) });
-  const html = await f.done(), s = C.special(f.view, { ref:f.data.last, horizon:504 });
-  assert.equal(s.reason, 'samples');
-  assert.ok(html.includes('<p class="cs-best-empty" role="status">' + f.data.asOf + ' 收盘有 ' + s.standing + ' 项读数处在历史最少见的 10%，但都没有至少 10 天已有结果、分成 5 段以上互不重叠的时期。</p>'));
-  assert.ok(html.includes('<div id="cs-best">期限：2年</div>'));
-  assert.ok(!html.includes('data-cs-action="best"') && !html.includes('cs-best-table'), 'nothing to apply or list');
-  f.click('action', 'best');
-  await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&best=504');
-  // Without VIX, the first close has no reading at all.
-  const g = fixture({ hash:'#condition-study?date=' + f.data.first + '&mode=manual', vixMode:'down' });
-  assert.ok((await g.done()).includes('<p class="cs-best-empty" role="status">' + f.data.first + ' 的读数回看不足，看不出哪些少见。</p>'));
-  const u = fixture({ hash:'#condition-study?date=latest&best=7' });
-  assert.ok((await u.settle()).includes('<div id="cs-best">期限：1个月</div>'), 'an unknown horizon falls back to one month');
+test('the card names the missing VIX or other-index history that leaves situations undecided', async () => {
+  const vixFamilies = C.eventFamilies.filter(x => ['vix', 'vix1', 'vixdd'].some(id => id in C.eventOf(x.key, x.tiers[0]).conditions)).length;
+  const peerFamilies = C.eventFamilies.filter(x => 'relN' in C.eventOf(x.key, x.tiers[0]).conditions).length;
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', vixMode:'down' });
+  let card = cardOf(await f.done());
+  assert.ok(card.includes('<p class="cs-ev-note">缺 VIX 日线，VIX 相关的 ' + vixFamilies + ' 项未判断。</p>'));
+  assert.ok(!/data-cs-situation="vix/.test(card));
+  // VIX missing on the reference date alone.
+  const g = fixture({ hash:'#condition-study?date=latest&mode=manual', vix:vixFor(sessions(walk(2600, 2))).slice(0, -1) });
+  card = cardOf(await g.done());
+  assert.ok(card.includes('<p class="cs-ev-note">缺 ' + g.data.asOf + ' VIX，VIX 相关的 ' + vixFamilies + ' 项未判断。</p>'));
+  const p = fixture({ hash:'#condition-study?date=latest&mode=manual', peerFail:true });
+  card = cardOf(await p.done());
+  assert.ok(card.includes('<p class="cs-ev-note">缺标普500日线，与标普500比较的 ' + peerFamilies + ' 项未判断。</p>'));
+  assert.ok(!card.includes('cs-ev-note">缺 VIX'), 'VIX is there');
 });

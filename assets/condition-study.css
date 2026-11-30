@@ -29,54 +29,46 @@
 .cs-info-pop p{margin:0 0 6px}
 .cs-info-pop p:last-child{margin-bottom:0}
 .cs-info-fit{display:block;padding-top:7px;border-top:1px solid #e3e9df;color:#2d4c37}
-/* What stands out at the reference date: the horizon, the closest past situation with its shares beside it, then each reading on its own. */
-.cs-best{margin:0 0 16px;padding:16px 20px 14px;border:1px solid var(--ds-border);border-radius:12px;background:#fff}
-.cs-best-title h2{display:inline;font-size:17px;vertical-align:middle}
-.cs-best-title .cs-info{margin-left:8px;vertical-align:middle}
-.cs-best-title p{margin-top:2px;color:var(--ds-muted);font-size:12px}
-.cs-best-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;margin-top:10px}
-.cs-best-controls>.event-menu-field{display:flex;align-items:center;gap:8px;color:var(--ds-muted);font-size:12px}
-.cs-best-controls>.event-menu-field>span{margin:0;font-size:12px}
-.cs-best-controls .event-study-menu{width:auto;font-size:12px}
-.cs-best-controls .event-study-menu>summary{min-height:30px;padding:4px 9px;white-space:nowrap}
-.cs-best-controls .event-study-menu .select-menu-list{width:max-content;min-width:100%}
-.cs-best-controls .event-study-menu .select-menu-option{font-size:12px;white-space:nowrap}
-.cs-best-body{display:flex;align-items:center;flex-wrap:wrap;gap:14px 44px;margin-top:14px}
-.cs-best-main{flex:0 1 auto;min-width:0;max-width:820px}
-.cs-best-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.cs-best-list li{display:inline-flex;align-items:baseline;gap:8px;padding:7px 12px;border-radius:9px;background:#f1f6ee;box-shadow:inset 0 0 0 1px #d4dfce;font-size:13px}
-.cs-best-list span{color:#4f6255}
-.cs-best-list b{color:#1f3d2a;font-weight:600;white-space:nowrap}
-.cs-best-text{margin:9px 0 0;color:#3b4f42;font-size:13px}
-.cs-best-stats{display:flex;flex:0 0 auto;gap:30px;margin:0;padding-left:40px;border-left:1px solid #e3e9df}
-.cs-best-stats>div{min-width:100px}
-.cs-best-stats dt{display:flex;align-items:center;gap:6px;color:var(--ds-muted);font-size:12px}
-.cs-best-stats dd{margin:2px 0 0}
-.cs-best-stats dd b{display:block;color:#1f3d2a;font-size:28px;font-weight:650;line-height:1.15}
-.cs-best-stats dd small{display:block;margin-top:1px;color:var(--ds-muted);font-size:11.5px}
-.cs-best-stats .is-base dd b{color:#5e7062;font-weight:550}
-.cs-best-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
-.cs-best-foot .btn[aria-pressed=true]{background:#e8f0e2;border-color:#c8d7bf;color:#2d4c37}
-.cs-best-empty{margin:12px 0 0;color:#8c3f33;font-size:13px}
-.cs-best-empty.cs-best-wait{color:var(--ds-muted)}
-/* While the search runs: how far it has got. */
-.cs-best-progress{max-width:460px;height:4px;margin-top:10px;border-radius:2px;background:#e3e9df;overflow:hidden}
-.cs-best-progress span{display:block;height:100%;border-radius:2px;background:#4f8a5b;transition:width .2s linear}
-/* About the height of a filled card, so the page below does not jump when the search finishes. */
-.cs-best.is-pending{min-height:330px}
-.cs-best h3{margin:0 0 8px;color:#263b32;font-size:13.5px;font-weight:650}
-.cs-best-starts{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:6px 0 0;color:var(--ds-muted);font-size:12px}
-.cs-best-starts time{color:#3b4f42;font-variant-numeric:tabular-nums}
-/* Each unusual reading on its own, then every close for comparison. */
-.cs-best-each{margin-top:18px;padding-top:14px;border-top:1px solid #e3e9df}
-.cs-best-table{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cs-best-table th,.cs-best-table td{padding:6px 14px 6px 0;text-align:right;vertical-align:baseline}
-.cs-best-table th:first-child,.cs-best-table td:first-child{text-align:left}
-.cs-best-table thead th{color:var(--ds-muted);font-size:12px;font-weight:500;border-bottom:1px solid #e3e9df}
-.cs-best-table tbody th{color:#263b32;font-weight:500}
-.cs-best-table small{margin-left:6px;color:var(--ds-muted);font-size:11.5px}
-.cs-best-table tbody tr+tr th,.cs-best-table tbody tr+tr td{border-top:1px solid #f0f3ee}
-.cs-best-table .is-base th,.cs-best-table .is-base td{border-top:1px solid #d4dfce;color:#5e7062}
+/* The situations of the reference date: what clearly differs, the rest by name, then each beside every trading day. */
+.cs-ev{margin:0 0 16px;padding:16px 20px 14px;border:1px solid var(--ds-border);border-radius:12px;background:#fff}
+.cs-ev-title h2{display:inline;font-size:17px;vertical-align:middle}
+.cs-ev-title .cs-info{margin-left:8px;vertical-align:middle}
+.cs-ev-title p{margin-top:2px;color:var(--ds-muted);font-size:12px}
+.cs-ev-summary{margin-top:12px;color:#3b4f42;font-size:13px;line-height:1.65}
+.cs-ev-summary p{margin:0}
+.cs-ev-summary ul{margin:2px 0 6px;padding-left:20px}
+.cs-ev-summary b{color:#1f3d2a;font-weight:600}
+.cs-ev-rest{color:#4f6255}
+.cs-ev-note{margin:8px 0 0;color:#8c3f33;font-size:12.5px}
+.cs-ev-wait{margin:12px 0 0;color:var(--ds-muted);font-size:13px}
+/* While the run goes: how far it has got. */
+.cs-ev-progress{max-width:460px;height:4px;margin-top:10px;border-radius:2px;background:#e3e9df;overflow:hidden}
+.cs-ev-progress span{display:block;height:100%;border-radius:2px;background:#4f8a5b;transition:width .2s linear}
+/* Each situation takes two rows; the verdict leads each cell so a column reads straight down. */
+.cs-ev .ds-scroll{margin-top:14px}
+.cs-ev-table{width:auto;font-size:13px;white-space:nowrap}
+.cs-ev-table th,.cs-ev-table td{padding:5px 24px 5px 0;border-bottom:0;background:none;text-align:left;vertical-align:middle}
+.cs-ev-table thead th{padding-bottom:6px;border-bottom:1px solid #e3e9df;color:var(--ds-muted);font-size:12px;font-weight:500}
+.cs-ev-table tbody tr:hover{background:none}
+.cs-ev-first>th,.cs-ev-first>td{padding-top:9px;border-top:1px solid #edf1ea}
+.cs-ev-second>td{padding-bottom:9px}
+.cs-ev-name{min-width:240px;color:#263b32;font-size:13px;font-weight:550;vertical-align:top}
+.cs-ev-table .cs-ev-name{vertical-align:top}
+.cs-ev-name small{display:block;margin-top:1px;color:var(--ds-muted);font-size:11.5px;font-weight:400}
+.cs-ev-table .cs-ev-use{display:block;margin-top:3px;font-size:12px}
+.cs-ev-use[aria-pressed=true]{color:#2d4c37;font-weight:600}
+.cs-ev-what{color:var(--ds-muted);font-size:12px}
+.cs-ev-tag{display:inline-block;min-width:3.9em;margin-right:8px;padding:1px 0;border-radius:8px;font-size:11.5px;line-height:1.55;text-align:center}
+.cs-ev-tag.is-good{background:#e4efe6;color:#2f6644}
+.cs-ev-tag.is-bad{background:#f6e4df;color:#9b3d2f}
+.cs-ev-tag.is-same{background:#f0f2ee;color:#647367}
+.cs-ev-tag.is-unclear{box-shadow:inset 0 0 0 1px #d6dcd3;color:#808b82}
+.cs-ev-tag.is-none{visibility:hidden}
+.cs-ev-val{display:inline-block;min-width:4.4em;color:#1f3d2a;font-variant-numeric:tabular-nums;text-align:right}
+.cs-ev-cell small{margin-left:8px;color:var(--ds-muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cs-ev-table .is-base>th,.cs-ev-table .is-base>td{background:#f8faf6}
+.cs-ev-table .is-base .cs-ev-val{color:#4f6255}
+.cs-ev-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cs-conditions{background:#f8faf6;border:1px solid var(--ds-border);border-radius:12px;padding:16px 20px 18px;margin:0 0 16px}
 .cs-conditions-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:12px}
 .cs-conditions-title{flex:1 1 420px;min-width:0}
@@ -220,8 +212,7 @@ dialog:has(.cs-detail){width:min(1100px,calc(100% - 32px))}
   .cs-no-ref .cs-row{grid-template-columns:minmax(190px,1.4fr) 150px minmax(210px,1fr) 100px}}
 @media(max-width:1100px){.cs-key{margin-left:0}}
 @media(max-width:800px){
-  .cs-conditions,.cs-best{padding:14px}
-  .cs-best-stats{flex-wrap:wrap;gap:14px 24px;padding-left:0;border-left:0}
+  .cs-conditions,.cs-ev{padding:14px}
   .cs-row-head{display:none}
   .cs-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name now" "range range" "strip count";gap:6px 10px;padding:8px}
   .cs-no-ref .cs-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "range range" "strip count"}

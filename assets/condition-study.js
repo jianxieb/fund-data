@@ -93,14 +93,14 @@
   // A point on the main chart needs two samples with data for the median and three for the middle-50% band.
   const pageSize = 15, maxLines = 80, minMedian = 2, minBand = 3;
   const esc = M.escapeHtml;
-  const cache = new Map(), highCache = new Map(), frames = new Map(), results = new Map(), fits = new Map(), bests = new Map(), charts = new Map();
+  const cache = new Map(), highCache = new Map(), frames = new Map(), results = new Map(), fits = new Map(), cards = new Map(), charts = new Map();
   // `ref`: the reference close, or null when no reference date is set.
   // `idle`: ticked rows that follow the reference date but have no reading there, so they are not applied.
   // `drafts`: rows ticked with no reading to take a range from; they wait for a typed number and stay out of the address.
   // `written`: the address the page itself last wrote; any other address starts without drafts.
-  // `best`: what stands out at the reference date, as it stands (`main` once found, with the progress of the run), or null
-  // without a reference date. `queued`: the settings whose search is running.
-  let H, st, data, ref, result, fitted, best = null, queued = null, idle = [], shown = null, signature = '', page = 1, vixLoad = null, written = null;
+  // `card`: the situations of the reference date, as they stand (`main` once judged, with the progress of the run), or null
+  // without a reference date. `queued`: the settings whose run is going.
+  let H, st, data, ref, result, fitted, card = null, queued = null, idle = [], shown = null, signature = '', page = 1, vixLoad = null, written = null;
   const drafts = new Set();
 
   const fixed = (v, digits = 2) => v.toLocaleString('zh-CN', { minimumFractionDigits:digits, maximumFractionDigits:digits });
@@ -158,8 +158,6 @@
       wait, basis:q.get('basis') === 'high' ? 'high' : 'close',
       era:C.validEra(q.get('era')) ? q.get('era') : defaults.era, date,
       horizons:picked.length ? C.horizonChoices.filter(h => picked.includes(h)) : [...defaults.horizons], params, conditions, follow,
-      // The horizon of the card on what stands out at the reference date; it shapes that card only.
-      best:C.horizonChoices.includes(num('best')) ? num('best') : C.specialDefaults.horizon,
       // The automatic match needs a reference date and nothing chosen by hand.
       manual:!date || Object.keys(conditions).length > 0 || follow.length > 0 || q.get('mode') === 'manual' };
   }
@@ -172,7 +170,6 @@
     if (next.wait && next.basis === 'high') parts.push('basis=high');
     if (next.era !== defaults.era) parts.push('era=' + next.era);
     if (next.horizons.join() !== defaults.horizons.join()) parts.push('h=' + next.horizons.join(','));
-    if (next.best !== C.specialDefaults.horizon) parts.push('best=' + next.best);
     for (const [k, spec] of Object.entries(C.params)) if (next.params[k] !== spec.fallback) parts.push(k + '=' + next.params[k]);
     if (next.manual) {
       const follow = next.follow || [];
@@ -283,23 +280,24 @@
     if (!fits.has(id)) fits.set(id, C.fit(data, { era:st.era, ref }));
     return fits.get(id);
   }
-  // The search takes up to a second, so it runs in short slices once the page has drawn and the page stays usable: the card
-  // shows how far it has got and fills in when the result is ready. The last few runs left part way for other settings keep
+  // Judging the situations takes up to a second, so it runs in short slices once the page has drawn and the page stays
+  // usable: the card shows how far it has got and fills in when the result is ready. The verdicts do not depend on the
+  // lookbacks typed on the page, so one run serves all of them. The last few runs left part way for other settings keep
   // their place, so coming back picks up where they stopped.
-  function bestFor(key) {
-    const id = [key, st.era, ref, st.best].join('|');
-    let entry = bests.get(id);
-    if (!entry) bests.set(id, entry = { main:null, run:null, token:null, done:0, total:0 });
-    if (!entry.main && queued !== id) runBest(id, entry, data, { ref, horizon:st.best, era:st.era });
+  function cardFor(key) {
+    const id = [key, st.era, ref].join('|');
+    let entry = cards.get(id);
+    if (!entry) cards.set(id, entry = { main:null, run:null, token:null, done:0, total:0 });
+    if (!entry.main && queued !== id) runCard(id, entry, data, { ref, era:st.era });
     return entry;
   }
-  function runBest(id, entry, view, options) {
+  function runCard(id, entry, view, options) {
     queued = id;
     // Only the newest chain of slices drives a run, even when the page leaves its settings and comes back before the
     // previous slice has fired.
     const token = entry.token = {};
     if (paused.includes(entry)) paused.splice(paused.indexOf(entry), 1);
-    entry.run ||= C.specialRun(view, options);
+    entry.run ||= C.eventsRun(view, options);
     const slice = () => {
       if (entry.token !== token) return;
       // Other settings, or another page, stop it where it is.
@@ -334,10 +332,10 @@
   // Nothing is counted before the run has started, so the bar starts empty.
   const filled = e => (e.total ? 100 * e.done / e.total : 0).toFixed(1) + '%';
   function showProgress(entry) {
-    const bar = document.querySelector('#cs-best-bar');
+    const bar = document.querySelector('#cs-events-bar');
     if (bar) bar.style.width = filled(entry);
   }
-  const meter = e => '<div class="cs-best-progress" aria-hidden="true"><span id="cs-best-bar" style="width:' + filled(e) + '"></span></div>';
+  const meter = e => '<div class="cs-ev-progress" aria-hidden="true"><span id="cs-events-bar" style="width:' + filled(e) + '"></span></div>';
   const afterPaint = run => typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => setTimeout(run, 0)) : setTimeout(run, 0);
 
   function waitOptions() {
@@ -546,63 +544,121 @@
       '<span class="cs-count">' + count + '</span></div>';
   }
   const count = v => v.toLocaleString('zh-CN');
-  const tailPct = () => C.specialDefaults.tail * 100;
-  function bestInfo() {
-    const o = C.specialDefaults;
-    return info('best', '特别之处如何找出', '特别之处如何找出', [
-      '参照日的每一项读数（观察期各项除外），若历史上同样偏低或同样偏高的交易日不超过 ' + tailPct() + '%，就算一项特别之处。可调回看天数的各项（如近 N 日涨跌、N 日均线），每个回看天数都单独看。',
-      '连续天数（均线上方、50 日线在 200 日线上方）和距中期选举日只看离起点多近：同一侧从 ±1 或 0 到参照日读数之间的交易日不超过 ' + tailPct() + '% 才算，即刚穿越均线或刚过选举日；距上次大跌的交易日数只看偏少的一端。总统任期第几年、月份、星期和年初至今涨跌不参与。',
-      '同一类读数（如不同回看天数的涨跌、距高点回撤或均线偏离）中，较长的回看不到较短的 ' + o.spread + ' 倍时只取更少见的一个，每类最多 ' + o.perKind + ' 个。',
-      '每项的范围包含参照日读数，只朝少见的一端（或从起点）延伸，门槛按该项的步长逐档放宽，最多覆盖历史的 ' + tailPct() + '%；须有至少 ' + o.minDays + ' 天已有结果，分成后续期间互不重叠的至少 ' + o.minPeriods + ' 段。',
-      '最接近的历史情形从这些范围中取最多 ' + o.items + ' 项（每项指标一个范围，共用回看天数的几行取同一个回看天数），选同时满足的交易日最少的一组；天数相同时取段数多的，再取项数少的。',
-      '挑选只看读数，不看之后的涨跌，所以这些交易日的涨跌没有因挑选而偏高或偏低，可以直接与不设条件时比较。']);
+  function eventInfo() {
+    const o = C.eventDefaults;
+    return info('events', '这些情形如何比较', '这些情形如何比较', [
+      '情形是事先定好的常见说法，门槛取整数档，只取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」；挑选不看之后的涨跌。',
+      '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数。',
+      '把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' + Math.round(o.alpha * o.shifts) + ' 次，才算明显不同。' +
+        '不明显时，若这一项的差别和 ' + o.band * 100 + '% 的平移差别都在全部交易日四分位距的 ' + o.margin * 100 + '% 以内，记为「差不多」，否则记为「看不清」。',
+      '各期限分别判断。期限越长，互不重叠的时期越少，越容易看不清；短期反弹、几个月后仍偏弱这类不同方向可以同时成立。']);
   }
-  // A row at the lookback a reading used, which may differ from the page's own.
-  const itemLabel = it => label(C.byId[it.id], it.param ? { ...st.params, [it.param]:it.lookback } : st.params);
-  const chips = items => items.map(it => '<li><span>' + esc(itemLabel(it)) + '</span><b>' + esc(rangeText(C.byId[it.id], it.range)) + '</b></li>').join('');
-  // The page's conditions are the set's: the same rows, ranges and lookbacks.
-  const sameSet = p => Object.keys(result.conditions).length === p.items.length && p.items.every(it => result.conditions[it.id] &&
-    C.formatRange(result.conditions[it.id]) === C.formatRange(it.range) && (!it.param || st.params[it.param] === it.lookback));
-  const tile = (cls, name, big, small) => '<div class="' + cls + '"><dt>' + name + '</dt><dd><b>' + big + '</b>' + small.map(t => '<small>' + t + '</small>').join('') + '</dd></div>';
-  // The set of the reference date's unusual readings that the fewest past days share, beside every close.
-  function pickHtml(s) {
-    const p = s.pick, k = p.items.length, sum = p.summary, base = s.baseline, used = sameSet(p);
-    const facts = (k > 1 ? '历史上同时满足这 ' + k + ' 项的有 ' + count(p.n) + ' 天' : '历史上满足这一项的有 ' + count(p.n) + ' 天') + '，分成后续期间互不重叠的 ' + p.periods +
-      ' 段；涨跌最低 ' + pct(sum.min) + '，最高 ' + pct(sum.max) + '。';
-    return '<div class="cs-best-body"><div class="cs-best-main"><h3>最接近的历史情形</h3><ul class="cs-best-list">' + chips(p.items) + '</ul>' +
-      '<p class="cs-best-text">' + facts + '</p><p class="cs-best-starts"><span>各段首日</span>' + p.starts.map(d => '<time>' + d + '</time>').join('') + '</p></div>' +
-      '<dl class="cs-best-stats">' + tile('is-pick', '这组条件的上涨占比', share(sum.upPct), ['上涨 ' + p.up + ' / ' + count(p.n) + ' 天', '中位数 ' + pct(sum.median)]) +
-      tile('is-base', '不设条件的上涨占比', share(base.upPct), ['全部交易日', '中位数 ' + pct(base.median)]) + '</dl></div>' +
-      '<div class="cs-best-foot"><button type="button" class="btn sm" data-cs-action="best" aria-pressed="' + used + '">' + (used ? '✓ 已使用这组条件' : '用这组条件') + '</button></div>';
+  // A situation in words: its family at the tier the day reached.
+  function eventName(e) {
+    const t = e.tier, peer = peerName();
+    return {
+      up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
+      dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
+      up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
+      up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
+      upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
+      recovered:'单日跌 ' + t + '% 以上后 21 个交易日内已收复跌前收盘', unrecovered:'单日跌 ' + t + '% 以上后已过 21–63 个交易日仍未收复跌前收盘',
+      pullback:t === 30 ? '距 252 日最高收盘回撤 30% 以上' : '距 252 日最高收盘回撤 ' + t + '%–' + { 5:10, 10:20, 20:30 }[t] + '%',
+      high:t === 'ever' ? '收盘创历史新高' : '收盘创 252 日新高',
+      crossUp:'3 个交易日内升破 ' + t + ' 日均线', crossDown:'3 个交易日内跌破 ' + t + ' 日均线',
+      above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
+      golden:'50 日线升破 200 日线后 ' + t + ' 个交易日内', death:'50 日线跌破 200 日线后 ' + t + ' 个交易日内',
+      vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
+      vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
+      beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+      beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
+      rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下', ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
+      beforeMidterm:'中期选举前 6 周内', afterMidterm:'中期选举后 6 周内', term:'总统任期第 ' + t + ' 年', month:t + ' 月'
+    }[e.family];
   }
-  // A run or a distance stands out close to its start: among the days on the same side, few are as close to 0.
-  const rareText = r => ({ low:'最低的 ', high:'最高的 ', near:'同侧最接近 0 的 ' }[r.side]) + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
-  // Each unusual reading on its own, the least common first, and every close for comparison.
-  function listHtml(s) {
-    const base = s.baseline, rows = s.list.map(r => {
-      const m = C.byId[r.id];
-      return '<tr><th scope="row">' + esc(itemLabel(r)) + '</th><td>' + value(m, r.value) + '</td><td>' + rareText(r) + '</td><td>' + esc(rangeText(m, r.range)) + '</td><td>' +
-        count(r.n) + '<small>' + r.periods + ' 段</small></td><td>' + share(r.summary.upPct) + '<small>' + r.up + ' / ' + count(r.n) + '</small></td><td>' + signed(r.summary.median) + '</td></tr>';
-    }).join('');
-    return '<div class="cs-best-each"><h3>每一项单独看</h3><div class="ds-scroll"><table class="cs-best-table"><thead><tr><th>读数</th><th>' + data.dates[ref] +
-      '</th><th>处在历史</th><th>范围</th><th>天数</th><th>上涨占比</th><th>涨跌中位数</th></tr></thead><tbody>' + rows +
-      '<tr class="is-base"><th scope="row">不设条件<small>全部交易日</small></th><td></td><td></td><td></td><td>' + count(base.n) + '</td><td>' + share(base.upPct) + '</td><td>' +
-      signed(base.median) + '</td></tr></tbody></table></div></div>';
+  const verdictText = { ret:{ higher:['更高', 'is-good'], lower:['更低', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] },
+    dip:{ higher:['更浅', 'is-good'], lower:['更深', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] } };
+  const tag = (kind, v) => '<span class="cs-ev-tag ' + verdictText[kind][v][1] + '">' + verdictText[kind][v][0] + '</span>';
+  const pct1 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+  // The page's conditions are the situation's: the same rows, ranges and lookbacks.
+  const inUse = e => {
+    const ids = Object.keys(e.conditions);
+    return Object.keys(result.conditions).length === ids.length && ids.every(id => result.conditions[id] && C.formatRange(result.conditions[id]) === C.formatRange(e.conditions[id])) &&
+      Object.entries(e.params).every(([k, v]) => st.params[k] === v);
+  };
+  // Horizons in a row read as one stretch: 1周至3个月; others are listed.
+  function stretch(list, all) {
+    const runs = [];
+    for (const h of list) {
+      const last = runs.at(-1);
+      if (last && all.indexOf(h) === all.indexOf(last.at(-1)) + 1) last.push(h); else runs.push([h]);
+    }
+    return runs.map(r => r.length > 1 ? terms[r[0]] + '至' + terms[r.at(-1)] : terms[r[0]]).join('、');
   }
-  // What stands out at the reference close: the closest past situation and each unusual reading on its own, after the
-  // chosen horizon. `entry` holds the run as it stands.
-  function bestPanel(entry) {
+  // Each situation whose results clearly differ from every day's, with the horizons where they do; the rest by name, as
+  // about the same where the history shows it, and too few to tell where it does not.
+  function eventSummary(s) {
+    const words = { ret:{ higher:'涨得更多', lower:'涨得更少' }, dip:{ lower:'跌得更深', higher:'回落更浅' } }, items = [], same = [], unclear = [];
+    for (const e of s.events) {
+      const name = esc(eventName(e)), parts = [];
+      for (const kind of ['ret', 'dip']) for (const v of Object.keys(words[kind])) {
+        const hs = s.horizons.filter(h => e.cells[h][kind].verdict === v);
+        if (hs.length) parts.push(words[kind][v] + '（' + stretch(hs, s.horizons) + '）');
+      }
+      if (parts.length) { items.push('<li><b>' + name + '</b>：' + parts.join('，') + '</li>'); continue; }
+      const blind = s.horizons.filter(h => e.cells[h].ret.verdict === 'unclear' || e.cells[h].dip.verdict === 'unclear');
+      if (blind.length === s.horizons.length) unclear.push(name);
+      else same.push(name + (blind.length ? '（' + stretch(blind, s.horizons) + '看不清）' : ''));
+    }
+    return '<div class="cs-ev-summary">' + (items.length ? '<p>历史上之后与平常明显不同：</p><ul>' + items.join('') + '</ul>' : '<p>历史上之后没有一项与平常明显不同。</p>') +
+      (same.length ? '<p class="cs-ev-rest"><b>与平常差不多：</b>' + same.join('、') + '</p>' : '') +
+      (unclear.length ? '<p class="cs-ev-rest"><b>历史太少，看不清：</b>' + unclear.join('、') + '</p>' : '') + '</div>';
+  }
+  // A situation's two rows: the verdict and median result with its up share, then the verdict and median deepest close
+  // below the start. The row of every trading day has no verdict, so a blank keeps its numbers in line.
+  function eventRows(name, cells, horizons, use) {
+    const n = Math.max(...horizons.map(h => cells[h].n)), blank = '<span class="cs-ev-tag is-none" aria-hidden="true"></span>';
+    const cell = (h, kind) => {
+      const c = cells[h], j = c[kind];
+      if (!c.n) return '<td class="cs-ev-cell">' + (kind === 'ret' ? blank + '<span class="cs-ev-val">—</span><small>无历史</small>' : '') + '</td>';
+      const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? c.periods + ' 段' : '';
+      const note = [kind === 'ret' ? '上涨 ' + Math.round(c.upPct) + '%' : '', few].filter(Boolean).join(' · ');
+      return '<td class="cs-ev-cell">' + (j ? tag(kind, j.verdict) : blank) + '<span class="cs-ev-val">' + pct1(kind === 'ret' ? c.median : c.low) + '</span>' +
+        (note ? '<small>' + note + '</small>' : '') + '</td>';
+    };
+    const base = use ? '' : ' is-base';
+    return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + count(n) + ' 天</small>' + (use || '') + '</th>' +
+      '<td class="cs-ev-what">涨跌中位数</td>' + horizons.map(h => cell(h, 'ret')).join('') + '</tr>' +
+      '<tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchorName() + '最大跌幅</td>' + horizons.map(h => cell(h, 'dip')).join('') + '</tr>';
+  }
+  // A gap in VIX or the other index leaves the situations that read it undecided; the note names the missing evidence.
+  function eventGaps(s) {
+    const vix = s.unknown.filter(u => u.source === 'vix'), peer = s.unknown.filter(u => u.source === 'peer'), notes = [];
+    if (vix.length) {
+      const ids = [...new Set(vix.flatMap(u => Object.keys(C.eventOf(u.family, C.eventFamilies.find(f => f.key === u.family).tiers[0]).conditions)))];
+      notes.push((ids.map(id => vixGap(C.byId[id])).find(Boolean) || '缺 VIX 读数') + '，VIX 相关的 ' + vix.length + ' 项未判断');
+    }
+    if (peer.length) notes.push(peerGap() + '，与' + peerName() + '比较的 ' + peer.length + ' 项未判断');
+    return notes.map(n => '<p class="cs-ev-note">' + n + '。</p>').join('');
+  }
+  // The situations of the reference close, each beside every counted day at the same horizons. `entry` holds the run as it stands.
+  function eventPanel(entry) {
     const s = entry.main, date = data.dates[ref];
-    const controls = '<div class="cs-best-controls">' + H.menu('cs-best', '期限', C.horizonChoices.map(h => [String(h), terms[h]]), String(st.best)) + '</div>';
     let body;
-    if (!s) body = '<p class="cs-best-empty cs-best-wait" role="status">正在找出 ' + date + ' 收盘的特别之处…</p>' + meter(entry);
-    else if (!s.pick) body = '<p class="cs-best-empty" role="status">' + { readings:date + ' 的读数回看不足，看不出哪些少见。',
-      common:date + ' 收盘没有一项读数处在历史最少见的 ' + tailPct() + '%。',
-      samples:date + ' 收盘有 ' + s.standing + ' 项读数处在历史最少见的 ' + tailPct() + '%，但都没有至少 ' + s.minDays + ' 天已有结果、分成 ' + s.minPeriods +
-        ' 段以上互不重叠的时期。' }[s.reason] + '</p>';
-    else body = pickHtml(s) + listHtml(s);
-    return '<section class="cs-best' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-best-title" aria-busy="' + !s + '"><div class="cs-best-title"><h2 id="cs-best-title">这一天的特别之处</h2>' +
-      bestInfo() + '<p>' + date + ' 收盘处在历史最少见 ' + tailPct() + '% 的读数，与历史上同样情形之后的涨跌</p></div>' + controls + body + '</section>';
+    if (!s) body = '<p class="cs-ev-wait" role="status">正在比较 ' + date + ' 收盘碰上的情形…</p>' + meter(entry);
+    else if (!s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上列出的情形。</p>' + eventGaps(s);
+    else {
+      const rows = s.events.map(e => {
+        const used = inUse(e);
+        const use = '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + esc(e.key) + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+        return eventRows(esc(eventName(e)), e.cells, s.horizons, use);
+      }).join('');
+      body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
+        s.horizons.map(h => '<th scope="col">' + terms[h] + '</th>').join('') + '</tr></thead><tbody>' +
+        eventRows('全部交易日', s.normal, s.horizons, null) + rows + '</tbody></table></div>';
+    }
+    return '<section class="cs-ev' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !s + '"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天碰上的情形</h2>' +
+      eventInfo() + '<p>' + date + ' 收盘符合的常见情形，与全部交易日比较之后的表现</p></div>' + body + '</section>';
   }
   function conditionPanel() {
     const date = ref === null ? null : data.dates[ref], n = Object.keys(result.conditions).length;
@@ -847,9 +903,8 @@
       '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日；周线以周一至周五为一周；日历各项只看日期。范围两端都包含在内，留空表示不限。</p>' +
       '<p>设置观察期后，信号日之后的 N 个交易日用于判断是否收复前一日收盘、是否跌破信号日收盘等；观察期走完才计入样本，后续收益从观察期末收盘起算。按盘中最高价判定时，观察期内每天都须有已收盘的最高价。</p>' +
       '<p>每个满足全部条件的交易日都单独计入，相近日期的较长期限结果大量重叠。按参照日匹配时，依次尝试' + esc(fitList()) + '；每项取参照日读数附近的范围，读数处于历史最低或最高的 10% 时改为单侧，加入后不足 10 天的项目不勾选。VIX 为 Cboe 官方日收盘，只按同一日期配对。</p>' +
-      '<p>设了参照日时，「这一天的特别之处」列出参照日处在历史最少见 ' + tailPct() + '% 的读数，每项看历史上同样少见的交易日之后的涨跌；最接近的历史情形取其中最多 ' +
-        C.specialDefaults.items + ' 项，是同时满足的交易日最少、但至少有 ' + C.specialDefaults.minDays + ' 天已有结果并分成 ' + C.specialDefaults.minPeriods +
-        ' 段以上互不重叠时期的一组。挑选只看读数，不看之后的涨跌。</p>' +
+      '<p>设了参照日时，「这一天碰上的情形」列出这一天符合的常见情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较之后 1 周至 1 年的涨跌中位数和最大跌幅；把同样这些交易日整体平移到历史上别处 ' +
+        count(C.eventDefaults.shifts) + ' 次，差别有这么大的不到 ' + Math.round(C.eventDefaults.alpha * C.eventDefaults.shifts) + ' 次才算明显不同。</p>' +
       '<p>结果描述历史样本，不代表下一次的概率；样本少时，范围稍变就可能明显改变结果。</p>' +
       '<p><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(markets[st.market][1]) + '/history/" target="_blank" rel="noopener noreferrer">指数历史收盘 ↗</a> · ' +
       '<a href="https://github.com/jianxieb/fund-data/blob/main/docs/condition-study-method.md" target="_blank" rel="noopener noreferrer">完整方法与核对记录 ↗</a></p></details>';
@@ -888,9 +943,9 @@
     if (sig !== signature) { signature = sig; page = 1; }
     if (!results.has(sig)) results.set(sig, C.study(data, { conditions, era:st.era, horizons:st.horizons, ref }));
     result = results.get(sig);
-    best = ref === null ? null : bestFor([st.market, slot.data.asOf, st.wait, st.wait ? st.basis : '', peer?.data ? 'peer' : '', highSlot?.series ? 'highs' : ''].join('|'));
+    card = ref === null ? null : cardFor([st.market, slot.data.asOf, st.wait, st.wait ? st.basis : '', peer?.data ? 'peer' : '', highSlot?.series ? 'highs' : ''].join('|'));
     charts.clear();
-    return title + toolbar() + highNote() + (ref === null ? '' : bestPanel(best)) + conditionPanel() +
+    return title + toolbar() + highNote() + (ref === null ? '' : eventPanel(card)) + conditionPanel() +
       (Object.keys(result.conditions).length ? mainChart() + summaryPanel() + episodesPanel() : emptyState()) + method();
   }
   function choose(k, v) {
@@ -900,19 +955,16 @@
     else if (k === 'basis' && Object.hasOwn(basisNames, v)) next.basis = v;
     else if (k === 'wait' && v === 'custom') { askWait(); return; }
     else if (k === 'wait' && C.validWait(Number(v))) next.wait = Number(v);
-    else if (k === 'best' && C.horizonChoices.includes(Number(v))) next.best = Number(v);
     else return;
     write(next);
   }
-  // The set's ranges become typed ones, its lookbacks the rows' own, and its horizon joins the results so its share is
-  // visible there too.
-  function applyBest() {
-    const s = best?.main, p = s?.pick;
-    if (!p) return;
+  // A situation's ranges replace the page's conditions as typed ones, with the lookbacks it needs.
+  function applySituation(key) {
+    const e = card?.main?.events.find(x => x.key === key);
+    if (!e) return;
     drafts.clear();
-    const state = readState(), horizons = C.horizonChoices.filter(h => h === s.horizon || state.horizons.includes(h));
-    const conditions = Object.fromEntries(p.items.map(it => [it.id, { ...it.range }]));
-    write({ ...state, manual:true, conditions, follow:[], horizons, params:{ ...state.params, ...p.params } });
+    const state = readState(), conditions = Object.fromEntries(Object.entries(e.conditions).map(([id, range]) => [id, { ...range }]));
+    write({ ...state, manual:true, conditions, follow:[], params:{ ...state.params, ...e.params } });
   }
   function askWait() {
     H.openModal(H.modalTitle('自定义观察期', '信号日之后观察的交易日数；后续收益从观察期末收盘起算。') +
@@ -1032,6 +1084,8 @@
     }
     const pick = target.closest?.('[data-cs-choice]');
     if (pick && result) { pickChoice(pick.dataset.csChoice, pick.dataset.value); return; }
+    const situation = target.closest?.('[data-cs-situation]');
+    if (situation && result) { applySituation(situation.dataset.csSituation); return; }
     const button = target.closest?.('[data-cs-action]');
     if (!button || button.disabled) return;
     switch (button.dataset.csAction) {
@@ -1039,9 +1093,8 @@
       case 'fit': drafts.clear(); write({ ...readState(), date:readState().date || 'latest', manual:false, conditions:{}, follow:[] }); break;
       case 'clear': drafts.clear(); write({ ...readState(), manual:true, conditions:{}, follow:[] }); break;
       case 'latest': moveDate('latest'); break;
-      case 'best': applyBest(); break;
       case 'no-date': if (result) dropDate(); break;
-      case 'retry': cache.delete(readState().market); results.clear(); fits.clear(); bests.clear(); frames.clear(); H.render(); break;
+      case 'retry': cache.delete(readState().market); results.clear(); fits.clear(); cards.clear(); frames.clear(); H.render(); break;
       case 'retry-high': highCache.delete(readState().market); H.render(); break;
       case 'csv': if (result?.episodes.length) exportCsv(); break;
       case 'prev': if (page > 1) { page--; H.render(); } break;
