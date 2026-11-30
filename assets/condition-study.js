@@ -10,25 +10,48 @@
   const choices = { recov:{ yes:'曾收复', no:'始终未收复' }, broke:{ yes:'曾跌破', no:'未跌破' } };
   const peerOf = market => market === 'ndx' ? 'spx' : 'ndx';
   const peerName = () => markets[peerOf(st.market)][0];
-  const shortLabels = { r1:'当日', r3:'近3日', r5:'近5日', r21:'近21日', r63:'近63日', r252:'近252日', worst21:'21日最差单日',
-    dd252:'距252日高点', ddMax:'距历史高点', rise252:'高于252日低点', since252:'高点后', ma50:'距50日线', ma200:'距200日线',
-    cross:'50/200日线', vix:'VIX', vix5:'VIX 5日变化', vol21:'波动率', rsi14:'RSI', down:'连跌', up:'连涨',
-    ma200p:'前日距200日线', dd252p:'前日距252日高点', vol21p:'前日波动率', recov:'收复', broke:'跌破信号日收盘', rebound:'收回比例', obsMove:'观察期涨跌' };
-  const shortLabel = id => id === 'rN' ? '近' + st.params.rNDays + '日' : id === 'ddN' ? '距' + st.params.ddNDays + '日高点' :
-    id === 'drops' ? '21日跌超' + st.params.dropsPct + '%' : id === 'peer1' ? (st.market === 'ndx' ? '标普' : '纳指') + '当日' : shortLabels[id];
-  const signedIds = new Set(['r1','r3','r5','r21','r63','r252','rN','worst21','peer1','ma50','ma200','cross','ma200p','vix5','obsMove']);
+  const shortLabels = { r1:'当日', r1p:'前一日', r3:'近3日', r5:'近5日', r21:'近21日', r63:'近63日', r252:'近252日', ytd:'年初至今', worst21:'21日最差单日',
+    best21:'21日最好单日', ups10:'10日收涨天数', dd252:'距252日高点', ddMax:'距历史高点', rise252:'高于252日低点', since252:'高点后', ma50:'距50日线',
+    ma200:'距200日线', cross:'50/200日线', crossRun:'50/200日线连续天数', maCount:'高于几条均线', vix:'VIX', vix1:'VIX 当日变化', vix5:'VIX 5日变化',
+    vixdd:'VIX 距21日高点', vol21:'波动率', rsi14:'RSI', down:'连跌', up:'连涨', weeks:'连涨周数', ma200p:'前日距200日线', dd252p:'前日距252日高点',
+    vol21p:'前日波动率', midterm:'距中期选举', term:'任期第几年', month:'月份', weekday:'星期',
+    recov:'收复', broke:'跌破信号日收盘', rebound:'收回比例', obsMove:'观察期涨跌' };
+  const peerShort = () => st.market === 'ndx' ? '标普' : '纳指';
+  const shortLabel = id => {
+    const p = st.params;
+    return { rN:'近' + p.rNDays + '日', ddN:'距' + p.ddNDays + '日高点', drops:'21日跌超' + p.dropsPct + '%', sinceDrop:'距上次跌超' + p.dropsPct + '%',
+      recovery:'跌超' + p.dropsPct + '%后收复', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
+      runN:p.maNDays + '日线上方天数' }[id] || shortLabels[id];
+  };
+  // Readings shown with a sign: a + before a rise, a run above a line or a day after a date.
+  const signedIds = new Set(['r1','r1p','r3','r5','r21','r63','r252','rN','ytd','worst21','best21','peer1','relN','ma50','ma200','maN','runN','cross','crossRun',
+    'ma200p','vix1','vix5','weeks','midterm','obsMove']);
+  const weekdays = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  // Calendar positions read as words rather than numbers with a unit.
+  const calendarText = { term:v => '第 ' + v + ' 年', month:v => v + ' 月', weekday:v => weekdays[v] || String(v) };
+  // In English the name already says what these numbers count, so the unit after the range inputs is left out.
+  const bareUnits = new Set(['maCount', 'term', 'month']);
   // What each reading is, then how it is usually read. Shown on demand beside its name.
   const notes = {
     r1:['信号日收盘相对前一交易日收盘的涨跌。', '单日冲击的大小；配合近 3、5 日涨跌，可区分一次性急跌与连续下跌。'],
     r3:['相对 3 个交易日前收盘的涨跌，不要求每天同向。', '捕捉几天之内的急跌或急涨。'],
     r5:['相对 5 个交易日前（约一周）收盘的涨跌。', '一周内的累计冲击。'],
+    r1p:['信号日前一个交易日相对再前一日收盘的涨跌。', '与当日涨跌一起看，可区分大跌后次日大涨、大涨后次日大跌等连续两天的走法。'],
     r21:['相对 21 个交易日前（约一个月）收盘的涨跌。', '区分短线回调与持续一个月的下跌。'],
     r63:['相对 63 个交易日前（约三个月）收盘的涨跌。', '季度级别的趋势。'],
     r252:['相对 252 个交易日前（约一年）收盘的涨跌。', '所处的牛熊背景。'],
     rN:['相对 N 个交易日前收盘的涨跌；N 可填 1–2,520。', '用于预设之外的回看长度，例如 10 日或 2 年。'],
+    ytd:['收盘相对上一年最后一个交易日收盘的涨跌；数据起点所在的第一年没有读数。', '今年以来累计涨了或跌了多少。'],
     worst21:['近 21 个交易日（含当日）中跌得最多的一天。', '用来筛选近一个月内出现过大跌，不要求大跌就在当天。'],
+    best21:['近 21 个交易日（含当日）中涨得最多的一天。', '单日大涨常出现在动荡行情里；与近 21 日最差单日一起看近一个月的震荡幅度。'],
+    ups10:['近 10 个交易日（含当日）中收盘高于前一日的天数。', '0–2 天表示几乎天天收跌，8–10 天表示几乎天天收涨。'],
     drops:['信号日之前 21 个交易日里，单日跌幅严格超过所填百分比的天数，不含信号日。', '0 表示近一个月没有同等级的大跌，可区分首次大跌与连续大跌。'],
+    sinceDrop:['距最近一次单日跌幅严格超过所填百分比的交易日数，当日大跌为 0；跌幅门槛与上一行共用。数据起点以来还没有这样的大跌时，读数未知。',
+      '与下一行一起看大跌之后过了多久、收回了多少。'],
+    recovery:['（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× 100%，取近 252 个交易日内最近一次单日跌幅严格超过所填百分比的大跌；近 252 日没有时读数未知。',
+      '0 表示仍在大跌日收盘，100% 表示已回到跌前点位，负值表示比大跌日收盘更低。'],
     peer1:['研究纳斯达克100时看标普500，反之看纳斯达克100；两者须是同一对相邻交易日的收盘。', '另一指数是否同日大跌，可区分个别板块下跌与普跌。'],
+    relN:['本指数近 N 个交易日的涨跌减去另一指数在同一对日期之间的涨跌，单位为百分点；N 可填 1–2,520。', '正值表示跑赢另一指数（涨得更多或跌得更少），负值表示跑输。'],
     dd252:['收盘比近 252 个交易日内的最高收盘低多少。', '常说的回调 10%、熊市 20%，看的就是距前高的跌幅。'],
     ddN:['收盘比含当日的近 N 个交易日最高收盘低多少；N 可填 2–2,520。', '例如 N 取 63，看的是距近三个月高点的回撤。'],
     ddMax:['收盘比数据起点以来的最高收盘低多少。', '接近 0 表示仍在历史高位附近。'],
@@ -36,16 +59,27 @@
     since252:['近 252 个交易日的最高收盘出现在几个交易日之前。', '数值小表示刚从高点回落；接近 251 表示一年来未再创新高。'],
     ma50:['收盘相对含当日的 50 日简单均线偏离多少。', '正值在均线上方，衡量中短期的偏离。'],
     ma200:['收盘相对含当日的 200 日简单均线偏离多少。', '常用的长期趋势线；负值即收在 200 日线下方。'],
+    maN:['收盘相对含当日的 N 日简单均线偏离多少；N 可填 2–2,520，与下一行共用。', '用于 50、200 日以外的均线，例如 20 日或 120 日。'],
+    runN:['收盘连续高于 N 日简单均线的交易日数，连续低于时为负，收在均线上为 0；N 与上一行共用。', '+1 表示当日刚升破均线，−1 表示刚跌破；绝对值大表示已在均线一侧停留很久。'],
     cross:['50 日均线相对 200 日均线高出或低于多少。', '正值即 50 日线在上方（俗称金叉后的状态），负值为死叉后的状态。'],
+    crossRun:['50 日均线连续高于 200 日均线的交易日数，连续低于时为负。', '+1 即当日金叉，−1 即当日死叉；绝对值大表示金叉或死叉之后已过了很久。'],
+    maCount:['5、10、20、60、120、250 日这六条简单均线中，收盘高于其中几条。', '6 表示站上全部均线，0 表示全部跌破。'],
     vix:['Cboe 按标普500期权价格计算的未来 30 天隐含波动率。研究纳斯达克100时也用它代表美股整体的恐慌程度。', '常用分界为 15、20、30，越高表示期权市场预期的波动越大。'],
+    vix1:['VIX 当日收盘相对前一交易日收盘的变化。', '单日大幅上升常见于突发的恐慌，大幅回落常见于恐慌缓解。'],
     vix5:['VIX 相对 5 个交易日前的变化。', '大幅上升表示恐慌快速升温；与 VIX 水平一起看，可区分突然飙升与长期高位。'],
+    vixdd:['VIX 收盘比近 21 个交易日（含当日）的最高收盘低多少；当日没有 VIX 收盘时未知，窗口内缺读数的日子跳过。', '0 表示 VIX 处在近一个月高点，数值大表示恐慌已从高点明显回落。'],
     vol21:['近 21 个交易日实际日收益的年化波动率。', '这是已经发生的波动；VIX 则是期权市场对未来的预期。'],
     rsi14:['14 日相对强弱指标，范围 0–100，按 Wilder 平滑。', '常把 30 以下视为超卖、70 以上视为超买。'],
     down:['截至当日连续收低的交易日数，收平即中断。', '下跌持续了几天。'],
     up:['截至当日连续收高的交易日数，收平即中断。', '上涨持续了几天。'],
+    weeks:['以周一至周五为一周、该周最后一个交易日的收盘为周收盘，连续收高于前一周的周数，连续收低时为负；本周按截至信号日的收盘计，收平即中断。', '周线级别的连涨或连跌。'],
     ma200p:['信号日前一交易日的收盘相对截至该日的 200 日均线。', '不受信号日涨跌影响，看大跌之前是否仍在长期均线上方。'],
     dd252p:['信号日前一交易日的收盘距截至该日的 252 日最高收盘有多远。', '大跌前离一年高点有多远。'],
     vol21p:['截至信号日前一交易日的 21 日年化波动率，不含信号日。', '大跌前市场是否已经动荡。'],
+    midterm:['距最近一次美国中期选举日（11 月第一个星期一之后的星期二）的日历天数，选前为负、选后为正。', '与总统任期第几年一起看中期选举前后的走势。'],
+    term:['按日历年计：总统选举次年为第 1 年，中期选举所在年为第 2 年，总统选举年为第 4 年。', '用于比较总统任期周期中不同年份的走势。'],
+    month:['信号日所在的月份。', '用于查看季节性，例如只看 9 月或 12 月。'],
+    weekday:['信号日是星期几，1 为周一、5 为周五。', '用于查看周一、周五等特定交易日之后的表现。'],
     recov:['信号日之后的观察期内，任一日收盘（或所选的盘中最高价）达到或高于信号日前一交易日的收盘。', '先收复再跌回也算曾收复；始终未收复表示观察期内每天都低于这一点位。'],
     broke:['观察期内任一日收盘严格低于信号日收盘。', '曾跌破表示信号日之后还有更低的收盘；相等不算跌破。'],
     rebound:['（观察期末收盘 − 信号日收盘）÷（前一日收盘 − 信号日收盘）× 100%，只对信号日收跌的样本有值。', '100% 以上表示期末已回到跌前点位；负值表示期末低于信号日收盘。'],
@@ -54,7 +88,8 @@
   const defaults = { market:'ndx', wait:0, basis:'close', era:'all', horizons:C.defaultHorizons };
   const status = { complete:'已到期', pending:'未到期', gap:'行情断档', missingHigh:'缺最高价' };
   const issues = { number:'请输入数字', size:'数值过大', integer:'请输入整数', decimals:'最多两位小数', order:'下限不能高于上限' };
-  const paramIssues = { rNDays:'请输入 1–2520 的整数', ddNDays:'请输入 2–2520 的整数', dropsPct:'请输入 0.01–99.99，最多两位小数' };
+  const paramIssues = { rNDays:'请输入 1–2520 的整数', ddNDays:'请输入 2–2520 的整数', dropsPct:'请输入 0.01–99.99，最多两位小数',
+    relNDays:'请输入 1–2520 的整数', maNDays:'请输入 2–2520 的整数' };
   // A point on the main chart needs two samples with data for the median and three for the middle-50% band.
   const pageSize = 15, maxLines = 80, minMedian = 2, minBand = 3;
   const esc = M.escapeHtml;
@@ -74,27 +109,27 @@
   const share = v => v == null ? '—' : v.toFixed(1) + '%';
   const minus = text => String(text).replace('-', '−');
   function label(m, p = st.params) {
-    if (m.id === 'rN') return '近 ' + p.rNDays + ' 日涨跌';
-    if (m.id === 'ddN') return '距近 ' + p.ddNDays + ' 日最高收盘';
-    if (m.id === 'drops') return '近 21 日跌超 ' + p.dropsPct + '% 的天数';
-    if (m.id === 'peer1') return peerName() + '当日涨跌';
-    return m.label;
+    return { rN:'近 ' + p.rNDays + ' 日涨跌', ddN:'距近 ' + p.ddNDays + ' 日最高收盘', drops:'近 21 日跌超 ' + p.dropsPct + '% 的天数',
+      sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例', peer1:peerName() + '当日涨跌',
+      relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
   }
   const firstYear = () => (data.stats.ddMax.first || data.first).slice(0, 4);
   const hint = m => m.id === 'ddMax' ? '自 ' + firstYear() + ' 年数据起' : m.id === 'peer1' ? '同一对交易日' : m.hint || '';
+  // A word unit takes a space after the number; % does not.
+  const unitText = m => m.id === 'since252' || m.id === 'sinceDrop' ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
   function value(m, v) {
     if (v == null || !Number.isFinite(v)) return '—';
     if (m.choice) return v === 1 ? choices[m.id].yes : choices[m.id].no;
-    if (signedIds.has(m.id)) return pct(v);
+    if (calendarText[m.id]) return calendarText[m.id](v);
+    if (m.unit === '%') return signedIds.has(m.id) ? pct(v) : minus(v.toFixed(2)) + '%';
     if (m.id === 'rsi14') return v.toFixed(1);
     if (m.id === 'vix') return v.toFixed(2);
-    if (m.id === 'drops') return v + ' 天';
-    if (m.integer) return v + (m.id === 'since252' ? ' 个交易日' : ' 日');
-    return minus(v.toFixed(2)) + '%';
+    if (m.id === 'relN') return pct(v).replace('%', ' 个百分点');
+    return (signedIds.has(m.id) && v > 0 ? '+' : '') + minus(v) + unitText(m);
   }
   function bound(m, v) {
-    const unit = m.id === 'since252' ? ' 个交易日' : m.unit === '日' || m.unit === '天' ? ' ' + m.unit : m.unit;
-    return (signedIds.has(m.id) && v > 0 ? '+' : '') + minus(v) + unit;
+    if (calendarText[m.id]) return calendarText[m.id](v);
+    return (signedIds.has(m.id) && v > 0 ? '+' : '') + minus(v) + unitText(m);
   }
   function rangeText(m, { lo = null, hi = null }) {
     if (m.choice) return lo === 1 ? choices[m.id].yes : choices[m.id].no;
@@ -156,7 +191,9 @@
   }
   // Links to the former 指数大跌 page open the same study here.
   function legacy(hash) {
-    return address({ ...readState(''), ...C.fromDropStudy(String(hash).split('?')[1] || ''), manual:true });
+    // An old link names only the lookbacks it had; the others keep their defaults.
+    const base = readState(''), old = C.fromDropStudy(String(hash).split('?')[1] || '');
+    return address({ ...base, ...old, params:{ ...base.params, ...old.params }, manual:true });
   }
   function redraw() { if (location.hash.split('?')[0] === route) H.render(); }
   async function readVix() {
@@ -383,7 +420,7 @@
   }
   function vixGap(m) {
     if (!data.vix) return '缺 VIX 日线';
-    const days = m.id === 'vix5' ? [ref, ref - 5] : [ref];
+    const days = m.id === 'vix5' ? [ref, ref - 5] : m.id === 'vix1' ? [ref, ref - 1] : [ref];
     const gap = days.find(i => i >= 0 && !Number.isFinite(data.values.vix[i]));
     return gap === undefined ? '' : '缺 ' + data.dates[gap] + ' VIX';
   }
@@ -401,9 +438,14 @@
     return '';
   }
   function nowNote(m, v, p) {
+    // A year of the term, a month or a weekday is a place in the calendar, not a level, so it gets no percentile.
+    if (m.exact) return '';
     if (p != null && !m.choice) return '分位 ' + (p < 1 || p > 99 ? p.toFixed(1) : Math.round(p)) + '%';
     if (m.source === 'vix') return vixGap(m) || '缺历史';
+    if (m.id === 'relN' && data.peer && !Number.isFinite(v) && ref - st.params.relNDays < data.starts[ref]) return '回看不足';
     if (m.source === 'peer') return Number.isFinite(v) ? '缺历史' : peerGap();
+    if (m.id === 'sinceDrop' && !Number.isFinite(v)) return '数据起点以来没有这样的大跌';
+    if (m.id === 'recovery' && !Number.isFinite(v)) return '近 252 日没有这样的大跌';
     if (m.source === 'obs') return obsGap(m) || (m.id === 'recov' && v === 1 ? result.reference.observation.recoveryDate || '' : '');
     return Number.isFinite(v) ? '缺历史' : '回看不足';
   }
@@ -461,14 +503,16 @@
     return svg + '</svg>';
   }
   // A lookback typed into the name itself, e.g. "近 [10] 日涨跌".
+  // Rows that share a setting (the size of a big drop, the moving average) each show it; changing one changes them all.
   function nameHtml(m) {
     if (!m.param) return esc(label(m));
-    const spec = C.params[m.param], names = { rNDays:'近 N 日涨跌的交易日数', ddNDays:'最高收盘的回看交易日数', dropsPct:'大跌的单日跌幅门槛（%）' };
+    const spec = C.params[m.param], names = { rNDays:'近 N 日涨跌的交易日数', ddNDays:'最高收盘的回看交易日数', dropsPct:'大跌的单日跌幅门槛（%）',
+      relNDays:'相对另一指数的回看交易日数', maNDays:'均线的交易日数' };
     const field = '<input class="cs-param" type="number" inputmode="decimal" data-cs-param="' + m.param + '" value="' + st.params[m.param] + '" min="' + spec.min +
       '" max="' + spec.max + '" step="' + (spec.integer ? 1 : 0.01) + '" aria-label="' + names[m.param] + '">';
-    if (m.id === 'rN') return '近 ' + field + ' 日涨跌';
-    if (m.id === 'ddN') return '距近 ' + field + ' 日最高收盘';
-    return '近 21 日跌超 ' + field + '% 的天数';
+    return { rN:'近 ' + field + ' 日涨跌', ddN:'距近 ' + field + ' 日最高收盘', drops:'近 21 日跌超 ' + field + '% 的天数',
+      sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', relN:'近 ' + field + ' 日相对' + esc(peerName()),
+      maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数' }[m.id];
   }
   // The reference date's reading and where it sits in history; the column is left out without a reference date.
   const nowCell = (m, v, p) => ref === null ? '' : '<span class="cs-now"><b>' + value(m, v) + '</b><small>' + nowNote(m, v, p) + '</small></span>';
@@ -498,7 +542,7 @@
       '<div class="cs-name"><label><input id="cs-' + m.id + '-on" type="checkbox" data-cs-toggle="' + m.id + '" aria-label="' + esc(name) + '"' + (on ? ' checked' : '') +
       (on || data.stats[m.id]?.n ? '' : ' disabled') + '><span>' + nameHtml(m) + (hint(m) ? '<small>' + esc(hint(m)) + '</small>' : '') + '</span></label>' + rowInfo(m) + '</div>' +
       nowCell(m, v, p) + strip(m, v, range) +
-      '<span class="cs-range">' + input('lo') + '<span>至</span>' + input('hi') + '<span class="cs-unit">' + esc(unit) + '</span>' + mode + '</span>' +
+      '<span class="cs-range">' + input('lo') + '<span>至</span>' + input('hi') + '<span class="cs-unit"' + (bareUnits.has(m.id) ? ' data-en=""' : '') + '>' + esc(unit) + '</span>' + mode + '</span>' +
       '<span class="cs-count">' + count + '</span></div>';
   }
   const count = v => v.toLocaleString('zh-CN');
@@ -506,10 +550,11 @@
   function bestInfo() {
     const o = C.specialDefaults;
     return info('best', '特别之处如何找出', '特别之处如何找出', [
-      '参照日的每一项读数（观察期各项除外），若历史上同样偏低或同样偏高的交易日不超过 ' + tailPct() + '%，就算一项特别之处。近 N 日涨跌、距近 N 日最高收盘和近 21 日跌超 X% 的天数，每个回看天数都单独看。',
-      '同一类读数（涨跌、距高点回撤、均线、波动率、大跌天数）中，较长的回看不到较短的 ' + o.spread + ' 倍时只取更少见的一个，每类最多 ' + o.perKind + ' 个。',
-      '每项的范围包含参照日读数，只朝少见的一端延伸，门槛按该项的步长逐档放宽，最多覆盖历史的 ' + tailPct() + '%；须有至少 ' + o.minDays + ' 天已有结果，分成后续期间互不重叠的至少 ' + o.minPeriods + ' 段。',
-      '最接近的历史情形从这些范围中取最多 ' + o.items + ' 项（每项指标一个范围），选同时满足的交易日最少的一组；天数相同时取段数多的，再取项数少的。',
+      '参照日的每一项读数（观察期各项除外），若历史上同样偏低或同样偏高的交易日不超过 ' + tailPct() + '%，就算一项特别之处。可调回看天数的各项（如近 N 日涨跌、N 日均线），每个回看天数都单独看。',
+      '连续天数（均线上方、50 日线在 200 日线上方）和距中期选举日只看离起点多近：同一侧从 ±1 或 0 到参照日读数之间的交易日不超过 ' + tailPct() + '% 才算，即刚穿越均线或刚过选举日；距上次大跌的交易日数只看偏少的一端。总统任期第几年、月份、星期和年初至今涨跌不参与。',
+      '同一类读数（如不同回看天数的涨跌、距高点回撤或均线偏离）中，较长的回看不到较短的 ' + o.spread + ' 倍时只取更少见的一个，每类最多 ' + o.perKind + ' 个。',
+      '每项的范围包含参照日读数，只朝少见的一端（或从起点）延伸，门槛按该项的步长逐档放宽，最多覆盖历史的 ' + tailPct() + '%；须有至少 ' + o.minDays + ' 天已有结果，分成后续期间互不重叠的至少 ' + o.minPeriods + ' 段。',
+      '最接近的历史情形从这些范围中取最多 ' + o.items + ' 项（每项指标一个范围，共用回看天数的几行取同一个回看天数），选同时满足的交易日最少的一组；天数相同时取段数多的，再取项数少的。',
       '挑选只看读数，不看之后的涨跌，所以这些交易日的涨跌没有因挑选而偏高或偏低，可以直接与不设条件时比较。']);
   }
   // A row at the lookback a reading used, which may differ from the page's own.
@@ -530,7 +575,8 @@
       tile('is-base', '不设条件的上涨占比', share(base.upPct), ['全部交易日', '中位数 ' + pct(base.median)]) + '</dl></div>' +
       '<div class="cs-best-foot"><button type="button" class="btn sm" data-cs-action="best" aria-pressed="' + used + '">' + (used ? '✓ 已使用这组条件' : '用这组条件') + '</button></div>';
   }
-  const rareText = r => (r.side === 'low' ? '最低的 ' : '最高的 ') + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
+  // A run or a distance stands out close to its start: among the days on the same side, few are as close to 0.
+  const rareText = r => ({ low:'最低的 ', high:'最高的 ', near:'同侧最接近 0 的 ' }[r.side]) + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
   // Each unusual reading on its own, the least common first, and every close for comparison.
   function listHtml(s) {
     const base = s.baseline, rows = s.list.map(r => {
@@ -798,7 +844,7 @@
   }
   function method() {
     return '<details class="ds-method"><summary>条件、样本与收益口径</summary>' +
-      '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日。范围两端都包含在内，留空表示不限。</p>' +
+      '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日；周线以周一至周五为一周；日历各项只看日期。范围两端都包含在内，留空表示不限。</p>' +
       '<p>设置观察期后，信号日之后的 N 个交易日用于判断是否收复前一日收盘、是否跌破信号日收盘等；观察期走完才计入样本，后续收益从观察期末收盘起算。按盘中最高价判定时，观察期内每天都须有已收盘的最高价。</p>' +
       '<p>每个满足全部条件的交易日都单独计入，相近日期的较长期限结果大量重叠。按参照日匹配时，依次尝试' + esc(fitList()) + '；每项取参照日读数附近的范围，读数处于历史最低或最高的 10% 时改为单侧，加入后不足 10 天的项目不勾选。VIX 为 Cboe 官方日收盘，只按同一日期配对。</p>' +
       '<p>设了参照日时，「这一天的特别之处」列出参照日处在历史最少见 ' + tailPct() + '% 的读数，每项看历史上同样少见的交易日之后的涨跌；最接近的历史情形取其中最多 ' +

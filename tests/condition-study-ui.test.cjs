@@ -139,10 +139,12 @@ function rowOf(html, id) {
   const at = html.indexOf('id="cs-' + id + '-on"'), end = html.indexOf('<div class="cs-row', at);
   return html.slice(html.lastIndexOf('<div class="cs-row', at), end < 0 ? undefined : end);
 }
-const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', peer1:'标普500当日涨跌' })[m.id] || m.label;
+const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
+  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
-const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数' })[it.id] ||
-  nameOf(C.byId[it.id]);
+const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
+  sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例', relN:'近 ' + it.lookback + ' 日相对标普500',
+  maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
 const lookbacks = params => Object.entries(C.params).filter(([k, spec]) => params[k] !== undefined && params[k] !== spec.fallback).map(([k]) => k + '=' + params[k] + '&').join('');
 
@@ -871,6 +873,10 @@ test('each indicator explains itself, and the match explains why it ticked or sk
     assert.ok(pop(m.id).startsWith('<b>' + nameOf(m) + '</b><p>'), m.id);
   }
   assert.doesNotMatch(html, /<label[^>]*>(?:(?!<\/label>).)*<button/, 'an info button is never nested inside a label');
+  // A place in the calendar has no percentile; the distance from the midterm still has one.
+  const note = id => html.match(new RegExp('id="cs-' + id + '-on"[\\s\\S]*?<span class="cs-now"><b>[^<]*</b><small>([^<]*)</small>'))?.[1];
+  for (const id of ['term', 'month', 'weekday']) assert.equal(note(id), '', id);
+  assert.match(note('midterm'), /^分位 /);
   const rule = pop('fit');
   assert.ok(rule.includes('依次尝试 ' + C.fitOrder.length + ' 项：距252日高点、近21日、近5日、当日、距200日线、VIX、波动率、近3日、近63日。'));
   assert.ok(rule.includes('其余项目不自动尝试，可手动勾选或填写。'));
@@ -931,12 +937,12 @@ test('old 指数大跌 links open here with the same settings', async () => {
 // The card on what stands out at the reference date, from its opening tag to the conditions.
 const cardOf = html => html.slice(html.indexOf('<section class="cs-best'), html.indexOf('<section class="cs-conditions'));
 const typed = list => C.metrics.filter(m => list[m.id]).map(m => m.id + '=' + C.formatRange(list[m.id])).join('&');
-const rareText = r => (r.side === 'low' ? '最低的 ' : '最高的 ') + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
+const rareText = r => ({ low:'最低的 ', high:'最高的 ', near:'同侧最接近 0 的 ' }[r.side]) + (r.rare < .01 ? (r.rare * 100).toFixed(2) : (r.rare * 100).toFixed(1)) + '%';
 
 test('a reference date shows what stands out there; applying the closest past situation types its ranges and lookbacks and adds its horizon', async () => {
   const f = fixture();
   let html = await f.settle();
-  assert.ok(!html.includes('cs-best'), 'no card without a reference date');
+  assert.ok(!html.includes('<section class="cs-best') && !html.includes('id="cs-best"'), 'no card without a reference date');
   f.click('action', 'latest');
   // The page draws first and says the search is running; the card fills in after it.
   const pending = f.renders.at(-1);

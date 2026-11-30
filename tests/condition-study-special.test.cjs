@@ -22,13 +22,15 @@ function walk(n, seed, drift = () => .0003) {
   });
 }
 const vixOf = rows => rows.map(([date], i) => [date, Number((14 + 14 * Math.abs(Math.sin(i / 23)) + (i % 7)).toFixed(2))]);
-const series = sessions(walk(2600, 7)), data = C.compute(series, { vix:vixOf(series) }), view = C.frame(data);
+// The other index is a second walk on the same sessions.
+const series = sessions(walk(2600, 7)), peer = sessions(walk(2600, 11)), data = C.compute(series, { vix:vixOf(series) }), view = C.frame(data, { peer });
 const inside = (v, { lo, hi }) => Number.isFinite(v) && (lo === null || v >= lo - 1e-9) && (hi === null || v <= hi + 1e-9);
 const dotcom = date => date >= '2000-01-01' && date <= '2002-12-31';
 const round6 = v => Number(v.toFixed(6)) + 0;
 const floorStep = (v, step) => round6(Math.floor(v / step + 1e-9) * step);
 const ceilStep = (v, step) => round6(Math.ceil(v / step - 1e-9) * step);
-const stepOf = (id, lookback) => id !== 'rN' ? C.byId[id].step : lookback <= 5 ? .5 : lookback <= 21 ? 1 : lookback <= 63 ? 2 : 5;
+const stepOf = (id, lookback) => id === 'rN' ? (lookback <= 5 ? .5 : lookback <= 21 ? 1 : lookback <= 63 ? 2 : 5)
+  : id === 'relN' ? (lookback <= 10 ? .5 : lookback <= 63 ? 1 : 2) : C.byId[id].step;
 const deepest = values => { let at = 1300; for (let i = 1300; i < 2300; i++) if (values[i] < values[at]) at = i; return at; };
 // The days the one-month fall was deepest, and the one-month rise largest, in the later half of the history (before its
 // last year): many readings stand out there.
@@ -41,7 +43,7 @@ function frameAt(source, params = {}, wait = source.wait || 0) {
   let kept = frames.get(base);
   if (!kept) frames.set(base, kept = new Map());
   const key = JSON.stringify([params, wait]);
-  if (!kept.has(key)) kept.set(key, C.frame(base, { params, wait }));
+  if (!kept.has(key)) kept.set(key, C.frame(base, { params, wait, peer:source.peer ? peer : null }));
   return kept.get(key);
 }
 const paramsOf = items => Object.fromEntries(items.filter(it => it.param).map(it => [it.param, it.lookback]));
@@ -63,24 +65,41 @@ function held(source, items, o = {}) {
   return { days, n:days.length, periods, up:moves.filter(p => p > 0).length, down:moves.filter(p => p < 0).length };
 }
 // A reading by the stated rules. It stands out when no more than a tenth of its finite history is at or beyond it toward the
-// nearer end. Its ranges start at the reading on the row's step and widen a step at a time while they cover at most a tenth;
-// those with at least 10 counted days in 5 separate periods are kept, three at most: the narrowest, the middle and the widest.
+// nearer end; a run against a line, or a distance from a date, when no more than a tenth lies between its start (1 or −1 on
+// the run's side, 0 for the distance) and the reading; sessions since an event only at the low end. Its ranges start at the
+// reading on the row's step and widen a step at a time while they cover at most a tenth (a range from a start stops past
+// the last reading); those with at least 10 counted days in 5 separate periods are kept, three at most: the narrowest, the
+// middle and the widest.
 function expected(source, id, lookback, ref, o = {}) {
   const m = C.byId[id], param = lookback === null ? null : m.param, values = frameAt(source, param ? { [param]:lookback } : {}).values[id], v = values[ref];
   const finite = [...values].filter(Number.isFinite), N = finite.length;
   if (!Number.isFinite(v)) return null;
-  const low = finite.filter(x => x <= v + 1e-9).length / N, high = finite.filter(x => x >= v - 1e-9).length / N, side = low <= high ? 'low' : 'high';
-  const rare = Math.min(low, high);
+  const share = range => finite.filter(x => inside(x, range)).length / N;
+  const fromStart = m.mode === 'run' || m.mode === 'zero', base = m.mode === 'zero' ? 0 : Math.sign(v), up = v >= base;
+  if (m.mode === 'run' && v === 0) return { side:null, rare:null, levels:null };
+  let side, rare, widen;
+  if (fromStart) {
+    side = 'near';
+    widen = t => up ? { lo:base, hi:t } : { lo:t, hi:base };
+    rare = share(widen(v));
+  } else {
+    const low = share({ lo:null, hi:v }), high = share({ lo:v, hi:null });
+    side = m.mode === 'since' || low <= high ? 'low' : 'high';
+    rare = side === 'low' ? low : high;
+    widen = t => side === 'low' ? { lo:null, hi:t } : { lo:t, hi:null };
+  }
   if (N < 50 || rare > .1 + 1e-9) return { side, rare, levels:null };
-  const step = stepOf(id, lookback), found = [];
-  for (let t = side === 'low' ? ceilStep(v, step) : floorStep(v, step); ; t = round6(side === 'low' ? t + step : t - step)) {
-    const range = side === 'low' ? { lo:null, hi:t } : { lo:t, hi:null }, share = finite.filter(x => inside(x, range)).length / N;
-    if (share > .1 + 1e-9) break;
+  const step = stepOf(id, lookback), dir = side === 'low' || (side === 'near' && up) ? 1 : -1, top = Math.max(...finite), bottom = Math.min(...finite);
+  const found = [];
+  for (let t = dir > 0 ? ceilStep(v, step) : floorStep(v, step); ; t = round6(t + dir * step)) {
+    const range = widen(t), s = share(range);
+    if (s > .1 + 1e-9) break;
     const c = held(source, [{ id, param, lookback, range }], o);
-    if (c.n >= 10 && c.periods >= 5) found.push({ range, share, n:c.n, periods:c.periods });
+    if (c.n >= 10 && c.periods >= 5) found.push({ range, share:s, n:c.n, periods:c.periods });
+    if (side === 'near' && (dir > 0 ? t >= top : t <= bottom)) break;
   }
   const L = found.length;
-  return { side, rare, levels:L <= 3 ? found : [0, Math.round((L - 1) / 2), L - 1].map(j => found[j]) };
+  return { side, rare, base, levels:L <= 3 ? found : [0, Math.round((L - 1) / 2), L - 1].map(j => found[j]) };
 }
 const near = (actual, wanted) => assert.ok(Math.abs(actual - wanted) <= 1e-12, actual + ' is not ' + wanted);
 const sameLevels = (actual, wanted, name) => {
@@ -89,8 +108,9 @@ const sameLevels = (actual, wanted, name) => {
 };
 const keyOf = r => r.lookback === null ? r.id : r.id + ':' + r.lookback;
 
-test('a reading stands out when a tenth of its history or less is as far toward its end, and its ranges reach only that way', () => {
-  const rows = [...C.specialIds.map(id => [id, null]), ['rN', 2], ['rN', 10], ['rN', 126], ['ddN', 5], ['ddN', 30], ['drops', 1], ['drops', 2.5]];
+test('a reading stands out when a tenth of its history or less is as far toward its end (a run or a distance: as close to its start), and its ranges reach only that way', () => {
+  const rows = [...C.specialIds.map(id => [id, null]), ['rN', 2], ['rN', 10], ['rN', 126], ['ddN', 5], ['ddN', 30], ['drops', 1], ['drops', 2.5],
+    ['sinceDrop', 1], ['sinceDrop', 2.5], ['recovery', 1], ['recovery', 2.5], ['relN', 1], ['relN', 21], ['maN', 20], ['maN', 100], ['runN', 10], ['runN', 60]];
   let standing = 0, quiet = 0;
   const sides = new Set();
   for (const ref of [view.last, extreme, rally]) for (const [id, lookback] of rows) {
@@ -99,7 +119,8 @@ test('a reading stands out when a tenth of its history or less is as far toward 
     if (!want?.levels?.length) {
       assert.equal(s.list.length, 0, name);
       assert.equal(s.pick, null, name);
-      assert.equal(s.reason, !want ? 'readings' : want.levels ? 'samples' : 'common', name);
+      // A calendar reading is always known, so on its own it never makes the market readings known.
+      assert.equal(s.reason, !want ? 'readings' : want.levels ? 'samples' : C.byId[id].group === 'calendar' ? 'readings' : 'common', name);
       quiet++;
       continue;
     }
@@ -110,17 +131,22 @@ test('a reading stands out when a tenth of its history or less is as far toward 
     assert.equal(r.side, want.side, name);
     near(r.rare, want.rare);
     sameLevels(r.levels, want.levels, name);
-    // Each range holds the reading itself and reaches toward the end it sits at.
-    for (const l of r.levels) assert.ok(inside(r.value, l.range) && (want.side === 'low' ? l.range.lo === null : l.range.hi === null), name);
+    // Each range holds the reading itself and reaches toward the end it sits at, or from the start of the run or distance.
+    for (const l of r.levels) assert.ok(inside(r.value, l.range) && (want.side === 'low' ? l.range.lo === null : want.side === 'high' ? l.range.hi === null
+      : l.range.lo === want.base || l.range.hi === want.base), name);
     // On its own the narrowest range is the pick: it has the fewest days.
     assert.deepEqual([s.pick.items[0].range, s.pick.n, s.pick.periods], [want.levels[0].range, want.levels[0].n, want.levels[0].periods], name);
   }
-  assert.ok(standing >= 12 && quiet >= 12 && sides.size === 2, standing + ' readings stand out, at both ends, and ' + quiet + ' do not');
+  assert.ok(standing >= 12 && quiet >= 12 && ['low', 'high', 'near'].every(x => sides.has(x)),
+    standing + ' readings stand out, at both ends and close to a start, and ' + quiet + ' do not');
 });
 
 test('the pick is the set of up to four ranges of different rows that the fewest counted days meet, as brute force finds it', () => {
-  const rows = ['r1', 'r21', 'ma50', 'cross', 'vol21', 'rsi14', 'vix', 'vix5', 'down', 'since252', 'rN:8', 'ddN:20'];
-  for (const [ref, h] of [[extreme, 21], [extreme, 5], [rally, 21], [rally, 63]]) {
+  const fixed = ['r1', 'r21', 'ma50', 'cross', 'vol21', 'rsi14', 'vix', 'vix5', 'down', 'since252', 'rN:8', 'ddN:20'];
+  // Rows that share a lookback (the big-drop size, the average) take the same one in a set.
+  const shared = ['r1p', 'ups10', 'weeks', 'drops:1', 'drops:2.5', 'sinceDrop:1', 'recovery:1', 'recovery:2.5', 'maN:20', 'maN:100', 'runN:20', 'runN:60', 'relN:21', 'midterm'];
+  let split = 0;
+  for (const [ref, h, rows] of [[extreme, 21, fixed], [extreme, 5, fixed], [rally, 21, fixed], [rally, 63, fixed], [rally, 21, shared], [extreme, 21, shared], [view.last, 21, shared]]) {
     const s = C.special(view, { ref, horizon:h, rows }), cands = [];
     assert.ok(s.list.length >= 3, 'several readings stand out on ' + view.dates[ref]);
     for (const r of s.list) for (const l of r.levels) {
@@ -133,6 +159,7 @@ test('the pick is the set of up to four ranges of different rows that the fewest
       for (let k = from; k < cands.length; k++) {
         const c = cands[k];
         if (chosen.some(x => x.item.id === c.item.id)) continue;
+        if (chosen.some(x => x.item.param && x.item.param === c.item.param && x.item.lookback !== c.item.lookback)) { split++; continue; }
         const both = mask ? mask.map((x, i) => x & c.mask[i]) : c.mask, set = [...chosen, c], days = [];
         both.forEach((x, i) => { if (x) days.push(i); });
         let periods = 0, next = -1;
@@ -157,7 +184,18 @@ test('the pick is the set of up to four ranges of different rows that the fewest
     const starts = [];
     for (let k = 0, next = -1; k < c.days.length; k++) if (c.days[k] >= next) { starts.push(view.dates[c.days[k]]); next = c.days[k] + h; }
     assert.deepEqual(s.pick.starts, starts, name);
+    assert.ok(s.pick.items.every(a => s.pick.items.every(b => a.param !== b.param || !a.param || a.lookback === b.lookback)), name);
   }
+  assert.ok(split > 0, 'some sets join two lookbacks of one setting and are left out');
+});
+
+test('calendar positions and the year so far stay typed conditions; the card never reads them', () => {
+  for (const id of ['term', 'month', 'weekday', 'ytd']) {
+    assert.ok(!C.specialIds.includes(id), id);
+    const s = C.special(view, { ref:view.last, rows:[id] });
+    assert.deepEqual([s.readings, s.list, s.pick], [0, [], null], id);
+  }
+  assert.ok(C.specialIds.includes('midterm') && C.specialIds.includes('crossRun'));
 });
 
 test('the pick never sees the results: other results after the same readings leave it unchanged', () => {

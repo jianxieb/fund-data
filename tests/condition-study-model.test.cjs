@@ -15,6 +15,16 @@ function sessions(closes, start = '2001-01-02', skip = {}) {
 }
 const near = (actual, expected, tolerance = 1e-9) => assert.ok(Math.abs(actual - expected) <= tolerance, actual + ' is not ' + expected);
 const wave = n => Array.from({ length:n }, (_, i) => 100 * (1 + .002 * i) * (1 + .08 * Math.sin(i / 9)) * (1 + .03 * Math.sin(i / 2.3)));
+// A seeded random walk: big one-day falls, and runs above and below an average of every length, happen often enough to check.
+function walk(n, seed) {
+  let s = seed >>> 0, close = 100;
+  const u = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) + .5) / 4294967296;
+  return Array.from({ length:n }, (_, i) => {
+    if (i) close *= Math.exp(.0003 + .015 * Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()));
+    return Number(close.toFixed(2));
+  });
+}
+const same = (actual, expected, name) => assert.ok(Object.is(actual, expected) || (Number.isNaN(actual) && Number.isNaN(expected)), name + ': ' + actual + ' is not ' + expected);
 
 test('returns, extremes and averages use the signal close and earlier closes only', () => {
   const closes = wave(320), d = C.compute(sessions(closes)), i = 300;
@@ -160,7 +170,9 @@ test('suggested ranges contain the latest value, snap outward to steps and open 
     if (!band || m.choice) continue;
     assert.ok(C.validRange(m.id, band), m.id);
     assert.ok((band.lo === null || band.lo <= v) && (band.hi === null || band.hi >= v), m.id + ' must contain ' + v);
-    for (const side of ['lo', 'hi']) if (band[side] !== null) near(band[side] / m.step, Math.round(band[side] / m.step), 1e-9);
+    // A run's range may start at the first session on its side, 1 or −1, off the step grid.
+    for (const side of ['lo', 'hi']) if (band[side] !== null && !((m.mode === 'run' || m.mode === 'streak') && Math.abs(band[side]) === 1))
+      near(band[side] / m.step, Math.round(band[side] / m.step), 1e-9);
   }
   assert.equal(C.suggest(d, 'r1').lo, null, 'a record one-day fall keeps every larger fall');
   assert.ok(C.suggest(d, 'r1').hi < 0);
@@ -281,4 +293,145 @@ test('the latest-close fit records every attempt in order, with the sample count
   }
   assert.deepEqual(fit.conditions, kept);
   assert.deepEqual(fit.added, fit.steps.filter(s => s.kept).map(s => s.id));
+});
+
+test('the day before, the best day, up days and the year so far use the signal close and earlier closes only', () => {
+  const closes = walk(700, 3), rows = sessions(closes), d = C.compute(rows), r1 = i => (closes[i] / closes[i - 1] - 1) * 100;
+  for (const i of [22, 300, 699]) {
+    near(d.values.r1p[i], r1(i - 1));
+    near(d.values.best21[i], Math.max(...Array.from({ length:21 }, (_, k) => r1(i - 20 + k))));
+    assert.equal(d.values.ups10[i], Array.from({ length:10 }, (_, k) => closes[i - 9 + k] > closes[i - 10 + k]).filter(Boolean).length);
+  }
+  for (const i of [300, 520, 699]) {
+    const year = rows[i][0].slice(0, 4), end = rows.findLastIndex(([date]) => date.slice(0, 4) < year);
+    near(d.values.ytd[i], (closes[i] / closes[end] - 1) * 100);
+  }
+  assert.deepEqual(['r1p', 'best21', 'ups10'].map(id => d.values[id].findIndex(Number.isFinite)), [2, 21, 10]);
+  const firstYear = d.values.ytd.findIndex(Number.isFinite);
+  assert.equal(rows[firstYear][0], rows.find(([date]) => date >= '2002')[0], 'the year so far is unknown in the first calendar year');
+});
+
+test('moving-average readings: the gap to any average, runs on one side of it, the averages below the close and the 50/200 run', () => {
+  const closes = walk(900, 5), d = C.compute(sessions(closes));
+  const mean = (i, k) => closes.slice(i - k + 1, i + 1).reduce((a, b) => a + b, 0) / k;
+  const sign = (a, b) => Math.abs(a - b) <= Math.abs(a) * 1e-10 ? 0 : Math.sign(a - b);
+  // A run counts back over sessions on the same side; one that reaches the first session with an average is unknown.
+  const runOf = side => i => {
+    const s = side(i);
+    if (!Number.isFinite(s) || s === 0) return s;
+    let j = i;
+    while (side(j - 1) === s) j--;
+    return Number.isFinite(side(j - 1)) ? s * (i - j + 1) : NaN;
+  };
+  for (const k of [5, 20, 100]) {
+    const f = C.frame(d, { params:{ maNDays:k } }), side = i => i - k + 1 < 0 ? NaN : sign(closes[i], mean(i, k)), run = runOf(side);
+    for (let i = 0; i < closes.length; i += 7) {
+      if (i - k + 1 < 0) { assert.ok(Number.isNaN(f.values.maN[i]) && Number.isNaN(f.values.runN[i]), k + '@' + i); continue; }
+      near(f.values.maN[i], (closes[i] / mean(i, k) - 1) * 100, 1e-8);
+      same(f.values.runN[i], run(i), 'runN ' + k + '@' + i);
+    }
+    assert.ok(f.values.runN.some(v => v >= 10) && f.values.runN.some(v => v <= -10), 'long runs on both sides at ' + k);
+  }
+  const crossSide = i => i < 199 ? NaN : sign(mean(i, 50), mean(i, 200)), crossRun = runOf(crossSide);
+  for (let i = 199; i < closes.length; i += 5) {
+    assert.equal(d.values.maCount[i] ?? NaN, i < 249 ? d.values.maCount[i] : [5, 10, 20, 60, 120, 250].filter(k => sign(closes[i], mean(i, k)) > 0).length, 'maCount@' + i);
+    same(d.values.crossRun[i], crossRun(i), 'crossRun@' + i);
+  }
+  assert.equal(d.values.maCount.findIndex(Number.isFinite), 249);
+  // A flat history sits on every average: no run, no average below the close.
+  const flat = C.frame(C.compute(sessions(Array(300).fill(1234.56))), { params:{ maNDays:20 } });
+  assert.deepEqual(['maN', 'runN', 'maCount', 'crossRun'].map(id => flat.values[id][299]), [0, 0, 0, 0]);
+});
+
+test('big-drop readings: sessions since the latest big drop, and how much of it the close has won back within 252 sessions', () => {
+  const closes = walk(1400, 9), d = C.compute(sessions(closes)), seen = { before:0, recovering:0, old:0 };
+  for (const pct of [1, 2.5, 4]) {
+    const f = C.frame(d, { params:{ dropsPct:pct } }), drop = j => j > 0 && C.isDrop(closes[j - 1], closes[j], pct);
+    for (let i = 0; i < closes.length; i++) {
+      let j = i;
+      while (j >= 0 && !drop(j)) j--;
+      if (j < 0) { assert.ok(Number.isNaN(f.values.sinceDrop[i]) && Number.isNaN(f.values.recovery[i]), pct + '@' + i); seen.before++; continue; }
+      assert.equal(f.values.sinceDrop[i], i - j);
+      if (i - j >= 252) { assert.ok(Number.isNaN(f.values.recovery[i]), 'no drop among the latest 252 sessions: ' + i); seen.old++; continue; }
+      near(f.values.recovery[i], (closes[i] - closes[j]) / (closes[j - 1] - closes[j]) * 100, 1e-8);
+      seen.recovering++;
+    }
+    assert.equal(f.values.sinceDrop.filter(v => v === 0).length, closes.filter((_, j) => drop(j)).length, 'a drop day is 0');
+  }
+  assert.ok(seen.before && seen.recovering && seen.old, JSON.stringify(seen));
+});
+
+test('the move against the other index uses the same two dates and stays unknown where it has no close', () => {
+  const rows = sessions(walk(400, 2)), other = sessions(walk(400, 4)).filter((_, i) => i !== 200), d = C.compute(rows);
+  const f = C.frame(d, { peer:other, params:{ relNDays:5 } }), at = new Map(other);
+  for (const i of [5, 120, 199, 200, 203, 205, 206, 399]) {
+    const a = at.get(rows[i][0]), b = at.get(rows[i - 5][0]);
+    if (a === undefined || b === undefined) assert.ok(Number.isNaN(f.values.relN[i]), 'unknown without both closes: ' + i);
+    else near(f.values.relN[i], (rows[i][1] / rows[i - 5][1] - a / b) * 100);
+  }
+  assert.ok(Number.isNaN(f.values.relN[200]) && Number.isNaN(f.values.relN[205]) && Number.isFinite(f.values.relN[206]));
+  assert.equal(f.values.relN.findIndex(Number.isFinite), 5);
+  assert.ok(C.frame(d).values.relN.every(Number.isNaN), 'unknown without the other index');
+});
+
+test('weekly runs count the weeks in a row that closed higher or lower, the current week up to the signal day', () => {
+  // 2001-01-02 is a Tuesday: the first week has four sessions and no week before it.
+  const weeks = [[100, 101, 100, 102], [103, 101, 104, 105, 106], [105, 107, 108, 107, 109], [108, 106, 105, 104, 103],
+    [104, 103, 103, 102, 101], [102, 103, 100, 102, 101], [103, 99, 104, 105, 106]];
+  const d = C.compute(sessions(weeks.flat())), at = k => weeks.slice(0, k).flat().length, all = Array.from(d.values.weeks);
+  // The first week has no week before it. The second and third closed higher, but the run may reach back before the first
+  // week, so its length is unknown; the third week's first session turned lower, a run of one week down.
+  assert.deepEqual(all.slice(0, at(3)), [...Array(9).fill(NaN), -1, NaN, NaN, NaN, NaN]);
+  assert.deepEqual(all.slice(at(3)), [
+    -1, -1, -1, -1, -1, // below 109 all week: the first week down
+    1, 0, 0, -2, -2,    // against 103: above, level, level, then below for a second week down
+    1, 1, -3, 1, 0,     // against 101: above (up after two weeks down), above, below (a third week down), above, level
+    1, -1, 1, 1, 1]);   // against 101 after a level week: above, below, above
+});
+
+test('calendar readings: days from the nearest midterm election, the year of the term, the month and the weekday', () => {
+  const rows = sessions(Array(2300).fill(100)), d = C.compute(rows);
+  // The Tuesday after the first Monday of November, found day by day.
+  const election = year => { for (let day = 1; ; day++) { const t = Date.UTC(year, 10, day); if (new Date(t).getUTCDay() === 1) return t + 86400000; } };
+  const elections = [1998, 2002, 2006, 2010].map(election);
+  rows.forEach(([date], i) => {
+    const t = Date.parse(date + 'T00:00:00Z'), year = Number(date.slice(0, 4));
+    let nearest = null;
+    for (const e of elections) {
+      const days = Math.round((t - e) / 86400000);
+      if (nearest === null || Math.abs(days) < Math.abs(nearest) || (Math.abs(days) === Math.abs(nearest) && days > 0)) nearest = days;
+    }
+    assert.equal(d.values.midterm[i], nearest, date);
+    assert.equal(d.values.term[i], [4, 1, 2, 3][year % 4], date);
+    assert.equal(d.values.month[i], Number(date.slice(5, 7)), date);
+    assert.equal(d.values.weekday[i], new Date(t).getUTCDay(), date);
+  });
+  const on = date => d.values.midterm[rows.findIndex(r => r[0] === date)];
+  assert.deepEqual(['2002-11-04', '2002-11-05', '2002-11-06', '2006-11-07', '2001-01-02'].map(on), [-1, 0, 1, 0, -672]);
+});
+
+test('VIX against the session before, and how far it sits below its highest close of the latest 21 sessions', () => {
+  const rows = sessions(wave(320)), level = i => 15 + 10 * Math.abs(Math.sin(i / 11)), vix = [];
+  rows.forEach(([date], i) => { if (i !== 100) vix.push([date, level(i)]); });
+  const d = C.compute(rows, { vix });
+  for (let i = 0; i < rows.length; i++) {
+    if (i < 1 || i === 100 || i === 101) assert.ok(Number.isNaN(d.values.vix1[i]), 'vix1@' + i);
+    else near(d.values.vix1[i], (level(i) / level(i - 1) - 1) * 100);
+    if (i < 20 || i === 100) { assert.ok(Number.isNaN(d.values.vixdd[i]), 'vixdd@' + i); continue; }
+    const top = Math.max(...Array.from({ length:21 }, (_, k) => i - 20 + k).filter(j => j !== 100).map(level));
+    near(d.values.vixdd[i], (1 - level(i) / top) * 100);
+  }
+  assert.ok(d.values.vixdd.some(v => v === 0) && Math.max(...d.values.vixdd.filter(Number.isFinite)) > 20);
+});
+
+test('suggested ranges keep a run on its side, run from the election to the reading, and match calendar positions exactly', () => {
+  const d = C.frame(C.compute(sessions(walk(1500, 21))), { params:{ maNDays:20 } }), runs = d.values.runN;
+  const up = runs.findLastIndex(v => v >= 3), down = runs.findLastIndex(v => v <= -3);
+  assert.ok(C.suggest(d, 'runN', { ref:up }).lo >= 1, 'a run above its average never matches one below it');
+  assert.ok(C.suggest(d, 'runN', { ref:down }).hi <= -1);
+  for (const ref of [up, down]) {
+    const v = d.values.midterm[ref], band = C.suggest(d, 'midterm', { ref });
+    assert.deepEqual(band, v < 0 ? { lo:Math.floor(v / 5) * 5, hi:0 } : { lo:0, hi:Math.ceil(v / 5) * 5 });
+    for (const id of ['term', 'month', 'weekday']) assert.deepEqual(C.suggest(d, id, { ref }), { lo:d.values[id][ref], hi:d.values[id][ref] }, id);
+  }
 });
