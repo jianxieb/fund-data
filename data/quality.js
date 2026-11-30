@@ -1,7 +1,7 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-11-29T03:04:53+00:00",
-  "asOf": "2026-11-29",
+  "checkedAt": "2026-11-30T03:29:03+00:00",
+  "asOf": "2026-11-30",
   "status": "unverified",
   "summary": {
     "errors": 0,
@@ -579,10 +579,10 @@ var DATA_QUALITY={
     {
       "id": "stocks",
       "label": "股票观察清单",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-27",
-        "2026-11-27"
+        "2026-11-30",
+        "2026-11-30"
       ],
       "records": 71,
       "issues": [],
