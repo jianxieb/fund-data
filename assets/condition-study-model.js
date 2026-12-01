@@ -74,10 +74,12 @@
     metric({ id:'weeks', group:'rhythm', label:'连续收涨周数', hint:'收跌为负，含本周', unit:'周', step:1, integer:true, mode:'streak' }),
     // The same readings as of the session before the signal day, so a large signal-day move is left out.
     metric({ id:'ma200p', group:'prior', label:'前一日相对 200 日均线', unit:'%', step:1 }),
+    metric({ id:'runNp', group:'prior', label:'前一日 N 日均线上方连续天数', hint:'下方为负', unit:'日', step:1, integer:true, param:'maNDays', mode:'run' }),
     metric({ id:'dd252p', group:'prior', label:'前一日距 252 日最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
     metric({ id:'vol21p', group:'prior', label:'前一日 21 日年化波动率', unit:'%', step:1, min:0 }),
     // Positions in the calendar, known in advance.
     metric({ id:'midterm', group:'calendar', label:'距中期选举日', hint:'日历日，选前为负', unit:'天', step:5, integer:true, mode:'zero' }),
+    metric({ id:'election', group:'calendar', label:'距总统大选日', hint:'日历日，选前为负', unit:'天', step:5, integer:true, mode:'zero' }),
     metric({ id:'term', group:'calendar', label:'总统任期第几年', hint:'中期选举为第 2 年', unit:'年', step:1, min:1, max:4, integer:true, exact:true }),
     metric({ id:'month', group:'calendar', label:'月份', unit:'月', step:1, min:1, max:12, integer:true, exact:true }),
     metric({ id:'weekday', group:'calendar', label:'星期', unit:'', step:1, min:1, max:5, integer:true, exact:true }),
@@ -88,7 +90,7 @@
     metric({ id:'obsMove', group:'obs', label:'观察期涨跌', hint:'期末相对信号日收盘', unit:'%', step:1, source:'obs' })
   ]);
   const byId = Object.freeze(Object.fromEntries(metrics.map(m => [m.id, m])));
-  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'peer1', 'relN', 'maN', 'runN', 'recov', 'broke', 'rebound', 'obsMove']);
+  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'peer1', 'relN', 'maN', 'runN', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
   // Market state first, then the speed of the move, then trend and volatility.
   const fitOrder = Object.freeze(['dd252', 'r21', 'r5', 'r1', 'ma200', 'vix', 'vol21', 'r3', 'r63']);
   const fitDefaults = Object.freeze({ width:0.75, minEpisodes:10, tail:0.1 });
@@ -232,12 +234,13 @@
     }
     return out;
   }
-  // US midterm elections fall on the Tuesday after the first Monday of November in years 1950 + 4k. The distance is in
-  // calendar days to the nearer one: negative before it, positive after it, 0 on election day.
+  // US federal elections fall on the Tuesday after the first Monday of November: midterms in years 1950 + 4k, presidential
+  // elections in years 1948 + 4k. The distance is in calendar days to the nearer one: negative before it, positive after
+  // it, 0 on election day.
   const electionDay = year => { const weekday = new Date(Date.UTC(year, 10, 1)).getUTCDay(); return Date.UTC(year, 10, 2 + (8 - weekday) % 7); };
-  function fromMidterm(stamp, year) {
-    const midYear = year - ((year - 1950) % 4 + 4) % 4, held = electionDay(midYear);
-    const last = stamp >= held ? held : electionDay(midYear - 4), next = stamp >= held ? electionDay(midYear + 4) : held;
+  function fromVote(stamp, year, base) {
+    const voteYear = year - ((year - base) % 4 + 4) % 4, held = electionDay(voteYear);
+    const last = stamp >= held ? held : electionDay(voteYear - 4), next = stamp >= held ? electionDay(voteYear + 4) : held;
     const since = Math.round((stamp - last) / dayMs), until = Math.round((next - stamp) / dayMs);
     return since <= until ? since : -until;
   }
@@ -361,15 +364,16 @@
     }
     values.maCount = maCount;
     values.weeks = weeklyRuns(dates, closes, starts);
-    const midterm = blank(n), term = blank(n), month = blank(n), weekday = blank(n);
+    const midterm = blank(n), election = blank(n), term = blank(n), month = blank(n), weekday = blank(n);
     for (let i = 0; i < n; i++) {
       const stamp = isoDay(dates[i]), year = Number(dates[i].slice(0, 4));
-      midterm[i] = fromMidterm(stamp, year);
+      midterm[i] = fromVote(stamp, year, 1950);
+      election[i] = fromVote(stamp, year, 1948);
       term[i] = (year - 1) % 4 + 1;
       month[i] = Number(dates[i].slice(5, 7));
       weekday[i] = new Date(stamp).getUTCDay() || 7;
     }
-    Object.assign(values, { midterm, term, month, weekday });
+    Object.assign(values, { midterm, election, term, month, weekday });
     // A VIX reading exists only for a session with its own Cboe close on that date; nothing is carried forward.
     const vixClose = blank(n), vixChange = blank(n), vixDates = vix ? vixByDate(vix) : null;
     if (vixDates) {
@@ -514,6 +518,12 @@
     for (let i = 0; i < data.n; i++) if (Number.isFinite(line[i])) sides[i] = sideOf(data.closes[i], line[i]);
     return runOf(sides);
   }
+  // The prior session's run, never one from across an outage.
+  function priorRunOver(data, days) {
+    const run = runOver(data, days), out = blank(data.n);
+    for (let i = 1; i < data.n; i++) if (i - 1 >= data.starts[i]) out[i] = run[i - 1];
+    return out;
+  }
   // A daily high must be a positive number at or above that day's close; otherwise it is missing.
   function alignHighs({ n, dates, closes }, highs) {
     const out = blank(n);
@@ -569,7 +579,7 @@
     const peerAt = peer ? peerCloses(data, peer) : blank(data.n);
     const values = { ...data.values, rN:returnOver(data, p.rNDays), ddN:drawdownOver(data, p.ddNDays), drops:dropCount(data, p.dropsPct),
       sinceDrop:sinceDropOver(data, p.dropsPct), recovery:recoveryOver(data, p.dropsPct), peer1:peer ? peerMove(data, peer) : blank(data.n),
-      relN:relOver(data, peerAt, p.relNDays), maN:maOver(data, p.maNDays), runN:runOver(data, p.maNDays) };
+      relN:relOver(data, peerAt, p.relNDays), maN:maOver(data, p.maNDays), runN:runOver(data, p.maNDays), runNp:priorRunOver(data, p.maNDays) };
     const obs = wait > 0 ? observe(data, wait, basis, highs) : null;
     for (const id of ['recov', 'broke', 'rebound', 'obsMove']) values[id] = obs ? obs[id] : blank(data.n);
     const stats = { ...data.stats };
@@ -671,7 +681,8 @@
   const lookbackSeries = Object.freeze({
     rN:(view, d) => returnOver(view, d), ddN:(view, d) => drawdownOver(view, d), drops:(view, pct) => dropCount(view, pct),
     sinceDrop:(view, pct) => sinceDropOver(view, pct), recovery:(view, pct) => recoveryOver(view, pct),
-    relN:(view, d) => relOver(view, view.peerAt, d), maN:(view, d) => maOver(view, d), runN:(view, d) => runOver(view, d)
+    relN:(view, d) => relOver(view, view.peerAt, d), maN:(view, d) => maOver(view, d), runN:(view, d) => runOver(view, d),
+    runNp:(view, d) => priorRunOver(view, d)
   });
   // The signal days whose result counts, in order: inside the history range, past their observation period and old enough
   // to have a result after `h` sessions.
@@ -685,63 +696,68 @@
   }
   const drive = run => { let step; do step = run.next(); while (!step.done); return step.value; };
 
-  // The card on a reference date lists common, recognizable situations, defined in advance with round thresholds. Each is a
-  // set of the page's own conditions, with any lookback it needs, so applying one counts the same days. A family's tiers
-  // run from mild to strong and a day takes the strongest one it meets: a 6.9% rise reads as "5% or more", and a day that
-  // crossed several average lines reads as the longest one.
-  // Every past day in a situation is compared with every counted day after 1 week, 1 month, 3 months and 1 year: the
-  // median result, and the median of the deepest close below the starting close (自信号日最大跌幅). A difference is
-  // clear when shifting the same days elsewhere in history, `shifts` times with their spacing kept, gives one as large less
-  // than `alpha` of the time: fewer than 5 of 1,000. A card shows about a hundred verdicts, so a looser bar would show
-  // about one by chance on most dates. Otherwise it is "about the same" when the difference and `band` of those shifts
-  // stay within `margin` of the usual spread (the interquartile range of every counted day), so a real difference would
-  // have shown, and "too few to tell" when not. Results never choose a situation.
-  const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), shifts:1000, alpha:0.005, band:0.95, margin:0.25, minDays:10 });
+  // The card on a reference date lists the rare situations of that close: recognizable events defined in advance with
+  // round thresholds, which fewer than `rare` of all counted days share (1%, about two or three days a year). A situation
+  // shared by more days is part of an ordinary year and its days look like any others, so it is left out. Each is a set of
+  // the page's own conditions, with any lookback it needs, so applying one counts the same days. A family's tiers run
+  // from mild to strong and a day takes the strongest one it meets: a 6.9% rise reads as "5% or more", and a day that
+  // crossed several average lines reads as the longest one. When even that tier is too common, the family is left out.
+  // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
+  // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
+  // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
+  // `shifts` times with their spacing kept, gives one as large less than `alpha` of the time: fewer than 5 of 1,000. If
+  // not, it is "about the same" when the difference stays within `margin` of the usual spread (the interquartile range
+  // of every counted day), and "unclear" when it is larger. Neither the list nor how rare a situation is depends on what
+  // followed.
+  const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), rare:0.01, shifts:1000, alpha:0.005, margin:0.25, minPeriods:10 });
   const atLeast = (id, t) => ({ [id]:{ lo:t, hi:null } }), atMost = (id, t) => ({ [id]:{ lo:null, hi:t } });
   const family = (key, tiers, conditions, params = () => ({})) => Object.freeze({ key, tiers:Object.freeze(tiers), conditions, params });
-  const pullbackTop = Object.freeze({ 5:10, 10:20, 20:30, 30:null });
   const eventFamilies = Object.freeze([
-    family('up1', [2, 3, 5, 7], t => atLeast('r1', t)),
-    family('down1', [2, 3, 5, 7], t => atMost('r1', -t)),
-    family('dropRally', [2, 3], t => ({ r1p:{ lo:null, hi:-t }, r1:{ lo:t, hi:null } })),
-    family('rallyDrop', [2, 3], t => ({ r1p:{ lo:t, hi:null }, r1:{ lo:null, hi:-t } })),
-    family('up3', [4, 7, 10], t => atLeast('r3', t)),
-    family('down3', [4, 7, 10], t => atMost('r3', -t)),
-    family('up5', [5, 8, 12], t => atLeast('r5', t)),
-    family('down5', [5, 8, 12], t => atMost('r5', -t)),
-    family('up21', [10, 15, 20], t => atLeast('r21', t)),
-    family('down21', [10, 15, 20], t => atMost('r21', -t)),
-    family('upDays', [4, 6, 8], t => atLeast('up', t)),
-    family('downDays', [4, 6, 8], t => atLeast('down', t)),
-    family('upWeeks', [3, 5, 7], t => atLeast('weeks', t)),
-    family('downWeeks', [3, 5, 7], t => atMost('weeks', -t)),
-    family('recovered', [3, 5], () => ({ sinceDrop:{ lo:1, hi:21 }, recovery:{ lo:100, hi:null } }), t => ({ dropsPct:t })),
-    family('unrecovered', [3, 5], () => ({ sinceDrop:{ lo:21, hi:63 }, recovery:{ lo:null, hi:99.99 } }), t => ({ dropsPct:t })),
-    family('pullback', [5, 10, 20, 30], t => ({ dd252:{ lo:t, hi:pullbackTop[t] } })),
-    family('high', ['year', 'ever'], t => atMost(t === 'year' ? 'dd252' : 'ddMax', 0)),
-    family('crossUp', [20, 50, 200], () => ({ runN:{ lo:1, hi:3 } }), t => ({ maNDays:t })),
-    family('crossDown', [20, 50, 200], () => ({ runN:{ lo:-3, hi:-1 } }), t => ({ maNDays:t })),
-    family('above200', [10, 15, 20, 30], t => atLeast('ma200', t)),
-    family('below200', [10, 15, 20, 30], t => atMost('ma200', -t)),
-    family('golden', [21], t => ({ crossRun:{ lo:1, hi:t } })),
-    family('death', [21], t => ({ crossRun:{ lo:-t, hi:-1 } })),
-    family('vixHigh', [20, 25, 30, 40, 50], t => atLeast('vix', t)),
-    family('vixLow', [15, 13, 12], t => atMost('vix', t)),
-    family('vixJump', [15, 20, 30], t => atLeast('vix1', t)),
-    family('vixDrop', [10, 15, 20], t => atMost('vix1', -t)),
-    family('vixEase', [25, 35, 45], t => atLeast('vixdd', t)),
-    family('beatPeer', [3, 5, 10], t => atLeast('relN', t), () => ({ relNDays:21 })),
-    family('lagPeer', [3, 5, 10], t => atMost('relN', -t), () => ({ relNDays:21 })),
-    family('beatPeerDay', [1, 2], t => atLeast('relN', t), () => ({ relNDays:1 })),
-    family('lagPeerDay', [1, 2], t => atMost('relN', -t), () => ({ relNDays:1 })),
-    family('rsiHigh', [70, 75, 80], t => atLeast('rsi14', t)),
+    family('up1', [3, 4, 5, 7, 10], t => atLeast('r1', t)),
+    family('down1', [3, 4, 5, 7, 10], t => atMost('r1', -t)),
+    family('dropRally', [2, 3, 4, 5], t => ({ r1p:{ lo:null, hi:-t }, r1:{ lo:t, hi:null } })),
+    family('rallyDrop', [2, 3, 4, 5], t => ({ r1p:{ lo:t, hi:null }, r1:{ lo:null, hi:-t } })),
+    family('up3', [5, 7, 10, 15], t => atLeast('r3', t)),
+    family('down3', [5, 7, 10, 15], t => atMost('r3', -t)),
+    family('up5', [8, 10, 12, 15, 20], t => atLeast('r5', t)),
+    family('down5', [8, 10, 12, 15, 20], t => atMost('r5', -t)),
+    family('up21', [15, 20, 25, 30], t => atLeast('r21', t)),
+    family('down21', [15, 20, 25, 30], t => atMost('r21', -t)),
+    family('upDays', [5, 6, 7, 8, 10, 12], t => atLeast('up', t)),
+    family('downDays', [5, 6, 7, 8, 10, 12], t => atLeast('down', t)),
+    family('upWeeks', [5, 6, 7, 8, 10, 12], t => atLeast('weeks', t)),
+    family('downWeeks', [5, 6, 7, 8, 10, 12], t => atMost('weeks', -t)),
+    family('quickRecovery', [3, 5, 7], () => ({ sinceDrop:{ lo:1, hi:5 }, recovery:{ lo:100, hi:null } }), t => ({ dropsPct:t })),
+    family('drawdown', [10, 15, 20, 30, 40, 50], t => ({ dd252:{ lo:t, hi:null }, dd252p:{ lo:null, hi:t - 0.01 } })),
+    family('newLow', [252], () => atMost('rise252', 0)),
+    family('crossUp', [20, 50, 100, 200], () => ({ runN:{ lo:1, hi:1 }, runNp:{ lo:null, hi:-21 } }), t => ({ maNDays:t })),
+    family('crossDown', [20, 50, 100, 200], () => ({ runN:{ lo:-1, hi:-1 }, runNp:{ lo:21, hi:null } }), t => ({ maNDays:t })),
+    family('golden', [1], () => ({ crossRun:{ lo:1, hi:1 } })),
+    family('death', [1], () => ({ crossRun:{ lo:-1, hi:-1 } })),
+    family('above200', [10, 20, 30, 40], t => atLeast('ma200', t)),
+    family('below200', [10, 20, 30, 40], t => atMost('ma200', -t)),
+    family('vixHigh', [30, 40, 50, 60, 70], t => atLeast('vix', t)),
+    family('vixLow', [12, 11, 10], t => atMost('vix', t)),
+    family('vixJump', [20, 30, 40, 50], t => atLeast('vix1', t)),
+    family('vixDrop', [15, 20, 25], t => atMost('vix1', -t)),
+    family('vixSurge', [50, 75, 100], t => atLeast('vix5', t)),
+    family('vixEase', [40, 50], t => atLeast('vixdd', t)),
+    family('rsiHigh', [75, 80, 85], t => atLeast('rsi14', t)),
     family('rsiLow', [30, 25, 20], t => atMost('rsi14', t)),
-    family('ytdUp', [15, 25, 35], t => atLeast('ytd', t)),
-    family('ytdDown', [10, 20, 30], t => atMost('ytd', -t)),
-    family('beforeMidterm', [42], t => ({ midterm:{ lo:-t, hi:-1 } })),
-    family('afterMidterm', [42], t => ({ midterm:{ lo:0, hi:t } })),
-    family('term', [1, 2, 3, 4], t => ({ term:{ lo:t, hi:t } })),
-    family('month', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], t => ({ month:{ lo:t, hi:t } }))
+    family('beatPeerDay', [2, 3, 4], t => atLeast('relN', t), () => ({ relNDays:1 })),
+    family('lagPeerDay', [2, 3, 4], t => atMost('relN', -t), () => ({ relNDays:1 })),
+    family('beatPeerWeek', [5, 8, 10], t => atLeast('relN', t), () => ({ relNDays:5 })),
+    family('lagPeerWeek', [5, 8, 10], t => atMost('relN', -t), () => ({ relNDays:5 })),
+    family('beatPeer', [10, 15, 20], t => atLeast('relN', t), () => ({ relNDays:21 })),
+    family('lagPeer', [10, 15, 20], t => atMost('relN', -t), () => ({ relNDays:21 })),
+    family('ytdUp', [30, 40, 50, 60, 70], t => atLeast('ytd', t)),
+    family('ytdDown', [20, 30, 40, 50], t => atMost('ytd', -t)),
+    family('beforeMidterm', [7], t => ({ midterm:{ lo:-t, hi:-1 } })),
+    family('midtermDay', [0], () => ({ midterm:{ lo:0, hi:0 } })),
+    family('afterMidterm', [7], t => ({ midterm:{ lo:1, hi:t } })),
+    family('beforeElection', [7], t => ({ election:{ lo:-t, hi:-1 } })),
+    family('electionDay', [0], () => ({ election:{ lo:0, hi:0 } })),
+    family('afterElection', [7], t => ({ election:{ lo:1, hi:t } }))
   ]);
   const familyByKey = Object.freeze(Object.fromEntries(eventFamilies.map(f => [f.key, f])));
   // One situation: a family at one tier, with the conditions and lookbacks the page would set for it.
@@ -823,25 +839,24 @@
     return base;
   }
   // A situation's median against every day's, and how often shifting its days by the same number of counted days (around
-  // the end, keeping their spacing) moves the median as far.
-  function judge(values, list, center, spread, o) {
+  // the end, keeping their spacing) moves the median as far. `enough` is false with too few separate periods to judge.
+  function judge(values, list, center, spread, o, enough) {
     const L = values.length, m = list.length, buf = new Float64Array(m);
     for (let q = 0; q < m; q++) buf[q] = values[list[q]];
     const median = medianOf(buf, m), d = median - center;
-    if (m < o.minDays || L < 4) return { median, d, p:null, w:null, verdict:'unclear' };
-    const gap = Math.min(504, Math.floor(L / 4)), room = L - 2 * gap, K = o.shifts, far = new Float64Array(K);
+    if (!enough || L < 4) return { median, d, p:null, verdict:'unclear' };
+    const gap = Math.min(504, Math.floor(L / 4)), room = L - 2 * gap, K = o.shifts;
+    let hits = 0;
     for (let j = 0; j < K; j++) {
       const k = gap + (K > 1 ? Math.floor(j * room / (K - 1)) : 0);
       for (let q = 0; q < m; q++) { const at = list[q] + k; buf[q] = values[at >= L ? at - L : at]; }
-      far[j] = Math.abs(medianOf(buf, m) - center);
+      if (Math.abs(medianOf(buf, m) - center) >= Math.abs(d) - tolerance) hits++;
     }
-    let hits = 0;
-    for (let j = 0; j < K; j++) if (far[j] >= Math.abs(d) - tolerance) hits++;
-    const p = (hits + 1) / (K + 1), w = quantile(far.sort(), o.band);
-    const small = o.margin * spread;
-    return { median, d, p, w, verdict:p < o.alpha ? (d > 0 ? 'higher' : 'lower') : w <= small && Math.abs(d) <= small ? 'same' : 'unclear' };
+    const p = (hits + 1) / (K + 1);
+    return { median, d, p, verdict:p < o.alpha ? (d > 0 ? 'higher' : 'lower') : Math.abs(d) <= o.margin * spread ? 'same' : 'unclear' };
   }
-  // One situation at one horizon: its days, separate periods, up share and the two verdicts.
+  // One situation at one horizon: its days, separate periods, up share and the two verdicts. A period starts on a day at
+  // least one horizon after the previous period's first day.
   function eventCell(view, era, h, inside, o) {
     const b = eventBase(view, era, h), list = [];
     let periods = 0, next = -1, up = 0;
@@ -853,38 +868,60 @@
       if (d >= next) { periods++; next = d + h; }
     }
     if (!list.length) return { n:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } };
-    const ret = judge(b.values.ret, list, b.median.ret, b.spread.ret, o), dip = judge(b.values.low, list, b.median.low, b.spread.low, o);
+    const enough = periods >= o.minPeriods;
+    const ret = judge(b.values.ret, list, b.median.ret, b.spread.ret, o, enough), dip = judge(b.values.low, list, b.median.low, b.spread.low, o, enough);
     return { n:list.length, periods, upPct:100 * up / list.length, median:ret.median, low:dip.median, ret, dip };
   }
-  // The situations of the reference close, each judged at every horizon. Run step by step: each step yields
-  // `{ done, total }`, and the last returns the result. A situation's verdicts do not depend on the reference date, so they
-  // are kept on the frame and reused.
+  // The counted days that decide how rare a situation is: every day with a result one session later.
+  function eventUniverse(view, era) {
+    const key = 'events:universe:' + era;
+    let days = view.cache.get(key);
+    if (!days) view.cache.set(key, days = countedDays(view, era, 1));
+    return days;
+  }
+  // The rare situations of the reference close, each judged at every horizon; the common ones are named apart. Run step
+  // by step: each step yields `{ done, total }`, and the last returns the result. How rare a situation is and its
+  // verdicts do not depend on the reference date, so they are kept on the frame and reused.
   function* eventsRun(data, { ref, era = 'all', horizons = eventDefaults.horizons, shifts = eventDefaults.shifts } = {}) {
     const view = framed(data), at = refOf(view, ref), list = checkHorizons(horizons), o = { ...eventDefaults, shifts };
     checkStudy(era);
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
-    const { found, unknown } = eventsOn(view, at), progress = { done:0, total:found.length * list.length || 1 }, events = [];
+    const { found, unknown } = eventsOn(view, at), progress = { done:0, total:found.length * list.length || 1 }, events = [], common = [];
+    const universe = eventUniverse(view, era);
     for (const e of found) {
       const key = 'event:' + era + ':' + shifts + ':' + e.key, saved = view.cache.get(key) || {};
       let inside = null;
+      const mark = () => {
+        if (inside) return;
+        inside = new Uint8Array(view.n);
+        for (let i = 0; i < view.n; i++) inside[i] = inEvent(view, e, i) ? 1 : 0;
+      };
+      if (saved.days === undefined) {
+        mark();
+        let days = 0;
+        for (const d of universe) days += inside[d];
+        saved.days = days;
+        saved.share = universe.length ? days / universe.length : 0;
+      }
+      if (saved.share >= o.rare) {
+        view.cache.set(key, saved);
+        common.push({ ...e, days:saved.days, share:saved.share });
+        progress.done += list.length;
+        yield progress;
+        continue;
+      }
       for (const h of list) {
-        if (!saved[h]) {
-          if (!inside) {
-            inside = new Uint8Array(view.n);
-            for (let i = 0; i < view.n; i++) inside[i] = inEvent(view, e, i) ? 1 : 0;
-          }
-          saved[h] = eventCell(view, era, h, inside, o);
-        }
+        if (!saved[h]) { mark(); saved[h] = eventCell(view, era, h, inside, o); }
         progress.done++;
         yield progress;
       }
       view.cache.set(key, saved);
-      events.push({ ...e, cells:Object.fromEntries(list.map(h => [h, saved[h]])) });
+      events.push({ ...e, days:saved.days, share:saved.share, cells:Object.fromEntries(list.map(h => [h, saved[h]])) });
     }
     progress.done = progress.total;
     yield progress;
-    return { ref:at, date:view.dates[at], era, horizons:list, shifts, normal:Object.fromEntries(list.map(h => [h, eventBase(view, era, h).normal])),
-      events, unknown };
+    return { ref:at, date:view.dates[at], era, horizons:list, shifts, rare:o.rare, universe:universe.length,
+      normal:Object.fromEntries(list.map(h => [h, eventBase(view, era, h).normal])), events, common, unknown };
   }
   // The same, run to the end.
   const events = (data, options = {}) => drive(eventsRun(data, options));

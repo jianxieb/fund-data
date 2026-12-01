@@ -14,18 +14,18 @@
     best21:'21日最好单日', ups10:'10日收涨天数', dd252:'距252日高点', ddMax:'距历史高点', rise252:'高于252日低点', since252:'高点后', ma50:'距50日线',
     ma200:'距200日线', cross:'50/200日线', crossRun:'50/200日线连续天数', maCount:'高于几条均线', vix:'VIX', vix1:'VIX 当日变化', vix5:'VIX 5日变化',
     vixdd:'VIX 距21日高点', vol21:'波动率', rsi14:'RSI', down:'连跌', up:'连涨', weeks:'连涨周数', ma200p:'前日距200日线', dd252p:'前日距252日高点',
-    vol21p:'前日波动率', midterm:'距中期选举', term:'任期第几年', month:'月份', weekday:'星期',
+    vol21p:'前日波动率', midterm:'距中期选举', election:'距总统大选', term:'任期第几年', month:'月份', weekday:'星期',
     recov:'收复', broke:'跌破信号日收盘', rebound:'收回比例', obsMove:'观察期涨跌' };
   const peerShort = () => st.market === 'ndx' ? '标普' : '纳指';
   const shortLabel = id => {
     const p = st.params;
     return { rN:'近' + p.rNDays + '日', ddN:'距' + p.ddNDays + '日高点', drops:'21日跌超' + p.dropsPct + '%', sinceDrop:'距上次跌超' + p.dropsPct + '%',
       recovery:'跌超' + p.dropsPct + '%后收复', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
-      runN:p.maNDays + '日线上方天数' }[id] || shortLabels[id];
+      runN:p.maNDays + '日线上方天数', runNp:'前日' + p.maNDays + '日线上方天数' }[id] || shortLabels[id];
   };
   // Readings shown with a sign: a + before a rise, a run above a line or a day after a date.
   const signedIds = new Set(['r1','r1p','r3','r5','r21','r63','r252','rN','ytd','worst21','best21','peer1','relN','ma50','ma200','maN','runN','cross','crossRun',
-    'ma200p','vix1','vix5','weeks','midterm','obsMove']);
+    'ma200p','runNp','vix1','vix5','weeks','midterm','election','obsMove']);
   const weekdays = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
   // Calendar positions read as words rather than numbers with a unit.
   const calendarText = { term:v => '第 ' + v + ' 年', month:v => v + ' 月', weekday:v => weekdays[v] || String(v) };
@@ -74,9 +74,11 @@
     up:['截至当日连续收高的交易日数，收平即中断。', '上涨持续了几天。'],
     weeks:['以周一至周五为一周、该周最后一个交易日的收盘为周收盘，连续收高于前一周的周数，连续收低时为负；本周按截至信号日的收盘计，收平即中断。', '周线级别的连涨或连跌。'],
     ma200p:['信号日前一交易日的收盘相对截至该日的 200 日均线。', '不受信号日涨跌影响，看大跌之前是否仍在长期均线上方。'],
+    runNp:['信号日前一交易日收盘连续高于 N 日简单均线的交易日数，连续低于时为负；N 与趋势一组的 N 日均线共用。', '与当日的连续天数一起看：前一日为 −21、当日为 +1，即在均线下方停留一个月后当日升破。'],
     dd252p:['信号日前一交易日的收盘距截至该日的 252 日最高收盘有多远。', '大跌前离一年高点有多远。'],
     vol21p:['截至信号日前一交易日的 21 日年化波动率，不含信号日。', '大跌前市场是否已经动荡。'],
     midterm:['距最近一次美国中期选举日（11 月第一个星期一之后的星期二）的日历天数，选前为负、选后为正。', '与总统任期第几年一起看中期选举前后的走势。'],
+    election:['距最近一次美国总统大选日（11 月第一个星期一之后的星期二）的日历天数，选前为负、选后为正。', '看总统大选前后的走势。'],
     term:['按日历年计：总统选举次年为第 1 年，中期选举所在年为第 2 年，总统选举年为第 4 年。', '用于比较总统任期周期中不同年份的走势。'],
     month:['信号日所在的月份。', '用于查看季节性，例如只看 9 月或 12 月。'],
     weekday:['信号日是星期几，1 为周一、5 为周五。', '用于查看周一、周五等特定交易日之后的表现。'],
@@ -111,7 +113,8 @@
   function label(m, p = st.params) {
     return { rN:'近 ' + p.rNDays + ' 日涨跌', ddN:'距近 ' + p.ddNDays + ' 日最高收盘', drops:'近 21 日跌超 ' + p.dropsPct + '% 的天数',
       sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例', peer1:peerName() + '当日涨跌',
-      relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
+      relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数',
+      runNp:'前一日 ' + p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
   }
   const firstYear = () => (data.stats.ddMax.first || data.first).slice(0, 4);
   const hint = m => m.id === 'ddMax' ? '自 ' + firstYear() + ' 年数据起' : m.id === 'peer1' ? '同一对交易日' : m.hint || '';
@@ -282,13 +285,14 @@
   }
   // Judging the situations takes up to a second, so it runs in short slices once the page has drawn and the page stays
   // usable: the card shows how far it has got and fills in when the result is ready. The verdicts do not depend on the
-  // lookbacks typed on the page, so one run serves all of them. The last few runs left part way for other settings keep
+  // lookbacks typed on the page, so one run serves all of them; a run covers the page's horizons, and the model keeps each
+  // situation's horizons, so adding one judges only that one. The last few runs left part way for other settings keep
   // their place, so coming back picks up where they stopped.
   function cardFor(key) {
-    const id = [key, st.era, ref].join('|');
+    const id = [key, st.era, st.horizons.join(','), ref].join('|');
     let entry = cards.get(id);
     if (!entry) cards.set(id, entry = { main:null, run:null, token:null, done:0, total:0 });
-    if (!entry.main && queued !== id) runCard(id, entry, data, { ref, era:st.era });
+    if (!entry.main && queued !== id) runCard(id, entry, data, { ref, era:st.era, horizons:st.horizons });
     return entry;
   }
   function runCard(id, entry, view, options) {
@@ -510,7 +514,7 @@
       '" max="' + spec.max + '" step="' + (spec.integer ? 1 : 0.01) + '" aria-label="' + names[m.param] + '">';
     return { rN:'近 ' + field + ' 日涨跌', ddN:'距近 ' + field + ' 日最高收盘', drops:'近 21 日跌超 ' + field + '% 的天数',
       sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', relN:'近 ' + field + ' 日相对' + esc(peerName()),
-      maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数' }[m.id];
+      maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数', runNp:'前一日 ' + field + ' 日均线上方连续天数' }[m.id];
   }
   // The reference date's reading and where it sits in history; the column is left out without a reference date.
   const nowCell = (m, v, p) => ref === null ? '' : '<span class="cs-now"><b>' + value(m, v) + '</b><small>' + nowNote(m, v, p) + '</small></span>';
@@ -546,12 +550,12 @@
   const count = v => v.toLocaleString('zh-CN');
   function eventInfo() {
     const o = C.eventDefaults;
-    return info('events', '这些情形如何比较', '这些情形如何比较', [
-      '情形是事先定好的常见说法，门槛取整数档，只取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」；挑选不看之后的涨跌。',
-      '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数。',
-      '把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' + Math.round(o.alpha * o.shifts) + ' 次，才算明显不同。' +
-        '不明显时，若这一项的差别和 ' + o.band * 100 + '% 的平移差别都在全部交易日四分位距的 ' + o.margin * 100 + '% 以内，记为「差不多」，否则记为「看不清」。',
-      '各期限分别判断。期限越长，互不重叠的时期越少，越容易看不清；短期反弹、几个月后仍偏弱这类不同方向可以同时成立。']);
+    return info('events', '这些情形如何挑选和比较', '这些情形如何挑选和比较', [
+      '只列这一天碰上的、历史上不到 ' + o.rare * 100 + '% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。',
+      '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」；挑选不看之后的涨跌。',
+      '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
+      '互不重叠的时期不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
+        Math.round(o.alpha * o.shifts) + ' 次才算明显不同；不明显时，差别在全部交易日四分位距的 ' + o.margin * 100 + '% 以内记为「差不多」，更大记为「看不清」。']);
   }
   // A situation in words: its family at the tier the day reached.
   function eventName(e) {
@@ -562,18 +566,19 @@
       up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
       up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
       upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
-      recovered:'单日跌 ' + t + '% 以上后 21 个交易日内已收复跌前收盘', unrecovered:'单日跌 ' + t + '% 以上后已过 21–63 个交易日仍未收复跌前收盘',
-      pullback:t === 30 ? '距 252 日最高收盘回撤 30% 以上' : '距 252 日最高收盘回撤 ' + t + '%–' + { 5:10, 10:20, 20:30 }[t] + '%',
-      high:t === 'ever' ? '收盘创历史新高' : '收盘创 252 日新高',
-      crossUp:'3 个交易日内升破 ' + t + ' 日均线', crossDown:'3 个交易日内跌破 ' + t + ' 日均线',
+      quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', drawdown:'距 252 日最高收盘的回撤当日达到 ' + t + '%', newLow:'收盘创 252 日新低',
+      crossUp:'在 ' + t + ' 日均线下方 21 个交易日以上后当日升破', crossDown:'在 ' + t + ' 日均线上方 21 个交易日以上后当日跌破',
+      golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
       above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
-      golden:'50 日线升破 200 日线后 ' + t + ' 个交易日内', death:'50 日线跌破 200 日线后 ' + t + ' 个交易日内',
       vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
-      vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
-      beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+      vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
+      rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
       beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
-      rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下', ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
-      beforeMidterm:'中期选举前 6 周内', afterMidterm:'中期选举后 6 周内', term:'总统任期第 ' + t + ' 年', month:t + ' 月'
+      beatPeerWeek:'近 5 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerWeek:'近 5 日比' + peer + '弱 ' + t + ' 个百分点以上',
+      beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+      ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
+      beforeMidterm:'中期选举前一周内', midtermDay:'中期选举当天', afterMidterm:'中期选举后一周内',
+      beforeElection:'总统大选前一周内', electionDay:'总统大选当天', afterElection:'总统大选后一周内'
     }[e.family];
   }
   const verdictText = { ret:{ higher:['更高', 'is-good'], lower:['更低', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] },
@@ -614,17 +619,17 @@
       (same.length ? '<p class="cs-ev-rest"><b>与平常差不多：</b>' + same.join('、') + '</p>' : '') +
       (unclear.length ? '<p class="cs-ev-rest"><b>历史太少，看不清：</b>' + unclear.join('、') + '</p>' : '') + '</div>';
   }
-  // A situation's two rows: the verdict and median result with its up share, then the verdict and median deepest close
-  // below the start. The row of every trading day has no verdict, so a blank keeps its numbers in line.
+  // A situation's two rows: the median result with its up share and verdict, then the median deepest close below the
+  // start with its verdict. Each horizon has two columns: the number under the horizon's heading, with the up share below
+  // it, and the verdict beside it, with the number of separate periods below it when there are too few to tell.
   function eventRows(name, cells, horizons, use) {
-    const n = Math.max(...horizons.map(h => cells[h].n)), blank = '<span class="cs-ev-tag is-none" aria-hidden="true"></span>';
+    const n = Math.max(...horizons.map(h => cells[h].n));
     const cell = (h, kind) => {
       const c = cells[h], j = c[kind];
-      if (!c.n) return '<td class="cs-ev-cell">' + (kind === 'ret' ? blank + '<span class="cs-ev-val">—</span><small>无历史</small>' : '') + '</td>';
-      const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? c.periods + ' 段' : '';
-      const note = [kind === 'ret' ? '上涨 ' + Math.round(c.upPct) + '%' : '', few].filter(Boolean).join(' · ');
-      return '<td class="cs-ev-cell">' + (j ? tag(kind, j.verdict) : blank) + '<span class="cs-ev-val">' + pct1(kind === 'ret' ? c.median : c.low) + '</span>' +
-        (note ? '<small>' + note + '</small>' : '') + '</td>';
+      if (!c.n) return '<td class="cs-ev-num">' + (kind === 'ret' ? '—' : '') + '</td><td class="cs-ev-mark">' + (kind === 'ret' ? '<small>无历史</small>' : '') + '</td>';
+      const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>' + c.periods + ' 段</small>' : '';
+      const up = kind === 'ret' ? '<small>上涨 ' + Math.round(c.upPct) + '%</small>' : '';
+      return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + (j ? tag(kind, j.verdict) : '') + few + '</td>';
     };
     const base = use ? '' : ' is-base';
     return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + count(n) + ' 天</small>' + (use || '') + '</th>' +
@@ -645,8 +650,8 @@
   function eventPanel(entry) {
     const s = entry.main, date = data.dates[ref];
     let body;
-    if (!s) body = '<p class="cs-ev-wait" role="status">正在比较 ' + date + ' 收盘碰上的情形…</p>' + meter(entry);
-    else if (!s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上列出的情形。</p>' + eventGaps(s);
+    if (!s) body = '<p class="cs-ev-wait" role="status">正在查找 ' + date + ' 收盘碰上的少见情形…</p>' + meter(entry);
+    else if (!s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上历史上少见的情形。</p>' + eventGaps(s);
     else {
       const rows = s.events.map(e => {
         const used = inUse(e);
@@ -654,11 +659,12 @@
         return eventRows(esc(eventName(e)), e.cells, s.horizons, use);
       }).join('');
       body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
-        s.horizons.map(h => '<th scope="col">' + terms[h] + '</th>').join('') + '</tr></thead><tbody>' +
+        s.horizons.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') +
+        '</tr></thead><tbody>' +
         eventRows('全部交易日', s.normal, s.horizons, null) + rows + '</tbody></table></div>';
     }
-    return '<section class="cs-ev' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !s + '"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天碰上的情形</h2>' +
-      eventInfo() + '<p>' + date + ' 收盘符合的常见情形，与全部交易日比较之后的表现</p></div>' + body + '</section>';
+    return '<section class="cs-ev' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !s + '"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的少见情形</h2>' +
+      eventInfo() + '<p>' + date + ' 收盘碰上的、历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有的情形，与全部交易日比较之后的表现</p></div>' + body + '</section>';
   }
   function conditionPanel() {
     const date = ref === null ? null : data.dates[ref], n = Object.keys(result.conditions).length;
@@ -903,7 +909,8 @@
       '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日；周线以周一至周五为一周；日历各项只看日期。范围两端都包含在内，留空表示不限。</p>' +
       '<p>设置观察期后，信号日之后的 N 个交易日用于判断是否收复前一日收盘、是否跌破信号日收盘等；观察期走完才计入样本，后续收益从观察期末收盘起算。按盘中最高价判定时，观察期内每天都须有已收盘的最高价。</p>' +
       '<p>每个满足全部条件的交易日都单独计入，相近日期的较长期限结果大量重叠。按参照日匹配时，依次尝试' + esc(fitList()) + '；每项取参照日读数附近的范围，读数处于历史最低或最高的 10% 时改为单侧，加入后不足 10 天的项目不勾选。VIX 为 Cboe 官方日收盘，只按同一日期配对。</p>' +
-      '<p>设了参照日时，「这一天碰上的情形」列出这一天符合的常见情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较之后 1 周至 1 年的涨跌中位数和最大跌幅；把同样这些交易日整体平移到历史上别处 ' +
+      '<p>设了参照日时，「这一天的少见情形」列出这一天碰上的、历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。' +
+        '每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 ' + C.eventDefaults.minPeriods + ' 段时不下结论，否则把同样这些交易日整体平移到历史上别处 ' +
         count(C.eventDefaults.shifts) + ' 次，差别有这么大的不到 ' + Math.round(C.eventDefaults.alpha * C.eventDefaults.shifts) + ' 次才算明显不同。</p>' +
       '<p>结果描述历史样本，不代表下一次的概率；样本少时，范围稍变就可能明显改变结果。</p>' +
       '<p><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(markets[st.market][1]) + '/history/" target="_blank" rel="noopener noreferrer">指数历史收盘 ↗</a> · ' +

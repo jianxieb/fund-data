@@ -58,16 +58,18 @@
 .cs-ev-table .cs-ev-use{display:block;margin-top:3px;font-size:12px}
 .cs-ev-use[aria-pressed=true]{color:#2d4c37;font-weight:600}
 .cs-ev-what{color:var(--ds-muted);font-size:12px}
-.cs-ev-tag{display:inline-block;min-width:3.9em;margin-right:8px;padding:1px 0;border-radius:8px;font-size:11.5px;line-height:1.55;text-align:center}
+.cs-ev-table .cs-ev-num{padding-right:8px;color:#1f3d2a;font-variant-numeric:tabular-nums;text-align:right}
+.cs-ev-table td.cs-ev-num,.cs-ev-table td.cs-ev-mark,.cs-ev-table td.cs-ev-what{vertical-align:top}
+.cs-ev-table .cs-ev-mark{padding-right:20px}
+.cs-ev-table thead .cs-ev-num{color:var(--ds-muted)}
+.cs-ev-tag{display:inline-block;min-width:3.9em;padding:1px 0;border-radius:8px;font-size:11.5px;line-height:1.55;text-align:center}
 .cs-ev-tag.is-good{background:#e4efe6;color:#2f6644}
 .cs-ev-tag.is-bad{background:#f6e4df;color:#9b3d2f}
 .cs-ev-tag.is-same{background:#f0f2ee;color:#647367}
 .cs-ev-tag.is-unclear{box-shadow:inset 0 0 0 1px #d6dcd3;color:#808b82}
-.cs-ev-tag.is-none{visibility:hidden}
-.cs-ev-val{display:inline-block;min-width:4.4em;color:#1f3d2a;font-variant-numeric:tabular-nums;text-align:right}
-.cs-ev-cell small{margin-left:8px;color:var(--ds-muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.cs-ev-num small,.cs-ev-mark small{display:block;margin-top:1px;color:var(--ds-muted);font-size:11px;font-variant-numeric:tabular-nums}
 .cs-ev-table .is-base>th,.cs-ev-table .is-base>td{background:#f8faf6}
-.cs-ev-table .is-base .cs-ev-val{color:#4f6255}
+.cs-ev-table .is-base .cs-ev-num{color:#4f6255}
 .cs-ev-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cs-conditions{background:#f8faf6;border:1px solid var(--ds-border);border-radius:12px;padding:16px 20px 18px;margin:0 0 16px}
 .cs-conditions-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:12px}

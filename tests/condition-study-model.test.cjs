@@ -311,7 +311,7 @@ test('the day before, the best day, up days and the year so far use the signal c
   assert.equal(rows[firstYear][0], rows.find(([date]) => date >= '2002')[0], 'the year so far is unknown in the first calendar year');
 });
 
-test('moving-average readings: the gap to any average, runs on one side of it, the averages below the close and the 50/200 run', () => {
+test('moving-average readings: the gap to any average, runs on one side of it and the day before, the averages below the close and the 50/200 run', () => {
   const closes = walk(900, 5), d = C.compute(sessions(closes));
   const mean = (i, k) => closes.slice(i - k + 1, i + 1).reduce((a, b) => a + b, 0) / k;
   const sign = (a, b) => Math.abs(a - b) <= Math.abs(a) * 1e-10 ? 0 : Math.sign(a - b);
@@ -329,6 +329,8 @@ test('moving-average readings: the gap to any average, runs on one side of it, t
       if (i - k + 1 < 0) { assert.ok(Number.isNaN(f.values.maN[i]) && Number.isNaN(f.values.runN[i]), k + '@' + i); continue; }
       near(f.values.maN[i], (closes[i] / mean(i, k) - 1) * 100, 1e-8);
       same(f.values.runN[i], run(i), 'runN ' + k + '@' + i);
+      // The run as it stood at the close before, so a crossing after a long stay on the other side can be told apart.
+      same(f.values.runNp[i], run(i - 1), 'runNp ' + k + '@' + i);
     }
     assert.ok(f.values.runN.some(v => v >= 10) && f.values.runN.some(v => v <= -10), 'long runs on both sides at ' + k);
   }
@@ -340,7 +342,13 @@ test('moving-average readings: the gap to any average, runs on one side of it, t
   assert.equal(d.values.maCount.findIndex(Number.isFinite), 249);
   // A flat history sits on every average: no run, no average below the close.
   const flat = C.frame(C.compute(sessions(Array(300).fill(1234.56))), { params:{ maNDays:20 } });
-  assert.deepEqual(['maN', 'runN', 'maCount', 'crossRun'].map(id => flat.values[id][299]), [0, 0, 0, 0]);
+  assert.deepEqual(['maN', 'runN', 'runNp', 'maCount', 'crossRun'].map(id => flat.values[id][299]), [0, 0, 0, 0, 0]);
+  // The first close of a fresh history has no close before it in that history.
+  const broken = sessions(walk(400, 9)), gapAt = 300;
+  for (let i = gapAt; i < broken.length; i++) broken[i][0] = new Date(Date.parse(broken[i][0] + 'T00:00:00Z') + 60 * 86400000).toISOString().slice(0, 10);
+  const split = C.frame(C.compute(broken), { params:{ maNDays:5 } });
+  assert.equal(split.data.starts[gapAt], gapAt);
+  assert.ok(Number.isNaN(split.values.runNp[gapAt]) && Number.isFinite(split.values.runNp[gapAt - 1]));
 });
 
 test('big-drop readings: sessions since the latest big drop, and how much of it the close has won back within 252 sessions', () => {
@@ -389,25 +397,31 @@ test('weekly runs count the weeks in a row that closed higher or lower, the curr
     1, -1, 1, 1, 1]);   // against 101 after a level week: above, below, above
 });
 
-test('calendar readings: days from the nearest midterm election, the year of the term, the month and the weekday', () => {
+test('calendar readings: days from the nearest midterm and presidential election, the year of the term, the month and the weekday', () => {
   const rows = sessions(Array(2300).fill(100)), d = C.compute(rows);
   // The Tuesday after the first Monday of November, found day by day.
   const election = year => { for (let day = 1; ; day++) { const t = Date.UTC(year, 10, day); if (new Date(t).getUTCDay() === 1) return t + 86400000; } };
-  const elections = [1998, 2002, 2006, 2010].map(election);
-  rows.forEach(([date], i) => {
-    const t = Date.parse(date + 'T00:00:00Z'), year = Number(date.slice(0, 4));
+  const elections = [1998, 2002, 2006, 2010].map(election), votes = [1996, 2000, 2004, 2008, 2012].map(election);
+  const nearestOf = (t, list) => {
     let nearest = null;
-    for (const e of elections) {
+    for (const e of list) {
       const days = Math.round((t - e) / 86400000);
       if (nearest === null || Math.abs(days) < Math.abs(nearest) || (Math.abs(days) === Math.abs(nearest) && days > 0)) nearest = days;
     }
-    assert.equal(d.values.midterm[i], nearest, date);
+    return nearest;
+  };
+  rows.forEach(([date], i) => {
+    const t = Date.parse(date + 'T00:00:00Z'), year = Number(date.slice(0, 4));
+    assert.equal(d.values.midterm[i], nearestOf(t, elections), date);
+    assert.equal(d.values.election[i], nearestOf(t, votes), date);
     assert.equal(d.values.term[i], [4, 1, 2, 3][year % 4], date);
     assert.equal(d.values.month[i], Number(date.slice(5, 7)), date);
     assert.equal(d.values.weekday[i], new Date(t).getUTCDay(), date);
   });
   const on = date => d.values.midterm[rows.findIndex(r => r[0] === date)];
   assert.deepEqual(['2002-11-04', '2002-11-05', '2002-11-06', '2006-11-07', '2001-01-02'].map(on), [-1, 0, 1, 0, -672]);
+  const vote = date => d.values.election[rows.findIndex(r => r[0] === date)];
+  assert.deepEqual(['2004-10-26', '2004-11-01', '2004-11-02', '2004-11-03', '2001-01-02', '2008-11-04'].map(vote), [-7, -1, 0, 1, 56, 0]);
 });
 
 test('VIX against the session before, and how far it sits below its highest close of the latest 21 sessions', () => {
@@ -430,8 +444,10 @@ test('suggested ranges keep a run on its side, run from the election to the read
   assert.ok(C.suggest(d, 'runN', { ref:up }).lo >= 1, 'a run above its average never matches one below it');
   assert.ok(C.suggest(d, 'runN', { ref:down }).hi <= -1);
   for (const ref of [up, down]) {
-    const v = d.values.midterm[ref], band = C.suggest(d, 'midterm', { ref });
-    assert.deepEqual(band, v < 0 ? { lo:Math.floor(v / 5) * 5, hi:0 } : { lo:0, hi:Math.ceil(v / 5) * 5 });
+    for (const id of ['midterm', 'election']) {
+      const v = d.values[id][ref], band = C.suggest(d, id, { ref });
+      assert.deepEqual(band, v < 0 ? { lo:Math.floor(v / 5) * 5, hi:0 } : { lo:0, hi:Math.ceil(v / 5) * 5 }, id);
+    }
     for (const id of ['term', 'month', 'weekday']) assert.deepEqual(C.suggest(d, id, { ref }), { lo:d.values[id][ref], hi:d.values[id][ref] }, id);
   }
 });

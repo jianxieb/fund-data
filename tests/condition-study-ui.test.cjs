@@ -141,11 +141,11 @@ function rowOf(html, id) {
   return html.slice(html.lastIndexOf('<div class="cs-row', at), end < 0 ? undefined : end);
 }
 const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
-  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数' })[m.id] || m.label;
+  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
 const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
   sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例', relN:'近 ' + it.lookback + ' 日相对标普500',
-  maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
+  maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
 const lookbacks = params => Object.entries(C.params).filter(([k, spec]) => params[k] !== undefined && params[k] !== spec.fallback).map(([k]) => k + '=' + params[k] + '&').join('');
 
@@ -935,12 +935,13 @@ test('old 指数大跌 links open here with the same settings', async () => {
   assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
 });
 
-// The card on the reference date's situations, from its opening tag to the conditions.
+// The card on the reference date's rare situations, from its opening tag to the conditions.
 const cardOf = html => html.slice(html.indexOf('<section class="cs-ev'), html.indexOf('<section class="cs-conditions'));
 const typed = list => C.metrics.filter(m => list[m.id]).map(m => m.id + '=' + C.formatRange(list[m.id])).join('&');
 const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)].map(x => x[1]);
 // What the card shows, written out from the model's result: the names, the summary, and each situation's two rows.
-const terms = { 5:'1周', 21:'1个月', 63:'3个月', 252:'1年' };
+const terms = { 1:'1日', 2:'2日', 3:'3日', 4:'4日', 5:'1周', 10:'2周', 21:'1个月', 63:'3个月', 126:'半年', 252:'1年', 504:'2年' };
+const H4 = [5, 21, 63, 252];
 function situationName(e, peer = '标普500') {
   const t = e.tier;
   return {
@@ -949,63 +950,84 @@ function situationName(e, peer = '标普500') {
     up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
     up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
     upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
-    recovered:'单日跌 ' + t + '% 以上后 21 个交易日内已收复跌前收盘', unrecovered:'单日跌 ' + t + '% 以上后已过 21–63 个交易日仍未收复跌前收盘',
-    pullback:t === 30 ? '距 252 日最高收盘回撤 30% 以上' : '距 252 日最高收盘回撤 ' + t + '%–' + { 5:10, 10:20, 20:30 }[t] + '%',
-    high:t === 'ever' ? '收盘创历史新高' : '收盘创 252 日新高',
-    crossUp:'3 个交易日内升破 ' + t + ' 日均线', crossDown:'3 个交易日内跌破 ' + t + ' 日均线',
+    quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', drawdown:'距 252 日最高收盘的回撤当日达到 ' + t + '%', newLow:'收盘创 252 日新低',
+    crossUp:'在 ' + t + ' 日均线下方 21 个交易日以上后当日升破', crossDown:'在 ' + t + ' 日均线上方 21 个交易日以上后当日跌破',
+    golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
     above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
-    golden:'50 日线升破 200 日线后 ' + t + ' 个交易日内', death:'50 日线跌破 200 日线后 ' + t + ' 个交易日内',
     vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
-    vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
-    beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+    vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
+    rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
     beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
-    rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下', ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
-    beforeMidterm:'中期选举前 6 周内', afterMidterm:'中期选举后 6 周内', term:'总统任期第 ' + t + ' 年', month:t + ' 月'
+    beatPeerWeek:'近 5 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerWeek:'近 5 日比' + peer + '弱 ' + t + ' 个百分点以上',
+    beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
+    ytdUp:'年初至今涨 ' + t + '% 以上', ytdDown:'年初至今跌 ' + t + '% 以上',
+    beforeMidterm:'中期选举前一周内', midtermDay:'中期选举当天', afterMidterm:'中期选举后一周内',
+    beforeElection:'总统大选前一周内', electionDay:'总统大选当天', afterElection:'总统大选后一周内'
   }[e.family];
 }
 const pct1 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
 const verdictTags = { ret:{ higher:['更高', 'is-good'], lower:['更低', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] },
   dip:{ higher:['更浅', 'is-good'], lower:['更深', 'is-bad'], same:['差不多', 'is-same'], unclear:['看不清', 'is-unclear'] } };
+// A horizon is two columns: the number, right aligned under the horizon's heading with the up share below it, then the
+// verdict with the number of separate periods below it when there are too few to tell.
 function cellHtml(c, kind) {
-  const blank = '<span class="cs-ev-tag is-none" aria-hidden="true"></span>', j = c[kind];
-  if (!c.n) return '<td class="cs-ev-cell">' + (kind === 'ret' ? blank + '<span class="cs-ev-val">—</span><small>无历史</small>' : '') + '</td>';
-  const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? c.periods + ' 段' : '';
-  const note = [kind === 'ret' ? '上涨 ' + Math.round(c.upPct) + '%' : '', few].filter(Boolean).join(' · ');
-  const tag = j ? '<span class="cs-ev-tag ' + verdictTags[kind][j.verdict][1] + '">' + verdictTags[kind][j.verdict][0] + '</span>' : blank;
-  return '<td class="cs-ev-cell">' + tag + '<span class="cs-ev-val">' + pct1(kind === 'ret' ? c.median : c.low) + '</span>' + (note ? '<small>' + note + '</small>' : '') + '</td>';
+  const j = c[kind];
+  if (!c.n) return '<td class="cs-ev-num">' + (kind === 'ret' ? '—' : '') + '</td><td class="cs-ev-mark">' + (kind === 'ret' ? '<small>无历史</small>' : '') + '</td>';
+  const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>' + c.periods + ' 段</small>' : '';
+  const up = kind === 'ret' ? '<small>上涨 ' + Math.round(c.upPct) + '%</small>' : '';
+  const tag = j ? '<span class="cs-ev-tag ' + verdictTags[kind][j.verdict][1] + '">' + verdictTags[kind][j.verdict][0] + '</span>' : '';
+  return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + tag + few + '</td>';
 }
-function rowsHtml(name, cells, use, anchor = '信号日') {
-  const n = Math.max(...Object.values(cells).map(c => c.n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base', hs = [5, 21, 63, 252];
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日') {
+  const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
   return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
 }
+const headHtml = hs => '<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
+  hs.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') + '</tr></thead>';
+const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) +
+  s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons)).join('') + '</tbody>';
 const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+const subtitle = date => '<p>' + date + ' 收盘碰上的、历史上不到 1% 的交易日才有的情形，与全部交易日比较之后的表现</p>';
 // Horizons in a row read as one stretch.
-function stretch(list) {
-  const all = [5, 21, 63, 252], runs = [];
+function stretch(list, all) {
+  const runs = [];
   for (const h of list) if (runs.length && all.indexOf(h) === all.indexOf(runs.at(-1).at(-1)) + 1) runs.at(-1).push(h); else runs.push([h]);
   return runs.map(r => r.length > 1 ? terms[r[0]] + '至' + terms[r.at(-1)] : terms[r[0]]).join('、');
 }
 function summaryHtml(s) {
-  const words = { ret:{ higher:'涨得更多', lower:'涨得更少' }, dip:{ lower:'跌得更深', higher:'回落更浅' } }, items = [], same = [], unclear = [], hs = [5, 21, 63, 252];
+  const words = { ret:{ higher:'涨得更多', lower:'涨得更少' }, dip:{ lower:'跌得更深', higher:'回落更浅' } }, items = [], same = [], unclear = [], hs = s.horizons;
   for (const e of s.events) {
     const parts = [];
     for (const kind of ['ret', 'dip']) for (const v of Object.keys(words[kind])) {
       const list = hs.filter(h => e.cells[h][kind].verdict === v);
-      if (list.length) parts.push(words[kind][v] + '（' + stretch(list) + '）');
+      if (list.length) parts.push(words[kind][v] + '（' + stretch(list, hs) + '）');
     }
     if (parts.length) { items.push('<li><b>' + situationName(e) + '</b>：' + parts.join('，') + '</li>'); continue; }
     const blind = hs.filter(h => e.cells[h].ret.verdict === 'unclear' || e.cells[h].dip.verdict === 'unclear');
     if (blind.length === hs.length) unclear.push(situationName(e));
-    else same.push(situationName(e) + (blind.length ? '（' + stretch(blind) + '看不清）' : ''));
+    else same.push(situationName(e) + (blind.length ? '（' + stretch(blind, hs) + '看不清）' : ''));
   }
   return '<div class="cs-ev-summary">' + (items.length ? '<p>历史上之后与平常明显不同：</p><ul>' + items.join('') + '</ul>' : '<p>历史上之后没有一项与平常明显不同。</p>') +
     (same.length ? '<p class="cs-ev-rest"><b>与平常差不多：</b>' + same.join('、') + '</p>' : '') +
     (unclear.length ? '<p class="cs-ev-rest"><b>历史太少，看不清：</b>' + unclear.join('、') + '</p>' : '') + '</div>';
 }
+// The latest close a fixed number of sessions after a crash, for a card with several rare situations.
+function crashed(fall = .92) {
+  const closes = walk(2600, 2), n = closes.length;
+  closes[n - 1] = Number((closes[n - 2] * fall).toFixed(2));
+  return sessions(closes);
+}
+// English for every piece of Chinese text the card shows, as the page's language layer finds it.
+const I18n = require('../assets/i18n.js');
+const dictionaryDir = require('node:path').join(__dirname, '..', 'assets', 'i18n');
+for (const name of fs.readdirSync(dictionaryDir).filter(x => /^en-.*\.js$/.test(x))) I18n.add('en', require(require('node:path').join(dictionaryDir, name)));
+const CJK = /[㐀-鿿]/;
+const untranslated = html => [...html.replace(/<[^>]*>/g, '\u0000').split('\u0000'), ...[...html.matchAll(/aria-label="([^"]*)"/g)].map(m => m[1])]
+  .map(t => t.trim()).filter(t => CJK.test(t)).filter(t => { const en = I18n.translate(t, { lang:'en' }); return en == null || CJK.test(en); });
 
-test('a reference date lists the situations of that close beside every trading day; using one types its ranges and lookbacks', async () => {
+test('a reference date lists the rare situations of that close beside every trading day; using one types its ranges and lookbacks', async () => {
   const f = fixture();
   let html = await f.settle();
   assert.ok(!html.includes('<section class="cs-ev'), 'no card without a reference date');
@@ -1013,31 +1035,31 @@ test('a reference date lists the situations of that close beside every trading d
   // The page draws first and says the run is going; the card fills in after it.
   const pending = f.renders.at(-1);
   assert.ok(pending.includes('<section class="cs-ev is-pending" aria-labelledby="cs-ev-title" aria-busy="true">'));
-  assert.ok(pending.includes('<p class="cs-ev-wait" role="status">正在比较 ' + f.data.asOf + ' 收盘碰上的情形…</p>' +
+  assert.ok(pending.includes('<p class="cs-ev-wait" role="status">正在查找 ' + f.data.asOf + ' 收盘碰上的少见情形…</p>' +
     '<div class="cs-ev-progress" aria-hidden="true"><span id="cs-events-bar" style="width:0.0%"></span></div>'));
   assert.ok(pending.includes('cs-conditions'), 'the rest of the page is already there');
   const drawn = f.renders.length;
   html = await f.done();
   assert.equal(f.renders.length - drawn, 1, 'the page is drawn again once, when the result is ready');
   const s = C.events(f.view, { ref:f.data.last });
-  assert.ok(s.events.length >= 3, 'the fixture has several situations');
+  assert.ok(s.events.length >= 2 && s.common.length >= 1, 'the fixture has rare situations and a common one');
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
   const card = cardOf(html);
-  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天碰上的情形</h2>'));
-  assert.ok(card.includes('<p>' + f.data.asOf + ' 收盘符合的常见情形，与全部交易日比较之后的表现</p>'));
+  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的少见情形</h2>'));
+  assert.ok(card.includes(subtitle(f.data.asOf)));
   assert.ok(card.includes(summaryHtml(s)), 'the summary names each clear difference and the rest');
-  assert.ok(card.includes('<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th><th scope="col">1周</th><th scope="col">1个月</th>' +
-    '<th scope="col">3个月</th><th scope="col">1年</th></tr></thead>'));
-  // Every trading day first, then each situation with its two rows, in the model's order.
-  const rows = rowsHtml('全部交易日', s.normal, null) + s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false))).join('');
-  assert.ok(card.includes('<tbody>' + rows + '</tbody>'), 'the rows are the model\'s, verdict first');
+  assert.ok(card.includes(headHtml(H4)), 'each horizon heads its number column, with the verdict beside it');
+  // Every trading day first, then each rare situation with its two rows, in the model's order.
+  assert.ok(card.includes(bodyHtml(s)), 'the rows are the model\'s');
   assert.deepEqual(keysOf(html), s.events.map(e => e.key));
-  assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何比较"'));
-  assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次，才算明显不同。'));
-  assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形/, 'nothing of the earlier cards is left');
+  for (const e of s.common) assert.ok(!card.includes(situationName(e)), e.key + ' is shared by too many days to be listed');
+  assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何挑选和比较"'));
+  assert.ok(card.includes('<p>只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
+  assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次才算明显不同；'));
+  assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形|碰上的情形|常见情形/, 'nothing of the earlier cards is left');
 
   // Using a situation: its ranges become the typed conditions, with its lookbacks, and the results count the same days.
-  const e = s.events.find(x => Object.keys(x.params).length) || s.events.reduce((a, b) => b.cells[21].n < a.cells[21].n ? b : a);
+  const e = s.events.find(x => Object.keys(x.params).length && x.cells[21].n) || s.events.find(x => x.cells[21].n);
   f.ui.view(f.H);
   const press = target => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? target : null } });
   press({ dataset:{ csSituation:e.key } });
@@ -1052,6 +1074,66 @@ test('a reference date lists the situations of that close beside every trading d
   assert.deepEqual([month[1], month[2]], [e.cells[21].n.toLocaleString('zh-CN'), e.cells[21].upPct.toFixed(1) + '%'], 'the results table shows the same days and share');
   // Typed ranges and lookbacks leave the card as it was: it does not depend on them.
   assert.ok(cardOf(html).includes(summaryHtml(s)));
+});
+
+test('a close in no rare situation says so, and a crash lists each one it set, a first ever without history', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  await f.done();
+  let quiet = f.data.last;
+  while (C.events(f.view, { ref:quiet }).events.length) quiet--;
+  const date = f.data.dates[quiet];
+  await f.setDate(date);
+  let card = cardOf(await f.done());
+  assert.ok(card.includes(subtitle(date)));
+  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上历史上少见的情形。</p>'));
+  assert.ok(!card.includes('<table') && !card.includes('cs-ev-summary'), 'no table and no summary');
+  // A fall of 8% on the latest close: deeper than any day before it, and several other rare readings at once.
+  const g = fixture({ hash:'#condition-study?date=latest&mode=manual', series:crashed() });
+  card = cardOf(await g.done());
+  const s = C.events(g.view, { ref:g.data.last }), first = s.events.find(e => e.family === 'down1');
+  assert.ok(s.events.length >= 4, s.events.map(e => e.key).join(' '));
+  assert.deepEqual([first.key, first.days], ['down1:7', 0]);
+  assert.ok(card.includes(rowsHtml('当日跌 7% 以上', first.cells, useButton(first.key, false))), 'a situation no earlier day shared has no history');
+  assert.ok(card.includes('<td class="cs-ev-num">—</td><td class="cs-ev-mark"><small>无历史</small></td>'));
+  assert.ok(card.includes('<b>历史太少，看不清：</b>') && card.includes(summaryHtml(s)));
+  assert.ok(card.includes(bodyHtml(s)));
+});
+
+test('the card follows the chosen horizons, the one- to four-day ones included, and reads in English', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual&h=1,2,3,4,5', series:crashed() });
+  let card = cardOf(await f.done()), s = C.events(f.view, { ref:f.data.last, horizons:[1, 2, 3, 4, 5] });
+  assert.ok(card.includes(headHtml([1, 2, 3, 4, 5])), 'a column pair for each horizon chosen');
+  assert.ok(card.includes(bodyHtml(s)) && card.includes(summaryHtml(s)));
+  assert.equal((card.match(/<th scope="col" class="cs-ev-num">/g) || []).length, 5);
+  assert.deepEqual(untranslated(card), []);
+  // Adding a horizon on the page adds its columns to the card.
+  f.chip(21);
+  card = cardOf(await f.done());
+  s = C.events(f.view, { ref:f.data.last, horizons:[1, 2, 3, 4, 5, 21] });
+  assert.equal(f.location.hash, '#condition-study?date=latest&h=1,2,3,4,5,21&mode=manual');
+  assert.ok(card.includes(headHtml([1, 2, 3, 4, 5, 21])) && card.includes(bodyHtml(s)) && card.includes(summaryHtml(s)));
+  assert.deepEqual(untranslated(card), []);
+  // The default horizons and the empty card read in English too.
+  const g = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  assert.deepEqual(untranslated(cardOf(await g.done())), []);
+  let quiet = g.data.last;
+  while (C.events(g.view, { ref:quiet }).events.length) quiet--;
+  await g.setDate(g.data.dates[quiet]);
+  assert.deepEqual(untranslated(cardOf(await g.done())), []);
+});
+
+test('every situation has one plain name, without commas or brackets, that translates whole', () => {
+  for (const fam of C.eventFamilies) for (const t of fam.tiers) {
+    const e = C.eventOf(fam.key, t), name = situationName(e);
+    assert.ok(name, e.key);
+    assert.doesNotMatch(name, /[，；：、·/（）()]/, e.key + ' ' + name);
+    const en = I18n.translate(name, { lang:'en' });
+    assert.ok(en && !CJK.test(en), e.key + ': ' + name + ' → ' + en);
+    if (e.conditions.relN) {
+      const other = situationName(e, '纳斯达克100'), out = I18n.translate(other, { lang:'en' });
+      assert.ok(out && !CJK.test(out), other + ' → ' + out);
+    }
+  }
 });
 
 test('in a falling market every share up is shown as it is', async () => {
@@ -1069,7 +1151,7 @@ test('a two-day reversal and a quick recovery are named in full', async () => {
   closes[n - 1] = Number((closes[n - 2] * 1.04).toFixed(2));
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
   const card = cardOf(await f.done()), s = C.events(f.view, { ref:f.data.last });
-  for (const key of ['dropRally:3', 'recovered:3']) {
+  for (const key of ['dropRally:3', 'quickRecovery:3']) {
     const e = s.events.find(x => x.key === key);
     assert.ok(e, key + ' is one of the situations');
     assert.ok(card.includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false))), key + ' reads ' + situationName(e));
@@ -1077,7 +1159,7 @@ test('a two-day reversal and a quick recovery are named in full', async () => {
 });
 
 test('a setting changed before the run finishes shows only the result for the new setting, and a run left part way resumes', async () => {
-  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', slow:true });
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', slow:true, series:crashed() });
   await f.settle();
   const bar = f.nodes['#cs-events-bar'] = { style:{} }, moved = () => parseFloat(bar.style.width) > 0;
   // The latest close's run gets part way first.
@@ -1086,16 +1168,16 @@ test('a setting changed before the run finishes shows only the result for the ne
   const [a, b] = [f.data.last - 300, f.data.last - 600].map(i => f.data.dates[i]);
   await f.setDate(a);
   await f.setDate(b);
-  assert.ok(f.renders.at(-1).includes('正在比较 ' + b + ' 收盘碰上的情形…'), 'still running right after the change');
+  assert.ok(f.renders.at(-1).includes('正在查找 ' + b + ' 收盘碰上的少见情形…'), 'still running right after the change');
   let html = await f.done();
   assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last - 600 }).events.map(e => e.key));
-  assert.ok(cardOf(html).includes('<p>' + b + ' 收盘符合的常见情形') && !html.includes('正在比较 '));
+  assert.ok(cardOf(html).includes(subtitle(b)) && !html.includes('正在查找 '));
   // Back to the latest close: the run picks up where it stopped and gives the same card as a run from the start.
   f.click('action', 'latest');
   const kept = f.renders.at(-1).match(/id="cs-events-bar" style="width:([\d.]+)%"/);
   assert.ok(kept && Number(kept[1]) > 0, 'it kept its place');
   html = await f.done();
-  const fresh = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  const fresh = fixture({ hash:'#condition-study?date=latest&mode=manual', series:crashed() });
   assert.equal(cardOf(html), cardOf(await fresh.done()));
   // Leaving the page stops a run; coming back carries on.
   await f.setDate(a);
@@ -1122,8 +1204,8 @@ test('settings of earlier cards in an old address are ignored and dropped at the
 });
 
 test('the card names the missing VIX or other-index history that leaves situations undecided', async () => {
-  const vixFamilies = C.eventFamilies.filter(x => ['vix', 'vix1', 'vixdd'].some(id => id in C.eventOf(x.key, x.tiers[0]).conditions)).length;
-  const peerFamilies = C.eventFamilies.filter(x => 'relN' in C.eventOf(x.key, x.tiers[0]).conditions).length;
+  const reads = ids => C.eventFamilies.filter(x => ids.some(id => id in C.eventOf(x.key, x.tiers[0]).conditions)).length;
+  const vixFamilies = reads(['vix', 'vix1', 'vix5', 'vixdd']), peerFamilies = reads(['relN']);
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', vixMode:'down' });
   let card = cardOf(await f.done());
   assert.ok(card.includes('<p class="cs-ev-note">缺 VIX 日线，VIX 相关的 ' + vixFamilies + ' 项未判断。</p>'));
