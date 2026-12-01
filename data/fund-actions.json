@@ -3,8 +3,8 @@
   "funds": {
     "050025": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_050025.html",
-      "observedAt": "2026-11-29",
-      "sourceSha256": "80a56a5af5236f86826d31f8dbbec6df77942b36f4230d7c71ccabe0ab052470",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "aa72bd236c3baa9d4a24800a2b3ec29f0682333e5e8915f861c368030ceaf13b",
       "dividends": {
         "2012-09-20": 0.028000000000000004,
         "2014-01-09": 0.0066,
@@ -14,15 +14,15 @@
     },
     "161125": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_161125.html",
-      "observedAt": "2026-11-28",
-      "sourceSha256": "9f83d81e290d8b9926e768b17ad1d110314f96e7e65ec48f0be40905b1ee4350",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "051a25f6edc1c1331e187153fb460f76b28fc339a344795666afcb09869cfff7",
       "dividends": {},
       "splits": {}
     },
     "018064": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_018064.html",
-      "observedAt": "2026-11-29",
-      "sourceSha256": "33f2ba380f1beab6a0fae43b257b5b27defe92df9d7388449230213ff6347863",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "dd4d1ba7deaa93aec2ed4a7a718e503d2a99de839abdadc5f41aca76054637f1",
       "dividends": {},
       "splits": {}
     },
@@ -63,8 +63,8 @@
     },
     "513500": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513500.html",
-      "observedAt": "2026-11-29",
-      "sourceSha256": "bc765903bcdd2b1b6973de34c52afacb4d271575a93924668ea93f403d11f995",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "231a24354fc269181cf9eb232a105dbb322a0006bd35fd0db5d3c60b92bd17f4",
       "dividends": {},
       "splits": {
         "2022-03-29": 2.0
@@ -72,8 +72,8 @@
     },
     "159655": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159655.html",
-      "observedAt": "2026-11-29",
-      "sourceSha256": "91e4daa25c2e7515991facdd2f20819ff4933bdd322a26595f082f2de04c6215",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "6ce69847ff81d91cf78cbcfe86028612f6cba3a940d460274c7afa41f01ddb12",
       "dividends": {},
       "splits": {}
     },
@@ -109,8 +109,8 @@
     },
     "270042": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_270042.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "82e7fa0f1eb7c13788a3fe4caf0b7f0c3be8ee9f6c3ed66d3501601dd28391f0",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "154926b2a67e4d40920300b350ae6b8c1023407eac3020d972527840a38e9027",
       "dividends": {
         "2014-01-15": 0.01,
         "2016-02-22": 0.26
@@ -119,120 +119,120 @@
     },
     "040046": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_040046.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "7f0745b0e592ea0bb2b51b45cb6a769a7373afc5f689a5b53cb5823ed319245c",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "9ddc778fed8d20271050287e827c128a9ebe03b60aa621079c569408a42ac0fe",
       "dividends": {},
       "splits": {}
     },
     "000834": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_000834.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "6eb174165deda8fd14eb450c26d88d7424ecbfe82c879367fa2081c7663fd363",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "4d32d2963372d079d87d8f8354a7c5d67d03a815d2b90e211f74672df223b3f0",
       "dividends": {},
       "splits": {}
     },
     "161130": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_161130.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "878e4efb4c551519ca6e7e2c62715411b42fab7f27501ffd5ca21705bad59b2c",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "f3a862635c2f2cd30b7bd83f6dd0db20b8c51fbed29bbbb277e83cbc82c9bece",
       "dividends": {},
       "splits": {}
     },
     "539001": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_539001.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "c960cd6cb7d9275aa4fb8e0e298adab103316556bfee70eb869489492591ff4a",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "61d9cadedbea570664f41e21acfb6a9997f178e2a00b471268da8bb35815ec9f",
       "dividends": {},
       "splits": {}
     },
     "015299": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_015299.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "28edfe0e4ae7871a9d14f2735c751ff490ba19bc7eb35b5149466ab98a027bf9",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "aac8621a20f3dfb88bb8e77a9c63fd83008fd3bc5d4ed601c2ff1e51b993ea33",
       "dividends": {},
       "splits": {}
     },
     "016055": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_016055.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "6c1bcf8dfda14a56e5e203fb5eb4b92154cf31424f6feb60df561978660482b1",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "ffef401d59035b0cb09a6f8691dabd58d1e6fd8425ad6580c097367635a308ec",
       "dividends": {},
       "splits": {}
     },
     "016532": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_016532.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "f4f5f131808171cae97c735cf545336d3dd364d307f2674835234db3bbfe1751",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "298405d7f2ff2abe59777c17e6655cb4a8edcd8ac4908d960cde2b8081a439ba",
       "dividends": {},
       "splits": {}
     },
     "016452": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_016452.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "0dac6d77022f525b616236794df1e039110de539c727582536b3ad8cacf6cae2",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "3935e62139ac02e61c8ed4e5df48786def1d0653b2e1dfdebf10eb509439b54a",
       "dividends": {},
       "splits": {}
     },
     "018043": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_018043.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "f37f2ae21c66601e7d04f47f0a12f22ccc7e426268c47f7b7d629ea2fcac6888",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "a15a078b93d2dfab9f6b8150c2d09ecadaaa9af7c80787a9f0407f433e983b91",
       "dividends": {},
       "splits": {}
     },
     "019172": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_019172.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "1553e1b7ac7b14578bf5a7ac89e827251bff1339a80b86520796957ff56a2643",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "a556de4b683897e167cc55927b60bee9e02fd22ae4b919b259e115f6c1c16ab7",
       "dividends": {},
       "splits": {}
     },
     "019547": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_019547.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "00e539a04d933d2d514fbaa2ff2a4e7ffec3902c5b3291d53c649f7967f227b4",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "5bdaed81698dde2abd3962be03505875962af9ff03b09e3832d24b3b90825556",
       "dividends": {},
       "splits": {}
     },
     "019524": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_019524.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "c44ddcd3b82a00bd711bf17befba94bbb1e916e28b9de1a5d6e1b0ea685dd2ef",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "e879d594e76fb7f35b24749ef8eb16586e43a7045a6b65055e82c8450fe45783",
       "dividends": {},
       "splits": {}
     },
     "018966": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_018966.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "9a99eb020c1edcff20494dcad7915347499f99db59387e9fbf4c31c4dec38da1",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "7bf66f009c9fb12a0b3e84cede70e35c853a22ef08c80b7ff61175a7ec10a05a",
       "dividends": {},
       "splits": {}
     },
     "019441": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_019441.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "c1705c1d72431e16ee1ff98cceeeab5ce4c7080f1dcf40faf8e0f02a794b15d2",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "8741baa7dd7e9467429b1bb3ed6d98dc5774f87cc1874caf2201cd98b0597d17",
       "dividends": {},
       "splits": {}
     },
     "017091": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_017091.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "524e3c427c2acc612d5efb3fbad4a379592621e2cc9b065ac8a94cc1dad2421d",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "eca2efbc0edf123a52c48feec18cf4d844db92a6e3615eb6a5a387a072312a90",
       "dividends": {},
       "splits": {}
     },
     "017894": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_017894.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "0c58f9931d47499da2700005029434848d4bc1c32bf11d7cfcc608f91873631a",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "5ad479d919c927c183de95b080c483c10e65cb8dc5aaa870a10e153ebf719497",
       "dividends": {},
       "splits": {}
     },
     "017436": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_017436.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "76a457aebdca765af0cebe7ebac1e9a9fbcd47af660f8e620fb75c921dc06ca5",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "861caf9ac6ff706c3f7fe874b18209c9d4b30b5f49c35049dbb8ce9c1a6af577",
       "dividends": {},
       "splits": {}
     },
@@ -283,8 +283,8 @@
     },
     "159941": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159941.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "b88b965ca39fba62dcdf0f7fc6bb2b3210e73ddbf519af4f82a6a0e215b4cdc8",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "743b6b73b1cff6e6a9c8912c2081f5439910b75b34cb08032208d91379f4cd97",
       "dividends": {},
       "splits": {
         "2022-07-04": 4.0
@@ -305,15 +305,15 @@
     },
     "513300": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513300.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "8fd0fb6dace75084a5813b08c04f73e1919fa660350f3c47429a5d7a66af0a7d",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "f1ad726b2de7f8efa1c23ca93475fed23b34302e4d1118da970cd80049a72175",
       "dividends": {},
       "splits": {}
     },
     "513390": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513390.html",
-      "observedAt": "2026-11-26",
-      "sourceSha256": "30d9b10948a349524cda28d5f62eda3f558d3de80c77455a58ac1286c57d7056",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "941619b2f0a306b803bab156e728249c68d198bbe0d9739a98833db32b5ca30d",
       "dividends": {},
       "splits": {}
     },
@@ -326,22 +326,22 @@
     },
     "159660": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159660.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "6ba2d300c0a47f2046530e5075c777f929459688a6e740cfff27672749713520",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "d5cc88105153fdfe1658402feef307507f9cf09683ef9ccb09f45c3e6fe33b19",
       "dividends": {},
       "splits": {}
     },
     "159501": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159501.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "ef0833b42979925f62e5d3656925135e30a6d90aa4027c9c42b385794401db80",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "99fc3fc87a932a948536f6041c616a7ba9ad87f995ce363947a0c4e329e8d841",
       "dividends": {},
       "splits": {}
     },
     "159659": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159659.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "9a708aa8aad7b4dcff321f3d3e50d3c64db72d916979bb60c2f54522acac6e9b",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "d3418940ef3028e9e7ef7bc28ec29e63d3030b1cfa386ee32acc3c6c873974e8",
       "dividends": {},
       "splits": {}
     },
@@ -354,22 +354,22 @@
     },
     "159696": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159696.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "7d3283cb82e9233cf3f17d84679e1e2679227ff51cd9f2158e6c529b14b79936",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "aa7c5eadcffdfa870d87f14ecc8073d9a139ef5ca7b7a375f950a724868c2fcc",
       "dividends": {},
       "splits": {}
     },
     "159632": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159632.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "010cdc457b91b67dc573c24430fa174396ba04aefcdce8b6e46080d9be110f3a",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "6d4b6c3696fb74db4ce65865f0ed220c9da84938ab2bf1bf4876832c783d808d",
       "dividends": {},
       "splits": {}
     },
     "513870": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513870.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "38093c73665ba42fbc841ef7761cf5bd6a4cdd5aefd246b4e309e73084fc9f6d",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "a2ee045a40da5d8a517f58692316704c0d956f26b052c84527a9865e1ae647f5",
       "dividends": {},
       "splits": {}
     },
@@ -382,15 +382,15 @@
     },
     "513290": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513290.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "0509349429b77544554bec77ab82a0943fa8b013d03632301a9af38598e5ec4f",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "4661b6bcfd42353413b0ae422dfb5f04e3de9862161a179b530afc1d9edd2d3f",
       "dividends": {},
       "splits": {}
     },
     "519981": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_519981.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "4ee026f5a3c585042adeba98d465091b9ce8d44a744481171478a8d7bad6e6b3",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "907a22ed3cef0b9242551ae44a2f64e6a497c0c95ec54f3fe5d53d2e5fcae44f",
       "dividends": {
         "2012-11-28": 0.03,
         "2013-08-26": 0.18,
@@ -402,15 +402,15 @@
     },
     "513850": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_513850.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "56206c8998187ab9f585a8ea4d0491dc7f50dc5c74fe104aacccf9628f98804f",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "c2b0b94b89a2d2a84b7ccc1121bb9d97c4dd16213bbf363317e23e61ca73549d",
       "dividends": {},
       "splits": {}
     },
     "159577": {
       "sourceUrl": "https://fundf10.eastmoney.com/fhsp_159577.html",
-      "observedAt": "2026-11-27",
-      "sourceSha256": "c43e9b8f8bbdd3f42fddc3b9aeb32481c4353aefcbce870c3ee0c977b14d8b73",
+      "observedAt": "2026-12-01",
+      "sourceSha256": "9db7e5208c8f14419894a9d4492290539d6653b95d7ac533aff3d9e53ebdfaf2",
       "dividends": {},
       "splits": {}
     },

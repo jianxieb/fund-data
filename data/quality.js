@@ -1,12 +1,12 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-11-30T03:29:03+00:00",
-  "asOf": "2026-11-30",
+  "checkedAt": "2026-12-01T10:58:56+00:00",
+  "asOf": "2026-12-01",
   "status": "unverified",
   "summary": {
     "errors": 0,
     "warnings": 5,
-    "unverified": 73
+    "unverified": 72
   },
   "datasets": [
     {
@@ -17,10 +17,10 @@ var DATA_QUALITY={
       "records": 0,
       "issues": [
         {
-          "code": "source_refresh_retained",
+          "code": "source_history_retained",
           "severity": "warning",
-          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
-          "affected": "indices"
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-11-27",
+          "affected": "158042"
         }
       ],
       "status": "warning"
@@ -28,10 +28,10 @@ var DATA_QUALITY={
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-11-26",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-26",
-        "2026-11-26"
+        "2026-11-27",
+        "2026-11-30"
       ],
       "records": 46,
       "issues": [
@@ -94,10 +94,10 @@ var DATA_QUALITY={
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-27",
-        "2026-11-27"
+        "2026-11-30",
+        "2026-11-30"
       ],
       "records": 79,
       "issues": [
@@ -166,12 +166,6 @@ var DATA_QUALITY={
           "severity": "unverified",
           "message": "SPGI经营复核仅覆盖2026-06-30，最新财报2026-09-30尚待经营复核",
           "affected": "SPGI"
-        },
-        {
-          "code": "overseas_financial_fields_missing",
-          "severity": "unverified",
-          "message": "WMT 2026-10-31财季来源缺营业收入、净利润",
-          "affected": "WMT"
         },
         {
           "code": "overseas_business_review_pending",
@@ -527,10 +521,10 @@ var DATA_QUALITY={
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-27",
-        "2026-11-27"
+        "2026-11-30",
+        "2026-11-30"
       ],
       "records": 36,
       "issues": [
@@ -579,10 +573,10 @@ var DATA_QUALITY={
     {
       "id": "stocks",
       "label": "股票观察清单",
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-01",
       "dateRange": [
-        "2026-11-30",
-        "2026-11-30"
+        "2026-12-01",
+        "2026-12-01"
       ],
       "records": 71,
       "issues": [],
@@ -591,10 +585,10 @@ var DATA_QUALITY={
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-25",
-        "2026-11-27"
+        "2026-11-26",
+        "2026-11-30"
       ],
       "records": 1577,
       "issues": [
@@ -3433,10 +3427,10 @@ var DATA_QUALITY={
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-01",
       "dateRange": [
-        "2026-11-25",
-        "2026-11-25"
+        "2026-11-30",
+        "2026-12-01"
       ],
       "records": 13,
       "issues": [
@@ -3454,10 +3448,10 @@ var DATA_QUALITY={
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "dateRange": [
-        "2026-11-25",
-        "2026-11-27"
+        "2026-11-26",
+        "2026-11-30"
       ],
       "records": 1873,
       "issues": [],
