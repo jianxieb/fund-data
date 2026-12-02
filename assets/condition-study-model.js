@@ -19,7 +19,7 @@
     Object.freeze(['trend', '均线位置']), Object.freeze(['rhythm', '波动与节奏']),
     Object.freeze(['prior', '信号前一日']), Object.freeze(['calendar', '日历']), Object.freeze(['obs', '观察期'])
   ]);
-  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the three
+  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the five
   // big-drop rows), N for the comparison with the other index, and N for the moving average (shared by its two rows).
   const params = Object.freeze({
     rNDays:Object.freeze({ min:1, max:2520, integer:true, fallback:10 }),
@@ -48,6 +48,9 @@
     metric({ id:'drops', group:'move', label:'近 21 日大跌天数', hint:'不含当日', unit:'天', step:1, min:0, max:21, integer:true, param:'dropsPct' }),
     metric({ id:'sinceDrop', group:'move', label:'距上次大跌的交易日数', hint:'当日大跌为 0', unit:'日', step:1, min:0, integer:true, param:'dropsPct' }),
     metric({ id:'recovery', group:'move', label:'大跌后的收复比例', hint:'近 252 日最近一次', unit:'%', step:10, param:'dropsPct' }),
+    // The same two readings for the latest big drop not yet won back, followed for 252 sessions after it.
+    metric({ id:'sinceOpen', group:'move', label:'距未收复大跌的交易日数', hint:'已收复的大跌不算', unit:'日', step:1, min:0, max:252, integer:true, param:'dropsPct' }),
+    metric({ id:'openRecovery', group:'move', label:'未收复大跌的收复比例', hint:'与上一行同一次大跌', unit:'%', step:10, param:'dropsPct' }),
     metric({ id:'peer1', group:'move', label:'另一指数当日涨跌', unit:'%', step:0.5, source:'peer' }),
     metric({ id:'relN', group:'move', label:'近 N 日相对另一指数', hint:'涨跌之差', unit:'个百分点', step:0.5, param:'relNDays', source:'peer' }),
     metric({ id:'dd252', group:'range', label:'距 252 日最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
@@ -90,7 +93,7 @@
     metric({ id:'obsMove', group:'obs', label:'观察期涨跌', hint:'期末相对信号日收盘', unit:'%', step:1, source:'obs' })
   ]);
   const byId = Object.freeze(Object.fromEntries(metrics.map(m => [m.id, m])));
-  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'peer1', 'relN', 'maN', 'runN', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
+  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'sinceOpen', 'openRecovery', 'peer1', 'relN', 'maN', 'runN', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
   // Market state first, then the speed of the move, then trend and volatility.
   const fitOrder = Object.freeze(['dd252', 'r21', 'r5', 'r1', 'ma200', 'vix', 'vol21', 'r3', 'r63']);
   const fitDefaults = Object.freeze({ width:0.75, minEpisodes:10, tail:0.1 });
@@ -488,6 +491,25 @@
     }
     return out;
   }
+  // The latest fall beyond `pct` among the latest 253 sessions (at most 252 sessions ago, the day of the fall included) that
+  // no later close has won back: none since has closed at or above the close before it. A fall that was won back is done
+  // with, so an earlier one still below its mark is followed behind it. Returns the sessions since that fall (0 on the day
+  // of the fall) and how much of it the close has won back, as in `recoveryOver` and so below 100; both unknown without one.
+  function openOver(data, pct) {
+    const { n, closes, starts } = data, since = blank(n), share = blank(n);
+    for (let i = 0; i < n; i++) {
+      let top = -Infinity;
+      for (let j = i; j > starts[i] && j >= i - 252; j--) {
+        if (top < closes[j - 1] && isDrop(closes[j - 1], closes[j], pct)) {
+          since[i] = i - j;
+          share[i] = (closes[i] - closes[j]) / (closes[j - 1] - closes[j]) * 100 + 0;
+          break;
+        }
+        if (closes[j] > top) top = closes[j];
+      }
+    }
+    return { since, share };
+  }
   // The other index's closes on the same dates; unknown on a date it has none.
   function peerCloses({ n, dates }, peer) {
     const map = byDate(peer, '对照指数日线的日期或顺序无效'), out = blank(n);
@@ -580,6 +602,9 @@
     const values = { ...data.values, rN:returnOver(data, p.rNDays), ddN:drawdownOver(data, p.ddNDays), drops:dropCount(data, p.dropsPct),
       sinceDrop:sinceDropOver(data, p.dropsPct), recovery:recoveryOver(data, p.dropsPct), peer1:peer ? peerMove(data, peer) : blank(data.n),
       relN:relOver(data, peerAt, p.relNDays), maN:maOver(data, p.maNDays), runN:runOver(data, p.maNDays), runNp:priorRunOver(data, p.maNDays) };
+    const open = openOver(data, p.dropsPct);
+    values.sinceOpen = open.since;
+    values.openRecovery = open.share;
     const obs = wait > 0 ? observe(data, wait, basis, highs) : null;
     for (const id of ['recov', 'broke', 'rebound', 'obsMove']) values[id] = obs ? obs[id] : blank(data.n);
     const stats = { ...data.stats };
@@ -681,9 +706,17 @@
   const lookbackSeries = Object.freeze({
     rN:(view, d) => returnOver(view, d), ddN:(view, d) => drawdownOver(view, d), drops:(view, pct) => dropCount(view, pct),
     sinceDrop:(view, pct) => sinceDropOver(view, pct), recovery:(view, pct) => recoveryOver(view, pct),
+    sinceOpen:(view, pct) => openOn(view, pct).since, openRecovery:(view, pct) => openOn(view, pct).share,
     relN:(view, d) => relOver(view, view.peerAt, d), maN:(view, d) => maOver(view, d), runN:(view, d) => runOver(view, d),
     runNp:(view, d) => priorRunOver(view, d)
   });
+  // Both readings of the latest big drop not yet won back come from one pass, kept on the frame.
+  function openOn(view, pct) {
+    const key = 'open:' + pct;
+    let o = view.cache.get(key);
+    if (!o) view.cache.set(key, o = openOver(view, pct));
+    return o;
+  }
   // The signal days whose result counts, in order: inside the history range, past their observation period and old enough
   // to have a result after `h` sessions.
   function countedDays(view, era, h) {
@@ -712,6 +745,13 @@
   const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), rare:0.01, shifts:1000, alpha:0.005, margin:0.25, minPeriods:10 });
   const atLeast = (id, t) => ({ [id]:{ lo:t, hi:null } }), atMost = (id, t) => ({ [id]:{ lo:null, hi:t } });
   const family = (key, tiers, conditions, params = () => ({})) => Object.freeze({ key, tiers:Object.freeze(tiers), conditions, params });
+  // A big drop the close has not yet won back is followed until it is, for a year at most: by how long ago it was (within a
+  // week, a month, three months or a year) and how much of it has come back (none, the close still below the close of the
+  // drop; less than half; half or more). One family for each stretch and share; its tiers are the size of the drop.
+  const openAges = Object.freeze([[1, 5], [6, 21], [22, 63], [64, 252]]);
+  const openShares = Object.freeze([['openBelow', { lo:null, hi:-0.01 }], ['openHalf', { lo:0, hi:49.99 }], ['openMost', { lo:50, hi:null }]]);
+  const openFamilies = openAges.flatMap(([lo, hi]) => openShares.map(([name, share]) =>
+    family(name + lo, [3, 4, 5, 7, 10], () => ({ sinceOpen:{ lo, hi }, openRecovery:{ ...share } }), t => ({ dropsPct:t }))));
   const eventFamilies = Object.freeze([
     family('up1', [3, 4, 5, 7, 10], t => atLeast('r1', t)),
     family('down1', [3, 4, 5, 7, 10], t => atMost('r1', -t)),
@@ -728,6 +768,7 @@
     family('upWeeks', [5, 6, 7, 8, 10, 12], t => atLeast('weeks', t)),
     family('downWeeks', [5, 6, 7, 8, 10, 12], t => atMost('weeks', -t)),
     family('quickRecovery', [3, 5, 7], () => ({ sinceDrop:{ lo:1, hi:5 }, recovery:{ lo:100, hi:null } }), t => ({ dropsPct:t })),
+    ...openFamilies,
     family('drawdown', [10, 15, 20, 30, 40, 50], t => ({ dd252:{ lo:t, hi:null }, dd252p:{ lo:null, hi:t - 0.01 } })),
     family('newLow', [252], () => atMost('rise252', 0)),
     family('crossUp', [20, 50, 100, 200], () => ({ runN:{ lo:1, hi:1 }, runNp:{ lo:null, hi:-21 } }), t => ({ maNDays:t })),
@@ -784,6 +825,15 @@
       else if (!inRange(v, range)) return false;
     }
     return known || null;
+  }
+  // The big drop a situation follows on close `at`, read at its own threshold: the date, the one-day move and how much of
+  // it the close has won back. Null for a situation that follows no drop.
+  function fallOf(view, e, at) {
+    const ids = e.conditions.sinceOpen ? ['sinceOpen', 'openRecovery'] : e.conditions.sinceDrop ? ['sinceDrop', 'recovery'] : null;
+    if (!ids) return null;
+    const age = eventSeries(view, ids[0], e.params)[at], j = at - age;
+    if (!Number.isInteger(age) || j < 1) return null;
+    return { date:view.dates[j], move:(view.closes[j] / view.closes[j - 1] - 1) * 100, share:eventSeries(view, ids[1], e.params)[at] };
   }
   // Which outside history a situation reads, so a gap can be named: VIX, the other index, or neither.
   const eventSource = e => Object.keys(e.conditions).map(id => byId[id].source).find(s => s === 'vix' || s === 'peer') || null;
@@ -903,9 +953,10 @@
         saved.days = days;
         saved.share = universe.length ? days / universe.length : 0;
       }
+      const fall = fallOf(view, e, at);
       if (saved.share >= o.rare) {
         view.cache.set(key, saved);
-        common.push({ ...e, days:saved.days, share:saved.share });
+        common.push({ ...e, fall, days:saved.days, share:saved.share });
         progress.done += list.length;
         yield progress;
         continue;
@@ -916,7 +967,7 @@
         yield progress;
       }
       view.cache.set(key, saved);
-      events.push({ ...e, days:saved.days, share:saved.share, cells:Object.fromEntries(list.map(h => [h, saved[h]])) });
+      events.push({ ...e, fall, days:saved.days, share:saved.share, cells:Object.fromEntries(list.map(h => [h, saved[h]])) });
     }
     progress.done = progress.total;
     yield progress;

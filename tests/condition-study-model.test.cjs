@@ -369,6 +369,44 @@ test('big-drop readings: sessions since the latest big drop, and how much of it 
   assert.ok(seen.before && seen.recovering && seen.old, JSON.stringify(seen));
 });
 
+test('a big drop not yet won back is followed for 252 sessions, behind any later drop that was won back', () => {
+  const closes = walk(1400, 9), n = closes.length, d = C.compute(sessions(closes)), seen = { none:0, followed:0, behind:0 };
+  for (const pct of [1, 2.5, 4]) {
+    const f = C.frame(d, { params:{ dropsPct:pct } }), drop = j => j > 0 && C.isDrop(closes[j - 1], closes[j], pct);
+    // Forward: a drop is open from its day until the session before the first close at or above the close before it.
+    const open = new Int32Array(n).fill(-1);
+    for (let j = 1; j < n; j++) if (drop(j)) {
+      let k = j + 1;
+      while (k < n && closes[k] < closes[j - 1]) k++;
+      for (let i = j; i < k && i <= j + 252; i++) open[i] = j;
+    }
+    for (let i = 0; i < n; i++) {
+      const j = open[i];
+      if (j < 0) { assert.ok(Number.isNaN(f.values.sinceOpen[i]) && Number.isNaN(f.values.openRecovery[i]), pct + '@' + i); seen.none++; continue; }
+      assert.equal(f.values.sinceOpen[i], i - j, pct + '@' + i);
+      near(f.values.openRecovery[i], (closes[i] - closes[j]) / (closes[j - 1] - closes[j]) * 100, 1e-8);
+      assert.ok(f.values.openRecovery[i] < 100);
+      seen.followed++;
+      if (f.values.sinceDrop[i] < i - j) seen.behind++;
+    }
+  }
+  assert.ok(seen.none && seen.followed && seen.behind, JSON.stringify(seen));
+  // A drop of 6.4%, a rebound short of the close before it, then a drop of 5.6% won back the next day and lost again: the
+  // latest drop is the second one, the one still followed is the first.
+  const flat = Array(300).fill(100);
+  flat.push(93.6, 96, 97, 97, 97, 91.6, 97.2, 95.52);
+  const g = C.frame(C.compute(sessions(flat)), { params:{ dropsPct:5 } }), last = flat.length - 1;
+  assert.deepEqual([g.values.sinceDrop[last], g.values.sinceOpen[last]], [2, 7]);
+  near(g.values.recovery[last], (95.52 - 91.6) / (97 - 91.6) * 100);
+  near(g.values.openRecovery[last], (95.52 - 93.6) / (100 - 93.6) * 100);
+  assert.deepEqual([g.values.sinceOpen[300], g.values.openRecovery[300]], [0, 0], 'the day of the drop');
+  // A drop is never followed across an outage.
+  const broken = sessions(flat.map((v, i) => i < 302 ? v : v * .9));
+  for (let i = 302; i < broken.length; i++) broken[i][0] = new Date(Date.parse(broken[i][0] + 'T00:00:00Z') + 60 * 86400000).toISOString().slice(0, 10);
+  const split = C.frame(C.compute(broken), { params:{ dropsPct:5 } });
+  assert.ok(Number.isFinite(split.values.sinceOpen[301]) && Number.isNaN(split.values.sinceOpen[302]) && Number.isNaN(split.values.openRecovery[302]));
+});
+
 test('the move against the other index uses the same two dates and stays unknown where it has no close', () => {
   const rows = sessions(walk(400, 2)), other = sessions(walk(400, 4)).filter((_, i) => i !== 200), d = C.compute(rows);
   const f = C.frame(d, { peer:other, params:{ relNDays:5 } }), at = new Map(other);

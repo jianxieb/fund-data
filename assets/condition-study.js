@@ -20,7 +20,7 @@
   const shortLabel = id => {
     const p = st.params;
     return { rN:'近' + p.rNDays + '日', ddN:'距' + p.ddNDays + '日高点', drops:'21日跌超' + p.dropsPct + '%', sinceDrop:'距上次跌超' + p.dropsPct + '%',
-      recovery:'跌超' + p.dropsPct + '%后收复', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
+      recovery:'跌超' + p.dropsPct + '%后收复', sinceOpen:'距未收复跌超' + p.dropsPct + '%', openRecovery:'未收复跌超' + p.dropsPct + '%已收复', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
       runN:p.maNDays + '日线上方天数', runNp:'前日' + p.maNDays + '日线上方天数' }[id] || shortLabels[id];
   };
   // Readings shown with a sign: a + before a rise, a run above a line or a day after a date.
@@ -50,6 +50,10 @@
       '与下一行一起看大跌之后过了多久、收回了多少。'],
     recovery:['（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× 100%，取近 252 个交易日内最近一次单日跌幅严格超过所填百分比的大跌；近 252 日没有时读数未知。',
       '0 表示仍在大跌日收盘，100% 表示已回到跌前点位，负值表示比大跌日收盘更低。'],
+    sinceOpen:['大跌之后只要还没有任何一天收盘回到大跌前一日的收盘，就一直跟踪，最多跟踪 252 个交易日；读数是距最近一次这样的大跌的交易日数，当日大跌为 0。跌幅门槛与上面几行共用；没有这样的大跌时读数未知。',
+      '已收复的大跌不算，所以较早的大跌只要还没收复，不会被之后很快收复的大跌盖住。'],
+    openRecovery:['（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× 100%，取上一行跟踪的那次大跌，因此总低于 100%。',
+      '0 表示仍在大跌日收盘，负值表示比大跌日收盘更低，接近 100% 表示快回到跌前点位。'],
     peer1:['研究纳斯达克100时看标普500，反之看纳斯达克100；两者须是同一对相邻交易日的收盘。', '另一指数是否同日大跌，可区分个别板块下跌与普跌。'],
     relN:['本指数近 N 个交易日的涨跌减去另一指数在同一对日期之间的涨跌，单位为百分点；N 可填 1–2,520。', '正值表示跑赢另一指数（涨得更多或跌得更少），负值表示跑输。'],
     dd252:['收盘比近 252 个交易日内的最高收盘低多少。', '常说的回调 10%、熊市 20%，看的就是距前高的跌幅。'],
@@ -112,14 +116,15 @@
   const minus = text => String(text).replace('-', '−');
   function label(m, p = st.params) {
     return { rN:'近 ' + p.rNDays + ' 日涨跌', ddN:'距近 ' + p.ddNDays + ' 日最高收盘', drops:'近 21 日跌超 ' + p.dropsPct + '% 的天数',
-      sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例', peer1:peerName() + '当日涨跌',
+      sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例',
+      sinceOpen:'距未收复的跌超 ' + p.dropsPct + '% 的交易日数', openRecovery:'未收复的跌超 ' + p.dropsPct + '% 的收复比例', peer1:peerName() + '当日涨跌',
       relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数',
       runNp:'前一日 ' + p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
   }
   const firstYear = () => (data.stats.ddMax.first || data.first).slice(0, 4);
   const hint = m => m.id === 'ddMax' ? '自 ' + firstYear() + ' 年数据起' : m.id === 'peer1' ? '同一对交易日' : m.hint || '';
   // A word unit takes a space after the number; % does not.
-  const unitText = m => m.id === 'since252' || m.id === 'sinceDrop' ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
+  const unitText = m => m.id === 'since252' || m.id === 'sinceDrop' || m.id === 'sinceOpen' ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
   function value(m, v) {
     if (v == null || !Number.isFinite(v)) return '—';
     if (m.choice) return v === 1 ? choices[m.id].yes : choices[m.id].no;
@@ -448,6 +453,7 @@
     if (m.source === 'peer') return Number.isFinite(v) ? '缺历史' : peerGap();
     if (m.id === 'sinceDrop' && !Number.isFinite(v)) return '数据起点以来没有这样的大跌';
     if (m.id === 'recovery' && !Number.isFinite(v)) return '近 252 日没有这样的大跌';
+    if ((m.id === 'sinceOpen' || m.id === 'openRecovery') && !Number.isFinite(v)) return '近 252 日没有未收复的大跌';
     if (m.source === 'obs') return obsGap(m) || (m.id === 'recov' && v === 1 ? result.reference.observation.recoveryDate || '' : '');
     return Number.isFinite(v) ? '缺历史' : '回看不足';
   }
@@ -513,7 +519,8 @@
     const field = '<input class="cs-param" type="number" inputmode="decimal" data-cs-param="' + m.param + '" value="' + st.params[m.param] + '" min="' + spec.min +
       '" max="' + spec.max + '" step="' + (spec.integer ? 1 : 0.01) + '" aria-label="' + names[m.param] + '">';
     return { rN:'近 ' + field + ' 日涨跌', ddN:'距近 ' + field + ' 日最高收盘', drops:'近 21 日跌超 ' + field + '% 的天数',
-      sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', relN:'近 ' + field + ' 日相对' + esc(peerName()),
+      sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', sinceOpen:'距未收复的跌超 ' + field + '% 的交易日数',
+      openRecovery:'未收复的跌超 ' + field + '% 的收复比例', relN:'近 ' + field + ' 日相对' + esc(peerName()),
       maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数', runNp:'前一日 ' + field + ' 日均线上方连续天数' }[m.id];
   }
   // The reference date's reading and where it sits in history; the column is left out without a reference date.
@@ -557,9 +564,12 @@
       '互不重叠的时期不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
         Math.round(o.alpha * o.shifts) + ' 次才算明显不同；不明显时，差别在全部交易日四分位距的 ' + o.margin * 100 + '% 以内记为「差不多」，更大记为「看不清」。']);
   }
+  // A big drop not yet won back, by how long ago it was and how much of it has come back.
+  const openWords = { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' };
   // A situation in words: its family at the tier the day reached.
   function eventName(e) {
-    const t = e.tier, peer = peerName();
+    const t = e.tier, peer = peerName(), open = e.conditions.sinceOpen;
+    if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' + openWords[e.family.replace(/\d+$/, '')];
     return {
       up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
       dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
@@ -619,10 +629,13 @@
       (same.length ? '<p class="cs-ev-rest"><b>与平常差不多：</b>' + same.join('、') + '</p>' : '') +
       (unclear.length ? '<p class="cs-ev-rest"><b>历史太少，看不清：</b>' + unclear.join('、') + '</p>' : '') + '</div>';
   }
+  // The big drop a situation follows on the reference date, so that two about different drops are told apart.
+  const fallNote = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math.abs(f.move).toFixed(2) + '%，收复比例 ' + minus(f.share.toFixed(1)) + '%</small>' : '';
   // A situation's two rows: the median result with its up share and verdict, then the median deepest close below the
   // start with its verdict. Each horizon has two columns: the number under the horizon's heading, with the up share below
-  // it, and the verdict beside it, with the number of separate periods below it when there are too few to tell.
-  function eventRows(name, cells, horizons, use) {
+  // it, and the verdict beside it, with the number of separate periods below it when there are too few to tell. A
+  // situation that follows a big drop names that drop under its name.
+  function eventRows(name, cells, horizons, use, note = '') {
     const n = Math.max(...horizons.map(h => cells[h].n));
     const cell = (h, kind) => {
       const c = cells[h], j = c[kind];
@@ -632,7 +645,7 @@
       return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + (j ? tag(kind, j.verdict) : '') + few + '</td>';
     };
     const base = use ? '' : ' is-base';
-    return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + count(n) + ' 天</small>' + (use || '') + '</th>' +
+    return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + note + '<small>' + count(n) + ' 天</small>' + (use || '') + '</th>' +
       '<td class="cs-ev-what">涨跌中位数</td>' + horizons.map(h => cell(h, 'ret')).join('') + '</tr>' +
       '<tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchorName() + '最大跌幅</td>' + horizons.map(h => cell(h, 'dip')).join('') + '</tr>';
   }
@@ -656,7 +669,7 @@
       const rows = s.events.map(e => {
         const used = inUse(e);
         const use = '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + esc(e.key) + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-        return eventRows(esc(eventName(e)), e.cells, s.horizons, use);
+        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall));
       }).join('');
       body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
         s.horizons.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') +

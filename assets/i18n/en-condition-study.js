@@ -486,6 +486,10 @@
     '连续收涨 {0} 周以上': 'Closed higher {0} weeks or more in a row',
     '连续收跌 {0} 周以上': 'Closed lower {0} weeks or more in a row',
     '单日跌超 {0}% 后 {1} 个交易日内已收复跌前收盘': 'Back to the pre-fall close within {1} trading days of a one-day fall of more than {0}%',
+    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日仍低于大跌当日收盘': 'Still below the close of the day of a one-day fall of more than {0}%, {1} to {2} trading days after it',
+    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复不到一半': 'Less than half of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
+    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日已收复一半以上但仍未收复': 'Half or more but not all of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
+    '{0} 跌 {1}%，收复比例 {2}%': 'Fell {1}% on {0}; recovery {2}%',
     '距 {0} 日最高收盘的回撤当日达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% on the day',
     '收盘创 {0} 日新低': 'New {0}-day closing low',
     '在 {0} 日均线下方 {1} 个交易日以上后当日升破': 'Crossed above the {0}-day average after {1} trading days or more below it',
@@ -571,6 +575,25 @@
     '{0} 表示仍在大跌日收盘，{1}% 表示已回到跌前点位，负值表示比大跌日收盘更低。':
       '{0} means it is still at the close of the day of the fall, {1}% that it is back at the level before the fall, and a negative value that it is below the close of the day of the fall.',
     '近 {0} 日没有这样的大跌': 'No such fall in the last {0} days',
+    '距未收复大跌的交易日数': 'Trading days since the unrecovered big fall',
+    '未收复大跌的收复比例': 'Share recovered of the unrecovered big fall',
+    '已收复的大跌不算': 'recovered falls do not count',
+    '与上一行同一次大跌': 'the same fall as the row above',
+    '距未收复的跌超 {0}% 的交易日数': 'Trading days since the unrecovered fall of more than {0}%',
+    '距未收复的跌超 <0/>% 的交易日数<1>已收复的大跌不算</1>': 'Trading days since the unrecovered fall of more than <0/>%<1>recovered falls do not count</1>',
+    '未收复的跌超 {0}% 的收复比例': 'Share recovered of the unrecovered fall of more than {0}%',
+    '未收复的跌超 <0/>% 的收复比例<1>与上一行同一次大跌</1>': 'Share recovered of the unrecovered fall of more than <0/>%<1>the same fall as the row above</1>',
+    '距未收复跌超{0}%': 'Since an unrecovered fall over {0}%',
+    '未收复跌超{0}%已收复': 'Won back of an unrecovered fall over {0}%',
+    '大跌之后只要还没有任何一天收盘回到大跌前一日的收盘，就一直跟踪，最多跟踪 {0} 个交易日；读数是距最近一次这样的大跌的交易日数，当日大跌为 {1}。跌幅门槛与上面几行共用；没有这样的大跌时读数未知。':
+      'A big fall is followed for as long as no later close has returned to the close the day before it, for {0} trading days at most; the reading is the number of trading days since the latest such fall, {1} on the day of the fall. The threshold is shared with the rows above; with no such fall the reading is unknown.',
+    '已收复的大跌不算，所以较早的大跌只要还没收复，不会被之后很快收复的大跌盖住。':
+      'Falls already won back do not count, so an earlier fall that is still below its mark is not hidden by a later one that was quickly won back.',
+    '（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× {0}%，取上一行跟踪的那次大跌，因此总低于 {1}%。':
+      '(close − close on the day of the fall) ÷ (close the day before the fall − close on the day of the fall) × {0}%, for the fall followed in the row above, so it is always below {1}%.',
+    '{0} 表示仍在大跌日收盘，负值表示比大跌日收盘更低，接近 {1}% 表示快回到跌前点位。':
+      '{0} means it is still at the close of the day of the fall, a negative value that it is below that close, and close to {1}% that it is nearly back at the level before the fall.',
+    '近 {0} 日没有未收复的大跌': 'No unrecovered fall in the last {0} days',
     '近 {0} 日相对标普{1}': '{0}-day change versus the S&P {1}',
     '近 {0} 日相对纳斯达克{1}': '{0}-day change versus the Nasdaq-{1}',
     '近 <0/> 日相对标普{0}<1>涨跌之差</1>': '<0/>-day change versus the S&P {0}<1>difference in change</1>',

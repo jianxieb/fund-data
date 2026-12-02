@@ -141,10 +141,12 @@ function rowOf(html, id) {
   return html.slice(html.lastIndexOf('<div class="cs-row', at), end < 0 ? undefined : end);
 }
 const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
+  sinceOpen:'距未收复的跌超 5% 的交易日数', openRecovery:'未收复的跌超 5% 的收复比例',
   peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
 const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
-  sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例', relN:'近 ' + it.lookback + ' 日相对标普500',
+  sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例',
+  sinceOpen:'距未收复的跌超 ' + it.lookback + '% 的交易日数', openRecovery:'未收复的跌超 ' + it.lookback + '% 的收复比例', relN:'近 ' + it.lookback + ' 日相对标普500',
   maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
 const lookbacks = params => Object.entries(C.params).filter(([k, spec]) => params[k] !== undefined && params[k] !== spec.fallback).map(([k]) => k + '=' + params[k] + '&').join('');
@@ -943,7 +945,9 @@ const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)
 const terms = { 1:'1日', 2:'2日', 3:'3日', 4:'4日', 5:'1周', 10:'2周', 21:'1个月', 63:'3个月', 126:'半年', 252:'1年', 504:'2年' };
 const H4 = [5, 21, 63, 252];
 function situationName(e, peer = '标普500') {
-  const t = e.tier;
+  const t = e.tier, open = e.conditions.sinceOpen;
+  if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' +
+    { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' }[e.family.replace(/\d+$/, '')];
   return {
     up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
     dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
@@ -978,16 +982,18 @@ function cellHtml(c, kind) {
   const tag = j ? '<span class="cs-ev-tag ' + verdictTags[kind][j.verdict][1] + '">' + verdictTags[kind][j.verdict][0] + '</span>' : '';
   return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + tag + few + '</td>';
 }
-function rowsHtml(name, cells, use, hs = H4, anchor = '信号日') {
+// The big drop a situation follows on the reference date: its date, its fall and how much of it has come back.
+const fallHtml = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math.abs(f.move).toFixed(2) + '%，收复比例 ' + f.share.toFixed(1).replace('-', '−') + '%</small>' : '';
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null) {
   const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
-  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
+  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
 }
 const headHtml = hs => '<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
   hs.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') + '</tr></thead>';
 const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) +
-  s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons)).join('') + '</tbody>';
+  s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall)).join('') + '</tbody>';
 const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
 const subtitle = date => '<p>' + date + ' 收盘碰上的、历史上不到 1% 的交易日才有的情形，与全部交易日比较之后的表现</p>';
 // Horizons in a row read as one stretch.
@@ -1154,8 +1160,43 @@ test('a two-day reversal and a quick recovery are named in full', async () => {
   for (const key of ['dropRally:3', 'quickRecovery:3']) {
     const e = s.events.find(x => x.key === key);
     assert.ok(e, key + ' is one of the situations');
-    assert.ok(card.includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false))), key + ' reads ' + situationName(e));
+    assert.ok(card.includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false), H4, '信号日', e.fall)), key + ' reads ' + situationName(e));
   }
+  // The recovery names the fall it follows: the day before the latest close.
+  const quick = s.events.find(x => x.key === 'quickRecovery:3');
+  assert.deepEqual([quick.fall.date, quick.fall.move.toFixed(2), quick.fall.share > 100], [f.data.dates[n - 2], (closes[n - 2] / closes[n - 3] * 100 - 100).toFixed(2), true]);
+  assert.equal(s.events.find(x => x.key === 'dropRally:3').fall, null, 'a two-day reversal follows no earlier drop');
+});
+
+test('a big drop not yet won back stays on the card, by how long ago it was and how much has come back', async () => {
+  // A fall of 6.4% twelve sessions before the latest close and a rebound short of the close before it; a later fall of
+  // 5.6% is won back the next day. The card follows the first fall, not the later one.
+  const closes = walk(2600, 2), n = closes.length, a = n - 13, b = n - 6, r = v => Number(v.toFixed(2));
+  closes[a] = r(closes[a - 1] * .936);
+  const back = share => r(closes[a] + (closes[a - 1] - closes[a]) * share);
+  for (let i = a + 1; i < b; i++) closes[i] = back(.6);
+  closes[b] = r(closes[b - 1] * .944);
+  closes[b + 1] = r(closes[b - 1] * 1.005);
+  for (let i = b + 2; i < n; i++) closes[i] = back(.3);
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
+  let html = await f.done();
+  const s = C.events(f.view, { ref:f.data.last }), e = s.events.find(x => x.family.startsWith('open'));
+  assert.equal(e.key, 'openHalf6:5');
+  assert.equal(situationName(e), '单日跌超 5% 后第 6 至 21 个交易日收复不到一半');
+  assert.deepEqual([e.fall.date, e.fall.move.toFixed(1), e.fall.share.toFixed(0)], [f.data.dates[a], '-6.4', '30']);
+  assert.ok(cardOf(html).includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false), H4, '信号日', e.fall)));
+  assert.ok(cardOf(html).includes('<small class="cs-ev-fall">' + f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%</small>'));
+  assert.ok(!s.events.some(x => x.fall && x.fall.date === f.data.dates[b] && x.family.startsWith('open')), 'the fall won back is not followed');
+  // The page reads the same fall on its two rows, and applying the situation types them in.
+  assert.ok(rowOf(html, 'sinceOpen').includes('<b>12 个交易日</b>') && rowOf(html, 'openRecovery').includes('<b>' + e.fall.share.toFixed(2) + '%</b>'));
+  f.ui.view(f.H);
+  f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:e.key } } : null } });
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&sinceOpen=6~21&openRecovery=0~49.99');
+  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:e.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  // In English the name, the fall and both rows read in full.
+  assert.deepEqual(untranslated(cardOf(html)), []);
+  assert.equal(I18n.translate(f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%', { lang:'en' }), 'Fell 6.40% on ' + f.data.dates[a] + '; recovery 30.0%');
 });
 
 test('a setting changed before the run finishes shows only the result for the new setting, and a run left part way resumes', async () => {

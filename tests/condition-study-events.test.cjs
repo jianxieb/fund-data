@@ -112,9 +112,10 @@ test('every situation is a set of the page\'s own conditions, with the lookbacks
     }
   }
   // A stronger tier holds only days of a milder one, except where the tiers are different events: a pullback that reached
-  // 10% or 20% that day, a recovery from a fall of 3% or 5%, and crossings of different average lines (the longest one
-  // crossed is taken).
-  const apart = new Set(['drawdown', 'quickRecovery', 'crossUp', 'crossDown']);
+  // 10% or 20% that day, a recovery from a fall of 3% or 5%, crossings of different average lines (the longest one
+  // crossed is taken), and a fall of 7% still followed while a later fall of 5% is followed at the milder tier.
+  const apart = new Set(['drawdown', 'quickRecovery', 'crossUp', 'crossDown', ...C.eventFamilies.filter(f => f.key.startsWith('open')).map(f => f.key)]);
+  assert.equal(apart.size, 16, 'four stretches by three shares of a drop not yet won back');
   for (const f of C.eventFamilies) {
     if (apart.has(f.key)) continue;
     for (let k = 1; k < f.tiers.length; k++) {

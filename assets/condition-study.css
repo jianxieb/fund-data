@@ -55,6 +55,7 @@
 .cs-ev-name{min-width:240px;color:#263b32;font-size:13px;font-weight:550;vertical-align:top}
 .cs-ev-table .cs-ev-name{vertical-align:top}
 .cs-ev-name small{display:block;margin-top:1px;color:var(--ds-muted);font-size:11.5px;font-weight:400}
+.cs-ev-name .cs-ev-fall{color:#47604f;font-variant-numeric:tabular-nums}
 .cs-ev-table .cs-ev-use{display:block;margin-top:3px;font-size:12px}
 .cs-ev-use[aria-pressed=true]{color:#2d4c37;font-weight:600}
 .cs-ev-what{color:var(--ds-muted);font-size:12px}
