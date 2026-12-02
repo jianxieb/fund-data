@@ -141,12 +141,13 @@ function rowOf(html, id) {
   return html.slice(html.lastIndexOf('<div class="cs-row', at), end < 0 ? undefined : end);
 }
 const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
-  sinceOpen:'距未收复的跌超 5% 的交易日数', openRecovery:'未收复的跌超 5% 的收复比例',
+  sinceOpen:'距未收复的跌超 5% 的交易日数', openRecovery:'未收复的跌超 5% 的收复比例', backAge:'当日收复的跌超 5% 距今交易日数',
   peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
 const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
   sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例',
-  sinceOpen:'距未收复的跌超 ' + it.lookback + '% 的交易日数', openRecovery:'未收复的跌超 ' + it.lookback + '% 的收复比例', relN:'近 ' + it.lookback + ' 日相对标普500',
+  sinceOpen:'距未收复的跌超 ' + it.lookback + '% 的交易日数', openRecovery:'未收复的跌超 ' + it.lookback + '% 的收复比例',
+  backAge:'当日收复的跌超 ' + it.lookback + '% 距今交易日数', relN:'近 ' + it.lookback + ' 日相对标普500',
   maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
 const lookbacks = params => Object.entries(C.params).filter(([k, spec]) => params[k] !== undefined && params[k] !== spec.fallback).map(([k]) => k + '=' + params[k] + '&').join('');
@@ -945,20 +946,24 @@ const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)
 const terms = { 1:'1日', 2:'2日', 3:'3日', 4:'4日', 5:'1周', 10:'2周', 21:'1个月', 63:'3个月', 126:'半年', 252:'1年', 504:'2年' };
 const H4 = [5, 21, 63, 252];
 function situationName(e, peer = '标普500') {
-  const t = e.tier, open = e.conditions.sinceOpen;
+  const t = e.tier, open = e.conditions.sinceOpen, line = e.params.maNDays;
   if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' +
     { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' }[e.family.replace(/\d+$/, '')];
   return {
-    up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
+    up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上', repeatDrop:'21 个交易日内再次单日跌 ' + t + '% 以上',
     dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
     up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
     up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
     upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
-    quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', drawdown:'距 252 日最高收盘的回撤当日达到 ' + t + '%', newLow:'收盘创 252 日新低',
-    crossUp:'在 ' + t + ' 日均线下方 21 个交易日以上后当日升破', crossDown:'在 ' + t + ' 日均线上方 21 个交易日以上后当日跌破',
+    upMonths:'连续收涨 ' + t + ' 个月以上', downMonths:'连续收跌 ' + t + ' 个月以上',
+    quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', wonBack:'单日跌超 ' + t + '% 后 5 个交易日内未收复而当日收复跌前收盘',
+    drawdown:'距 252 日最高收盘的回撤首次达到 ' + t + '%', newHigh:'距历史最高收盘回撤 ' + t + '% 以上后当日再创新高',
+    newLow:'相隔 ' + t + ' 个交易日以上后当日再创 252 日新低',
+    ['crossUp' + line]:'在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破', ['crossDown' + line]:'在 ' + line + ' 日均线上方 ' + t + ' 个交易日以上后当日跌破',
     golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
     above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
-    vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
+    vixHigh:'VIX ' + t + ' 以上', vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上',
+    vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
     vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
     rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
     beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
@@ -1093,11 +1098,13 @@ test('a close in no rare situation says so, and a crash lists each one it set, a
   assert.ok(card.includes(subtitle(date)));
   assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上历史上少见的情形。</p>'));
   assert.ok(!card.includes('<table') && !card.includes('cs-ev-summary'), 'no table and no summary');
-  // A fall of 8% on the latest close: deeper than any day before it, and several other rare readings at once.
+  // A fall of 8% on the latest close: deeper than any day before it, and other rare readings at once. It comes in a decline
+  // already more than 25% deep, ten sessions after the latest 252-day low, so neither the depth nor the low is new.
   const g = fixture({ hash:'#condition-study?date=latest&mode=manual', series:crashed() });
   card = cardOf(await g.done());
   const s = C.events(g.view, { ref:g.data.last }), first = s.events.find(e => e.family === 'down1');
-  assert.ok(s.events.length >= 4, s.events.map(e => e.key).join(' '));
+  assert.deepEqual(s.events.map(e => e.key), ['down1:7', 'down3:5', 'ytdDown:20']);
+  assert.ok(!s.events.some(e => ['drawdown', 'newLow'].includes(e.family)) && g.view.values.deep252p[g.data.last] > 25 && g.view.values.lowGap[g.data.last] === 10);
   assert.deepEqual([first.key, first.days], ['down1:7', 0]);
   assert.ok(card.includes(rowsHtml('当日跌 7% 以上', first.cells, useButton(first.key, false))), 'a situation no earlier day shared has no history');
   assert.ok(card.includes('<td class="cs-ev-num">—</td><td class="cs-ev-mark"><small>无历史</small></td>'));
@@ -1197,6 +1204,54 @@ test('a big drop not yet won back stays on the card, by how long ago it was and 
   // In English the name, the fall and both rows read in full.
   assert.deepEqual(untranslated(cardOf(html)), []);
   assert.equal(I18n.translate(f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%', { lang:'en' }), 'Fell 6.40% on ' + f.data.dates[a] + '; recovery 30.0%');
+});
+
+test('a crossing names its line and how long the close stayed on the other side; a drop won back late names its fall', async () => {
+  // One close 2% over the 200-day average, nine 2% under it, then the latest close 2% over it again.
+  let closes = walk(2600, 2);
+  const n = closes.length, r = v => Number(v.toFixed(2)), avg = closes.slice(n - 211, n - 11).reduce((a, b) => a + b, 0) / 200;
+  closes[n - 11] = r(avg * 1.02);
+  for (let i = n - 10; i < n - 1; i++) closes[i] = r(avg * .98);
+  closes[n - 1] = r(avg * 1.02);
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
+  let html = await f.done();
+  const line = f.frameFor({ params:{ maNDays:200 } }).values;
+  assert.deepEqual([line.runN[n - 1], line.runNp[n - 1]], [1, -9]);
+  const s = C.events(f.view, { ref:f.data.last }), e = s.events.find(x => x.family === 'crossUp200');
+  assert.equal(e.key, 'crossUp200:5', 'nine sessions under the line: five or more, not ten');
+  assert.equal(situationName(e), '在 200 日均线下方 5 个交易日以上后当日升破');
+  assert.ok(cardOf(html).includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false), H4, '信号日', null)));
+  assert.ok(!s.events.some(x => x.family === 'crossUp20'), 'the 20-day line was crossed earlier');
+  f.ui.view(f.H);
+  const press = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:key } } : null } });
+  press(e.key);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&maNDays=200&runN=1~1&runNp=~-5');
+  for (const id of ['runN', 'runNp']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
+  const typedIn = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:e.conditions }).episodes.length;
+  assert.ok(html.includes('匹配 <b>' + typedIn.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.deepEqual(untranslated(cardOf(html)), []);
+  // A fall of 6.4% nine sessions before the latest close, half won back, then won back in full on the latest close.
+  closes = walk(2600, 2);
+  const a = n - 10;
+  closes[a] = r(closes[a - 1] * .936);
+  for (let i = a + 1; i < n - 1; i++) closes[i] = r(closes[a] + (closes[a - 1] - closes[a]) * .5);
+  closes[n - 1] = r(closes[a - 1] * 1.01);
+  const g = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
+  html = await g.done();
+  const late = C.events(g.view, { ref:g.data.last }).events.find(x => x.family === 'wonBack');
+  assert.equal(late.key, 'wonBack:5');
+  assert.equal(situationName(late), '单日跌超 5% 后 5 个交易日内未收复而当日收复跌前收盘');
+  const share = (closes[n - 1] - closes[a]) / (closes[a - 1] - closes[a]) * 100;
+  assert.deepEqual([late.fall.date, late.fall.move.toFixed(2), late.fall.share.toFixed(1)], [g.data.dates[a], '-6.40', share.toFixed(1)]);
+  assert.ok(cardOf(html).includes('<small class="cs-ev-fall">' + g.data.dates[a] + ' 跌 6.40%，收复比例 ' + share.toFixed(1) + '%</small>'));
+  assert.ok(cardOf(html).includes(rowsHtml(situationName(late), late.cells, useButton(late.key, false), H4, '信号日', late.fall)));
+  assert.ok(rowOf(html, 'backAge').includes('<b>9 个交易日</b>'), 'the row reads the age of the fall won back');
+  g.ui.view(g.H);
+  g.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:late.key } } : null } });
+  html = await g.settle();
+  assert.equal(g.location.hash, '#condition-study?date=latest&backAge=6~');
+  assert.deepEqual(untranslated(cardOf(html)), []);
 });
 
 test('a setting changed before the run finishes shows only the result for the new setting, and a run left part way resumes', async () => {

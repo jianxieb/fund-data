@@ -19,7 +19,7 @@
     Object.freeze(['trend', '均线位置']), Object.freeze(['rhythm', '波动与节奏']),
     Object.freeze(['prior', '信号前一日']), Object.freeze(['calendar', '日历']), Object.freeze(['obs', '观察期'])
   ]);
-  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the five
+  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the six
   // big-drop rows), N for the comparison with the other index, and N for the moving average (shared by its two rows).
   const params = Object.freeze({
     rNDays:Object.freeze({ min:1, max:2520, integer:true, fallback:10 }),
@@ -30,7 +30,7 @@
   });
   const metric = spec => Object.freeze(spec);
   // `mode` sets how a range is suggested around a reading: 'run' (a signed run against a line) and 'streak' (a signed run
-  // of weeks) keep the reading's side; 'zero' (a signed distance from a date) runs from the date to the reading.
+  // of weeks or months) keep the reading's side; 'zero' (a signed distance from a date) runs from the date to the reading.
   // `exact` rows take the reference reading itself when matched to it.
   const metrics = Object.freeze([
     metric({ id:'r1', group:'move', label:'当日涨跌', unit:'%', step:0.5, days:1 }),
@@ -51,6 +51,8 @@
     // The same two readings for the latest big drop not yet won back, followed for 252 sessions after it.
     metric({ id:'sinceOpen', group:'move', label:'距未收复大跌的交易日数', hint:'已收复的大跌不算', unit:'日', step:1, min:0, max:252, integer:true, param:'dropsPct' }),
     metric({ id:'openRecovery', group:'move', label:'未收复大跌的收复比例', hint:'与上一行同一次大跌', unit:'%', step:10, param:'dropsPct' }),
+    // The day such a drop is won back: the sessions since it, unknown on any other day.
+    metric({ id:'backAge', group:'move', label:'当日收复的大跌距今交易日数', hint:'收盘首次回到跌前收盘', unit:'日', step:1, min:1, max:253, integer:true, param:'dropsPct' }),
     metric({ id:'peer1', group:'move', label:'另一指数当日涨跌', unit:'%', step:0.5, source:'peer' }),
     metric({ id:'relN', group:'move', label:'近 N 日相对另一指数', hint:'涨跌之差', unit:'个百分点', step:0.5, param:'relNDays', source:'peer' }),
     metric({ id:'dd252', group:'range', label:'距 252 日最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
@@ -58,6 +60,7 @@
     metric({ id:'ddMax', group:'range', label:'距历史最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
     metric({ id:'rise252', group:'range', label:'高于 252 日最低收盘', unit:'%', step:1, min:0 }),
     metric({ id:'since252', group:'range', label:'252 日最高收盘后', hint:'已过交易日', unit:'日', step:5, min:0, max:251, integer:true }),
+    metric({ id:'lowGap', group:'range', label:'上次收于 252 日最低后', hint:'已过交易日，不含当日', unit:'日', step:5, min:1, integer:true }),
     metric({ id:'ma50', group:'trend', label:'收盘相对 50 日均线', unit:'%', step:1 }),
     metric({ id:'ma200', group:'trend', label:'收盘相对 200 日均线', unit:'%', step:1 }),
     metric({ id:'maN', group:'trend', label:'收盘相对 N 日均线', unit:'%', step:1, param:'maNDays' }),
@@ -70,15 +73,21 @@
     metric({ id:'vix1', group:'rhythm', label:'VIX 当日变化', unit:'%', step:5, source:'vix' }),
     metric({ id:'vix5', group:'rhythm', label:'VIX 近 5 日变化', unit:'%', step:5, source:'vix' }),
     metric({ id:'vixdd', group:'rhythm', label:'VIX 距近 21 日最高', hint:'回落', unit:'%', step:5, min:0, source:'vix' }),
+    metric({ id:'vix63p', group:'rhythm', label:'VIX 前 63 日最高', hint:'不含当日', unit:'', step:1, min:0, source:'vix' }),
     metric({ id:'vol21', group:'rhythm', label:'21 日年化波动率', unit:'%', step:1, min:0 }),
     metric({ id:'rsi14', group:'rhythm', label:'14 日 RSI', unit:'', step:1, min:0, max:100 }),
     metric({ id:'down', group:'rhythm', label:'连续收跌', unit:'日', step:1, min:0, integer:true }),
     metric({ id:'up', group:'rhythm', label:'连续收涨', unit:'日', step:1, min:0, integer:true }),
     metric({ id:'weeks', group:'rhythm', label:'连续收涨周数', hint:'收跌为负，含本周', unit:'周', step:1, integer:true, mode:'streak' }),
+    metric({ id:'months', group:'rhythm', label:'连续收涨月数', hint:'收跌为负，含本月', unit:'个月', step:1, integer:true, mode:'streak' }),
     // The same readings as of the session before the signal day, so a large signal-day move is left out.
     metric({ id:'ma200p', group:'prior', label:'前一日相对 200 日均线', unit:'%', step:1 }),
     metric({ id:'runNp', group:'prior', label:'前一日 N 日均线上方连续天数', hint:'下方为负', unit:'日', step:1, integer:true, param:'maNDays', mode:'run' }),
     metric({ id:'dd252p', group:'prior', label:'前一日距 252 日最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
+    // How deep the fall from the high has gone so far, as of the session before: the deepest close below that high since
+    // it was set. The first close of a fall to reach a depth reads less than that depth here.
+    metric({ id:'deep252p', group:'prior', label:'前一日为止距 252 日最高收盘最深', hint:'该高点以来的最大回撤', unit:'%', step:1, min:0 }),
+    metric({ id:'deepMaxp', group:'prior', label:'前一日为止距历史最高收盘最深', hint:'该高点以来的最大回撤', unit:'%', step:1, min:0 }),
     metric({ id:'vol21p', group:'prior', label:'前一日 21 日年化波动率', unit:'%', step:1, min:0 }),
     // Positions in the calendar, known in advance.
     metric({ id:'midterm', group:'calendar', label:'距中期选举日', hint:'日历日，选前为负', unit:'天', step:5, integer:true, mode:'zero' }),
@@ -93,7 +102,7 @@
     metric({ id:'obsMove', group:'obs', label:'观察期涨跌', hint:'期末相对信号日收盘', unit:'%', step:1, source:'obs' })
   ]);
   const byId = Object.freeze(Object.fromEntries(metrics.map(m => [m.id, m])));
-  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'sinceOpen', 'openRecovery', 'peer1', 'relN', 'maN', 'runN', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
+  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'sinceOpen', 'openRecovery', 'backAge', 'peer1', 'relN', 'maN', 'runN', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
   // Market state first, then the speed of the move, then trend and volatility.
   const fitOrder = Object.freeze(['dd252', 'r21', 'r5', 'r1', 'ma200', 'vix', 'vol21', 'r3', 'r63']);
   const fitDefaults = Object.freeze({ width:0.75, minEpisodes:10, tail:0.1 });
@@ -214,29 +223,32 @@
     }
     return out;
   }
-  // Weekly bars: a week runs Monday to Friday and closes on its last session; the current week runs to the signal day.
-  // The run counts weeks in a row that closed above (positive) or below (negative) the week before.
-  function weeklyRuns(dates, closes, starts) {
+  // Weekly or monthly bars: a week runs Monday to Friday, a month is the calendar month, and each closes on its last
+  // session; the current one runs to the signal day. The run counts bars in a row that closed above (positive) or below
+  // (negative) the bar before. `periodOf` names the bar a date belongs to.
+  function periodRuns(dates, closes, starts, periodOf) {
     const n = closes.length, out = blank(n);
-    let week = NaN, before = NaN, side = NaN, run = NaN;
+    let period = NaN, before = NaN, side = NaN, run = NaN;
     const direction = (close, base) => Number.isFinite(base) ? Math.sign(close - base) : NaN;
     const extend = (now, priorSide, priorRun) => !Number.isFinite(now) ? NaN : now === 0 ? 0 : !Number.isFinite(priorSide) ? NaN :
       priorSide === now ? priorRun + now : now;
     for (let i = 0; i < n; i++) {
-      const stamp = isoDay(dates[i]), monday = stamp - ((new Date(stamp).getUTCDay() + 6) % 7) * dayMs;
-      if (i === starts[i]) { week = monday; before = NaN; side = NaN; run = NaN; }
-      else if (monday !== week) {
-        // The week that ended with the session before becomes the last finished week.
+      const at = periodOf(dates[i]);
+      if (i === starts[i]) { period = at; before = NaN; side = NaN; run = NaN; }
+      else if (at !== period) {
+        // The bar that ended with the session before becomes the last finished bar.
         const ended = direction(closes[i - 1], before);
         run = extend(ended, side, run);
         side = ended;
         before = closes[i - 1];
-        week = monday;
+        period = at;
       }
       out[i] = extend(direction(closes[i], before), side, run);
     }
     return out;
   }
+  const weekOf = date => { const stamp = isoDay(date); return stamp - ((new Date(stamp).getUTCDay() + 6) % 7) * dayMs; };
+  const monthOf = date => date.slice(0, 7);
   // US federal elections fall on the Tuesday after the first Monday of November: midterms in years 1950 + 4k, presidential
   // elections in years 1948 + 4k. The distance is in calendar days to the nearer one: negative before it, positive after
   // it, 0 on election day.
@@ -287,11 +299,12 @@
       if (yearEnd >= starts[i]) ytd[i] = (closes[i] / closes[yearEnd] - 1) * 100;
     }
     Object.assign(values, { worst21:worst, best21:best, ups10:ups, ytd });
-    const dd = blank(n), rise = blank(n), since = blank(n), ddMax = blank(n);
-    let peak = -Infinity;
+    // With each high, the deepest close below it since it was set (0 on the day of the high itself).
+    const dd = blank(n), rise = blank(n), since = blank(n), ddMax = blank(n), deep252 = blank(n), deepMax = blank(n);
+    let peak = -Infinity, deepest = 0;
     for (let i = 0; i < n; i++) {
-      if (i === starts[i]) peak = -Infinity;
-      peak = Math.max(peak, closes[i]);
+      if (i === starts[i]) { peak = -Infinity; deepest = 0; }
+      if (closes[i] >= peak) { peak = closes[i]; deepest = 0; } else deepest = Math.max(deepest, (1 - closes[i] / peak) * 100);
       if (!has(i, 251)) continue;
       // Ties keep the most recent equal high.
       let high = -Infinity, at = i, low = Infinity;
@@ -299,12 +312,23 @@
         if (closes[j] >= high) { high = closes[j]; at = j; }
         low = Math.min(low, closes[j]);
       }
+      let below = 0;
+      for (let j = at + 1; j <= i; j++) below = Math.max(below, (1 - closes[j] / high) * 100);
       dd[i] = (1 - closes[i] / high) * 100;
       rise[i] = (closes[i] / low - 1) * 100;
       since[i] = i - at;
       ddMax[i] = (1 - closes[i] / peak) * 100;
+      deep252[i] = below;
+      deepMax[i] = deepest;
     }
-    Object.assign(values, { dd252:dd, ddMax, rise252:rise, since252:since });
+    // Sessions since the latest earlier close at its own 252-day low, inside the same history; unknown before the first one.
+    const lowGap = blank(n);
+    for (let i = 0, lastLow = -1; i < n; i++) {
+      if (i === starts[i]) lastLow = -1;
+      if (lastLow >= 0) lowGap[i] = i - lastLow;
+      if (rise[i] <= tolerance) lastLow = i;
+    }
+    Object.assign(values, { dd252:dd, ddMax, rise252:rise, since252:since, lowGap });
     // Deviations from today's close keep a flat decimal history exactly on its average.
     const offset = (i, k) => {
       let sum = 0;
@@ -355,7 +379,7 @@
       for (let i = 1; i < n; i++) if (has(i, 1)) out[i] = source[i - 1];
       return out;
     };
-    Object.assign(values, { ma200p:prior(ma200), dd252p:prior(dd), vol21p:prior(vol), r1p:prior(values.r1) });
+    Object.assign(values, { ma200p:prior(ma200), dd252p:prior(dd), vol21p:prior(vol), r1p:prior(values.r1), deep252p:prior(deep252), deepMaxp:prior(deepMax) });
     const crossSides = blank(n);
     for (let i = 0; i < n; i++) if (Number.isFinite(cross[i])) crossSides[i] = Math.abs(cross[i]) <= 1e-9 ? 0 : Math.sign(cross[i]);
     values.crossRun = runOf(crossSides);
@@ -366,7 +390,8 @@
       maCount[i] = k;
     }
     values.maCount = maCount;
-    values.weeks = weeklyRuns(dates, closes, starts);
+    values.weeks = periodRuns(dates, closes, starts, weekOf);
+    values.months = periodRuns(dates, closes, starts, monthOf);
     const midterm = blank(n), election = blank(n), term = blank(n), month = blank(n), weekday = blank(n);
     for (let i = 0; i < n; i++) {
       const stamp = isoDay(dates[i]), year = Number(dates[i].slice(0, 4));
@@ -396,8 +421,15 @@
         vixOff[i] = (1 - vixClose[i] / top) * 100 + 0;
       }
     }
-    Object.assign(values, { vix:vixClose, vix1:vixDay, vix5:vixChange, vixdd:vixOff });
-    const vixKeys = vixDates ? [...vixDates.keys()] : [];
+    // The highest VIX close of the 63 sessions before the signal day, skipping missing days, once the window lies inside
+    // the VIX history.
+    const vixKeys = vixDates ? [...vixDates.keys()] : [], vixTop = blank(n);
+    if (vixDates) for (let i = 0; i < n; i++) if (has(i, 63) && dates[i - 63] >= vixKeys[0]) {
+      let top = -Infinity;
+      for (let j = i - 63; j < i; j++) if (Number.isFinite(vixClose[j])) top = Math.max(top, vixClose[j]);
+      if (top > -Infinity) vixTop[i] = top;
+    }
+    Object.assign(values, { vix:vixClose, vix1:vixDay, vix5:vixChange, vixdd:vixOff, vix63p:vixTop });
     const vixInfo = vixDates ? { first:vixKeys[0], asOf:vixKeys[vixKeys.length - 1],
       missing:dates.filter((d, i) => d >= vixKeys[0] && d <= vixKeys[vixKeys.length - 1] && !Number.isFinite(vixClose[i])) } : null;
 
@@ -510,6 +542,21 @@
     }
     return { since, share };
   }
+  // The day a close wins back a fall that no close since had won back, as `openOver` follows it the session before: the
+  // sessions since the oldest such fall among the latest 253 sessions. Unknown on any other day. An older fall still open
+  // always has a higher close before it than a later one, so the oldest fall won back is the largest recovery that day.
+  function wonBackOver({ n, closes, starts }, pct) {
+    const out = blank(n);
+    for (let i = 1; i < n; i++) {
+      let top = -Infinity, oldest = -1;
+      for (let j = i - 1; j > starts[i] && j >= i - 253; j--) {
+        if (top < closes[j - 1] && closes[i] >= closes[j - 1] && isDrop(closes[j - 1], closes[j], pct)) oldest = j;
+        if (closes[j] > top) top = closes[j];
+      }
+      if (oldest >= 0) out[i] = i - oldest;
+    }
+    return out;
+  }
   // The other index's closes on the same dates; unknown on a date it has none.
   function peerCloses({ n, dates }, peer) {
     const map = byDate(peer, '对照指数日线的日期或顺序无效'), out = blank(n);
@@ -605,6 +652,7 @@
     const open = openOver(data, p.dropsPct);
     values.sinceOpen = open.since;
     values.openRecovery = open.share;
+    values.backAge = wonBackOver(data, p.dropsPct);
     const obs = wait > 0 ? observe(data, wait, basis, highs) : null;
     for (const id of ['recov', 'broke', 'rebound', 'obsMove']) values[id] = obs ? obs[id] : blank(data.n);
     const stats = { ...data.stats };
@@ -706,7 +754,7 @@
   const lookbackSeries = Object.freeze({
     rN:(view, d) => returnOver(view, d), ddN:(view, d) => drawdownOver(view, d), drops:(view, pct) => dropCount(view, pct),
     sinceDrop:(view, pct) => sinceDropOver(view, pct), recovery:(view, pct) => recoveryOver(view, pct),
-    sinceOpen:(view, pct) => openOn(view, pct).since, openRecovery:(view, pct) => openOn(view, pct).share,
+    sinceOpen:(view, pct) => openOn(view, pct).since, openRecovery:(view, pct) => openOn(view, pct).share, backAge:(view, pct) => wonBackOver(view, pct),
     relN:(view, d) => relOver(view, view.peerAt, d), maN:(view, d) => maOver(view, d), runN:(view, d) => runOver(view, d),
     runNp:(view, d) => priorRunOver(view, d)
   });
@@ -733,8 +781,10 @@
   // round thresholds, which fewer than `rare` of all counted days share (1%, about two or three days a year). A situation
   // shared by more days is part of an ordinary year and its days look like any others, so it is left out. Each is a set of
   // the page's own conditions, with any lookback it needs, so applying one counts the same days. A family's tiers run
-  // from mild to strong and a day takes the strongest one it meets: a 6.9% rise reads as "5% or more", and a day that
-  // crossed several average lines reads as the longest one. When even that tier is too common, the family is left out.
+  // from mild to strong and a day takes the strongest one it meets: a 6.9% rise reads as "5% or more", and a close that
+  // crosses an average line after nine sessions on the other side reads as "five sessions or more". An event that marks a
+  // change on the day (a line crossed, a new high or low, a depth or level reached) is graded by what it ended or reached,
+  // so its rare cases are told from the routine ones. When even the strongest tier met is too common, the family is left out.
   // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
   // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
   // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
@@ -752,9 +802,17 @@
   const openShares = Object.freeze([['openBelow', { lo:null, hi:-0.01 }], ['openHalf', { lo:0, hi:49.99 }], ['openMost', { lo:50, hi:null }]]);
   const openFamilies = openAges.flatMap(([lo, hi]) => openShares.map(([name, share]) =>
     family(name + lo, [3, 4, 5, 7, 10], () => ({ sinceOpen:{ lo, hi }, openRecovery:{ ...share } }), t => ({ dropsPct:t }))));
+  // A close crossing an average line, one family for each line and direction: its tiers are the sessions the close had
+  // stayed on the other side, from two (not just undoing the day before) to a year.
+  const stays = Object.freeze([2, 5, 10, 21, 63, 126, 252]);
+  const crossFamilies = [200, 100, 50, 20].flatMap(days => [
+    family('crossUp' + days, stays, t => ({ runN:{ lo:1, hi:1 }, runNp:{ lo:null, hi:-t } }), () => ({ maNDays:days })),
+    family('crossDown' + days, stays, t => ({ runN:{ lo:-1, hi:-1 }, runNp:{ lo:t, hi:null } }), () => ({ maNDays:days }))]);
   const eventFamilies = Object.freeze([
     family('up1', [3, 4, 5, 7, 10], t => atLeast('r1', t)),
     family('down1', [3, 4, 5, 7, 10], t => atMost('r1', -t)),
+    // A second big fall within a month: the day's fall, with one of at least the same size among the 21 sessions before.
+    family('repeatDrop', [3, 4, 5, 7], t => ({ r1:{ lo:null, hi:-t }, drops:{ lo:1, hi:null } }), t => ({ dropsPct:t })),
     family('dropRally', [2, 3, 4, 5], t => ({ r1p:{ lo:null, hi:-t }, r1:{ lo:t, hi:null } })),
     family('rallyDrop', [2, 3, 4, 5], t => ({ r1p:{ lo:t, hi:null }, r1:{ lo:null, hi:-t } })),
     family('up3', [5, 7, 10, 15], t => atLeast('r3', t)),
@@ -767,17 +825,26 @@
     family('downDays', [5, 6, 7, 8, 10, 12], t => atLeast('down', t)),
     family('upWeeks', [5, 6, 7, 8, 10, 12], t => atLeast('weeks', t)),
     family('downWeeks', [5, 6, 7, 8, 10, 12], t => atMost('weeks', -t)),
+    family('upMonths', [5, 6, 7, 8, 10, 12], t => atLeast('months', t)),
+    family('downMonths', [3, 4, 5, 6, 7], t => atMost('months', -t)),
     family('quickRecovery', [3, 5, 7], () => ({ sinceDrop:{ lo:1, hi:5 }, recovery:{ lo:100, hi:null } }), t => ({ dropsPct:t })),
     ...openFamilies,
-    family('drawdown', [10, 15, 20, 30, 40, 50], t => ({ dd252:{ lo:t, hi:null }, dd252p:{ lo:null, hi:t - 0.01 } })),
-    family('newLow', [252], () => atMost('rise252', 0)),
-    family('crossUp', [20, 50, 100, 200], () => ({ runN:{ lo:1, hi:1 }, runNp:{ lo:null, hi:-21 } }), t => ({ maNDays:t })),
-    family('crossDown', [20, 50, 100, 200], () => ({ runN:{ lo:-1, hi:-1 }, runNp:{ lo:21, hi:null } }), t => ({ maNDays:t })),
+    // The day a fall still open after five sessions is won back (within five sessions it is the quick recovery above).
+    family('wonBack', [3, 4, 5, 7, 10], () => ({ backAge:{ lo:6, hi:null } }), t => ({ dropsPct:t })),
+    // The first close of a fall from the 252-day high to reach a depth; later closes back and forth across it do not count.
+    family('drawdown', [10, 15, 20, 30, 40, 50], t => ({ dd252:{ lo:t, hi:null }, deep252p:{ lo:null, hi:t - 0.01 } })),
+    // A new all-time high, by the depth of the fall it ends.
+    family('newHigh', [5, 10, 15, 20, 30, 50], t => ({ ddMax:{ lo:null, hi:0 }, deepMaxp:{ lo:t, hi:null } })),
+    // A new 252-day low, by how long the closes had stayed off such lows.
+    family('newLow', [21, 63, 126, 252, 504], t => ({ rise252:{ lo:null, hi:0 }, lowGap:{ lo:t, hi:null } })),
+    ...crossFamilies,
     family('golden', [1], () => ({ crossRun:{ lo:1, hi:1 } })),
     family('death', [1], () => ({ crossRun:{ lo:-1, hi:-1 } })),
     family('above200', [10, 20, 30, 40], t => atLeast('ma200', t)),
     family('below200', [10, 20, 30, 40], t => atMost('ma200', -t)),
     family('vixHigh', [30, 40, 50, 60, 70], t => atLeast('vix', t)),
+    // VIX closing at a level for the first time in 63 sessions.
+    family('vixSpike', [20, 30, 40, 50], t => ({ vix:{ lo:t, hi:null }, vix63p:{ lo:null, hi:t - 0.01 } })),
     family('vixLow', [12, 11, 10], t => atMost('vix', t)),
     family('vixJump', [20, 30, 40, 50], t => atLeast('vix1', t)),
     family('vixDrop', [15, 20, 25], t => atMost('vix1', -t)),
@@ -829,11 +896,11 @@
   // The big drop a situation follows on close `at`, read at its own threshold: the date, the one-day move and how much of
   // it the close has won back. Null for a situation that follows no drop.
   function fallOf(view, e, at) {
-    const ids = e.conditions.sinceOpen ? ['sinceOpen', 'openRecovery'] : e.conditions.sinceDrop ? ['sinceDrop', 'recovery'] : null;
-    if (!ids) return null;
-    const age = eventSeries(view, ids[0], e.params)[at], j = at - age;
+    const id = ['sinceOpen', 'sinceDrop', 'backAge'].find(k => e.conditions[k]);
+    if (!id) return null;
+    const age = eventSeries(view, id, e.params)[at], j = at - age, c = view.closes;
     if (!Number.isInteger(age) || j < 1) return null;
-    return { date:view.dates[j], move:(view.closes[j] / view.closes[j - 1] - 1) * 100, share:eventSeries(view, ids[1], e.params)[at] };
+    return { date:view.dates[j], move:(c[j] / c[j - 1] - 1) * 100, share:(c[at] - c[j]) / (c[j - 1] - c[j]) * 100 + 0 };
   }
   // Which outside history a situation reads, so a gap can be named: VIX, the other index, or neither.
   const eventSource = e => Object.keys(e.conditions).map(id => byId[id].source).find(s => s === 'vix' || s === 'peer') || null;

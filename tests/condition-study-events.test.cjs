@@ -111,11 +111,11 @@ test('every situation is a set of the page\'s own conditions, with the lookbacks
       assert.equal(typeof C.count(frameAt(view, e.params), e.conditions), 'number');
     }
   }
-  // A stronger tier holds only days of a milder one, except where the tiers are different events: a pullback that reached
-  // 10% or 20% that day, a recovery from a fall of 3% or 5%, crossings of different average lines (the longest one
-  // crossed is taken), and a fall of 7% still followed while a later fall of 5% is followed at the milder tier.
-  const apart = new Set(['drawdown', 'quickRecovery', 'crossUp', 'crossDown', ...C.eventFamilies.filter(f => f.key.startsWith('open')).map(f => f.key)]);
-  assert.equal(apart.size, 16, 'four stretches by three shares of a drop not yet won back');
+  // A stronger tier holds only days of a milder one, except where the tiers are different events: a pullback that first
+  // reached 20% that day had reached 10% before, as a VIX close first at 30 had passed 20; a recovery from a fall of 3% or
+  // 5%; and a fall of 7% still followed while a later fall of 5% is followed at the milder tier.
+  const apart = new Set(['drawdown', 'vixSpike', 'quickRecovery', ...C.eventFamilies.filter(f => f.key.startsWith('open')).map(f => f.key)]);
+  assert.equal(apart.size, 15, 'four stretches by three shares of a drop not yet won back');
   for (const f of C.eventFamilies) {
     if (apart.has(f.key)) continue;
     for (let k = 1; k < f.tiers.length; k++) {

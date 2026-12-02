@@ -11,21 +11,23 @@
   const peerOf = market => market === 'ndx' ? 'spx' : 'ndx';
   const peerName = () => markets[peerOf(st.market)][0];
   const shortLabels = { r1:'当日', r1p:'前一日', r3:'近3日', r5:'近5日', r21:'近21日', r63:'近63日', r252:'近252日', ytd:'年初至今', worst21:'21日最差单日',
-    best21:'21日最好单日', ups10:'10日收涨天数', dd252:'距252日高点', ddMax:'距历史高点', rise252:'高于252日低点', since252:'高点后', ma50:'距50日线',
+    best21:'21日最好单日', ups10:'10日收涨天数', dd252:'距252日高点', ddMax:'距历史高点', rise252:'高于252日低点', since252:'高点后', lowGap:'上次新低后', ma50:'距50日线',
     ma200:'距200日线', cross:'50/200日线', crossRun:'50/200日线连续天数', maCount:'高于几条均线', vix:'VIX', vix1:'VIX 当日变化', vix5:'VIX 5日变化',
-    vixdd:'VIX 距21日高点', vol21:'波动率', rsi14:'RSI', down:'连跌', up:'连涨', weeks:'连涨周数', ma200p:'前日距200日线', dd252p:'前日距252日高点',
+    vixdd:'VIX 距21日高点', vix63p:'VIX 前63日最高', vol21:'波动率', rsi14:'RSI', down:'连跌', up:'连涨', weeks:'连涨周数', months:'连涨月数', ma200p:'前日距200日线',
+    dd252p:'前日距252日高点', deep252p:'前日为止距252日高点最深', deepMaxp:'前日为止距历史高点最深',
     vol21p:'前日波动率', midterm:'距中期选举', election:'距总统大选', term:'任期第几年', month:'月份', weekday:'星期',
     recov:'收复', broke:'跌破信号日收盘', rebound:'收回比例', obsMove:'观察期涨跌' };
   const peerShort = () => st.market === 'ndx' ? '标普' : '纳指';
   const shortLabel = id => {
     const p = st.params;
     return { rN:'近' + p.rNDays + '日', ddN:'距' + p.ddNDays + '日高点', drops:'21日跌超' + p.dropsPct + '%', sinceDrop:'距上次跌超' + p.dropsPct + '%',
-      recovery:'跌超' + p.dropsPct + '%后收复', sinceOpen:'距未收复跌超' + p.dropsPct + '%', openRecovery:'未收复跌超' + p.dropsPct + '%已收复', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
+      recovery:'跌超' + p.dropsPct + '%后收复', sinceOpen:'距未收复跌超' + p.dropsPct + '%', openRecovery:'未收复跌超' + p.dropsPct + '%已收复',
+      backAge:'当日收复跌超' + p.dropsPct + '%', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
       runN:p.maNDays + '日线上方天数', runNp:'前日' + p.maNDays + '日线上方天数' }[id] || shortLabels[id];
   };
   // Readings shown with a sign: a + before a rise, a run above a line or a day after a date.
   const signedIds = new Set(['r1','r1p','r3','r5','r21','r63','r252','rN','ytd','worst21','best21','peer1','relN','ma50','ma200','maN','runN','cross','crossRun',
-    'ma200p','runNp','vix1','vix5','weeks','midterm','election','obsMove']);
+    'ma200p','runNp','vix1','vix5','weeks','months','midterm','election','obsMove']);
   const weekdays = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'];
   // Calendar positions read as words rather than numbers with a unit.
   const calendarText = { term:v => '第 ' + v + ' 年', month:v => v + ' 月', weekday:v => weekdays[v] || String(v) };
@@ -52,6 +54,8 @@
       '0 表示仍在大跌日收盘，100% 表示已回到跌前点位，负值表示比大跌日收盘更低。'],
     sinceOpen:['大跌之后只要还没有任何一天收盘回到大跌前一日的收盘，就一直跟踪，最多跟踪 252 个交易日；读数是距最近一次这样的大跌的交易日数，当日大跌为 0。跌幅门槛与上面几行共用；没有这样的大跌时读数未知。',
       '已收复的大跌不算，所以较早的大跌只要还没收复，不会被之后很快收复的大跌盖住。'],
+    backAge:['上两行跟踪的大跌，某天收盘首次回到或高于跌前一日的收盘，就是收复；读数是这一天距那次大跌的交易日数，大跌后最多跟踪 252 个交易日。同一天收复几次大跌时取最早的一次；其余日子读数未知。',
+      '与上两行一起看：大跌之后过了多久才收复。'],
     openRecovery:['（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× 100%，取上一行跟踪的那次大跌，因此总低于 100%。',
       '0 表示仍在大跌日收盘，负值表示比大跌日收盘更低，接近 100% 表示快回到跌前点位。'],
     peer1:['研究纳斯达克100时看标普500，反之看纳斯达克100；两者须是同一对相邻交易日的收盘。', '另一指数是否同日大跌，可区分个别板块下跌与普跌。'],
@@ -61,6 +65,8 @@
     ddMax:['收盘比数据起点以来的最高收盘低多少。', '接近 0 表示仍在历史高位附近。'],
     rise252:['收盘比近 252 个交易日内的最低收盘高多少。', '接近 0 表示仍在一年低点附近。'],
     since252:['近 252 个交易日的最高收盘出现在几个交易日之前。', '数值小表示刚从高点回落；接近 251 表示一年来未再创新高。'],
+    lowGap:['距上一次收盘处在近 252 个交易日最低的那一天过了几个交易日，不含当日；此前还没有这样的一天时读数未知。',
+      '与「高于 252 日最低收盘」为 0 一起看：当日创一年新低，以及距上次创新低隔了多久。'],
     ma50:['收盘相对含当日的 50 日简单均线偏离多少。', '正值在均线上方，衡量中短期的偏离。'],
     ma200:['收盘相对含当日的 200 日简单均线偏离多少。', '常用的长期趋势线；负值即收在 200 日线下方。'],
     maN:['收盘相对含当日的 N 日简单均线偏离多少；N 可填 2–2,520，与下一行共用。', '用于 50、200 日以外的均线，例如 20 日或 120 日。'],
@@ -72,14 +78,20 @@
     vix1:['VIX 当日收盘相对前一交易日收盘的变化。', '单日大幅上升常见于突发的恐慌，大幅回落常见于恐慌缓解。'],
     vix5:['VIX 相对 5 个交易日前的变化。', '大幅上升表示恐慌快速升温；与 VIX 水平一起看，可区分突然飙升与长期高位。'],
     vixdd:['VIX 收盘比近 21 个交易日（含当日）的最高收盘低多少；当日没有 VIX 收盘时未知，窗口内缺读数的日子跳过。', '0 表示 VIX 处在近一个月高点，数值大表示恐慌已从高点明显回落。'],
+    vix63p:['信号日之前 63 个交易日（约三个月，不含当日）VIX 的最高收盘；窗口内缺读数的日子跳过。', '当日 VIX 高于它，即三个月来首次升到这一水平。'],
     vol21:['近 21 个交易日实际日收益的年化波动率。', '这是已经发生的波动；VIX 则是期权市场对未来的预期。'],
     rsi14:['14 日相对强弱指标，范围 0–100，按 Wilder 平滑。', '常把 30 以下视为超卖、70 以上视为超买。'],
     down:['截至当日连续收低的交易日数，收平即中断。', '下跌持续了几天。'],
     up:['截至当日连续收高的交易日数，收平即中断。', '上涨持续了几天。'],
     weeks:['以周一至周五为一周、该周最后一个交易日的收盘为周收盘，连续收高于前一周的周数，连续收低时为负；本周按截至信号日的收盘计，收平即中断。', '周线级别的连涨或连跌。'],
+    months:['以自然月为一月、该月最后一个交易日的收盘为月收盘，连续收高于前一月的月数，连续收低时为负；本月按截至信号日的收盘计，收平即中断。', '月线级别的连涨或连跌。'],
     ma200p:['信号日前一交易日的收盘相对截至该日的 200 日均线。', '不受信号日涨跌影响，看大跌之前是否仍在长期均线上方。'],
     runNp:['信号日前一交易日收盘连续高于 N 日简单均线的交易日数，连续低于时为负；N 与趋势一组的 N 日均线共用。', '与当日的连续天数一起看：前一日为 −21、当日为 +1，即在均线下方停留一个月后当日升破。'],
     dd252p:['信号日前一交易日的收盘距截至该日的 252 日最高收盘有多远。', '大跌前离一年高点有多远。'],
+    deep252p:['截至信号日前一交易日：近 252 个交易日的最高收盘出现之后，收盘最多比它低多少；最高收盘就在前一日时为 0。',
+      '当日距 252 日最高收盘的回撤达到某一深度而这里还不到，即这一轮下跌首次跌到这一深度，之后来回穿越不再算。'],
+    deepMaxp:['截至信号日前一交易日：历史最高收盘出现之后，收盘最多比它低多少；最高收盘就在前一日时为 0。',
+      '当日创历史新高时，这里就是刚结束的这一轮下跌有多深。'],
     vol21p:['截至信号日前一交易日的 21 日年化波动率，不含信号日。', '大跌前市场是否已经动荡。'],
     midterm:['距最近一次美国中期选举日（11 月第一个星期一之后的星期二）的日历天数，选前为负、选后为正。', '与总统任期第几年一起看中期选举前后的走势。'],
     election:['距最近一次美国总统大选日（11 月第一个星期一之后的星期二）的日历天数，选前为负、选后为正。', '看总统大选前后的走势。'],
@@ -117,21 +129,23 @@
   function label(m, p = st.params) {
     return { rN:'近 ' + p.rNDays + ' 日涨跌', ddN:'距近 ' + p.ddNDays + ' 日最高收盘', drops:'近 21 日跌超 ' + p.dropsPct + '% 的天数',
       sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例',
-      sinceOpen:'距未收复的跌超 ' + p.dropsPct + '% 的交易日数', openRecovery:'未收复的跌超 ' + p.dropsPct + '% 的收复比例', peer1:peerName() + '当日涨跌',
+      sinceOpen:'距未收复的跌超 ' + p.dropsPct + '% 的交易日数', openRecovery:'未收复的跌超 ' + p.dropsPct + '% 的收复比例',
+      backAge:'当日收复的跌超 ' + p.dropsPct + '% 距今交易日数', peer1:peerName() + '当日涨跌',
       relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数',
       runNp:'前一日 ' + p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
   }
   const firstYear = () => (data.stats.ddMax.first || data.first).slice(0, 4);
   const hint = m => m.id === 'ddMax' ? '自 ' + firstYear() + ' 年数据起' : m.id === 'peer1' ? '同一对交易日' : m.hint || '';
   // A word unit takes a space after the number; % does not.
-  const unitText = m => m.id === 'since252' || m.id === 'sinceDrop' || m.id === 'sinceOpen' ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
+  const dayCounts = new Set(['since252', 'lowGap', 'sinceDrop', 'sinceOpen', 'backAge']);
+  const unitText = m => dayCounts.has(m.id) ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
   function value(m, v) {
     if (v == null || !Number.isFinite(v)) return '—';
     if (m.choice) return v === 1 ? choices[m.id].yes : choices[m.id].no;
     if (calendarText[m.id]) return calendarText[m.id](v);
     if (m.unit === '%') return signedIds.has(m.id) ? pct(v) : minus(v.toFixed(2)) + '%';
     if (m.id === 'rsi14') return v.toFixed(1);
-    if (m.id === 'vix') return v.toFixed(2);
+    if (m.id === 'vix' || m.id === 'vix63p') return v.toFixed(2);
     if (m.id === 'relN') return pct(v).replace('%', ' 个百分点');
     return (signedIds.has(m.id) && v > 0 ? '+' : '') + minus(v) + unitText(m);
   }
@@ -427,7 +441,8 @@
   }
   function vixGap(m) {
     if (!data.vix) return '缺 VIX 日线';
-    const days = m.id === 'vix5' ? [ref, ref - 5] : m.id === 'vix1' ? [ref, ref - 1] : [ref];
+    // The highest close of the 63 sessions before skips missing days, so the day's own gap does not leave it unknown.
+    const days = m.id === 'vix5' ? [ref, ref - 5] : m.id === 'vix1' ? [ref, ref - 1] : m.id === 'vix63p' ? [] : [ref];
     const gap = days.find(i => i >= 0 && !Number.isFinite(data.values.vix[i]));
     return gap === undefined ? '' : '缺 ' + data.dates[gap] + ' VIX';
   }
@@ -454,6 +469,8 @@
     if (m.id === 'sinceDrop' && !Number.isFinite(v)) return '数据起点以来没有这样的大跌';
     if (m.id === 'recovery' && !Number.isFinite(v)) return '近 252 日没有这样的大跌';
     if ((m.id === 'sinceOpen' || m.id === 'openRecovery') && !Number.isFinite(v)) return '近 252 日没有未收复的大跌';
+    if (m.id === 'backAge' && !Number.isFinite(v)) return '当日没有收复这样的大跌';
+    if (m.id === 'lowGap' && !Number.isFinite(v)) return '此前没有收于 252 日最低';
     if (m.source === 'obs') return obsGap(m) || (m.id === 'recov' && v === 1 ? result.reference.observation.recoveryDate || '' : '');
     return Number.isFinite(v) ? '缺历史' : '回看不足';
   }
@@ -520,7 +537,7 @@
       '" max="' + spec.max + '" step="' + (spec.integer ? 1 : 0.01) + '" aria-label="' + names[m.param] + '">';
     return { rN:'近 ' + field + ' 日涨跌', ddN:'距近 ' + field + ' 日最高收盘', drops:'近 21 日跌超 ' + field + '% 的天数',
       sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', sinceOpen:'距未收复的跌超 ' + field + '% 的交易日数',
-      openRecovery:'未收复的跌超 ' + field + '% 的收复比例', relN:'近 ' + field + ' 日相对' + esc(peerName()),
+      openRecovery:'未收复的跌超 ' + field + '% 的收复比例', backAge:'当日收复的跌超 ' + field + '% 距今交易日数', relN:'近 ' + field + ' 日相对' + esc(peerName()),
       maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数', runNp:'前一日 ' + field + ' 日均线上方连续天数' }[m.id];
   }
   // The reference date's reading and where it sits in history; the column is left out without a reference date.
@@ -559,7 +576,7 @@
     const o = C.eventDefaults;
     return info('events', '这些情形如何挑选和比较', '这些情形如何挑选和比较', [
       '只列这一天碰上的、历史上不到 ' + o.rare * 100 + '% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。',
-      '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」；挑选不看之后的涨跌。',
+      '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」，在 200 日均线下方 9 个交易日后升破记为「下方 5 个交易日以上」；挑选不看之后的涨跌。',
       '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
       '互不重叠的时期不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
         Math.round(o.alpha * o.shifts) + ' 次才算明显不同；不明显时，差别在全部交易日四分位距的 ' + o.margin * 100 + '% 以内记为「差不多」，更大记为「看不清」。']);
@@ -568,19 +585,23 @@
   const openWords = { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' };
   // A situation in words: its family at the tier the day reached.
   function eventName(e) {
-    const t = e.tier, peer = peerName(), open = e.conditions.sinceOpen;
+    const t = e.tier, peer = peerName(), open = e.conditions.sinceOpen, line = e.params.maNDays;
     if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' + openWords[e.family.replace(/\d+$/, '')];
+    if (/^crossUp/.test(e.family)) return '在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破';
+    if (/^crossDown/.test(e.family)) return '在 ' + line + ' 日均线上方 ' + t + ' 个交易日以上后当日跌破';
     return {
-      up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上',
+      up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上', repeatDrop:'21 个交易日内再次单日跌 ' + t + '% 以上',
       dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
       up3:'近 3 日涨 ' + t + '% 以上', down3:'近 3 日跌 ' + t + '% 以上', up5:'近 5 日涨 ' + t + '% 以上', down5:'近 5 日跌 ' + t + '% 以上',
       up21:'近 21 日涨 ' + t + '% 以上', down21:'近 21 日跌 ' + t + '% 以上',
       upDays:'连续收涨 ' + t + ' 天以上', downDays:'连续收跌 ' + t + ' 天以上', upWeeks:'连续收涨 ' + t + ' 周以上', downWeeks:'连续收跌 ' + t + ' 周以上',
-      quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', drawdown:'距 252 日最高收盘的回撤当日达到 ' + t + '%', newLow:'收盘创 252 日新低',
-      crossUp:'在 ' + t + ' 日均线下方 21 个交易日以上后当日升破', crossDown:'在 ' + t + ' 日均线上方 21 个交易日以上后当日跌破',
+      upMonths:'连续收涨 ' + t + ' 个月以上', downMonths:'连续收跌 ' + t + ' 个月以上',
+      quickRecovery:'单日跌超 ' + t + '% 后 5 个交易日内已收复跌前收盘', wonBack:'单日跌超 ' + t + '% 后 5 个交易日内未收复而当日收复跌前收盘',
+      drawdown:'距 252 日最高收盘的回撤首次达到 ' + t + '%', newHigh:'距历史最高收盘回撤 ' + t + '% 以上后当日再创新高',
+      newLow:'相隔 ' + t + ' 个交易日以上后当日再创 252 日新低',
       golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
       above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
-      vixHigh:'VIX ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
+      vixHigh:'VIX ' + t + ' 以上', vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
       vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
       rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
       beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',

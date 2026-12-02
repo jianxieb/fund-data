@@ -407,6 +407,70 @@ test('a big drop not yet won back is followed for 252 sessions, behind any later
   assert.ok(Number.isFinite(split.values.sinceOpen[301]) && Number.isNaN(split.values.sinceOpen[302]) && Number.isNaN(split.values.openRecovery[302]));
 });
 
+test('turning points: how deep a decline went before the day, sessions since the last 252-day low, the drop won back that day and monthly runs', () => {
+  const closes = walk(1400, 9), n = closes.length, rows = sessions(closes), d = C.compute(rows), v = d.values;
+  // The deepest close below a high from the session after it to the session before the signal day: the latest 252-day
+  // high and the highest close so far, ties keeping the latest.
+  const depth = (from, to, high) => { let deep = 0; for (let j = from; j <= to; j++) deep = Math.max(deep, (1 - closes[j] / high) * 100); return deep; };
+  const isLow = j => j >= 251 && closes[j] === Math.min(...closes.slice(j - 251, j + 1));
+  const seen = { lows:0, gaps:0, deep:0 };
+  for (let i = 0, lastLow = -1; i < n; i++) {
+    if (i < 252) assert.ok(Number.isNaN(v.deep252p[i]) && Number.isNaN(v.deepMaxp[i]), 'warm-up@' + i);
+    else {
+      const window = closes.slice(i - 252, i), high = Math.max(...window), at = i - 252 + window.lastIndexOf(high);
+      near(v.deep252p[i], depth(at + 1, i - 1, high));
+      const before = closes.slice(0, i), peak = Math.max(...before);
+      near(v.deepMaxp[i], depth(before.lastIndexOf(peak) + 1, i - 1, peak));
+      if (v.deep252p[i] >= 20) seen.deep++;
+    }
+    same(v.lowGap[i], lastLow < 0 ? NaN : i - lastLow, 'lowGap@' + i);
+    if (isLow(i)) { seen.lows++; if (lastLow >= 0 && i - lastLow >= 63) seen.gaps++; lastLow = i; }
+  }
+  assert.ok(seen.lows > 10 && seen.gaps && seen.deep, JSON.stringify(seen));
+  // Monthly bars close on the month's last session, the current month at the signal close. The run stops at a month
+  // that went the other way or stayed level, and is unknown when it reaches the first month, which has none before it.
+  const month = rows.map(([date]) => date.slice(0, 7)), ends = [], index = [];
+  for (let i = 0; i < n; i++) { if (i && month[i] !== month[i - 1]) ends.push(i - 1); index.push(ends.length); }
+  const turn = k => Math.sign(closes[ends[k]] - closes[ends[k - 1]]), runs = new Set();
+  for (let i = 0; i < n; i++) {
+    const k = index[i];
+    if (!k) { same(v.months[i], NaN, 'months@' + i); continue; }
+    const now = Math.sign(closes[i] - closes[ends[k - 1]]);
+    let j = k - 1, count = 1;
+    while (now && j >= 1 && turn(j) === now) { count++; j--; }
+    same(v.months[i], now === 0 ? 0 : j >= 1 ? now * count : NaN, 'months@' + i);
+    runs.add(v.months[i]);
+  }
+  assert.ok([1, -1, 3, -3].every(r => runs.has(r)), [...runs].join(' '));
+  // A drop is won back on the first later close at or above the close before it, at most 253 sessions on; the reading on
+  // that day is the age of the oldest drop it wins back.
+  let several = 0;
+  for (const pct of [1, 2.5, 4]) {
+    const f = C.frame(d, { params:{ dropsPct:pct } }), age = new Float64Array(n).fill(NaN), count = new Int32Array(n);
+    for (let j = 1; j < n; j++) if (C.isDrop(closes[j - 1], closes[j], pct)) {
+      let k = j + 1;
+      while (k < n && closes[k] < closes[j - 1]) k++;
+      if (k >= n || k - j > 253) continue;
+      if (Number.isNaN(age[k])) age[k] = k - j;
+      count[k]++;
+    }
+    for (let i = 0; i < n; i++) same(f.values.backAge[i], age[i], pct + '@' + i);
+    several += count.filter(c => c > 1).length;
+  }
+  assert.ok(several, 'some closes win back more than one drop');
+  // A drop of 6.4% and a later one of 5.6%: the later one is won back the next day, the first when the close passes 100.
+  const flat = [...Array(300).fill(100), 93.6, 96, 97, 97, 97, 91.6, 97.2, 95.52, 99, 100.5];
+  const back = C.frame(C.compute(sessions(flat)), { params:{ dropsPct:5 } }).values.backAge;
+  assert.deepEqual(Array.from(back.slice(300)), [NaN, NaN, NaN, NaN, NaN, NaN, 1, NaN, NaN, 9]);
+  // A long outage starts each of them afresh: a drop on the last close before it is not won back by the first close after.
+  const first = walk(400, 9);
+  first[399] = Number((first[398] * .95).toFixed(2));
+  const split = C.frame(C.compute(sessions([...first, ...walk(300, 3).map(c => c * 3)], '2001-01-02', { 400:12 })), { params:{ dropsPct:5 } }).values;
+  for (const id of ['deep252p', 'deepMaxp', 'lowGap', 'months', 'backAge']) assert.ok(Number.isNaN(split[id][400]) && Number.isNaN(split[id][401]), id);
+  assert.deepEqual([split.deep252p.slice(400, 652).every(Number.isNaN), Number.isFinite(split.deep252p[652])], [true, true]);
+  assert.ok(split.lowGap.slice(400, 652).every(Number.isNaN), 'no low of the new history before its first 252 sessions');
+});
+
 test('the move against the other index uses the same two dates and stays unknown where it has no close', () => {
   const rows = sessions(walk(400, 2)), other = sessions(walk(400, 4)).filter((_, i) => i !== 200), d = C.compute(rows);
   const f = C.frame(d, { peer:other, params:{ relNDays:5 } }), at = new Map(other);
@@ -462,7 +526,7 @@ test('calendar readings: days from the nearest midterm and presidential election
   assert.deepEqual(['2004-10-26', '2004-11-01', '2004-11-02', '2004-11-03', '2001-01-02', '2008-11-04'].map(vote), [-7, -1, 0, 1, 56, 0]);
 });
 
-test('VIX against the session before, and how far it sits below its highest close of the latest 21 sessions', () => {
+test('VIX against the session before, how far it sits below its highest close of the latest 21 sessions, and its highest close of the 63 before', () => {
   const rows = sessions(wave(320)), level = i => 15 + 10 * Math.abs(Math.sin(i / 11)), vix = [];
   rows.forEach(([date], i) => { if (i !== 100) vix.push([date, level(i)]); });
   const d = C.compute(rows, { vix });
@@ -474,6 +538,17 @@ test('VIX against the session before, and how far it sits below its highest clos
     near(d.values.vixdd[i], (1 - level(i) / top) * 100);
   }
   assert.ok(d.values.vixdd.some(v => v === 0) && Math.max(...d.values.vixdd.filter(Number.isFinite)) > 20);
+  // The highest close of the 63 sessions before the signal day, once that window lies inside the VIX history; missing
+  // days are skipped and a window with none is unknown.
+  const late = [], gap = i => i === 100 || (i >= 150 && i < 216);
+  rows.forEach(([date], i) => { if (i >= 30 && !gap(i)) late.push([date, level(i)]); });
+  const top = C.compute(rows, { vix:late }).values.vix63p, unknown = [];
+  for (let i = 0; i < rows.length; i++) {
+    const days = Array.from({ length:63 }, (_, k) => i - 63 + k).filter(j => j >= 30 && !gap(j));
+    if (i < 93 || !days.length) { assert.ok(Number.isNaN(top[i]), 'vix63p@' + i); unknown.push(i); }
+    else near(top[i], Math.max(...days.map(level)));
+  }
+  assert.deepEqual(unknown.slice(-4), [213, 214, 215, 216], 'a window of missing days only');
 });
 
 test('suggested ranges keep a run on its side, run from the election to the reading, and match calendar positions exactly', () => {

@@ -70,6 +70,14 @@
     '距 {0} 日最高收盘': 'Below the {0}-day high close',
     '距历史最高收盘': 'Below the all-time high close',
     '高于 {0} 日最低收盘': 'Above the {0}-day low close',
+    '上次收于 {0} 日最低后': 'Since the last close at a {0}-day low',
+    '已过交易日，不含当日': 'trading days elapsed, today excluded',
+    '上次新低后': 'Since the last low',
+    '距上一次收盘处在近 {0} 个交易日最低的那一天过了几个交易日，不含当日；此前还没有这样的一天时读数未知。':
+      'Trading days since the last close that was the lowest of its {0} trading days, today excluded; unknown before the first such day.',
+    '与「高于 {0} 日最低收盘」为 {1} 一起看：当日创一年新低，以及距上次创新低隔了多久。':
+      'Read with “Above the {0}-day low close” at {1}: a new one-year low today, and how long since the last one.',
+    '此前没有收于 {0} 日最低': 'No earlier close at a {0}-day low',
     '{0} 日最高收盘后': 'Days since the {0}-day high close',
     '收盘相对含当日的 {0} 日简单均线偏离多少。': 'How far the close is from the {0}-day simple moving average, including today.',
     '{0} 日均线相对 {1} 日均线': '{0}-day average versus the {1}-day average',
@@ -83,6 +91,18 @@
     '{0} 日': '{0} {0?day:days}',
     '前一日相对 {0} 日均线': 'Previous day versus the {0}-day average',
     '前一日距 {0} 日最高收盘': 'Previous day below the {0}-day high close',
+    '前一日为止距 {0} 日最高收盘最深': 'Deepest below the {0}-day high close, up to the previous day',
+    '前一日为止距历史最高收盘最深': 'Deepest below the all-time high close, up to the previous day',
+    '该高点以来的最大回撤': 'largest drawdown since that high',
+    '前日为止距{0}日高点最深': 'Deepest from the {0}-day high to the previous day',
+    '前日为止距历史高点最深': 'Deepest from the all-time high to the previous day',
+    '截至信号日前一交易日：近 {0} 个交易日的最高收盘出现之后，收盘最多比它低多少；最高收盘就在前一日时为 {1}。':
+      'Up to the trading day before the signal day: how far the closes since the highest close of the last {0} trading days have fallen below it at most; {1} when that high was the day before.',
+    '当日距 {0} 日最高收盘的回撤达到某一深度而这里还不到，即这一轮下跌首次跌到这一深度，之后来回穿越不再算。':
+      'When the day’s pullback from the {0}-day high reaches a depth this reading has not, the fall has reached that depth for the first time; crossing back and forth later does not count.',
+    '截至信号日前一交易日：历史最高收盘出现之后，收盘最多比它低多少；最高收盘就在前一日时为 {0}。':
+      'Up to the trading day before the signal day: how far the closes since the all-time high close have fallen below it at most; {0} when that high was the day before.',
+    '当日创历史新高时，这里就是刚结束的这一轮下跌有多深。': 'On a day with a new all-time high, this is how deep the fall that just ended went.',
     '前一日 {0} 日年化波动率': 'Previous day\'s {0}-day annualized volatility',
     '每条路径以信号日收盘为 {0}，最新路径以 {1} 收盘为 {2}。较新的样本尚未走完，右侧只计已发生部分。': 'Each path sets the signal-day close to {0}; the latest path sets the {1} close to {2}. Newer samples have not yet run their course, so the right side counts only what has happened.',
     '全部交易日': 'All trading days',
@@ -464,8 +484,8 @@
     '这些情形如何挑选和比较': 'How these situations are chosen and compared',
     '只列这一天碰上的、历史上不到 {0}% 的交易日才有的情形。更常见的情形，例如回撤 {1}%–{2}%、总统任期第 {3} 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。':
       'Only situations of this day that fewer than {0}% of past trading days share are listed. More common ones, such as a {1}%–{2}% pullback or year {3} of the presidential term, cover a large part of history, so what followed them is close to all trading days anyway; they are left out.',
-    '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 {0}% 记为「当日涨 {1}% 以上」；挑选不看之后的涨跌。':
-      'Situations and their round thresholds are set in advance, and the highest tier the day reaches is used: a {0}% gain is listed as “Up {1}% or more on the day”. What came after plays no part in the choice.',
+    '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 {0}% 记为「当日涨 {1}% 以上」，在 {2} 日均线下方 {3} 个交易日后升破记为「下方 {4} 个交易日以上」；挑选不看之后的涨跌。':
+      'Situations and their round thresholds are set in advance, and the highest tier the day reaches is used: a {0}% gain is listed as “Up {1}% or more on the day”, and a cross above the {2}-day average after {3} trading days below it as “{4} trading days or more below”. What came after plays no part in the choice.',
     '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自信号日最大跌幅的中位数，期限与结果表相同。':
       'Each one compares every past trading day in the same situation with all trading days, at the horizons of the results table: the median change afterwards, and the median of the largest fall below the signal-day close.',
     '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自起算日最大跌幅的中位数，期限与结果表相同。':
@@ -490,8 +510,14 @@
     '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复不到一半': 'Less than half of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
     '单日跌超 {0}% 后第 {1} 至 {2} 个交易日已收复一半以上但仍未收复': 'Half or more but not all of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
     '{0} 跌 {1}%，收复比例 {2}%': 'Fell {1}% on {0}; recovery {2}%',
-    '距 {0} 日最高收盘的回撤当日达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% on the day',
-    '收盘创 {0} 日新低': 'New {0}-day closing low',
+    '距 {0} 日最高收盘的回撤首次达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% for the first time',
+    '距历史最高收盘回撤 {0}% 以上后当日再创新高': 'New all-time high after a pullback of {0}% or more',
+    '相隔 {0} 个交易日以上后当日再创 {1} 日新低': 'New {1}-day closing low, the first in {0} trading days or more',
+    '{0} 个交易日内再次单日跌 {1}% 以上': 'Down {1}% or more on the day again within {0} trading days',
+    '连续收涨 {0} 个月以上': 'Closed higher {0} months or more in a row',
+    '连续收跌 {0} 个月以上': 'Closed lower {0} months or more in a row',
+    '单日跌超 {0}% 后 {1} 个交易日内未收复而当日收复跌前收盘': 'Back to the pre-fall close after a one-day fall of more than {0}% that was not won back within {1} trading days',
+    'VIX 前 {0} 个交易日都低于 {1} 后当日收于 {2} 以上': 'VIX closed at {2} or above after {0} trading days below {1}',
     '在 {0} 日均线下方 {1} 个交易日以上后当日升破': 'Crossed above the {0}-day average after {1} trading days or more below it',
     '在 {0} 日均线上方 {1} 个交易日以上后当日跌破': 'Crossed below the {0}-day average after {1} trading days or more above it',
     '{0} 日线当日升破 {1} 日线': 'The {0}-day line crossed above the {1}-day line on the day',
@@ -594,6 +620,16 @@
     '{0} 表示仍在大跌日收盘，负值表示比大跌日收盘更低，接近 {1}% 表示快回到跌前点位。':
       '{0} means it is still at the close of the day of the fall, a negative value that it is below that close, and close to {1}% that it is nearly back at the level before the fall.',
     '近 {0} 日没有未收复的大跌': 'No unrecovered fall in the last {0} days',
+    // The day a fall still open is won back.
+    '当日收复的大跌距今交易日数': 'Trading days since the fall won back today',
+    '收盘首次回到跌前收盘': 'first close back at the pre-fall close',
+    '当日收复的跌超 {0}% 距今交易日数': 'Trading days since the fall of more than {0}% won back today',
+    '当日收复的跌超 <0/>% 距今交易日数<1>收盘首次回到跌前收盘</1>': 'Trading days since the fall of more than <0/>% won back today<1>first close back at the pre-fall close</1>',
+    '当日收复跌超{0}%': 'Fall of more than {0}% won back today',
+    '上两行跟踪的大跌，某天收盘首次回到或高于跌前一日的收盘，就是收复；读数是这一天距那次大跌的交易日数，大跌后最多跟踪 {0} 个交易日。同一天收复几次大跌时取最早的一次；其余日子读数未知。':
+      'A fall followed in the two rows above is won back on the first day its close is at or above the close before the fall; the reading is the number of trading days from that fall to this day, and a fall is followed for at most {0} trading days. When several falls are won back on the same day, the earliest is taken; on other days the reading is unknown.',
+    '与上两行一起看：大跌之后过了多久才收复。': 'Read with the two rows above: how long it took to win the fall back.',
+    '当日没有收复这样的大跌': 'No such fall won back today',
     '近 {0} 日相对标普{1}': '{0}-day change versus the S&P {1}',
     '近 {0} 日相对纳斯达克{1}': '{0}-day change versus the Nasdaq-{1}',
     '近 <0/> 日相对标普{0}<1>涨跌之差</1>': '<0/>-day change versus the S&P {0}<1>difference in change</1>',
@@ -650,6 +686,11 @@
     '单日大幅上升常见于突发的恐慌，大幅回落常见于恐慌缓解。': 'A big one-day rise often comes with sudden fear, and a big drop as fear eases.',
     'VIX 距近 {0} 日最高': 'VIX below its {0}-day high',
     'VIX 距{0}日高点': 'VIX from its {0}-day high',
+    'VIX 前 {0} 日最高': 'VIX high of the previous {0} days',
+    'VIX 前{0}日最高': 'VIX previous {0}-day high',
+    '信号日之前 {0} 个交易日（约三个月，不含当日）VIX 的最高收盘；窗口内缺读数的日子跳过。':
+      'The highest VIX close of the {0} trading days before the signal day (about three months, today excluded); days without a reading are skipped.',
+    '当日 VIX 高于它，即三个月来首次升到这一水平。': 'A VIX close above it is the first at that level in three months.',
     '回落': 'pullback',
     'VIX 收盘比近 {0} 个交易日（含当日）的最高收盘低多少；当日没有 VIX 收盘时未知，窗口内缺读数的日子跳过。':
       'How far the VIX close is below its highest close of the last {0} trading days (including today); unknown when there is no VIX close that day, and days without a reading in the window are skipped.',
@@ -665,6 +706,17 @@
     '≤ {0} 周': '≤ {0} {0?week:weeks}',
     '= {0} 周': '= {0} {0?week:weeks}',
     '{0} 周 至 {1} 周': '{0} to {1} weeks',
+    '连续收涨月数': 'Consecutive up months',
+    '连涨月数': 'Monthly up streak',
+    '收跌为负，含本月': 'negative when down, this month included',
+    '以自然月为一月、该月最后一个交易日的收盘为月收盘，连续收高于前一月的月数，连续收低时为负；本月按截至信号日的收盘计，收平即中断。':
+      'Months are calendar months and close on their last trading day: the number of months in a row closing above the month before, negative for a run of lower closes; the current month counts up to the signal day, and a flat month breaks the run.',
+    '月线级别的连涨或连跌。': 'A run of up or down months.',
+    '个月': 'months',
+    '≥ {0} 个月': '≥ {0} {0?month:months}',
+    '≤ {0} 个月': '≤ {0} {0?month:months}',
+    '= {0} 个月': '= {0} {0?month:months}',
+    '{0} 个月 至 {1} 个月': '{0} to {1} months',
     '日历': 'Calendar',
     '距中期选举日': 'Days from the midterm election',
     '距中期选举': 'From the midterm',
