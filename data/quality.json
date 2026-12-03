@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T17:32:00+00:00",
-  "asOf": "2026-12-03",
+  "checkedAt": "2026-12-03T21:38:35+00:00",
+  "asOf": "2026-12-04",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 14,
-    "unverified": 72
+    "warnings": 5,
+    "unverified": 73
   },
   "datasets": [
     {
@@ -17,64 +17,10 @@
       "records": 0,
       "issues": [
         {
-          "code": "source_history_retained",
+          "code": "source_refresh_retained",
           "severity": "warning",
-          "message": "fund:163415：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:163415"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:001892：Remote end closed connection without response；保留历史截至2026-11-30",
-          "affected": "fund:001892"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:110005：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:110005"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005821：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:005821"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:002256：Remote end closed connection without response；保留历史截至2026-11-30",
-          "affected": "fund:002256"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:200012：Remote end closed connection without response；保留历史截至2026-11-30",
-          "affected": "fund:200012"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:160626：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:160626"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:022326：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:022326"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159740：The read operation timed out；保留历史截至2026-11-30",
-          "affected": "fund:159740"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-11-30",
-          "affected": "fx:CNY"
+          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
+          "affected": "indices"
         }
       ],
       "status": "warning"
@@ -82,10 +28,10 @@
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-01",
+      "asOf": "2026-12-02",
       "dateRange": [
-        "2026-12-01",
-        "2026-12-01"
+        "2026-12-02",
+        "2026-12-02"
       ],
       "records": 46,
       "issues": [
@@ -148,10 +94,10 @@
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-01",
+      "asOf": "2026-12-03",
       "dateRange": [
-        "2026-12-01",
-        "2026-12-01"
+        "2026-12-03",
+        "2026-12-03"
       ],
       "records": 79,
       "issues": [
@@ -190,6 +136,12 @@
           "severity": "unverified",
           "message": "NFLX经营复核仅覆盖2026-06-30，最新财报2026-09-30尚待经营复核",
           "affected": "NFLX"
+        },
+        {
+          "code": "overseas_business_review_pending",
+          "severity": "unverified",
+          "message": "CRM经营复核仅覆盖2026-07-31，最新财报2026-10-31尚待经营复核",
+          "affected": "CRM"
         },
         {
           "code": "overseas_business_review_pending",
@@ -575,17 +527,17 @@
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-01",
+      "asOf": "2026-12-03",
       "dateRange": [
-        "2026-12-01",
-        "2026-12-01"
+        "2026-12-03",
+        "2026-12-03"
       ],
       "records": 36,
       "issues": [
         {
           "code": "fx_risk_incomplete",
           "severity": "warning",
-          "message": "完整人民币日风险缺少实际汇率（2025-04-21、2026-12-01）；未沿用美元风险或填补汇率",
+          "message": "完整人民币日风险缺少实际汇率（2025-04-21）；未沿用美元风险或填补汇率",
           "affected": [
             "标普500指数",
             "SPY",
@@ -627,10 +579,10 @@
     {
       "id": "stocks",
       "label": "股票观察清单",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "dateRange": [
-        "2026-12-01",
-        "2026-12-02"
+        "2026-12-03",
+        "2026-12-03"
       ],
       "records": 71,
       "issues": [],
@@ -639,10 +591,10 @@
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "dateRange": [
         "2026-11-27",
-        "2026-12-02"
+        "2026-12-03"
       ],
       "records": 1577,
       "issues": [
@@ -3502,10 +3454,10 @@
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "dateRange": [
         "2026-11-27",
-        "2026-12-02"
+        "2026-12-03"
       ],
       "records": 1873,
       "issues": [],
