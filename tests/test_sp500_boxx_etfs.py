@@ -73,7 +73,10 @@ class AddedEtfDataTests(unittest.TestCase):
     def test_boxx_cash_history_is_not_inferred_from_its_recent_zero_distribution_rate(self):
         source = (ROOT / 'data/etf-distributions.js').read_text()
         item = json.loads(source.split('=', 1)[1].strip().rstrip(';'))['products']['BOXX']
-        self.assertEqual(item['status'], 'recorded')
+        # A failed daily fetch keeps the last valid records and labels the gap.
+        self.assertIn(item['status'], {'recorded', 'stale'})
+        if item['status'] == 'stale':
+            self.assertIn(item['through'], item['missingEvidence'])
         record = next(r for r in item['records'] if r['exDate'] == '2024-08-13')
         # A later split may revise the vendor's historical per-share amount.
         self.assertGreater(record['perShare'], 0)
