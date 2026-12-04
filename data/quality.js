@@ -1,6 +1,6 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-03T21:38:35+00:00",
+  "checkedAt": "2026-12-04T11:06:20+00:00",
   "asOf": "2026-12-04",
   "status": "unverified",
   "summary": {
@@ -28,10 +28,10 @@ var DATA_QUALITY={
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-03",
       "dateRange": [
         "2026-12-02",
-        "2026-12-02"
+        "2026-12-03"
       ],
       "records": 46,
       "issues": [
@@ -579,10 +579,10 @@ var DATA_QUALITY={
     {
       "id": "stocks",
       "label": "股票观察清单",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-12-03",
-        "2026-12-03"
+        "2026-12-04",
+        "2026-12-04"
       ],
       "records": 71,
       "issues": [],
