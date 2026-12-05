@@ -1,36 +1,20 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04T11:06:20+00:00",
-  "asOf": "2026-12-04",
+  "checkedAt": "2026-12-05T03:41:33+00:00",
+  "asOf": "2026-12-05",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 5,
+    "warnings": 4,
     "unverified": 73
   },
   "datasets": [
-    {
-      "id": "source_refresh",
-      "label": "本次未更新的来源",
-      "asOf": null,
-      "dateRange": null,
-      "records": 0,
-      "issues": [
-        {
-          "code": "source_refresh_retained",
-          "severity": "warning",
-          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
-          "affected": "indices"
-        }
-      ],
-      "status": "warning"
-    },
     {
       "id": "funds",
       "label": "海外基金",
       "asOf": "2026-12-03",
       "dateRange": [
-        "2026-12-02",
+        "2026-12-03",
         "2026-12-03"
       ],
       "records": 46,
@@ -94,10 +78,10 @@
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-12-03",
-        "2026-12-03"
+        "2026-12-04",
+        "2026-12-04"
       ],
       "records": 79,
       "issues": [
@@ -527,10 +511,10 @@
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-12-03",
-        "2026-12-03"
+        "2026-12-04",
+        "2026-12-04"
       ],
       "records": 36,
       "issues": [
@@ -591,10 +575,10 @@
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-11-27",
-        "2026-12-03"
+        "2026-12-02",
+        "2026-12-04"
       ],
       "records": 1577,
       "issues": [
@@ -3433,10 +3417,10 @@
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-12-01",
-        "2026-12-02"
+        "2026-12-04",
+        "2026-12-04"
       ],
       "records": 13,
       "issues": [
@@ -3454,10 +3438,10 @@
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-11-27",
-        "2026-12-03"
+        "2026-12-02",
+        "2026-12-04"
       ],
       "records": 1873,
       "issues": [],
