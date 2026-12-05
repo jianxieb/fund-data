@@ -290,6 +290,21 @@ html{scrollbar-gutter:stable}
 .sidebar nav>a.nav-featured:hover:not(.active) .nav-featured-mark{color:#ecd08d;filter:drop-shadow(0 0 3px rgba(236,208,141,.5))}
 .sidebar nav>a.nav-featured.active{color:#2f4933}
 .sidebar nav>a.nav-featured.active :is(.nav-icon,.nav-featured-mark){color:#8a6824}
+/* Minor pages sit last in their group and stay hidden until 显示全部页面 is on; the current page always shows. */
+.sidebar nav>a.nav-minor:not(.active){display:none}
+.sidebar nav:has(.nav-all-input:checked)>a.nav-minor{display:flex}
+.sidebar nav>a.nav-minor:not(.active,:hover){color:#93a695}
+.sidebar nav>a.nav-minor:not(.active,:hover) .nav-icon{opacity:.5}
+.nav-all{position:relative;display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:9px 16px 9px 22px;border-radius:8px;font-size:12px;letter-spacing:.4px;color:#97aa98;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.nav-all:hover{background:#2a4538;color:#e3eadc}
+.nav-all .nav-icon{transition:transform .2s}
+.nav-all-input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.nav-all-hide,.nav-all:has(.nav-all-input:checked) .nav-all-show{display:none}
+.nav-all:has(.nav-all-input:checked) .nav-all-hide{display:inline}
+.nav-all:has(.nav-all-input:checked) .nav-icon{transform:rotate(180deg)}
+html[data-input-mode=keyboard] .nav-all:has(.nav-all-input:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:900px){.nav-all{padding-left:14px;gap:10px}}
+@media(max-width:650px){.nav-all{margin:0;padding:11px 12px;min-height:42px;white-space:nowrap;border-radius:6px 6px 0 0}}
 
 
 
