@@ -142,13 +142,13 @@ function rowOf(html, id) {
 }
 const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
   sinceOpen:'距未收复的跌超 5% 的交易日数', openRecovery:'未收复的跌超 5% 的收复比例', backAge:'当日收复的跌超 5% 距今交易日数',
-  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', maSlope:'20 日均线近 21 日变化',
+  pairAge:'距连续两次跌超 5% 的交易日数', peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', maSlope:'20 日均线近 21 日变化',
   runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
 const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
   sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例',
   sinceOpen:'距未收复的跌超 ' + it.lookback + '% 的交易日数', openRecovery:'未收复的跌超 ' + it.lookback + '% 的收复比例',
-  backAge:'当日收复的跌超 ' + it.lookback + '% 距今交易日数', relN:'近 ' + it.lookback + ' 日相对标普500',
+  backAge:'当日收复的跌超 ' + it.lookback + '% 距今交易日数', pairAge:'距连续两次跌超 ' + it.lookback + '% 的交易日数', relN:'近 ' + it.lookback + ' 日相对标普500',
   maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', maSlope:it.lookback + ' 日均线近 21 日变化',
   runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
@@ -948,13 +948,13 @@ const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)
 const terms = { 1:'1日', 2:'2日', 3:'3日', 4:'4日', 5:'1周', 10:'2周', 21:'1个月', 63:'3个月', 126:'半年', 252:'1年', 504:'2年' };
 const H4 = [5, 21, 63, 252];
 function situationName(e, peer = '标普500') {
-  const t = e.tier, open = e.conditions.sinceOpen, line = e.params.maNDays, slope = e.conditions.maSlope;
-  if (slope) {
-    const { lo, hi } = e.conditions.maN, depth = hi === null ? '不到 ' + -lo + '%' : lo === null ? ' ' + -hi + '% 以上' : ' ' + -hi + '% 至 ' + -lo + '%';
-    return '在' + (slope.lo === 0 ? '上升' : '下降') + '的 ' + line + ' 日均线下方' + depth;
-  }
-  if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' +
-    { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' }[e.family.replace(/\d+$/, '')];
+  const t = e.tier, c = e.conditions, line = e.params.maNDays, slope = c.maSlope, minus = v => String(v).replace('-', '−');
+  // A followed situation with the ranges around the day's readings.
+  if (e.family === 'zone') return '在' + (slope ? (slope.lo === 0 ? '上升的 ' : '下降的 ') : ' ') + line + ' 日均线下方' +
+    (c.maN.hi === 0 ? '不到 ' + -c.maN.lo + '%' : ' ' + -c.maN.hi + '% 至 ' + -c.maN.lo + '%');
+  if (e.family === 'open') return '单日跌超 ' + t + '% 后第 ' + c.sinceOpen.lo + ' 至 ' + c.sinceOpen.hi + ' 个交易日收复比例 ' + minus(c.openRecovery.lo) + '%' +
+    (c.openRecovery.hi === null ? ' 以上' : ' 至 ' + minus(c.openRecovery.hi) + '%');
+  if (e.family === 'pair') return '21 个交易日内第二次单日跌超 ' + t + '% 后第 ' + c.pairAge.lo + ' 至 ' + c.pairAge.hi + ' 个交易日';
   return {
     up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上', repeatDrop:'21 个交易日内再次单日跌 ' + t + '% 以上',
     dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
@@ -998,9 +998,12 @@ const fallHtml = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math
 // The stay under the 200-day line a zone situation follows: since when, how long, and how far below now and at its deepest.
 const stayHtml = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' :
   s.date + ' 跌破，已在下方 ' + s.days + ' 个交易日，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%，最深时 ' + Math.abs(s.deepest).toFixed(2) + '%') + '</small>';
-function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null) {
+// The two big drops a pair situation follows.
+const pairHtml = p => !p ? '' : '<small class="cs-ev-fall">' + p.first.date + ' 跌 ' + Math.abs(p.first.move).toFixed(2) + '%，' + p.second.date + ' 跌 ' +
+  Math.abs(p.second.move).toFixed(2) + '%</small>';
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null, pair = null) {
   const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
-  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
+  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + pairHtml(pair) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
 }
@@ -1013,7 +1016,7 @@ const unfollowedText = t => '不在 ' + t.line + ' 日均线下方' + (t.drop ==
 function groupHtml(s, title, note, list, none) {
   const span = 2 + 2 * s.horizons.length;
   return '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' + (list.length ?
-    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay)).join('') :
+    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay, e.pair)).join('') :
     '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
 }
 const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) + '</tbody>' +
@@ -1075,7 +1078,7 @@ test('a reference date lists the situations of that close followed every day and
   assert.equal(f.renders.length - drawn, 1, 'the page is drawn again once, when the result is ready');
   const s = C.events(f.view, { ref:f.data.last });
   assert.ok(s.tracked.length >= 2 && s.events.length >= 2 && s.common.length >= 1, 'the fixture has situations followed every day, rare ones and a common one');
-  assert.ok(s.tracked.some(e => e.family.startsWith('below200')) && s.tracked.some(e => e.family.startsWith('open')), 'under the 200-day line, after a big drop');
+  assert.ok(s.tracked.some(e => e.family === 'zone') && s.tracked.some(e => e.family === 'open'), 'under the 200-day line, after a big drop');
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
   const card = cardOf(html);
   assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>'));
@@ -1087,11 +1090,14 @@ test('a reference date lists the situations of that close followed every day and
   assert.ok(card.includes(bodyHtml(s)), 'the rows are the model\'s');
   assert.deepEqual(keysOf(html), listed(s).map(e => e.key));
   assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、单日跌超 ' + s.track.drop + '% 尚未收复时每天列出</small></th></tr>'));
-  const zone = s.tracked.find(e => e.family.startsWith('below200'));
+  const zone = s.tracked.find(e => e.family === 'zone');
   assert.ok(card.includes(stayHtml(zone.stay)) && zone.stay.days > 1, 'the stay under the line is named under its name');
   for (const e of s.common) assert.ok(!card.includes(situationName(e)), e.key + ' is shared by too many days to be listed');
   assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何挑选和比较"'));
-  assert.ok(card.includes('<p>持续跟踪的两类不论多常见都列出：收盘在 200 日均线下方的每一天，按低于均线多少和均线近 21 日是升是降分档；单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日。</p>'));
+  assert.ok(card.includes('<p>持续跟踪的三类不论多常见都列出：收盘在 200 日均线下方的每一天；单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；' +
+    '21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。</p>'));
+  assert.ok(card.includes('<p>持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（100% 减收复比例）各取这一天读数的 0.6 至 1.5 倍并取整，' +
+    '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。</p>'));
   assert.ok(card.includes('<p>少见情形只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
   assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次才算明显不同；'));
   assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形|碰上的情形|常见情形/, 'nothing of the earlier cards is left');
@@ -1183,8 +1189,14 @@ test('the card follows the chosen horizons, the one- to four-day ones included, 
 });
 
 test('every situation has one plain name, without commas or brackets, that translates whole', () => {
-  for (const fam of C.eventFamilies) for (const t of fam.tiers) {
-    const e = C.eventOf(fam.key, t), name = situationName(e);
+  // A followed family is named with the ranges around the day's readings: a few such ranges stand in for them.
+  const ranges = {
+    zone:[{ maN:{ lo:-7, hi:-2 }, maSlope:{ lo:0, hi:null } }, { maN:{ lo:-2, hi:0 }, maSlope:{ lo:null, hi:0 } }, { maN:{ lo:-29, hi:-11 } }, { maN:{ lo:-1, hi:0 } }],
+    open:[{ sinceOpen:{ lo:12, hi:30 }, openRecovery:{ lo:-28, hi:49 } }, { sinceOpen:{ lo:1, hi:2 }, openRecovery:{ lo:42, hi:null } }, { sinceOpen:{ lo:120, hi:252 }, openRecovery:{ lo:-335, hi:-73 } }],
+    pair:[{ pairAge:{ lo:5, hi:14 } }, { pairAge:{ lo:1, hi:2 } }]
+  };
+  for (const fam of C.eventFamilies) for (const t of fam.tiers) for (const extra of ranges[fam.key] || [{}]) {
+    const base = C.eventOf(fam.key, t), e = { ...base, conditions:{ ...base.conditions, ...extra } }, name = situationName(e);
     assert.ok(name, e.key);
     assert.doesNotMatch(name, /[，；：、·/（）()]/, e.key + ' ' + name);
     const en = I18n.translate(name, { lang:'en' });
@@ -1234,24 +1246,34 @@ test('a big drop not yet won back stays on the card every day, by how long ago i
   for (let i = b + 2; i < n; i++) closes[i] = back(.3);
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
   let html = await f.done();
-  const s = C.events(f.view, { ref:f.data.last }), e = listed(s).find(x => x.family.startsWith('open'));
-  assert.equal(e.key, 'openHalf6:5');
-  assert.ok(s.tracked.includes(e) && s.track.drop <= 5, 'one-day falls of 5% are rare here, so it is followed every day');
-  assert.equal(situationName(e), '单日跌超 5% 后第 6 至 21 个交易日收复不到一半');
+  const s = C.events(f.view, { ref:f.data.last }), e = listed(s).find(x => x.family === 'open');
+  // Twelve sessions after the fall, with 30% of it won back: days 7 to 18 after such a fall, with −5% to 59% won back. A
+  // one-day fall of 3% is already rare here, so it is set beside every such fall of more than 3%.
+  assert.deepEqual([s.track.drop, e.key], [3, 'open:3@sinceOpen=7~18,openRecovery=-5~59']);
+  assert.ok(s.tracked.includes(e), 'followed every day');
+  assert.equal(situationName(e), '单日跌超 3% 后第 7 至 18 个交易日收复比例 −5% 至 59%');
   assert.deepEqual([e.fall.date, e.fall.move.toFixed(1), e.fall.share.toFixed(0)], [f.data.dates[a], '-6.4', '30']);
   assert.ok(cardOf(html).includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false), H4, '信号日', e.fall)));
   assert.ok(cardOf(html).includes('<small class="cs-ev-fall">' + f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%</small>'));
-  assert.ok(!listed(s).some(x => x.fall && x.fall.date === f.data.dates[b] && x.family.startsWith('open')), 'the fall won back is not followed');
+  assert.ok(!listed(s).some(x => x.fall && x.fall.date === f.data.dates[b] && x.family === 'open'), 'the fall won back is not followed');
+  // The two falls seven sessions apart are a pair that stays until the first is won back too, counted from the second.
+  const pair = s.tracked.find(x => x.family === 'pair');
+  assert.deepEqual([pair.key, situationName(pair)], ['pair:3@pairAge=3~8', '21 个交易日内第二次单日跌超 3% 后第 3 至 8 个交易日']);
+  assert.ok(cardOf(html).includes(rowsHtml(situationName(pair), pair.cells, useButton(pair.key, false), H4, '信号日', null, null, pair.pair)));
+  assert.ok(cardOf(html).includes('<small class="cs-ev-fall">' + f.data.dates[a] + ' 跌 6.40%，' + f.data.dates[b] + ' 跌 5.60%</small>'));
+  assert.ok(rowOf(html, 'pairAge').includes('<b>5 个交易日</b>'), 'the row reads the sessions since the second fall');
   // The page reads the same fall on its two rows, and applying the situation types them in.
   assert.ok(rowOf(html, 'sinceOpen').includes('<b>12 个交易日</b>') && rowOf(html, 'openRecovery').includes('<b>' + e.fall.share.toFixed(2) + '%</b>'));
   f.ui.view(f.H);
   f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:e.key } } : null } });
   html = await f.settle();
-  assert.equal(f.location.hash, '#condition-study?date=latest&sinceOpen=6~21&openRecovery=0~49.99');
-  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:e.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.equal(f.location.hash, '#condition-study?date=latest&dropsPct=3&sinceOpen=7~18&openRecovery=-5~59');
+  assert.ok(html.includes('匹配 <b>' + C.study(f.frameFor({ params:{ dropsPct:3 } }), { conditions:e.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
   // In English the name, the fall and both rows read in full.
   assert.deepEqual(untranslated(cardOf(html)), []);
   assert.equal(I18n.translate(f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%', { lang:'en' }), 'Fell 6.40% on ' + f.data.dates[a] + '; recovery 30.0%');
+  assert.equal(I18n.translate(situationName(e), { lang:'en' }), '7 to 18 trading days after a one-day fall of more than 3%, with −5% to 59% of it won back');
+  assert.equal(I18n.translate(situationName(pair), { lang:'en' }), '3 to 8 trading days after a second one-day fall of more than 3% within 21 trading days');
 });
 
 test('a crossing names its line and how long the close stayed on the other side; a drop won back late names its fall', async () => {

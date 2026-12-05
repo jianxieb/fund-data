@@ -492,8 +492,10 @@
     '正在读取纳斯达克{0}': 'Loading the Nasdaq-{0}',
     '缺同一对交易日收盘': 'No closes for both indexes on the same days',
     '这些情形如何挑选和比较': 'How these situations are chosen and compared',
-    '持续跟踪的两类不论多常见都列出：收盘在 {0} 日均线下方的每一天，按低于均线多少和均线近 {1} 日是升是降分档；单日跌幅大到历史上不到 {2}% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 {3} 个交易日。':
-      'Two kinds are tracked however common they are: every day the close is below the {0}-day average, graded by how far below it is and whether the average has risen or fallen over the last {1} days; and a one-day fall so large that fewer than {2}% of past trading days fall as much, listed every day until a close is back at the pre-fall close, for up to {3} trading days.',
+    '持续跟踪的三类不论多常见都列出：收盘在 {0} 日均线下方的每一天；单日跌幅大到历史上不到 {1}% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 {2} 个交易日；{3} 个交易日内接连两次这样的大跌，两次都收复之前每天列出。':
+      'Three kinds are tracked however common they are: every day the close is below the {0}-day average; a one-day fall so large that fewer than {1}% of past trading days fall as much, listed every day until a close is back at the pre-fall close, for up to {2} trading days; and two such falls within {3} trading days, listed every day until both are won back.',
+    '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（{0}% 减收复比例）各取这一天读数的 {1} 至 {2} 倍并取整，例如大跌后第 {3} 个交易日与第 {4} 至 {5} 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。':
+      'Tracked situations are compared with past trading days whose readings are close to this day\'s: the trading days, the depth below the average and the part still to be won back ({0}% less the recovery share) each span {1} to {2} times this day\'s reading, widened to whole numbers, so day {3} after a fall is compared with days {4} to {5}; rising and falling averages are kept apart. Ranges this narrow are rare by construction, so they are only tracked, never listed as rare.',
     '少见情形只列这一天碰上的、历史上不到 {0}% 的交易日才有的情形。更常见的情形，例如回撤 {1}%–{2}%、总统任期第 {3} 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。':
       'Rare situations are only those of this day that fewer than {0}% of past trading days share. More common ones, such as a {1}%–{2}% pullback or year {3} of the presidential term, cover a large part of history, so what followed them is close to all trading days anyway; they are left out.',
     '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 {0}% 记为「当日涨 {1}% 以上」，在 {2} 日均线下方 {3} 个交易日后升破记为「下方 {4} 个交易日以上」；挑选不看之后的涨跌。':
@@ -504,8 +506,8 @@
       'Each one compares every past trading day in the same situation with all trading days, at the horizons of the results table: the median change afterwards, and the median of the largest fall below the start-date close.',
     '互不重叠的时期不到 {0} 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 {1} 次（彼此间隔不变），差别这么大的不到 {2} 次才算明显不同；不明显时，差别在全部交易日四分位距的 {3}% 以内记为「差不多」，更大记为「看不清」。':
       'With fewer than {0} periods that do not overlap there is no verdict: “Unclear”. Otherwise those days are shifted together to {1} other places in history, keeping their spacing, and a difference is clear only when fewer than {2} of the shifts differ as much; if not, it reads “Similar” when the difference is within {3}% of the interquartile range of all trading days, and “Unclear” when it is larger.',
-    '设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 {0} 日均线下方区域和尚未收复的大跌（单日跌幅历史上不到 {1}% 的交易日才有），另列这一天碰上的、历史上不到 {2}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {3} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {4} 次，差别有这么大的不到 {5} 次才算明显不同。':
-      'With a reference date, “Tracked and rare situations on this day” lists every day the zone below the {0}-day average the close is in and any one-day fall not yet won back that is rare in size (fewer than {1}% of past trading days fall as much), and then the situations of that day that fewer than {2}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {3} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {4} other places in history, with a difference clear only when fewer than {5} of the shifts differ as much.',
+    '设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 {0} 日均线下方区域、尚未收复的大跌（单日跌幅历史上不到 {1}% 的交易日才有）和 {2} 个交易日内接连两次这样的大跌，与读数在这一天 {3} 至 {4} 倍以内的历史交易日比较；另列这一天碰上的、历史上不到 {5}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {6} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {7} 次，差别有这么大的不到 {8} 次才算明显不同。':
+      'With a reference date, “Tracked and rare situations on this day” lists every day the zone below the {0}-day average the close is in, any one-day fall not yet won back that is rare in size (fewer than {1}% of past trading days fall as much) and two such falls within {2} trading days, each compared with past trading days whose readings are {3} to {4} times this day\'s; it then lists the situations of that day that fewer than {5}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {6} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {7} other places in history, with a difference clear only when fewer than {8} of the shifts differ as much.',
     // The situations, at the tier the day reached.
     '当日涨 {0}% 以上': 'Up {0}% or more on the day',
     '当日跌 {0}% 以上': 'Down {0}% or more on the day',
@@ -518,16 +520,17 @@
     '连续收涨 {0} 周以上': 'Closed higher {0} weeks or more in a row',
     '连续收跌 {0} 周以上': 'Closed lower {0} weeks or more in a row',
     '单日跌超 {0}% 后 {1} 个交易日内已收复跌前收盘': 'Back to the pre-fall close within {1} trading days of a one-day fall of more than {0}%',
-    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日仍低于大跌当日收盘': 'Still below the close of the day of a one-day fall of more than {0}%, {1} to {2} trading days after it',
-    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复不到一半': 'Less than half of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
-    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日已收复一半以上但仍未收复': 'Half or more but not all of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
+    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复比例 {3}% 至 {4}%': '{1} to {2} trading days after a one-day fall of more than {0}%, with {3}% to {4}% of it won back',
+    '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复比例 {3}% 以上': '{1} to {2} trading days after a one-day fall of more than {0}%, with {3}% or more of it won back',
     '{0} 跌 {1}%，收复比例 {2}%': 'Fell {1}% on {0}; recovery {2}%',
+    '{0} 个交易日内第二次单日跌超 {1}% 后第 {2} 至 {3} 个交易日': '{2} to {3} trading days after a second one-day fall of more than {1}% within {0} trading days',
+    '{0} 跌 {1}%，{2} 跌 {3}%': 'Fell {1}% on {0} and {3}% on {2}',
     '在上升的 {0} 日均线下方不到 {1}%': 'Less than {1}% below a rising {0}-day average',
     '在上升的 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below a rising {0}-day average',
-    '在上升的 {0} 日均线下方 {1}% 以上': '{1}% or more below a rising {0}-day average',
     '在下降的 {0} 日均线下方不到 {1}%': 'Less than {1}% below a falling {0}-day average',
     '在下降的 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below a falling {0}-day average',
-    '在下降的 {0} 日均线下方 {1}% 以上': '{1}% or more below a falling {0}-day average',
+    '在 {0} 日均线下方不到 {1}%': 'Less than {1}% below the {0}-day average',
+    '在 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below the {0}-day average',
     '{0} 跌破，已在下方 {1} 个交易日，低于均线 {2}%，最深时 {3}%': 'Fell below on {0}; {1} trading {1?day:days} below; {2}% under the average, {3}% at the deepest',
     '当日跌破，低于均线 {0}%': 'Fell below today; {0}% under the average',
     '距 {0} 日最高收盘的回撤首次达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% for the first time',
@@ -649,6 +652,17 @@
       'A fall followed in the two rows above is won back on the first day its close is at or above the close before the fall; the reading is the number of trading days from that fall to this day, and a fall is followed for at most {0} trading days. When several falls are won back on the same day, the earliest is taken; on other days the reading is unknown.',
     '与上两行一起看：大跌之后过了多久才收复。': 'Read with the two rows above: how long it took to win the fall back.',
     '当日没有收复这样的大跌': 'No such fall won back today',
+    // Two falls at most 21 sessions apart, followed until both are won back.
+    '距连续两次大跌的交易日数': 'Trading days since two big falls in a row',
+    '从第二次算起，都收复后不算': 'counted from the second; dropped once both are won back',
+    '距连续两次跌超 {0}% 的交易日数': 'Trading days since two falls of more than {0}% in a row',
+    '距连续两次跌超 <0/>% 的交易日数<1>从第二次算起，都收复后不算</1>': 'Trading days since two falls of more than <0/>% in a row<1>counted from the second; dropped once both are won back</1>',
+    '距连续两次跌超': 'Trading days since two falls in a row of more than',
+    '距连续两次跌超{0}%': 'Since two falls over {0}%',
+    '两次单日跌幅都严格超过所填百分比、相隔不超过 {0} 个交易日的大跌，读数是距第二次的交易日数，第二次当日为 {1}。收盘回到两次大跌前一日收盘中较高的一个，即两次都已收复，就不再跟踪；最多跟踪 {2} 个交易日。跌幅门槛与上面几行共用；没有这样的两次大跌时读数未知。':
+      'Two one-day falls, each strictly greater than the percentage entered and at most {0} trading days apart; the reading is the number of trading days since the second, {1} on its day. Once a close is back at the higher of the two closes before the falls, both are won back and the pair is no longer followed; it is followed for at most {2} trading days. The threshold is shared with the rows above; with no such pair the reading is unknown.',
+    '一个月内接连两次大跌比单独一次少见得多；读数小表示刚经历第二次大跌。': 'Two big falls within a month are much rarer than one; a small reading means the second fall was recent.',
+    '没有尚未都收复的连续两次大跌': 'No two falls in a row still to be won back',
     '近 {0} 日相对标普{1}': '{0}-day change versus the S&P {1}',
     '近 {0} 日相对纳斯达克{1}': '{0}-day change versus the Nasdaq-{1}',
     '近 <0/> 日相对标普{0}<1>涨跌之差</1>': '<0/>-day change versus the S&P {0}<1>difference in change</1>',

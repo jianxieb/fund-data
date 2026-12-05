@@ -22,7 +22,7 @@
     const p = st.params;
     return { rN:'近' + p.rNDays + '日', ddN:'距' + p.ddNDays + '日高点', drops:'21日跌超' + p.dropsPct + '%', sinceDrop:'距上次跌超' + p.dropsPct + '%',
       recovery:'跌超' + p.dropsPct + '%后收复', sinceOpen:'距未收复跌超' + p.dropsPct + '%', openRecovery:'未收复跌超' + p.dropsPct + '%已收复',
-      backAge:'当日收复跌超' + p.dropsPct + '%', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
+      backAge:'当日收复跌超' + p.dropsPct + '%', pairAge:'距连续两次跌超' + p.dropsPct + '%', peer1:peerShort() + '当日', relN:'近' + p.relNDays + '日相对' + peerShort(), maN:'距' + p.maNDays + '日线',
       runN:p.maNDays + '日线上方天数', maSlope:p.maNDays + '日线21日变化', runNp:'前日' + p.maNDays + '日线上方天数' }[id] || shortLabels[id];
   };
   // Readings shown with a sign: a + before a rise, a run above a line or a day after a date.
@@ -58,6 +58,8 @@
       '与上两行一起看：大跌之后过了多久才收复。'],
     openRecovery:['（收盘 − 大跌日收盘）÷（大跌前一日收盘 − 大跌日收盘）× 100%，取上一行跟踪的那次大跌，因此总低于 100%。',
       '0 表示仍在大跌日收盘，负值表示比大跌日收盘更低，接近 100% 表示快回到跌前点位。'],
+    pairAge:['两次单日跌幅都严格超过所填百分比、相隔不超过 21 个交易日的大跌，读数是距第二次的交易日数，第二次当日为 0。收盘回到两次大跌前一日收盘中较高的一个，即两次都已收复，就不再跟踪；最多跟踪 252 个交易日。跌幅门槛与上面几行共用；没有这样的两次大跌时读数未知。',
+      '一个月内接连两次大跌比单独一次少见得多；读数小表示刚经历第二次大跌。'],
     peer1:['研究纳斯达克100时看标普500，反之看纳斯达克100；两者须是同一对相邻交易日的收盘。', '另一指数是否同日大跌，可区分个别板块下跌与普跌。'],
     relN:['本指数近 N 个交易日的涨跌减去另一指数在同一对日期之间的涨跌，单位为百分点；N 可填 1–2,520。', '正值表示跑赢另一指数（涨得更多或跌得更少），负值表示跑输。'],
     dd252:['收盘比近 252 个交易日内的最高收盘低多少。', '常说的回调 10%、熊市 20%，看的就是距前高的跌幅。'],
@@ -131,14 +133,14 @@
     return { rN:'近 ' + p.rNDays + ' 日涨跌', ddN:'距近 ' + p.ddNDays + ' 日最高收盘', drops:'近 21 日跌超 ' + p.dropsPct + '% 的天数',
       sinceDrop:'距上次跌超 ' + p.dropsPct + '% 的交易日数', recovery:'跌超 ' + p.dropsPct + '% 后的收复比例',
       sinceOpen:'距未收复的跌超 ' + p.dropsPct + '% 的交易日数', openRecovery:'未收复的跌超 ' + p.dropsPct + '% 的收复比例',
-      backAge:'当日收复的跌超 ' + p.dropsPct + '% 距今交易日数', peer1:peerName() + '当日涨跌',
+      backAge:'当日收复的跌超 ' + p.dropsPct + '% 距今交易日数', pairAge:'距连续两次跌超 ' + p.dropsPct + '% 的交易日数', peer1:peerName() + '当日涨跌',
       relN:'近 ' + p.relNDays + ' 日相对' + peerName(), maN:'收盘相对 ' + p.maNDays + ' 日均线', runN:p.maNDays + ' 日均线上方连续天数',
       maSlope:p.maNDays + ' 日均线近 21 日变化', runNp:'前一日 ' + p.maNDays + ' 日均线上方连续天数' }[m.id] || m.label;
   }
   const firstYear = () => (data.stats.ddMax.first || data.first).slice(0, 4);
   const hint = m => m.id === 'ddMax' ? '自 ' + firstYear() + ' 年数据起' : m.id === 'peer1' ? '同一对交易日' : m.hint || '';
   // A word unit takes a space after the number; % does not.
-  const dayCounts = new Set(['since252', 'lowGap', 'sinceDrop', 'sinceOpen', 'backAge']);
+  const dayCounts = new Set(['since252', 'lowGap', 'sinceDrop', 'sinceOpen', 'backAge', 'pairAge']);
   const unitText = m => dayCounts.has(m.id) ? ' 个交易日' : m.unit && m.unit !== '%' ? ' ' + m.unit : m.unit;
   function value(m, v) {
     if (v == null || !Number.isFinite(v)) return '—';
@@ -471,6 +473,7 @@
     if (m.id === 'recovery' && !Number.isFinite(v)) return '近 252 日没有这样的大跌';
     if ((m.id === 'sinceOpen' || m.id === 'openRecovery') && !Number.isFinite(v)) return '近 252 日没有未收复的大跌';
     if (m.id === 'backAge' && !Number.isFinite(v)) return '当日没有收复这样的大跌';
+    if (m.id === 'pairAge' && !Number.isFinite(v)) return '没有尚未都收复的连续两次大跌';
     if (m.id === 'lowGap' && !Number.isFinite(v)) return '此前没有收于 252 日最低';
     if (m.source === 'obs') return obsGap(m) || (m.id === 'recov' && v === 1 ? result.reference.observation.recoveryDate || '' : '');
     return Number.isFinite(v) ? '缺历史' : '回看不足';
@@ -538,7 +541,8 @@
       '" max="' + spec.max + '" step="' + (spec.integer ? 1 : 0.01) + '" aria-label="' + names[m.param] + '">';
     return { rN:'近 ' + field + ' 日涨跌', ddN:'距近 ' + field + ' 日最高收盘', drops:'近 21 日跌超 ' + field + '% 的天数',
       sinceDrop:'距上次跌超 ' + field + '% 的交易日数', recovery:'跌超 ' + field + '% 后的收复比例', sinceOpen:'距未收复的跌超 ' + field + '% 的交易日数',
-      openRecovery:'未收复的跌超 ' + field + '% 的收复比例', backAge:'当日收复的跌超 ' + field + '% 距今交易日数', relN:'近 ' + field + ' 日相对' + esc(peerName()),
+      openRecovery:'未收复的跌超 ' + field + '% 的收复比例', backAge:'当日收复的跌超 ' + field + '% 距今交易日数',
+      pairAge:'距连续两次跌超 ' + field + '% 的交易日数', relN:'近 ' + field + ' 日相对' + esc(peerName()),
       maN:'收盘相对 ' + field + ' 日均线', runN:field + ' 日均线上方连续天数', maSlope:field + ' 日均线近 21 日变化', runNp:'前一日 ' + field + ' 日均线上方连续天数' }[m.id];
   }
   // The reference date's reading and where it sits in history; the column is left out without a reference date.
@@ -576,23 +580,26 @@
   function eventInfo() {
     const o = C.eventDefaults;
     return info('events', '这些情形如何挑选和比较', '这些情形如何挑选和比较', [
-      '持续跟踪的两类不论多常见都列出：收盘在 200 日均线下方的每一天，按低于均线多少和均线近 21 日是升是降分档；单日跌幅大到历史上不到 ' + o.rare * 100 +
-        '% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日。',
+      '持续跟踪的三类不论多常见都列出：收盘在 200 日均线下方的每一天；单日跌幅大到历史上不到 ' + o.rare * 100 +
+        '% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。',
+      '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（100% 减收复比例）各取这一天读数的 0.6 至 1.5 倍并取整，' +
+        '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。',
       '少见情形只列这一天碰上的、历史上不到 ' + o.rare * 100 + '% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。',
       '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」，在 200 日均线下方 9 个交易日后升破记为「下方 5 个交易日以上」；挑选不看之后的涨跌。',
       '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
       '互不重叠的时期不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
         Math.round(o.alpha * o.shifts) + ' 次才算明显不同；不明显时，差别在全部交易日四分位距的 ' + o.margin * 100 + '% 以内记为「差不多」，更大记为「看不清」。']);
   }
-  // How far under the line a band of the 200-day zone reaches.
-  const depthText = ({ lo, hi }) => hi === null ? '不到 ' + -lo + '%' : lo === null ? ' ' + -hi + '% 以上' : ' ' + -hi + '% 至 ' + -lo + '%';
-  // A big drop not yet won back, by how long ago it was and how much of it has come back.
-  const openWords = { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' };
-  // A situation in words: its family at the tier the day reached.
+  // How far under the line a zone situation reaches, and how much of a drop it has won back: the ranges around the day's
+  // readings.
+  const depthText = ({ lo, hi }) => !hi ? '不到 ' + -lo + '%' : ' ' + -hi + '% 至 ' + -lo + '%';
+  const shareText = ({ lo, hi }) => minus(lo) + '%' + (hi === null ? ' 以上' : ' 至 ' + minus(hi) + '%');
+  // A situation in words: its family at the tier the day reached, and a followed one with its ranges.
   function eventName(e) {
-    const t = e.tier, peer = peerName(), open = e.conditions.sinceOpen, line = e.params.maNDays, slope = e.conditions.maSlope;
-    if (slope) return '在' + (slope.lo === 0 ? '上升' : '下降') + '的 ' + line + ' 日均线下方' + depthText(e.conditions.maN);
-    if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' + openWords[e.family.replace(/\d+$/, '')];
+    const t = e.tier, peer = peerName(), c = e.conditions, line = e.params.maNDays, slope = c.maSlope;
+    if (e.family === 'zone') return '在' + (slope ? (slope.lo === 0 ? '上升的 ' : '下降的 ') : ' ') + line + ' 日均线下方' + depthText(c.maN);
+    if (e.family === 'open') return '单日跌超 ' + t + '% 后第 ' + c.sinceOpen.lo + ' 至 ' + c.sinceOpen.hi + ' 个交易日收复比例 ' + shareText(c.openRecovery);
+    if (e.family === 'pair') return '21 个交易日内第二次单日跌超 ' + t + '% 后第 ' + c.pairAge.lo + ' 至 ' + c.pairAge.hi + ' 个交易日';
     if (/^crossUp/.test(e.family)) return '在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破';
     if (/^crossDown/.test(e.family)) return '在 ' + line + ' 日均线上方 ' + t + ' 个交易日以上后当日跌破';
     return {
@@ -658,6 +665,9 @@
   }
   // The big drop a situation follows on the reference date, so that two about different drops are told apart.
   const fallNote = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math.abs(f.move).toFixed(2) + '%，收复比例 ' + minus(f.share.toFixed(1)) + '%</small>' : '';
+  // The two big drops a pair situation follows.
+  const pairNote = p => !p ? '' : '<small class="cs-ev-fall">' + p.first.date + ' 跌 ' + Math.abs(p.first.move).toFixed(2) + '%，' + p.second.date + ' 跌 ' +
+    Math.abs(p.second.move).toFixed(2) + '%</small>';
   // The stay under the line a zone situation follows: when the close went below, how long ago, and how far below it is
   // now and was at its deepest.
   const stayNote = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' : s.date + ' 跌破，已在下方 ' + s.days +
@@ -705,7 +715,7 @@
       const rows = list => list.map(e => {
         const used = inUse(e);
         const use = '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + esc(e.key) + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall) + stayNote(e.stay));
+        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall) + stayNote(e.stay) + pairNote(e.pair));
       }).join('');
       const group = (title, note, list, none) => '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' +
         (list.length ? rows(list) : '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
@@ -961,7 +971,8 @@
       '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日；周线以周一至周五为一周；日历各项只看日期。范围两端都包含在内，留空表示不限。</p>' +
       '<p>设置观察期后，信号日之后的 N 个交易日用于判断是否收复前一日收盘、是否跌破信号日收盘等；观察期走完才计入样本，后续收益从观察期末收盘起算。按盘中最高价判定时，观察期内每天都须有已收盘的最高价。</p>' +
       '<p>每个满足全部条件的交易日都单独计入，相近日期的较长期限结果大量重叠。按参照日匹配时，依次尝试' + esc(fitList()) + '；每项取参照日读数附近的范围，读数处于历史最低或最高的 10% 时改为单侧，加入后不足 10 天的项目不勾选。VIX 为 Cboe 官方日收盘，只按同一日期配对。</p>' +
-      '<p>设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 200 日均线下方区域和尚未收复的大跌（单日跌幅历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有），' +
+      '<p>设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 200 日均线下方区域、尚未收复的大跌（单日跌幅历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有）' +
+        '和 21 个交易日内接连两次这样的大跌，与读数在这一天 0.6 至 1.5 倍以内的历史交易日比较；' +
         '另列这一天碰上的、历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。' +
         '每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 ' + C.eventDefaults.minPeriods + ' 段时不下结论，否则把同样这些交易日整体平移到历史上别处 ' +
         count(C.eventDefaults.shifts) + ' 次，差别有这么大的不到 ' + Math.round(C.eventDefaults.alpha * C.eventDefaults.shifts) + ' 次才算明显不同。</p>' +

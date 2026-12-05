@@ -19,8 +19,8 @@
     Object.freeze(['trend', '均线位置']), Object.freeze(['rhythm', '波动与节奏']),
     Object.freeze(['prior', '信号前一日']), Object.freeze(['calendar', '日历']), Object.freeze(['obs', '观察期'])
   ]);
-  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the six
-  // big-drop rows), N for the comparison with the other index, and N for the moving average (shared by its two rows).
+  // Adjustable lookbacks: N for the extra return and drawdown windows, the size of a "big drop" (shared by the seven
+  // big-drop rows), N for the comparison with the other index, and N for the moving average (shared by its four rows).
   const params = Object.freeze({
     rNDays:Object.freeze({ min:1, max:2520, integer:true, fallback:10 }),
     ddNDays:Object.freeze({ min:2, max:2520, integer:true, fallback:63 }),
@@ -53,6 +53,8 @@
     metric({ id:'openRecovery', group:'move', label:'未收复大跌的收复比例', hint:'与上一行同一次大跌', unit:'%', step:10, param:'dropsPct' }),
     // The day such a drop is won back: the sessions since it, unknown on any other day.
     metric({ id:'backAge', group:'move', label:'当日收复的大跌距今交易日数', hint:'收盘首次回到跌前收盘', unit:'日', step:1, min:1, max:253, integer:true, param:'dropsPct' }),
+    // Two such falls at most 21 sessions apart, followed from the second until the close has won back both.
+    metric({ id:'pairAge', group:'move', label:'距连续两次大跌的交易日数', hint:'从第二次算起，都收复后不算', unit:'日', step:1, min:0, max:252, integer:true, param:'dropsPct' }),
     metric({ id:'peer1', group:'move', label:'另一指数当日涨跌', unit:'%', step:0.5, source:'peer' }),
     metric({ id:'relN', group:'move', label:'近 N 日相对另一指数', hint:'涨跌之差', unit:'个百分点', step:0.5, param:'relNDays', source:'peer' }),
     metric({ id:'dd252', group:'range', label:'距 252 日最高收盘', hint:'回撤', unit:'%', step:1, min:0 }),
@@ -104,7 +106,7 @@
     metric({ id:'obsMove', group:'obs', label:'观察期涨跌', hint:'期末相对信号日收盘', unit:'%', step:1, source:'obs' })
   ]);
   const byId = Object.freeze(Object.fromEntries(metrics.map(m => [m.id, m])));
-  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'sinceOpen', 'openRecovery', 'backAge', 'peer1', 'relN', 'maN', 'runN', 'maSlope', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
+  const dynamicIds = Object.freeze(['rN', 'ddN', 'drops', 'sinceDrop', 'recovery', 'sinceOpen', 'openRecovery', 'backAge', 'pairAge', 'peer1', 'relN', 'maN', 'runN', 'maSlope', 'runNp', 'recov', 'broke', 'rebound', 'obsMove']);
   // Market state first, then the speed of the move, then trend and volatility.
   const fitOrder = Object.freeze(['dd252', 'r21', 'r5', 'r1', 'ma200', 'vix', 'vol21', 'r3', 'r63']);
   const fitDefaults = Object.freeze({ width:0.75, minEpisodes:10, tail:0.1 });
@@ -559,6 +561,27 @@
     }
     return out;
   }
+  // The latest two falls beyond `pct` at most 21 sessions apart, the second among the latest 253 sessions, that no close
+  // since the second has both won back: none has closed at or above the higher of the closes before the two falls. Two in
+  // a row are consecutive falls, with none between them. As in `openOver`, a pair won back is done with and an earlier one
+  // still open is followed behind it. Returns the sessions since the second fall (0 on its day) and since the first; both
+  // unknown without such a pair.
+  function pairOver({ n, closes, starts }, pct) {
+    const age = blank(n), gap = blank(n), before = new Int32Array(n).fill(-1);
+    for (let i = 0, last = -1; i < n; i++) {
+      if (i === starts[i]) last = -1;
+      else if (isDrop(closes[i - 1], closes[i], pct)) { before[i] = last; last = i; }
+    }
+    for (let i = 0; i < n; i++) {
+      let top = -Infinity;
+      for (let j = i; j > starts[i] && j >= i - 252; j--) {
+        const a = before[j];
+        if (a >= 0 && j - a <= 21 && top < Math.max(closes[a - 1], closes[j - 1])) { age[i] = i - j; gap[i] = i - a; break; }
+        if (closes[j] > top) top = closes[j];
+      }
+    }
+    return { age, gap };
+  }
   // The other index's closes on the same dates; unknown on a date it has none.
   function peerCloses({ n, dates }, peer) {
     const map = byDate(peer, '对照指数日线的日期或顺序无效'), out = blank(n);
@@ -664,6 +687,7 @@
     values.sinceOpen = open.since;
     values.openRecovery = open.share;
     values.backAge = wonBackOver(data, p.dropsPct);
+    values.pairAge = pairOver(data, p.dropsPct).age;
     const obs = wait > 0 ? observe(data, wait, basis, highs) : null;
     for (const id of ['recov', 'broke', 'rebound', 'obsMove']) values[id] = obs ? obs[id] : blank(data.n);
     const stats = { ...data.stats };
@@ -766,6 +790,7 @@
     rN:(view, d) => returnOver(view, d), ddN:(view, d) => drawdownOver(view, d), drops:(view, pct) => dropCount(view, pct),
     sinceDrop:(view, pct) => sinceDropOver(view, pct), recovery:(view, pct) => recoveryOver(view, pct),
     sinceOpen:(view, pct) => openOn(view, pct).since, openRecovery:(view, pct) => openOn(view, pct).share, backAge:(view, pct) => wonBackOver(view, pct),
+    pairAge:(view, pct) => pairOn(view, pct).age,
     relN:(view, d) => relOver(view, view.peerAt, d), maN:(view, d) => maOver(view, d), runN:(view, d) => runOver(view, d),
     maSlope:(view, d) => slopeOver(view, d), runNp:(view, d) => priorRunOver(view, d)
   });
@@ -774,6 +799,12 @@
     const key = 'open:' + pct;
     let o = view.cache.get(key);
     if (!o) view.cache.set(key, o = openOver(view, pct));
+    return o;
+  }
+  function pairOn(view, pct) {
+    const key = 'pair:' + pct;
+    let o = view.cache.get(key);
+    if (!o) view.cache.set(key, o = pairOver(view, pct));
     return o;
   }
   // The signal days whose result counts, in order: inside the history range, past their observation period and old enough
@@ -796,8 +827,12 @@
   // crosses an average line after nine sessions on the other side reads as "five sessions or more". An event that marks a
   // change on the day (a line crossed, a new high or low, a depth or level reached) is graded by what it ended or reached,
   // so its rare cases are told from the routine ones. When even the strongest tier met is too common, the family is left out.
-  // Two kinds of situation are followed every day they last, however common: a close under its 200-day average, and a big
-  // drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of counted days fall that much).
+  // Three kinds of situation are followed every day they last, however common: a close under its 200-day average, a big
+  // drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of counted days fall that much),
+  // and two such drops at most 21 sessions apart, until both are won back. A followed situation is compared with the days
+  // around its own readings rather than with fixed bands: from 0.6 to 1.5 times each reading, widened to whole numbers, so
+  // day 20 after a drop is set beside days 12 to 30. Such narrow ranges are rare by construction, so they are only followed,
+  // never listed as rare.
   // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
   // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
   // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
@@ -807,23 +842,37 @@
   // followed.
   const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), rare:0.01, shifts:1000, alpha:0.005, margin:0.25, minPeriods:10 });
   const atLeast = (id, t) => ({ [id]:{ lo:t, hi:null } }), atMost = (id, t) => ({ [id]:{ lo:null, hi:t } });
-  // `track` marks a family followed every day it lasts ('line') or while its drop is rare in size ('drop'); `yields` names a
-  // family that takes the close instead when both apply.
+  // `track` marks a family followed every day it lasts ('line') or while its drop is rare in size ('drop'). A followed
+  // family's tiers only say when it applies; `stage(view, e, at)` gives the ranges around the readings of close `at`, and
+  // `subject(view, e, at)` names what a tier follows, so a drop met at several sizes is listed once, at the largest.
   const family = (key, tiers, conditions, params = () => ({}), more = {}) => Object.freeze({ key, tiers:Object.freeze(tiers), conditions, params, ...more });
   const dropTiers = Object.freeze([3, 4, 5, 7, 10]);
-  // The close under its 200-day average: by how far below, in bands that share their edges (the deeper one is taken), and
-  // by whether the line itself has risen or fallen over the latest 21 sessions. A flat line counts as rising.
-  const zoneLine = 200, zoneDepths = Object.freeze({ 0:{ lo:-3, hi:null }, 3:{ lo:-5, hi:-3 }, 5:{ lo:-10, hi:-5 }, 10:{ lo:-20, hi:-10 }, 20:{ lo:null, hi:-20 } });
-  const zoneFamily = (key, slope, more = {}) => family(key, [0, 3, 5, 10, 20],
-    t => ({ maN:{ ...zoneDepths[t] }, runN:{ lo:null, hi:-1 }, maSlope:{ ...slope } }), () => ({ maNDays:zoneLine }), { track:'line', ...more });
-  const zoneFamilies = [zoneFamily('below200Up', { lo:0, hi:null }), zoneFamily('below200Down', { lo:null, hi:0 }, { yields:'below200Up' })];
-  // A big drop the close has not yet won back is followed until it is, for a year at most: by how long ago it was (within a
-  // week, a month, three months or a year) and how much of it has come back (none, the close still below the close of the
-  // drop; less than half; half or more). One family for each stretch and share; its tiers are the size of the drop.
-  const openAges = Object.freeze([[1, 5], [6, 21], [22, 63], [64, 252]]);
-  const openShares = Object.freeze([['openBelow', { lo:null, hi:-0.01 }], ['openHalf', { lo:0, hi:49.99 }], ['openMost', { lo:50, hi:null }]]);
-  const openFamilies = openAges.flatMap(([lo, hi]) => openShares.map(([name, share]) =>
-    family(name + lo, dropTiers, () => ({ sinceOpen:{ lo, hi }, openRecovery:{ ...share } }), t => ({ dropsPct:t }), { track:'drop' })));
+  // From 0.6 to 1.5 times a positive reading, widened to whole numbers, inside [min, max].
+  function around(v, min, max = Infinity) {
+    const lo = Math.max(min, Math.floor(0.6 * v + tolerance));
+    return { lo, hi:Math.min(max, Math.max(lo + 1, Math.ceil(1.5 * v - tolerance))) };
+  }
+  // The close under its 200-day average: by how far below and whether the line itself has risen or fallen over the latest
+  // 21 sessions. A flat line counts as rising.
+  const zoneLine = 200;
+  const zone = family('zone', [zoneLine], () => ({ runN:{ lo:null, hi:-1 } }), t => ({ maNDays:t }), { track:'line',
+    stage:(view, e, at) => {
+      const depth = around(-eventSeries(view, 'maN', e.params)[at], 0), slope = eventSeries(view, 'maSlope', e.params)[at];
+      return { maN:{ lo:-depth.hi, hi:-depth.lo + 0 }, ...(Number.isFinite(slope) ? { maSlope:slope >= 0 ? { lo:0, hi:null } : { lo:null, hi:0 } } : {}) };
+    } });
+  // A big drop the close has not yet won back, followed until it is, for a year at most: by how long ago it was and how
+  // much is still to win back (100 less the recovery share), its tiers the size of the drop.
+  const open = family('open', dropTiers, () => ({ sinceOpen:{ lo:1, hi:252 } }), t => ({ dropsPct:t }), { track:'drop',
+    subject:(view, e, at) => at - eventSeries(view, 'sinceOpen', e.params)[at],
+    stage:(view, e, at) => {
+      const left = around(100 - eventSeries(view, 'openRecovery', e.params)[at], 0);
+      return { sinceOpen:around(eventSeries(view, 'sinceOpen', e.params)[at], 1, 252), openRecovery:{ lo:100 - left.hi, hi:left.lo ? 100 - left.lo : null } };
+    } });
+  // Two big drops at most 21 sessions apart, from the second until both are won back, for a year at most; its tiers the
+  // size both drops exceed. On the day of the second, the repeated drop below applies instead.
+  const pair = family('pair', dropTiers, () => ({ pairAge:{ lo:1, hi:252 } }), t => ({ dropsPct:t }), { track:'drop',
+    subject:(view, e, at) => at - eventSeries(view, 'pairAge', e.params)[at],
+    stage:(view, e, at) => ({ pairAge:around(eventSeries(view, 'pairAge', e.params)[at], 1, 252) }) });
   // A close crossing an average line, one family for each line and direction: its tiers are the sessions the close had
   // stayed on the other side, from two (not just undoing the day before) to a year.
   const stays = Object.freeze([2, 5, 10, 21, 63, 126, 252]);
@@ -831,7 +880,7 @@
     family('crossUp' + days, stays, t => ({ runN:{ lo:1, hi:1 }, runNp:{ lo:null, hi:-t } }), () => ({ maNDays:days })),
     family('crossDown' + days, stays, t => ({ runN:{ lo:-1, hi:-1 }, runNp:{ lo:t, hi:null } }), () => ({ maNDays:days }))]);
   const eventFamilies = Object.freeze([
-    ...zoneFamilies,
+    zone,
     family('up1', [3, 4, 5, 7, 10], t => atLeast('r1', t)),
     family('down1', dropTiers, t => atMost('r1', -t)),
     // A second big fall within a month: the day's fall, with one of at least the same size among the 21 sessions before.
@@ -851,7 +900,8 @@
     family('upMonths', [5, 6, 7, 8, 10, 12], t => atLeast('months', t)),
     family('downMonths', [3, 4, 5, 6, 7], t => atMost('months', -t)),
     family('quickRecovery', [3, 5, 7], () => ({ sinceDrop:{ lo:1, hi:5 }, recovery:{ lo:100, hi:null } }), t => ({ dropsPct:t })),
-    ...openFamilies,
+    open,
+    pair,
     // The day a fall still open after five sessions is won back (within five sessions it is the quick recovery above).
     family('wonBack', [3, 4, 5, 7, 10], () => ({ backAge:{ lo:6, hi:null } }), t => ({ dropsPct:t })),
     // The first close of a fall from the 252-day high to reach a depth; later closes back and forth across it do not count.
@@ -896,6 +946,11 @@
     if (!f || !f.tiers.includes(tier)) throw new Error('未知的情形：' + key);
     return { key:key + ':' + tier, family:key, tier, conditions:f.conditions(tier), params:f.params(tier) };
   }
+  // A followed situation as close `at` reads it: the family's ranges around that close's readings, named in its key.
+  function staged(view, e, at) {
+    const ranges = familyByKey[e.family].stage(view, e, at);
+    return { ...e, key:e.key + '@' + Object.entries(ranges).map(([id, r]) => id + '=' + formatRange(r)).join(','), conditions:{ ...e.conditions, ...ranges } };
+  }
   // The readings a situation needs, at its own lookbacks; shared by every situation on the same frame.
   function eventSeries(view, id, params) {
     const m = byId[id];
@@ -924,6 +979,14 @@
     if (!Number.isInteger(age) || j < 1) return null;
     return { date:view.dates[j], move:(c[j] / c[j - 1] - 1) * 100, share:(c[at] - c[j]) / (c[j - 1] - c[j]) * 100 + 0 };
   }
+  // The two big drops a pair situation follows on close `at`: the date and one-day move of each. Null for any other.
+  function pairOf(view, e, at) {
+    if (!e.conditions.pairAge) return null;
+    const p = pairOn(view, e.params.dropsPct), c = view.closes;
+    if (!Number.isInteger(p.age[at])) return null;
+    const drop = j => ({ date:view.dates[j], move:(c[j] / c[j - 1] - 1) * 100 });
+    return { first:drop(at - p.gap[at]), second:drop(at - p.age[at]) };
+  }
   // The stay under the line a followed line situation reads on close `at`: the session the close went below, the sessions
   // it has stayed there, and its gap to the line now and at its deepest since. Null for any other situation.
   function stayOf(view, e, at) {
@@ -936,12 +999,24 @@
   }
   // Which outside history a situation reads, so a gap can be named: VIX, the other index, or neither.
   const eventSource = e => Object.keys(e.conditions).map(id => byId[id].source).find(s => s === 'vix' || s === 'peer') || null;
-  // The situations of close `at`: the strongest tier of each family it meets. A family whose VIX or other-index reading is
-  // unknown there is listed apart, since it may or may not apply.
-  function eventsOn(view, at) {
+  // The situations of close `at`: the strongest tier of each family it meets. A followed family gives each thing it follows
+  // once, oldest first, at the smallest size it is followed at (`follows(f, t)`), so it is set beside the most days, with
+  // the ranges around this close. A family whose VIX or other-index reading is unknown there is listed apart, since it may
+  // or may not apply.
+  function eventsOn(view, at, follows = () => true) {
     const found = [], unknown = [];
     for (const f of eventFamilies) {
-      if (f.yields && found.some(e => e.family === f.yields)) continue;
+      if (f.stage) {
+        const seen = new Map();
+        for (const t of f.tiers) {
+          const e = eventOf(f.key, t);
+          if (!follows(f, t) || !inEvent(view, e, at)) continue;
+          const subject = f.subject ? f.subject(view, e, at) : 0;
+          if (!seen.has(subject)) seen.set(subject, staged(view, e, at));
+        }
+        found.push(...[...seen].sort((a, b) => a[0] - b[0]).map(([, e]) => e));
+        continue;
+      }
       let state = false;
       for (const t of [...f.tiers].reverse()) {
         const e = eventOf(f.key, t), s = inEvent(view, e, at);
@@ -1051,11 +1126,11 @@
     const view = framed(data), at = refOf(view, ref), list = checkHorizons(horizons), o = { ...eventDefaults, shifts };
     checkStudy(era);
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
-    const { found, unknown } = eventsOn(view, at), progress = { done:0, total:found.length * list.length || 1 };
-    const universe = eventUniverse(view, era), tracked = [], events = [], common = [];
-    // What is followed every day, however common: a close under the line, and a drop of at least the followed size.
+    // What is followed every day, however common: a close under the line, and drops of at least the followed size.
     const track = { line:zoneLine, drop:followedDrop(view, era, o.rare) };
-    const followed = e => { const kind = familyByKey[e.family].track; return kind === 'line' || (kind === 'drop' && track.drop !== null && e.tier >= track.drop); };
+    const follows = (f, t) => f.track === 'line' || (f.track === 'drop' && track.drop !== null && t >= track.drop);
+    const { found, unknown } = eventsOn(view, at, follows), progress = { done:0, total:found.length * list.length || 1 };
+    const universe = eventUniverse(view, era), tracked = [], events = [], common = [];
     for (const e of found) {
       const key = 'event:' + era + ':' + shifts + ':' + e.key, saved = view.cache.get(key) || {};
       let inside = null;
@@ -1064,8 +1139,8 @@
         inside = new Uint8Array(view.n);
         for (let i = 0; i < view.n; i++) inside[i] = inEvent(view, e, i) ? 1 : 0;
       };
-      const { days, share } = eventShare(view, era, e), follow = followed(e);
-      const notes = { fall:fallOf(view, e, at), stay:stayOf(view, e, at), days, share };
+      const { days, share } = eventShare(view, era, e), follow = !!familyByKey[e.family].track;
+      const notes = { fall:fallOf(view, e, at), stay:stayOf(view, e, at), pair:pairOf(view, e, at), days, share };
       if (!follow && share >= o.rare) {
         common.push({ ...e, ...notes });
         progress.done += list.length;

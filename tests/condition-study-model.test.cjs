@@ -413,6 +413,42 @@ test('a big drop not yet won back is followed for 252 sessions, behind any later
   assert.ok(Number.isFinite(split.values.sinceOpen[301]) && Number.isNaN(split.values.sinceOpen[302]) && Number.isNaN(split.values.openRecovery[302]));
 });
 
+test('two big drops at most 21 sessions apart are followed from the second until the close has won back both, for 252 sessions', () => {
+  const closes = walk(1400, 9), n = closes.length, d = C.compute(sessions(closes)), seen = { none:0, followed:0, behind:0, apart:0 };
+  for (const pct of [1, 2.5, 4]) {
+    const f = C.frame(d, { params:{ dropsPct:pct } }), drops = [];
+    for (let j = 1; j < n; j++) if (C.isDrop(closes[j - 1], closes[j], pct)) drops.push(j);
+    // Forward: two drops in a row at most 21 sessions apart are open from the second until the session before the first
+    // close at or above the higher of the two closes before them; a close reads the open pair whose second drop is latest.
+    const second = new Int32Array(n).fill(-1);
+    for (let k = 1; k < drops.length; k++) {
+      const a = drops[k - 1], b = drops[k], mark = Math.max(closes[a - 1], closes[b - 1]);
+      if (b - a > 21) { seen.apart++; continue; }
+      for (let i = b; i < n && i <= b + 252 && closes[i] < mark; i++) second[i] = Math.max(second[i], b);
+    }
+    for (let i = 0; i < n; i++) {
+      if (second[i] < 0) { assert.ok(Number.isNaN(f.values.pairAge[i]), pct + '@' + i); seen.none++; continue; }
+      assert.equal(f.values.pairAge[i], i - second[i], pct + '@' + i);
+      seen.followed++;
+      if (f.values.sinceDrop[i] < i - second[i]) seen.behind++;
+    }
+  }
+  assert.ok(seen.none && seen.followed && seen.behind && seen.apart, JSON.stringify(seen));
+  // A drop of 6.4%, then one of 5.6% five sessions later that is won back the next day while the first is not: the pair
+  // is followed from the second until a close is back at 100, the close before the first.
+  const flat = [...Array(300).fill(100), 93.6, 96, 97, 97, 97, 91.6, 97.2, 95.52];
+  const g = C.frame(C.compute(sessions([...flat, 100])), { params:{ dropsPct:5 } }).values.pairAge;
+  assert.deepEqual([g[304], g[305], g[306], g[307], g[308]], [NaN, 0, 1, 2, NaN]);
+  // Two drops 22 sessions apart are not a pair.
+  const apart = [...Array(300).fill(100), 93.6, ...Array(21).fill(95), 89];
+  assert.ok(C.frame(C.compute(sessions(apart)), { params:{ dropsPct:5 } }).values.pairAge.every(v => Number.isNaN(v)));
+  // Nor is a pair followed across an outage.
+  const broken = sessions(flat.map((v, i) => i < 306 ? v : v * .9));
+  for (let i = 306; i < broken.length; i++) broken[i][0] = new Date(Date.parse(broken[i][0] + 'T00:00:00Z') + 60 * 86400000).toISOString().slice(0, 10);
+  const split = C.frame(C.compute(broken), { params:{ dropsPct:5 } }).values.pairAge;
+  assert.deepEqual([split[305], split[306], split[307]], [0, NaN, NaN]);
+});
+
 test('turning points: how deep a decline went before the day, sessions since the last 252-day low, the drop won back that day and monthly runs', () => {
   const closes = walk(1400, 9), n = closes.length, rows = sessions(closes), d = C.compute(rows), v = d.values;
   // The deepest close below a high from the session after it to the session before the signal day: the latest 252-day

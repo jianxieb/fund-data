@@ -47,6 +47,15 @@ const H = C.eventDefaults.horizons;
 const deepest = values => { let at = 1300; for (let i = 1300; i < 2300; i++) if (values[i] < values[at]) at = i; return at; };
 const fall = deepest(view.values.r21), rally = deepest(view.values.r21.map(v => -v)), refs = [fall, rally, 1777, view.last];
 const order = e => C.eventFamilies.findIndex(f => f.key === e.family);
+// The families followed every day, compared with the days around the reference close's own readings.
+const followedFamilies = new Set(C.eventFamilies.filter(f => f.stage).map(f => f.key));
+// The range the card sets around a positive reading: 0.6 to 1.5 times it, widened to whole numbers, inside [min, max].
+const around = (v, min, max = Infinity) => {
+  const lo = Math.max(min, Math.floor(.6 * v + 1e-9));
+  return { lo, hi:Math.min(max, Math.max(lo + 1, Math.ceil(1.5 * v - 1e-9))) };
+};
+// The share of a drop won back, ranged by the part still to win back (100 less the share).
+const shareRange = share => { const left = around(100 - share, 0); return { lo:100 - left.hi, hi:left.lo ? 100 - left.lo : null }; };
 
 // The page's own frame at a set of lookbacks and an observation period: applying a situation sets them.
 const frames = new WeakMap();
@@ -113,10 +122,10 @@ test('every situation is a set of the page\'s own conditions, with the lookbacks
   }
   // A stronger tier holds only days of a milder one, except where the tiers are different events: a pullback that first
   // reached 20% that day had reached 10% before, as a VIX close first at 30 had passed 20; a recovery from a fall of 3% or
-  // 5%; a fall of 7% still followed while a later fall of 5% is followed at the milder tier; and the bands under the
-  // 200-day line, which share only their edges.
-  const apart = new Set(['drawdown', 'vixSpike', 'quickRecovery', 'below200Up', 'below200Down', ...C.eventFamilies.filter(f => f.key.startsWith('open')).map(f => f.key)]);
-  assert.equal(apart.size, 17, 'four stretches by three shares of a drop not yet won back');
+  // 5%; and a fall of 7%, or two of them, still followed while a later fall of 5% is followed at the milder tier.
+  assert.deepEqual([...followedFamilies], ['zone', 'open', 'pair']);
+  assert.equal(C.eventFamilies.length, 59);
+  const apart = new Set(['drawdown', 'vixSpike', 'quickRecovery', 'open', 'pair']);
   for (const f of C.eventFamilies) {
     if (apart.has(f.key)) continue;
     for (let k = 1; k < f.tiers.length; k++) {
@@ -130,14 +139,12 @@ test('every situation is a set of the page\'s own conditions, with the lookbacks
 
 test('a close takes the strongest tier of each family it meets, whatever came after', () => {
   const met = s => [...s.tracked, ...s.events, ...s.common].sort((a, b) => order(a) - order(b)).map(e => e.key);
-  // A family that yields to another is left out when that one is met too: a flat line counts as rising.
-  const family = key => C.eventFamilies.find(f => f.key === key);
-  assert.deepEqual(C.eventFamilies.filter(f => f.yields).map(f => [f.key, f.yields]), [['below200Down', 'below200Up']]);
+  // The followed families are checked on their own below.
+  const plain = s => met(s).filter(key => !followedFamilies.has(key.split(':')[0]));
   for (const ref of refs) {
     const s = C.events(view, { ref, shifts:50 });
-    const expected = C.eventFamilies.filter(f => !f.yields || strongest(view, family(f.yields), ref) === undefined)
-      .map(f => { const t = strongest(view, f, ref); return t === undefined ? null : f.key + ':' + t; }).filter(Boolean);
-    assert.deepEqual(met(s), expected, view.dates[ref]);
+    const expected = C.eventFamilies.filter(f => !f.stage).map(f => { const t = strongest(view, f, ref); return t === undefined ? null : f.key + ':' + t; }).filter(Boolean);
+    assert.deepEqual(plain(s), expected, view.dates[ref]);
     assert.ok(expected.length >= 1, 'a situation on ' + view.dates[ref]);
     assert.deepEqual([s.ref, s.date, s.era, s.horizons, s.shifts], [ref, view.dates[ref], 'all', H, 50]);
   }
@@ -153,10 +160,10 @@ test('only situations that fewer than 1% of counted days share are judged; the m
   for (const [source, era] of [[view, 'all'], [earlyView, 'exclude_dotcom'], [frameAt(view, {}, 2), 'all']]) {
     // How rare a situation is counts every day with a result one session later, over the same range and period.
     const universe = countedDays(source, era, 1), shareOf = e => universe.filter(d => meets(source, e, d) === true).length / universe.length;
-    // Followed every day, however common: a close under the 200-day line, and a drop not yet won back of a size whose
-    // one-day falls are themselves rare.
+    // Followed every day, however common: a close under the 200-day line, and a drop not yet won back, or two of them, of a
+    // size whose one-day falls are themselves rare. Their narrow ranges are never listed as rare.
     const drop = [3, 4, 5, 7, 10].find(t => shareOf(C.eventOf('down1', t)) < .01) ?? null;
-    const follows = e => e.family.startsWith('below200') || (e.family.startsWith('open') && drop !== null && e.tier >= drop);
+    const follows = e => followedFamilies.has(e.family);
     for (const ref of [fall, rally, 1777, source.last]) {
       const s = C.events(source, { ref, era, shifts:20 });
       assert.deepEqual([s.rare, s.universe, s.track], [.01, universe.length, { line:200, drop }]);
@@ -165,6 +172,7 @@ test('only situations that fewer than 1% of counted days share are judged; the m
         assert.deepEqual([e.days, close(e.share, days / universe.length)], [days, true], e.key + ' ' + era);
         assert.equal(s.tracked.includes(e), follows(e), e.key + ' on ' + source.dates[ref]);
         assert.equal(s.events.includes(e), !follows(e) && days / universe.length < .01, e.key + ' on ' + source.dates[ref] + ', ' + days + ' days');
+        if (follows(e) && e.family !== 'zone') assert.ok(drop !== null && e.tier >= drop, e.key + ' is of a followed size');
       }
       assert.ok(s.common.every(e => e.cells === undefined), 'a common situation is not judged');
       assert.ok(s.tracked.every(e => Object.keys(e.cells).length === H.length), 'a followed situation is judged');
@@ -331,48 +339,123 @@ test('the run goes in steps that report how far it has got, and gives the same r
   assert.throws(() => C.events(view, { shifts:0 }), /平移次数/);
 });
 
-test('a close under its 200-day line is followed every day it stays there, by depth and by whether the line rises', () => {
+test('a close under its 200-day line is followed every day it stays there, beside days as far under a line moving the same way', () => {
   const line = frameAt(view, { maNDays:200 }).values;
-  const band = gap => [20, 10, 5, 3].find(t => -gap >= t - 1e-9) ?? 0;
-  let under = 0, deep = 0;
-  const seen = new Set();
+  let under = 0, deep = 0, falling = 0;
   for (let ref = 250; ref <= view.last; ref += 4) {
-    const s = C.events(view, { ref, shifts:1, horizons:[5] }), zone = [...s.tracked, ...s.events, ...s.common].filter(e => e.family.startsWith('below200'));
+    const s = C.events(view, { ref, shifts:1, horizons:[5] }), zone = [...s.tracked, ...s.events, ...s.common].filter(e => e.family === 'zone');
     if (!(line.runN[ref] <= -1)) { assert.deepEqual(zone, [], 'nothing on ' + view.dates[ref]); continue; }
     under++;
     assert.equal(zone.length, 1, view.dates[ref]);
     const e = zone[0], k = -line.runN[ref];
     assert.ok(s.tracked.includes(e), 'followed however common');
-    assert.equal(e.key, (line.maSlope[ref] >= 0 ? 'below200Up' : 'below200Down') + ':' + band(line.maN[ref]), view.dates[ref]);
+    // From 0.6 to 1.5 times as far under the line, widened to whole percents, with the line rising (flat counts) or falling
+    // as it is on the day.
+    const depth = around(-line.maN[ref], 0), slope = line.maSlope[ref] >= 0 ? { lo:0, hi:null } : { lo:null, hi:0 };
+    const ranges = { maN:{ lo:-depth.hi, hi:-depth.lo + 0 }, maSlope:slope };
+    assert.deepEqual([e.key, e.tier, e.params, e.conditions], ['zone:200@maN=' + C.formatRange(ranges.maN) + ',maSlope=' + C.formatRange(slope), 200, { maNDays:200 },
+      { runN:{ lo:null, hi:-1 }, ...ranges }], view.dates[ref]);
+    assert.equal(meets(view, e, ref), true, 'the close is inside its own ranges');
     // The stay it follows: the close that went under the line, the sessions since, and the gap now and at its deepest.
     assert.deepEqual(e.stay, { date:view.dates[ref - k + 1], days:k, gap:line.maN[ref], deepest:Math.min(...line.maN.slice(ref - k + 1, ref + 1)) });
     assert.ok(line.runN[ref - k] >= 0, 'the session before was not under the line');
     if (e.stay.deepest < e.stay.gap) deep++;
-    seen.add(e.family);
+    if (slope.hi === 0) falling++;
   }
-  assert.ok(under >= 60 && deep >= 20 && seen.size === 2, under + ' closes under the line, ' + deep + ' past their deepest, ' + [...seen]);
+  assert.ok(under >= 60 && deep >= 20 && falling >= 10, under + ' closes under the line, ' + deep + ' past their deepest, ' + falling + ' under a falling line');
   // Closes on a flat line are not under it; the first close below starts the stay, and the line it pulls down is falling.
+  // A close 9.95% under the line is set beside days 5% to 15% under a falling one.
   const flat = sessions([...Array(260).fill(100), ...Array(5).fill(90)]), fv = C.frame(C.compute(flat, { vix:vixOf(flat) }));
-  const zoneOn = ref => C.events(fv, { ref, shifts:1, horizons:[5] }).tracked.filter(e => e.family.startsWith('below200')).map(e => [e.key, e.stay.days, e.stay.date]);
+  const zoneOn = ref => C.events(fv, { ref, shifts:1, horizons:[5] }).tracked.filter(e => e.family === 'zone').map(e => [e.key, e.stay.days, e.stay.date]);
   assert.deepEqual(zoneOn(259), []);
-  assert.deepEqual(zoneOn(260), [['below200Down:5', 1, flat[260][0]]]);
-  assert.deepEqual(zoneOn(fv.last), [['below200Down:5', 5, flat[260][0]]]);
+  assert.deepEqual(zoneOn(260), [['zone:200@maN=-15~-5,maSlope=~0', 1, flat[260][0]]]);
+  assert.deepEqual(zoneOn(fv.last), [['zone:200@maN=-15~-5,maSlope=~0', 5, flat[260][0]]]);
 });
 
-test('a drop not yet won back is followed every day when one-day falls of its size are rare, and only judged by rarity when they are not', () => {
+test('a drop not yet won back is followed every day when one-day falls of its size are rare, beside days as long after such a drop with as much to win back', () => {
   // Wider daily swings, so a 3% fall is routine and only larger ones are rare.
   const rows = sessions(walk(2600, 21, { vol:.02 })), wide = C.frame(C.compute(rows, { vix:vixOf(rows) }));
   const universe = countedDays(wide, 'all', 1), shareOf = e => universe.filter(d => meets(wide, e, d) === true).length / universe.length;
   const drop = [3, 4, 5, 7, 10].find(t => shareOf(C.eventOf('down1', t)) < .01);
   assert.ok(drop >= 4, 'falls of 3% are routine here');
-  let followed = 0, judged = 0;
+  let followed = 0;
   for (let ref = 300; ref <= wide.last; ref += 3) {
-    const s = C.events(wide, { ref, shifts:1, horizons:[5] });
+    const s = C.events(wide, { ref, shifts:1, horizons:[5] }), open = [...s.tracked, ...s.events, ...s.common].filter(x => x.family === 'open');
     assert.equal(s.track.drop, drop);
-    for (const e of [...s.tracked, ...s.events, ...s.common].filter(x => x.family.startsWith('open'))) {
-      if (e.tier >= drop) { assert.ok(s.tracked.includes(e), e.key + ' on ' + wide.dates[ref]); followed++; }
-      else { assert.ok(!s.tracked.includes(e) && s.events.includes(e) === e.share < .01, e.key + ' on ' + wide.dates[ref]); judged++; }
+    // Each drop not yet won back of a followed size, once, oldest first, at the smallest followed size at which it is the
+    // drop followed, so it is set beside the most days; a smaller drop is not listed.
+    const expected = new Map();
+    for (const t of [3, 4, 5, 7, 10].filter(t => t >= drop)) {
+      const v = frameAt(wide, { dropsPct:t }).values, age = v.sinceOpen[ref];
+      if (!(age >= 1) || expected.has(ref - age)) continue;
+      expected.set(ref - age, [t, { sinceOpen:around(age, 1, 252), openRecovery:shareRange(v.openRecovery[ref]) }]);
+    }
+    const drops = [...expected.keys()].sort((x, y) => x - y);
+    assert.deepEqual(open.map(e => [e.tier, e.conditions]), drops.map(j => expected.get(j)), wide.dates[ref]);
+    for (const e of open) {
+      const at = drops[open.indexOf(e)];
+      assert.ok(s.tracked.includes(e), e.key + ' on ' + wide.dates[ref]);
+      assert.equal(e.key, 'open:' + e.tier + '@sinceOpen=' + C.formatRange(e.conditions.sinceOpen) + ',openRecovery=' + C.formatRange(e.conditions.openRecovery));
+      assert.equal(meets(wide, e, ref), true, 'the close is inside its own ranges');
+      assert.equal(e.fall.date, wide.dates[at]);
+      followed++;
     }
   }
-  assert.ok(followed >= 20 && judged >= 20, followed + ' followed, ' + judged + ' judged by rarity');
+  assert.ok(followed >= 20, followed + ' followed');
+  // Day 20 after a drop of 6% with a sixth of it won back: days 12 to 30, with from −25% to 50% won back. On these flat
+  // closes a one-day fall of 3% is already rare, so 3% is the smallest size followed.
+  const closes = [...Array(300).fill(100), 94, ...Array(20).fill(95)], one = sessions(closes), ov = C.frame(C.compute(one, { vix:vixOf(one) }));
+  const solo = C.events(ov, { ref:ov.last, shifts:1, horizons:[5] }), e = solo.tracked.find(x => x.family === 'open');
+  assert.deepEqual([solo.track.drop, e.key, e.fall.date], [3, 'open:3@sinceOpen=12~30,openRecovery=-25~50', one[300][0]]);
+  // A fall of 8%, then one of 5.6% thirty sessions later, neither won back: both are followed, the first at 7%, the
+  // smallest size at which the later one does not take its place.
+  const both = [...Array(300).fill(100), 92, ...Array(29).fill(95), 89.7, ...Array(5).fill(90)], bv = C.frame(C.compute(sessions(both)));
+  assert.deepEqual(C.events(bv, { ref:bv.last, shifts:1, horizons:[5] }).tracked.filter(x => x.family !== 'zone').map(x => [x.key, x.fall.date]),
+    [['open:7@sinceOpen=21~53,openRecovery=-88~25', bv.dates[300]], ['open:3@sinceOpen=3~8,openRecovery=-42~44', bv.dates[330]]]);
+});
+
+test('two big drops at most 21 sessions apart are followed from the second until both are won back, beside days as long after such a pair', () => {
+  // Falls of about 6% planted in pairs 10, 1 and 15 sessions apart, and two 31 sessions apart that are not a pair.
+  const planted = new Map([[500, -.062], [510, -.062], [1200, -.073], [1201, -.073], [1900, -.057], [1915, -.057], [2300, -.062], [2331, -.062]]);
+  const rows = sessions(walk(2600, 21, { vol:.02, move:(i, step) => planted.get(i) ?? step })), wide = C.frame(C.compute(rows, { vix:vixOf(rows) })), c = wide.closes;
+  const drop = C.events(wide, { ref:wide.last, shifts:1, horizons:[5] }).track.drop;
+  assert.ok(drop >= 4 && drop <= 5, 'falls of 6% are followed');
+  let followed = 0;
+  const seconds = new Set();
+  for (let ref = 300; ref <= wide.last; ref++) {
+    const s = C.events(wide, { ref, shifts:1, horizons:[5] }), pairs = [...s.tracked, ...s.events, ...s.common].filter(x => x.family === 'pair');
+    // Each such pair of a followed size, once, oldest first, at the smallest followed size at which it is the pair followed.
+    const expected = new Map();
+    for (const t of [3, 4, 5, 7, 10].filter(t => t >= drop)) {
+      const age = frameAt(wide, { dropsPct:t }).values.pairAge[ref];
+      if (!(age >= 1) || expected.has(ref - age)) continue;
+      // The drop before the second, found again from the closes.
+      let first = ref - age - 1;
+      while (!C.isDrop(c[first - 1], c[first], t)) first--;
+      expected.set(ref - age, [t, { pairAge:around(age, 1, 252) }, { first:wide.dates[first], second:wide.dates[ref - age] }]);
+    }
+    assert.deepEqual(pairs.map(e => [e.tier, e.conditions, { first:e.pair.first.date, second:e.pair.second.date }]),
+      [...expected.keys()].sort((x, y) => x - y).map(j => expected.get(j)), wide.dates[ref]);
+    for (const e of pairs) {
+      assert.ok(s.tracked.includes(e) && meets(wide, e, ref) === true, e.key + ' on ' + wide.dates[ref]);
+      assert.equal(e.key, 'pair:' + e.tier + '@pairAge=' + C.formatRange(e.conditions.pairAge));
+      seconds.add(e.pair.second.date);
+      for (const d of [e.pair.first, e.pair.second]) {
+        const j = wide.dates.indexOf(d.date);
+        assert.ok(Math.abs(d.move - (c[j] / c[j - 1] - 1) * 100) < 1e-9 && d.move < -e.tier, d.date);
+      }
+      followed++;
+    }
+  }
+  assert.ok(followed >= 20, followed + ' followed');
+  for (const i of [510, 1201, 1915]) assert.ok(seconds.has(wide.dates[i]), 'the planted pair ending ' + wide.dates[i]);
+  assert.ok(!seconds.has(wide.dates[2331]), 'two falls 31 sessions apart are not a pair');
+  // The same two falls ten sessions apart: both are followed, and so is the pair, from the second.
+  const near = [...Array(300).fill(100), 92, ...Array(9).fill(95), 89.7, ...Array(5).fill(90)], nv = C.frame(C.compute(sessions(near)));
+  const s = C.events(nv, { ref:nv.last, shifts:1, horizons:[5] }), pair = s.tracked.find(x => x.family === 'pair');
+  assert.deepEqual(s.tracked.map(x => x.key), ['zone:200@maN=-15~-5,maSlope=~0', 'open:7@sinceOpen=9~23,openRecovery=-88~25', 'open:3@sinceOpen=3~8,openRecovery=-42~44', 'pair:3@pairAge=3~8']);
+  assert.deepEqual([pair.pair.first.date, pair.pair.second.date], [nv.dates[300], nv.dates[310]]);
+  // Back at 100, the close before the first fall, both are won back and nothing is followed.
+  const back = C.frame(C.compute(sessions([...near, 100])));
+  assert.deepEqual(C.events(back, { ref:back.last, shifts:1, horizons:[5] }).tracked.map(x => x.family), []);
 });
