@@ -69,7 +69,7 @@ def audit(snapshot, today=None):
     labels = {'fund_batch': '基金批量净值接口', 'funds': '海外基金', 'research_funds': '扩展基金', 'stocks': 'A股',
               'overseas_stocks': '美股', 'indices': '国内指数', 'portfolio': '标的行情',
               'crossborder': '跨境基金', 'bank_fx': '银行参考牌价',
-              'market_history': '市场历史', 'fund_actions': '基金分红记录',
+              'fund_actions': '基金分红记录',
               'etf_distributions': 'ETF分配记录', 'return_indices': '指数比较',
               'financial_events': '金融事件历史'}
     failed = [(name, entry) for name, entry in (snapshot.get('UPDATE_STATUS') or {}).get('datasets', {}).items()

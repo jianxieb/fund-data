@@ -19,7 +19,6 @@ from data_status import atomic_text
 OUT = ROOT / 'data' / 'condition-study'
 CACHE = ROOT / '.tmp-strategy'
 CACHE_NAME = 'condition-study-vix.json'
-# The same official file the market-history page reads; that page keeps only its own 20-year window.
 SOURCE_URL = 'https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv'
 HEADER = ['DATE', 'OPEN', 'HIGH', 'LOW', 'CLOSE']
 NEW_YORK = ZoneInfo('America/New_York')

@@ -12,7 +12,7 @@ OUTPUT_PATHS = ('index.html', ':(top,glob)data/*.js', ':(top,glob)data/*.json',
                 'data/portfolio', 'data/return-comparison', 'data/drop-study', 'data/condition-study')
 MEANINGFUL_PATHS = (
     'data/snapshot.js', 'data/overseas-stocks.js', 'data/indices.js', 'data/index-history.json',
-    'data/market-history.json', 'data/screening.js', 'data/fund-actions.json', 'data/crossborder.js',
+    'data/screening.js', 'data/fund-actions.json', 'data/crossborder.js',
     'data/etf-distributions.js', 'data/money-flow-quotes.js', ':(top,glob)data/*validation.json',
     ':(top,glob)data/verification*.json', ':(top,glob)data/*reconciliation.json', 'data/portfolio', 'data/return-comparison',
     'data/financial-events-history.json', 'data/drop-study', 'data/condition-study',
@@ -85,7 +85,6 @@ def test_generated_data(root):
 
 def validate_outputs(root):
     command([sys.executable, 'scripts/check_refresh.py'], root)
-    command([sys.executable, 'market_history.py', '--check'], root)
     command([sys.executable, 'scripts/build_return_indices.py', '--check'], root)
     command([sys.executable, 'scripts/build_drop_highs.py', '--check'], root)
     command([sys.executable, 'scripts/build_condition_vix.py', '--check'], root)

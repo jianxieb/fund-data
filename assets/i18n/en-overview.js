@@ -39,8 +39,6 @@
     '{0} / {1} / {2} / {3} / {4}年': '{0} / {1} / {2} / {3} / {4} years',
     '回报分布 / 亏损月份': 'Return distribution / losing months',
     '继续研究市场、公司与投资方案': 'Keep researching markets, companies and investment plans',
-    '把标普{0}、纳斯达克{1}的价格与估值、波动和利率放到同一时间轴。': 'Put the prices, valuations, volatility and interest rates of the S&P {0} and Nasdaq-{1} on one timeline.',
-    '价格与指标叠图': 'Price & indicator overlays',
     '年度表现': 'Annual performance',
     '按近期涨跌、回撤、均线、VIX 与大跌后的收复情况匹配历史行情，并比较美国中期选举和均线穿越之后的收益与回撤。': 'Match history by recent moves, drawdowns, moving averages, VIX and recovery after sharp falls, and compare returns and drawdowns after US midterm elections and moving-average crossovers.',
     '行情条件': 'Market conditions',

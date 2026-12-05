@@ -337,22 +337,6 @@
         }
       }
     },
-    "market_history": {
-      "status": "success",
-      "attemptedAt": "2026-12-05T03:41:27+00:00",
-      "exitCode": 0,
-      "seconds": 6.75,
-      "mode": "online",
-      "message": "执行成功；数据准确性与日期由质量报告单独说明。",
-      "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2026-12-05T03:41:27+00:00",
-        "exitCode": 0,
-        "seconds": 6.75,
-        "mode": "online",
-        "message": "执行成功；数据准确性与日期由质量报告单独说明。"
-      }
-    },
     "fund_batch": {
       "status": "partial",
       "attemptedAt": "2026-12-05T03:38:55+00:00",
@@ -461,22 +445,6 @@
         "attemptedAt": "2026-12-05T03:41:32+00:00",
         "exitCode": 0,
         "seconds": 1.23,
-        "mode": "online",
-        "message": "执行成功；数据准确性与日期由质量报告单独说明。"
-      }
-    },
-    "market_history_pe": {
-      "status": "success",
-      "attemptedAt": "2026-12-05T03:41:14+00:00",
-      "exitCode": 0,
-      "seconds": 1.45,
-      "mode": "online",
-      "message": "执行成功；数据准确性与日期由质量报告单独说明。",
-      "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2026-12-05T03:41:14+00:00",
-        "exitCode": 0,
-        "seconds": 1.45,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }

@@ -98,8 +98,6 @@
     '剩余{0}年': '{0} {0?year:years} left',
     '{0}年债券': '{0}-year bond',
     '相对面值 {0}%': 'vs face value {0}%',
-    '查看历史叠图：{0}年国债收益率与标普{1}价格 ↗': 'See the historical overlay: {0}-year Treasury yield and S&P {1} price ↗',
-    '查看历史叠图：实际国债收益率与标普{0}价格 ↗': 'See the historical overlay: real Treasury yield and S&P {0} price ↗',
     // Global finance: scenario names
     '美元加息': 'US dollar rate hike',
     '软着陆降息': 'Soft-landing rate cut',
@@ -1151,11 +1149,5 @@
     '相比基准多付利息': 'Extra interest compared with the benchmark',
     '这是两笔本金、期限相同的新贷款比较。存量房贷要按剩余本金、剩余期限、重定价日和合同重新计算，不能直接套用差额。': 'This compares two new loans with the same principal and term. An existing mortgage must be recalculated from its remaining principal, remaining term, repricing date and contract, and the difference cannot be applied directly.',
     '知识内容加载失败，请刷新重试。': 'Failed to load the knowledge content; refresh and try again.',
-    '标普500价格与TTM PE': 'S&P 500 price and TTM P/E',
-    '实际国债收益率与标普500价格': 'Real Treasury yield and S&P 500 price',
-    '10年国债收益率与标普500价格': '10-year Treasury yield and S&P 500 price',
-    '10年—2年期限利差与标普500价格': '10-year minus 2-year term spread and S&P 500 price',
-    '金融条件指数与标普500价格': 'Financial conditions index and S&P 500 price',
-    'VIX与标普500价格': 'VIX and S&P 500 price',
   };
 });

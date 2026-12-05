@@ -61,7 +61,6 @@ jobs:
             .tmp-managers
             .tmp-snap/stocks
             .tmp-snap/overseas-stocks
-            .tmp-snap/market-history
             .tmp-buy-location
             .tmp-portfolio
           key: research-source-${{ runner.os }}-${{ github.run_id }}
@@ -99,7 +98,6 @@ jobs:
             .tmp-managers
             .tmp-snap/stocks
             .tmp-snap/overseas-stocks
-            .tmp-snap/market-history
             .tmp-buy-location
             .tmp-portfolio
           key: research-source-${{ runner.os }}-${{ github.run_id }}

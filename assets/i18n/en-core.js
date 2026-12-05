@@ -25,7 +25,6 @@
     '组合研究': 'Portfolio research',
     '研究总览': 'Research overview',
     '指数观察': 'Index watch',
-    '历史分位': 'Historical percentiles',
     '基金研究': 'Fund research',
     '个股深入': 'Stock deep dives',
     '金融传导': 'Financial transmission',

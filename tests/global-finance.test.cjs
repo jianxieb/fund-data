@@ -21,19 +21,6 @@ test('calculation links restore the assumptions that produced the displayed resu
   const safe=M.viewFromHash('#global-finance?panel=library&topic=%3Cscript%3E&category=invalid&q='+ 'a'.repeat(300),D,S);
   assert.equal(safe.topic,'dollar');assert.equal(safe.category,'all');assert.equal(safe.query.length,200);
 });
-test('knowledge research links resolve only to metrics actually published for the named index',()=>{
-  const history=require('../data/market-history.json');
-  const H=require('../assets/market-history-model.js');
-  for(const topic of D.topics){
-    const link=M.researchLink(topic.id);if(!link)continue;
-    const view=H.viewFromHash(link.href,history),market=history.markets.find(m=>m.id===view.market);
-    assert.ok([...market.metrics,...history.context.metrics].some(m=>m.id===new URLSearchParams(link.href.split('?')[1]).get('metric')));
-    assert.ok(link.label.includes('标普500'));assert.equal(view.years,20);
-  }
-  assert.equal(M.researchLink('gold'),null);
-  assert.equal(M.researchLink('unknown'),null);
-});
-
 test('fixed coupon bonds price at par when coupon and yield agree for all displayed maturities',()=>{
   for(const years of [2,10,30]) close(M.bondPrice({coupon:4,yieldRate:4,years}),100);
 });

@@ -107,12 +107,12 @@ class DailyIsolationTests(unittest.TestCase):
 
     def test_retained_source_failure_names_the_missing_source_in_quality_view(self):
         report = data_quality.audit({'UPDATE_STATUS': {'datasets': {
-            'market_history': {'status': 'timeout', 'error': '估值接口60秒内未完成'},
+            'financial_events': {'status': 'timeout', 'error': '事件行情60秒内未完成'},
             'bank_fx': {'status': 'failed', 'error': '  '},
         }}})
         source = next(d for d in report['datasets'] if d['id'] == 'source_refresh')
         self.assertEqual(len(source['issues']), 2)
-        self.assertIn('市场历史：估值接口60秒内未完成', source['issues'][0]['message'])
+        self.assertIn('金融事件历史：事件行情60秒内未完成', source['issues'][0]['message'])
         self.assertIn('银行参考牌价：来源本次未返回可用数据', source['issues'][1]['message'])
         self.assertTrue(all(i['severity'] == 'warning' for i in source['issues']))
 
@@ -242,7 +242,7 @@ class DailyIsolationTests(unittest.TestCase):
 
     def test_event_chapters_wait_for_the_new_index_catalog_while_unrelated_tasks_run_together(self):
         with tempfile.TemporaryDirectory() as temporary:
-            sequential = {'fund_actions', 'market_history', 'financial_events', 'drop_highs'}
+            sequential = {'fund_actions', 'financial_events', 'drop_highs'}
             independent = set(post_refresh.TASKS) - sequential
             barrier = threading.Barrier(len(independent))
             done, guard = set(), threading.Lock()
@@ -250,10 +250,8 @@ class DailyIsolationTests(unittest.TestCase):
             def run_task(name):
                 if name in independent:
                     barrier.wait(3)
-                if name in ('market_history', 'financial_events', 'drop_highs'):
+                if name in ('financial_events', 'drop_highs'):
                     self.assertTrue(independent <= done)
-                if name == 'financial_events':
-                    self.assertIn('market_history', done)
                 if name == 'drop_highs':
                     self.assertIn('financial_events', done)
                 with guard:

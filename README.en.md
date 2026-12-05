@@ -16,7 +16,7 @@ The English interface translates what the pages render. Names of Chinese funds, 
 
 | Question | Tools |
 | --- | --- |
-| How do the dollar, inflation and rates feed through to stocks, bonds, gold and property? Where does a current reading sit in its own history? | **Financial transmission, Historical events, Historical percentiles** |
+| How do the dollar, inflation and rates feed through to stocks, bonds, gold and property? | **Financial transmission, Historical events** |
 | Which market and instrument to study? Whose tenure drives a fund's return, and are a company's earnings durable? | **Index watch, Fund research, Stock deep dives** |
 | What happens if the same asset is bought in another month, held longer or bought in tranches? What about a whole portfolio? | **Holding-period study, Investing strategies, Portfolio simulator** |
 | Through which channel to hold it, how do taxes and fees change the result, and how does money go out, come back or get spent? | **Investment channels, Cross-border money flow** |
@@ -26,7 +26,6 @@ The research overview gathers these entry points. **Data & methods** lists, for 
 ## What it covers
 
 - **Markets and assets**: indices, ETFs, funds and stocks, mainly in mainland China and the United States, including active equity, dividend, bond, broad-market, sector and overseas products.
-- **Market history**: the S&P 500 and Nasdaq-100 against their own histories, with price and sourced valuation, volatility and rate series on one timeline.
 - **Event studies**: performance after US midterm elections, after market conditions on the signal day, and around moving-average crossings.
 - **Companies and funds**: fund manager tenure, NAV return, risk and fees; financials, operations, valuation, dividends and in-depth reports for A-shares and US stocks; filtering, sorting, sources and export.
 - **Holding and investing**: complete 1/2/3/5/10-year holding windows for overseas ETFs and US stocks in USD or CNY; lump-sum, tranche and recurring-investment simulations with money-weighted return and path risk shown separately.

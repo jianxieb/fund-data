@@ -34,7 +34,7 @@
     return '<div class="event-menu-field"><span>' + esc(label) + '</span>' +
       selectMenu(id, label, choices, value, 'event-study-menu', 'event-study-choice') + '</div>';
   }
-  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'market-history': '历史分位', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
+  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
   const funds = M.dedupeFunds(window.FUNDS, window.EXTRA);
   const policy = window.SCREEN_POLICY || { shortlist: [], byCode: {}, rules: [], counts: {} };
   const VIEW = 'changheng.research-view.v2';
@@ -172,7 +172,6 @@
       ['holding-period', '', '持有期与买入时点', '换个月份买入，持有同样久，看看历史结果差多少。', '04', '时间与回报', '1 / 2 / 3 / 5 / 10年', '回报分布 / 亏损月份']
     ];
     const followups = [
-      ['market-history', 'MARKET CONTEXT', '历史分位', '把标普500、纳斯达克100的价格与估值、波动和利率放到同一时间轴。', ['价格与指标叠图', '历史分位', '年度表现']],
       ['condition-study', 'MARKET EVENT STUDIES', '事件后表现', '按近期涨跌、回撤、均线、VIX 与大跌后的收复情况匹配历史行情，并比较美国中期选举和均线穿越之后的收益与回撤。', ['行情条件', '大跌与收复', '美国中期选举', '均线穿越']],
       ['financial-events', 'HISTORICAL EVENTS', '历史事件', '沿时间线观察重大事件的市场结果，分析政策、信用与能源冲击的传导。', ['15个历史阶段', '实际收益叠图', '事件后回报']],
       ['global-finance', 'GLOBAL FINANCE', '金融传导', '从美元、通胀与利率出发，理解政策怎样影响黄金、债券、股票与生活。', ['传导关系', '政策现场', '计算实验']],
@@ -211,9 +210,6 @@
   }
   function moneyFlow() {
     return window.ChanghengMoneyFlow.view({ head, esc, money, action, modalTitle, openModal, render });
-  }
-  function marketHistory() {
-    return window.ChanghengMarketHistory.view({ modalTitle, openModal, download, render });
   }
   function globalFinance() {
     return window.ChanghengGlobalFinance.view({ render });
@@ -952,7 +948,7 @@
     }
   }
   function render() {
-    const renderers = { overview: home, indices, 'market-history': marketHistory, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
+    const renderers = { overview: home, indices, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
     const focus = captureFocus(document.activeElement);
     document.title = '长衡 · ' + (state.route === 'overview' ? '全球投资研究工作台' : titles[state.route]);
     $$('[data-route]').forEach(a => { const active = a.dataset.route === (state.route === 'reports' ? 'stocks' : ['midterm-study','ma-study'].includes(state.route) ? 'condition-study' : state.route); a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
