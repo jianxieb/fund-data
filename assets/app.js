@@ -49,11 +49,11 @@
     annualFeeOverrides: {},
     overseasCategories: new Set(), overseasStyles: new Set(), overseasQuery: '',
     columns: new Set(Array.isArray(prefs.columns) ? prefs.columns.filter(x => Object.hasOwn(columnNames, x)) : defaultColumns),
-    indexTab: 'us', indexSort: 'default', indexDescending: true, crossTypes: new Set(), crossRegions: new Set(), crossMoreTypes: false, crossChannels: new Set(), crossQuery: '', crossPremium: null, crossPurchasable: false, crossBasis: 'nav', crossSort: 'default', crossDesc: true, crossSelected: new Set(), currency: 'usd', benchmarkType: 'total', benchmarkCurrency: 'cny',
+    indexTab: 'us', indexSort: 'default', indexDescending: true, currency: 'usd', benchmarkType: 'total', benchmarkCurrency: 'cny',
     fundTab: 'equity', poolCategory: 'all', fundFacets: new Set(), fundSectors: new Set(), query: '', channel: 'all', purchasable: false,
     screen: { minA3: defaults.minA3, minA5: defaults.minA5, minA10: null },
     fundSort: 'default', descending: true, selected: new Set(),
-    stockIncludeExcluded: false, stockPotential: false, stockMarket: 'us', stockTab: 'quality', stockQuery: '', stockCategory: 'all', stockView: 'financials', stockSort: 'default', stockDesc: true, holdingSymbol: 'BRK-B', hideGrowthBoards: false, reportCode: null, reportQuery: '',
+    stockPotential: false, holdingSymbol: 'BRK-B', reportCode: null, reportQuery: '',
     buyFamily: 'sp', buyYears: 5, buyPlan: 'lump', buyBasis: 'nav', buyLumpAmount: 100000, buyMonthlyAmount: 3000,
     buyView: 'comparison', buyTaxProduct: 'QQQI',
     buyFees: { usCommission: 0.02, usMinimum: 1, fxSpread: 0.15,
@@ -137,7 +137,7 @@
   function periodControl() {
     return '<fieldset class="period-control"><legend>显示收益周期</legend>' + years.map(y => '<label><input type="checkbox" data-period="' + y + '"' + (state.periods.includes(y) ? ' checked' : '') + '>' + y + '年</label>').join('') + '</fieldset>';
   }
-  function returnControls(includeFees = state.route !== 'stocks' && !(state.route === 'indices' && state.indexTab === 'cn')) {
+  function returnControls(includeFees = state.route !== 'stocks') {
     return '<div class="return-controls">' + periodControl() + annualControl() + (includeFees ? feeControl() : '') + '</div>';
   }
   function benchmark() {
@@ -153,8 +153,7 @@
   }
   function entryArrow() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>'; }
   function home() {
-    const overseasFunds = funds.filter(f => f.origin === 'overseas' && !f.active);
-    const companyCount = '已覆盖 ' + (window.OVERSEAS_STOCKS || []).length + ' 家美股 · ' + (window.STOCKS || []).length + ' 家A股';
+    const companyCount = '已覆盖 ' + (window.OVERSEAS_STOCKS || []).length + ' 家美股';
     const markets = [
       ['标普500', (window.BM || []).find(b => b.n === '标普500指数')],
       ['纳斯达克100', (window.BM || []).find(b => b.n === '纳斯达克100指数')],
@@ -166,7 +165,7 @@
       return '<div class="home-market"><span>' + name + '</span><strong class="num">' + pc(M.annualized(r?.[3], duration(b, 5))) + '</strong><small>截至 ' + esc(b?.asOf || b?.asof || '—') + '</small></div>';
     }).join('') + '</div></section>';
     const entries = [
-      ['indices', 'us', '海外指数', '标普500、纳指100与海外 ETF，连接境内可买的指数基金。', '01', '市场与工具', overseasFunds.length + '只跨境基金', '指数表现 / 基金成本'],
+      ['indices', 'us', '海外指数与ETF', '标普500、纳指100，以及股票参照、海外其他ETF与美债ETF的长期表现。', '01', '市场与工具', (window.BM || []).filter(b => b.symbol).length + '只海外ETF', '指数表现 / ETF费用'],
       ['funds', 'equity', '长期主动权益基金', '多年回报、经理任期与回撤，放在一起衡量。', '02', '基金与经理', funds.filter(f => fundTabPass(f, 'equity')).length + '只研究候选', '长期收益 / 经理任期'],
       ['funds', 'income', '红利、债券与固收', '从股息到利息，观察不同收益来源的表现与风险。', '03', '收益与防守', funds.filter(f => fundTabPass(f, 'income')).length + '只观察产品', '红利权益 / 债券固收'],
       ['holding-period', '', '持有期与买入时点', '换个月份买入，持有同样久，看看历史结果差多少。', '04', '时间与回报', '1 / 2 / 3 / 5 / 10年', '回报分布 / 亏损月份']
@@ -215,17 +214,15 @@
     return window.ChanghengGlobalFinance.view({ render });
   }
   function indexRows() {
-    if (state.indexTab === 'cn') return window.INDEX_DATA || [];
     const benchmarks = (window.BM || []).filter(b => state.indexTab === 'other' || state.indexTab === 'treasury' ? b.section === state.indexTab : !b.symbol || b.section === 'main');
     return state.indexTab === 'us' ? [...benchmarks, ...M.overseasStockReferences(window.OVERSEAS_STOCKS)] : benchmarks;
   }
   function indices() {
-    const domestic = window.INDEX_DATA || [], baseRows = indexRows();
-    const tabNames = [['us', '海外指数'], ['crossborder', '境内跨境指数基金'], ['treasury', '美债ETF'], ['other', '海外其他ETF'], ['cn', '国内指数']];
+    const baseRows = indexRows();
+    const tabNames = [['us', '海外指数'], ['other', '海外其他ETF'], ['treasury', '美债ETF']];
     const metric = (r, key) => {
-      const isDomestic = domestic.includes(r), c = isDomestic ? 'cny' : state.currency;
-      const risk = isDomestic ? { mdd: r.mdd5, vol: r.vol5 } : r[c === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
-      if (key.startsWith('return:')) return ret((isDomestic ? r.r : r[c])?.[years.indexOf(+key.split(':')[1])], +key.split(':')[1], r);
+      const risk = r[state.currency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
+      if (key.startsWith('return:')) return ret(r[state.currency]?.[years.indexOf(+key.split(':')[1])], +key.split(':')[1], r);
       if (key === 'mdd') return risk.mdd;
       if (key === 'vol') return risk.vol;
       if (key === 'date') return Date.parse(r.asof || r.asOf || '') || null;
@@ -244,13 +241,13 @@
     const indexTable = (input, label, description) => {
       const products = input.some(r => r.feesEmbedded === true);
       const rowsHtml = sorted(input).map(({ r, i }) => {
-      const isDomestic = domestic.includes(r), displayCurrency = isDomestic ? 'cny' : state.currency;
-      const returns = isDomestic ? r.r : r[displayCurrency];
-      const risk = isDomestic ? { mdd: r.mdd5, vol: r.vol5 } : r[displayCurrency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
+      const displayCurrency = state.currency;
+      const returns = r[displayCurrency];
+      const risk = r[displayCurrency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
       const availableYears = years.filter(y => M.finite(returns?.[years.indexOf(y)]));
       const shortHistory = r.symbol && availableYears.length && state.periods.every(y => !availableYears.includes(y))
         ? '<span class="sub">' + esc((r.inception || r.first || '').slice(0, 7)) + (r.kind === 'stock' ? '起有行情' : '成立') + ' · 可用' + availableYears.join(' / ') + '年收益</span>' : '';
-      return '<tr><td>' + action(esc(r.symbol ? (r.displaySymbol || r.symbol) + ' · ' + r.label : r.n), 'index-detail', 'text-link', 'data-value="' + i + '"') + (r.status === 'unavailable' ? badge('缺原始日线', 'warn') : '') + '<span class="sub">' + esc(r.symbol ? r.style + (r.leverage > 1 ? ' · 目标按日重设' : '') : isDomestic ? '国内价格指数 · ' + r.c : '海外价格指数') + '</span>' + shortHistory + (displayCurrency === 'cny' && r.fxMissingReason ? '<span class="sub">缺美元兑人民币历史</span>' : '') + '</td>' +
+      return '<tr><td>' + action(esc(r.symbol ? (r.displaySymbol || r.symbol) + ' · ' + r.label : r.n), 'index-detail', 'text-link', 'data-value="' + i + '"') + (r.status === 'unavailable' ? badge('缺原始日线', 'warn') : '') + '<span class="sub">' + esc(r.symbol ? r.style + (r.leverage > 1 ? ' · 目标按日重设' : '') : '海外价格指数') + '</span>' + shortHistory + (displayCurrency === 'cny' && r.fxMissingReason ? '<span class="sub">缺美元兑人民币历史</span>' : '') + '</td>' +
         state.periods.map(y => '<td>' + pc(ret(returns && returns[years.indexOf(y)], y, r)) + ((r.backfilledPeriods || []).includes(y) ? '<span class="sub">含发布前回溯</span>' : '') + etfHistoryLabel(r, y) + '</td>').join('') +
         (products ? window.ChanghengEtfDistributions.indexCell(r, window.ETF_DISTRIBUTIONS) : '') + '<td>' + pc(risk.mdd, r.section === 'treasury' ? 2 : 1) + (risk.missingFxDates?.length ? '<span class="sub" title="' + esc(risk.reason + '：' + risk.missingFxDates.join('、')) + '">缺' + esc(risk.missingFxDates.length === 1 ? risk.missingFxDates[0] : risk.missingFxDates.length + '日') + '汇率</span>' : '') + '</td><td>' + pct(risk.vol, 1, false) + '</td><td>' + esc(r.asof || r.asOf || (r.status === 'unavailable' ? '—' : '待核验')) + '</td></tr>';
       }).join('');
@@ -263,62 +260,20 @@
     const treasuryTables = () => '<p class="basis-note">含利息分配再投资的历史回报，非当前到期收益率。长债对利率变化更敏感；ETF持续滚动持仓，没有固定到期兑付日。</p>' +
       indexTable(baseRows.filter(b => b.category === '美国国债'), '美国国债 ETF', '按持仓期限从短到长排列，另列全期限产品；使用每只基金自身历史') +
       indexTable(baseRows.filter(b => b.category === '通胀保值国债'), '通胀保值国债 ETF', '底层债券本金随美国通胀调整，基金价格仍受实际利率影响');
-    const tables = state.indexTab === 'cn' ? indexTable(domestic, '国内指数', '价格指数 · 不含分红') : state.indexTab === 'treasury' ? treasuryTables() : state.indexTab === 'other' ? otherFilters + (otherRows.length ? categories.map(category => {
+    const tables = state.indexTab === 'treasury' ? treasuryTables() : state.indexTab === 'other' ? otherFilters + (otherRows.length ? categories.map(category => {
       const rows = otherRows.filter(r => r.category === category);
       return rows.length ? indexTable(rows, category, category === '短期现金管理' ? '箱式期权策略 · 历史总回报不等于当前收益率，不保本' : category === '动量策略' ? '按价格动量选股 · 比较基金实际总回报与回撤，趋势反转时可能落后' : category === '期权收益' ? '股票与期权策略 · 比较含分配总回报' : category === '半导体' ? '不同标的指数分别标明 · 杠杆为每日目标' : category === '纳斯达克100' ? '纳指100低费率产品 · 按各自成立以来的实际历史计算' : '信息科技行业指数 · 与纳指100的选股范围不同') : '';
     }).join('') : '<div class="empty">没有匹配的海外ETF</div>') : indexTable(baseRows.filter(b => !b.symbol), '海外指数', '价格指数 · 不含分红') + indexTable(baseRows.filter(b => b.kind === 'stock'), '公司股票参照', '复权股价回报 · 与指数使用相同收益周期') + ['标普500', '纳斯达克100'].map(category => indexTable(baseRows.filter(b => b.category === category), category + ' ETF', '普通ETF与每日2倍、3倍产品 · 长期收益不按倍数计算')).join('');
-    return head('MARKET OBSERVATORY', '指数观察', '查看指数、股票参照、美债与其他海外 ETF，以及境内跨境基金的长期表现。') +
+    return head('MARKET OBSERVATORY', '指数观察', '比较美股指数、股票参照、海外ETF与美债ETF的长期表现。') +
       '<div class="tabs" role="tablist">' + tabNames.map(([id, n]) => action(n, 'index-tab', state.indexTab === id ? 'active' : '', 'data-value="' + id + '" role="tab" aria-selected="' + (state.indexTab === id) + '"')).join('') + '</div>' +
-      (state.indexTab === 'crossborder' ? crossborderView() :
-      '<div class="index-controls"><div class="index-currency">' + (state.indexTab !== 'cn' ? '<span>计价币种</span><div class="segmented">' + action('美元', 'currency', state.currency === 'usd' ? 'active' : '', 'data-value="usd"') + action('人民币', 'currency', state.currency === 'cny' ? 'active' : '', 'data-value="cny"') + '</div>' : '<span>人民币口径</span>') + (state.indexSort !== 'default' ? action('恢复默认顺序', 'index-sort-reset', 'text-link small') : '') + '</div>' + returnControls() + '</div>' + tables);
+      '<div class="index-controls"><div class="index-currency"><span>计价币种</span><div class="segmented">' + action('美元', 'currency', state.currency === 'usd' ? 'active' : '', 'data-value="usd"') + action('人民币', 'currency', state.currency === 'cny' ? 'active' : '', 'data-value="cny"') + '</div>' + (state.indexSort !== 'default' ? action('恢复默认顺序', 'index-sort-reset', 'text-link small') : '') + '</div>' + returnControls() + '</div>' + tables;
   }
 
-  const crossPool = () => funds.filter(f => M.isCrossborderIndex(f) && f.returnAsOf);
-  const crossIndexOrder = ['标普500', '纳斯达克100', '标普500等权重', '恒生科技', '恒生指数', '日经225'];
   const crossEvidence = code => window.CROSSBORDER_DATA?.byCode?.[code];
-  const crossPerformance = f => M.crossborderPerformance(f, crossEvidence(f.c), state.crossBasis);
-  function crossRows() {
-    const rows = crossPool().filter(f => M.crossborderMatches(f, { types: [...state.crossTypes], regions: [...state.crossRegions], channels: [...state.crossChannels], query: state.crossQuery, premiumMax: state.crossPremium, purchasable: state.crossPurchasable }));
-    const metric = f => {
-      const perf = crossPerformance(f), key = state.crossSort;
-      if (key.startsWith('return:')) { const y = +key.split(':')[1]; return ret(perf.r?.[years.indexOf(y)], y, perf); }
-      if (key === 'date') return perf.returnAsOf;
-      if (key === 'mdd5') return perf.mdd5;
-      return f[key];
-    };
-    if (state.crossSort !== 'default') rows.sort((a, b) => M.compareNullable(metric(a), metric(b), state.crossDesc));
-    else {
-      const rank = f => crossIndexOrder.includes(f.ix) ? crossIndexOrder.indexOf(f.ix) : 99;
-      rows.sort((a,b) => rank(a)-rank(b) || a.ix.localeCompare(b.ix,'zh-CN') || Number(b.exchange)-Number(a.exchange) || a.c.localeCompare(b.c));
-    }
-    return rows;
-  }
   function distributionLabel(code) {
     const a = crossEvidence(code)?.actions;
     if (!a || a.status !== 'recorded') return '缺分红记录';
     return a.cash.length ? a.cash.length + '次现金分红' : a.splits.length ? '未见分红 · 有拆分' : '未见现金分红';
-  }
-  function crossborderView() {
-    const pool = crossPool(), rows = crossRows();
-    const chips = (values, selected, act) => action('全部', act, 'filter-chip' + (!selected.size ? ' active' : ''), 'data-value="all" aria-pressed="' + !selected.size + '"') + values.map(([key, name]) => action(esc(name), act, 'filter-chip' + (selected.has(key) ? ' active' : ''), 'data-value="' + esc(key) + '" aria-pressed="' + selected.has(key) + '"')).join('');
-    const regionPool = pool.filter(f => !state.crossRegions.size || state.crossRegions.has(M.crossborderRegion(f)));
-    const priority = crossIndexOrder;
-    const types = [...new Set(regionPool.map(f => f.ix))].sort((a, b) => {
-      const pa = priority.includes(a) ? priority.indexOf(a) : 99, pb = priority.includes(b) ? priority.indexOf(b) : 99;
-      return pa - pb || a.localeCompare(b, 'zh-CN');
-    });
-    const shownTypes = types.filter((ix, i) => state.crossMoreTypes || i < 8 || state.crossTypes.has(ix));
-    for (const ix of state.crossTypes) if (!shownTypes.includes(ix)) shownTypes.push(ix);
-    const moreTypes = types.length > 8 ? action(state.crossMoreTypes ? '收起' : '更多指数（' + (types.length - shownTypes.length) + '）', 'cross-more-types', 'text-link small', 'aria-expanded="' + state.crossMoreTypes + '"') : '';
-    const filters = '<section class="cross-filters" aria-label="跨境基金筛选"><div class="cross-filter-row"><span>市场 <small>可多选</small></span><div class="filter-chips">' + chips(['美国', '港股与中概', '日本', '欧洲', '全球', '其他与跨区域'].filter(r => pool.some(f => M.crossborderRegion(f) === r)).map(r => [r, r]), state.crossRegions, 'cross-region') + '</div></div><div class="cross-filter-row"><span>跟踪指数 <small>可多选</small></span><div class="filter-chips">' + chips(shownTypes.map(ix => [ix, ix]), state.crossTypes, 'cross-type') + moreTypes + '</div></div><div class="cross-filter-row"><span>交易渠道 <small>可多选</small></span><div class="filter-chips">' + chips([['exchange', '场内 ETF'], ['off', '场外基金']], state.crossChannels, 'cross-channel') + '</div></div><div class="cross-filter-row"><span>快照溢价</span><div class="filter-chips">' + [['all', '不限'], ['0', '折价 / 平价'], ['2', '≤ 2%'], ['5', '≤ 5%']].map(([v, label]) => action(label, 'cross-premium', 'filter-chip' + ((v === 'all' ? state.crossPremium === null : state.crossPremium === +v) ? ' active' : ''), 'data-value="' + v + '" aria-pressed="' + (v === 'all' ? state.crossPremium === null : state.crossPremium === +v) + '"')).join('') + '<label class="check-label cross-available"><input type="checkbox" id="cross-purchasable"' + (state.crossPurchasable ? ' checked' : '') + '>场外可申购</label></div></div><div class="cross-filter-foot"><label class="cross-search"><input type="search" id="cross-search" aria-label="搜索跨境基金名称或代码" placeholder="搜索基金名称或代码" value="' + esc(state.crossQuery) + '"></label><div>' + action('重置筛选', 'cross-reset', 'text-link small') + action('溢价与分红口径', 'cross-method', 'btn sm') + '</div></div></section>';
-    const basis = '<div class="cross-basis"><span>场内收益</span><div class="segmented" aria-label="场内基金收益口径">' + [['nav', '净值 · 剔除溢价'], ['market', '成交价 · 含溢价']].map(([v, label]) => action(label, 'cross-basis', state.crossBasis === v ? 'active' : '', 'data-value="' + v + '" aria-pressed="' + (state.crossBasis === v) + '"')).join('') + '</div></div>';
-    const th = (label, key) => '<th aria-sort="' + (state.crossSort === key ? state.crossDesc ? 'descending' : 'ascending' : 'none') + '">' + action(label + (state.crossSort === key ? state.crossDesc ? ' ↓' : ' ↑' : ''), 'cross-sort', '', 'data-value="' + key + '"') + '</th>';
-    const table = '<section class="card index-section"><div class="cross-results-head"><div><h2>' + rows.length + '<small> / ' + pool.length + '只基金</small></h2><p>人民币 · 分红再投 · ' + feeBasisLabel() + (state.crossPremium !== null ? ' · 溢价筛选仅作用于场内，缺报价则排除' : '') + '</p></div>' + action('导出筛选结果', 'cross-export', 'btn sm') + '</div><div class="table-wrap cross-table-wrap" tabindex="0" aria-label="跨境基金研究表，可横向滚动"><table class="research-table crossborder-table"><thead><tr><th>基金 / 渠道</th><th>申购状态</th><th>日申购限额</th><th>买入费用</th>' + state.periods.map(y => th(periodHead(y), 'return:' + y)).join('') + th('持续费率 / 年', 'knownOngoingFee') + th('快照溢价', 'prem') + '<th>分红记录</th>' + th('近5年内最大回撤', 'mdd5') + th('收益截至', 'date') + '</tr></thead><tbody data-list-body="cross">' + lazyRows('cross', rows, f => {
-      const perf = crossPerformance(f), selected = state.crossSelected.has(f.c);
-      return '<tr><td><div class="fund-name-row">' + action(esc(f.n), 'fund-detail', 'text-link', 'data-code="' + f.c + '"') + action(selected ? '✓' : '+', 'cross-select', 'fund-compare' + (selected ? ' selected' : ''), 'data-code="' + f.c + '" aria-label="' + (selected ? '移出对比 ' : '加入对比 ') + esc(f.n) + '" aria-pressed="' + selected + '"') + '</div><span class="sub">' + f.c + ' · ' + (f.exchange ? '场内 ETF' : '场外') + ' · ' + esc(f.ix) + '</span>' + '</td><td>' + crossSubscription(f) + '</td><td>' + crossLimit(f) + '</td><td>' + buyFee(f) + '</td>' + state.periods.map(y => '<td>' + pc(ret(perf.r?.[years.indexOf(y)], y, perf)) + '</td>').join('') + '<td>' + (M.finite(f.knownOngoingFee) ? (f.feeCoverage === 'complete' ? '' : '≥') + pct(f.knownOngoingFee, 2, false) : '—') + '</td><td>' + (f.exchange ? (M.finite(f.prem) ? '<span class="' + (f.prem > 5 ? 'negative' : '') + '">' + pct(f.prem) + '</span><span class="sub">' + esc((f.priceAsOf || f.quotedAt || '').slice(0, 10)) + '</span>' : '缺报价') : '不适用') + '</td><td>' + action(distributionLabel(f.c), 'fund-actions', 'text-link small', 'data-code="' + f.c + '"') + '<span class="sub">' + (perf.missing ? '收益序列缺失' : '含分红总回报') + '</span></td><td>' + fundRiskCell(perf, 'mdd5') + '</td><td>' + esc(perf.returnAsOf || '缺成交价历史') + '<span class="sub">' + (f.exchange && state.crossBasis === 'market' ? '成交价复权' : '净值总回报') + '</span></td></tr>';
-    }, 15) + (!rows.length ? '<tr><td colspan="' + (9 + state.periods.length) + '"><div class="empty">没有符合条件的基金' + action('重置筛选', 'cross-reset', 'btn sm') + '</div></td></tr>' : '') + '</tbody></table></div>' + loadFooter('cross') + '</section>';
-    const comparison = state.crossSelected.size ? '<div class="compare-bar"><span>已选 ' + state.crossSelected.size + ' / 4 · ' + [...state.crossSelected].join(' · ') + '</span>' + action('清空', 'cross-clear', 'quiet') + action('并排比较', 'cross-compare', 'btn', state.crossSelected.size < 2 ? 'disabled' : '') + '</div>' : '';
-    return filters + '<div class="index-controls">' + basis + returnControls() + '</div>' + (state.crossBasis === 'market' ? '<p class="basis-note">场内成交价回报包含买卖两端溢价变化；场外仍按净值。分红均再投，交易佣金另见投资渠道。</p>' : '') + table + comparison;
   }
   function distributionDetails(a, currency = '元') {
     if (!a || a.status !== 'recorded') return '<p class="notice warn">缺少已记录的分红事件；不能据此判断从未分红。</p>';
@@ -327,15 +282,6 @@
     const reportEvidence = reportPeriods.length ? '<h3 class="detail-section-title">官方报告核对</h3><div class="table-wrap"><table><thead><tr><th>报告区间</th><th>向持有人现金分红</th><th>来源</th></tr></thead><tbody>' + reportPeriods.map(p => '<tr><td>' + esc(p.start) + ' — ' + esc(p.end) + '</td><td>' + (p.cashDistributed === 0 ? '未分红' : money(p.cashDistributed) + '元') + '</td><td>' + extLink(p.sourceUrl, p.sourceTitle + ' · ' + p.section) + '</td></tr>').join('') + '</tbody></table></div>' + reportPeriods.filter(p => M.finite(p.underlyingDividends)).map(p => '<p class="notice">' + esc(p.start) + ' — ' + esc(p.end) + '，基金收到股票股息 ' + money(p.underlyingDividends / 10000) + '万元，已计入基金资产和净值；这不是向ETF持有人另发的现金分红。</p>').join('') : '';
     return '<p class="notice">收益已计入现金分红再投资，拆分仅调整份额。' + (currency === '美元' ? '投资渠道按已披露的协定与抵免基准扣除个人股息税。' : '基金净值已包含底层证券股息及基金承担的税费。') + '</p>' + detailGrid([['已收录现金分红', cash.length + '次'], ['事件截至', esc(a.through)], ['最近现金分红', cash.length ? esc(cash.at(-1).date) + ' · 每份 ' + money(cash.at(-1).perUnit, 4) + currency : '所收录历史未见现金分红'], ['拆分记录', splits.length ? splits.map(e => esc(e.date) + ' · 1份变为' + money(e.factor, 3) + '份').join('<br>') : '所收录历史未见拆分']]) +
       (cash.length ? '<div class="table-wrap"><table><thead><tr><th>除息日</th><th>每份现金分红 / ' + currency + '</th><th>收益处理</th></tr></thead><tbody>' + [...cash].reverse().map(e => '<tr><td>' + esc(e.date) + '</td><td>' + money(e.perUnit, 4) + '</td><td>已计入再投回报</td></tr>').join('') + '</tbody></table></div>' : '') + reportEvidence + '<div class="actions">' + extLink(a.source, '分红 / 拆分原始记录') + (a.verifiedEvents || []).map(e => extLink(e.sourceUrl, e.date + ' 官方公告')).join('') + '</div><p class="note">按所收录历史展示' + (a.observedAt ? '，记录采集于 ' + esc(a.observedAt) : '') + '；不把份额拆分当作分红收益。</p>';
-  }
-  function openCrossMethod() {
-    openModal(modalTitle('溢价与分红口径', '境内跨境指数基金 · 人民币份额') + '<div class="rule-list"><div class="rule-item"><span class="rule-number">01</span><p><strong>默认剔除溢价</strong><br>起点、终点和持有期间均使用分红再投净值，比较基金本身的回报。投资渠道的每次定投、组合模拟的每次投入及再平衡也使用对应当日净值。切换“成交价”后使用复权收盘价，计入买入和卖出时的溢价变化。剔除溢价不是把当前溢价从历史收益直接减掉。</p></div><div class="rule-item"><span class="rule-number">02</span><p><strong>快照溢价单独筛选</strong><br>报价相对当时 IOPV 的溢价；受时差及估值时点影响。它不参与默认净值回报计算，也不是实时可成交报价。开启上限后，场内缺报价的产品被排除，场外保留。</p></div><div class="rule-item"><span class="rule-number">03</span><p><strong>现金分红全部再投</strong><br>国泰 160213 的现金分红已计入净值总回报；国泰 513100 收录的是 2022-01-13 的 1拆5，不能算成现金分红。逐只点击“分红记录”查看事件与来源。历史不足的周期留空。</p></div><div class="rule-item"><span class="rule-number">04</span><p><strong>费用与实际成交</strong><br>净值和复权价已包含产品持续费用；此表不扣投资者佣金、申赎费。逐笔费率、定投和税后结果在投资渠道中计算。ETF 通常不能按净值直接成交。</p></div></div>' + '<div class="actions">' + extLink('https://static.cninfo.com.cn/finalpage/2022-01-14/1212179309.PDF', '国泰 513100 拆分公告') + extLink('https://st.gtfund.com/report/2025/05/国泰纳斯达克100指数证券投资基金分红公告.pdf', '国泰 160213 分红公告') + '</div>');
-  }
-  function openCrossCompare() {
-    const selected = [...state.crossSelected].map(c => funds.find(f => f.c === c)).filter(Boolean);
-    if (selected.length < 2) return;
-    const row = (label, fn) => '<tr><td>' + label + '</td>' + selected.map(f => '<td>' + fn(f) + '</td>').join('') + '</tr>';
-    openModal(modalTitle('跨境基金对比', (state.crossBasis === 'nav' ? '场内按净值 · 剔除溢价' : '场内按成交价 · 含溢价') + ' · 全部含分红再投 · ' + feeBasisLabel()) + '<div class="table-wrap"><table class="compare-table"><thead><tr><th>研究维度</th>' + selected.map(f => '<th>' + esc(f.n) + '<span class="sub">' + f.c + '</span></th>').join('') + '</tr></thead><tbody>' + row('指数 / 渠道', f => esc(f.ix) + ' / ' + (f.exchange ? '场内' : '场外')) + years.map((y, i) => row(periodHead(y), f => { const p = crossPerformance(f); return pc(ret(p.r?.[i], y, p)); })).join('') + row('收益截至', f => esc(crossPerformance(f).returnAsOf || '缺成交价历史')) + row('持续费率 / 年', f => (f.feeCoverage === 'complete' ? '' : '≥') + pct(f.knownOngoingFee, 2, false)) + row('快照溢价', f => f.exchange ? pct(f.prem) : '不适用') + row('已收录分红', f => distributionLabel(f.c)) + row('买入费用', buyFee) + row('申购状态', crossSubscription) + row('日申购限额', crossLimit) + '</tbody></table></div><p class="note">各产品实际收益区间在详情中查看；不同截至日不直接计算跟踪差异。</p>');
   }
   function fundTabPass(f, tab) {
     return M.fundScopeMatches(f, policy.byCode[f.c], tab, { ...defaults, ...state.screen });
@@ -361,8 +307,6 @@
     const matches = funds.filter(f => !fundTabPass(f, state.fundTab) && [f.n, f.c, f.ix, f.mgr].join(' ').toLowerCase().includes(q)).slice(0, 4);
     return matches.length ? '<div class="fund-search-alternatives"><p>其他分类中的匹配基金</p>' + matches.map(f => '<div>' + action(esc(f.n), 'fund-detail', 'text-link', 'data-code="' + f.c + '"') + '<span>' + f.c + ' · ' + esc(names[policy.byCode[f.c]?.category] || '研究池') + '</span></div>').join('') + '</div>' : '';
   }
-  function crossSubscription(f) { return f.exchange ? '场内买卖' : badge(f.st || '缺申购状态', /暂停/.test(f.st || '') ? 'warn' : ''); }
-  function crossLimit(f) { return f.exchange ? '不适用' : /暂停/.test(f.st || '') ? '暂停申购' : esc(f.lm && f.lm !== '--' ? f.lm : '缺日限额记录'); }
   function buyFee(f) { return f.exchange ? '券商佣金' : esc(f.buy || '未收录'); }
   function redemption(f, full = false) {
     return f.exchange ? '券商佣金' : f.rd ? esc(f.rd) + '%' + (full ? '；持有期对应关系待核验' : '') : '未收录';
@@ -477,7 +421,6 @@
   function compareBar() {
     return '<div id="comparison-bar"' + (!state.selected.size ? ' class="hidden"' : ' class="compare-bar"') + '><span>已选 ' + state.selected.size + ' / 4 &nbsp; ' + [...state.selected].map(c => esc(c)).join(' · ') + '</span>' + action('清空', 'compare-clear', 'quiet') + action('并排比较 →', 'compare-open', 'btn', state.selected.size < 2 ? 'disabled' : '') + '</div>';
   }
-  function stockPass(s, tab) { return M.stockMatches(s, tab); }
   function stockRules() {
     const rows = [
       ['共同要求', '逐家公司评审最新已披露财报，列出业务依据、风险和失效条件；新报告不能沿用旧结论。经营企业的TTM利润和经营现金流须为正。'],
@@ -486,139 +429,26 @@
       ['业绩爆发股', '最新单季核心盈利同比增长，并有具体业务证据支持快速释放；单独解释周期、并购、短盈利记录和退出条件。与质量、成长重叠时在前两组展示。'],
       ['红利价值', '近12月已实施现金股息率≥3%，最近五个完整日历年均实施现金分红（按除息日），派息比率≤85%。一般企业需正TTM经营现金；银行、金融、REIT及控股公司另查资本或AFFO覆盖。']
     ];
-    openModal(modalTitle('A股与美股的入选标准', '同一入选流程 · 按公司证据作出决定') + '<div class="table-wrap"><table><thead><tr><th>方向</th><th>两市场共同要求</th></tr></thead><tbody>' + rows.map(([n,t]) => '<tr><td>'+n+'</td><td>'+t+'</td></tr>').join('') + '</tbody></table></div><p>核心盈利仍有会计差异：A股采用税后扣非归母利润，美股采用税前GAAP营业利润，ADR按其报表准则；两者不能作为同一种利润直接横比增速。财报新鲜度按各市场披露周期检查。</p><p>财务过线不能单独授予入选；低于条件或缺少证据会显示具体原因。入选不代表当前价格便宜。</p><div class="actions">' + extLink('https://github.com/jianxieb/fund-data/blob/main/docs/research/quality-reassessment-2026-10-23.md', '规则、差异与验证记录') + '</div>');
-  }
-  function reportLabel(report) {
-    const day = report?.reportDate;
-    return day ? day.slice(0, 4) + ({ '03-31': '一季报', '06-30': '中报', '09-30': '三季报', '12-31': '年报' }[day.slice(5)] || '财报') : '缺报告期';
-  }
-  function stockGrowth(report, key) {
-    return M.finite(report?.[key + 'Growth']) ? pc(report[key + 'Growth']) : '<span class="muted">' + esc(report?.[key + 'GrowthStatus'] || '缺同比数据') + '</span>';
-  }
-  function stockGrowthCell(s, key) {
-    const latest = s.latestFinancials, annual = s.financialHistory?.[0];
-    if (key === 'deductedProfit' && s.companySelection?.coreGrowth) {
-      const core = s.companySelection.coreGrowth;
-      return '<td class="stock-growth"><strong>' + (M.finite(core.value) ? pc(core.value) : '—') + '</strong><span class="sub">' + esc(core.period ? core.period.slice(0, 7) + ' 单季扣非' : '缺最新单季可比扣非利润') + '</span><span class="stock-annual">' + esc(reportLabel(latest)) + '累计 ' + stockGrowth(latest, key) + '</span></td>';
-    }
-    return '<td class="stock-growth"><strong>' + stockGrowth(latest, key) + '</strong><span class="sub">' + esc(reportLabel(latest)) + '</span>' +
-      (annual && annual.reportDate !== latest?.reportDate ? '<span class="stock-annual">' + esc(reportLabel(annual)) + ' ' + stockGrowth(annual, key) + '</span>' : '') + '</td>';
-  }
-  function stockBoardBadge(code) {
-    const board = /^68[89]\d{3}$/.test(code) ? ['科', '科创板', 'star'] : /^30[01]\d{3}$/.test(code) ? ['创', '创业板', 'chinext'] : null;
-    return board ? '<span class="stock-board ' + board[2] + '" title="' + board[1] + '" aria-label="' + board[1] + '">' + board[0] + '</span>' : '';
+    openModal(modalTitle('美股入选标准', '逐家公司按财报证据作出决定') + '<div class="table-wrap"><table><thead><tr><th>方向</th><th>要求</th></tr></thead><tbody>' + rows.map(([n,t]) => '<tr><td>'+n+'</td><td>'+t+'</td></tr>').join('') + '</tbody></table></div><p>核心盈利采用税前GAAP营业利润，ADR按其报表准则；它不等于扣非利润或现金流。财报新鲜度按各公司的披露周期检查。</p><p>财务过线不能单独授予入选；低于条件或缺少证据会显示具体原因。入选不代表当前价格便宜。</p><div class="actions">' + extLink('https://github.com/jianxieb/fund-data/blob/main/docs/research/quality-reassessment-2026-10-23.md', '规则、差异与验证记录') + '</div>');
   }
   function reportGroupLabel(groups) {
     return groups.includes('长期优质') && groups.includes('高质成长') ? '<span class="stock-overlap-label" title="同时入选长期优质与高质成长">长期优质</span>' : esc(groups.join(' · ') || '专题研究');
   }
-  function stockIdentity(s) {
-    const overlap = M.stockMatches(s, 'quality') && M.stockMatches(s, 'growth');
-    return '<td class="stock-identity' + (overlap ? ' stock-overlap-company' : '') + '"' + (overlap ? ' title="同时入选长期优质与高质成长"' : '') + '><span class="stock-name">' + action(esc(s.n), 'stock-detail', 'text-link', 'data-code="' + s.c + '"') + stockBoardBadge(s.c) + '</span>' + (state.stockIncludeExcluded && !['dividend', 'other'].includes(state.stockTab) ? '<span class="stock-decision ' + (M.stockMatches(s, state.stockTab) ? 'selected' : 'excluded') + '">' + (M.stockMatches(s, state.stockTab) ? '已入选' : s.companySelection?.status === 'pending' ? '缺本期评审' : '未入选') + '</span>' : '') + '<span class="sub">' + s.c + '</span><span class="stock-business-label">' + esc(s.businessLabel || s.ind) + '</span>' + stockDeepLink(s) + '</td>';
-  }
-  function stockDeepLink(s, cls = 'stock-report-entry') {
-    return (window.STOCK_REPORTS?.reports || []).some(r => r.code === s.c) ? '<a class="' + cls + '" href="#stock-report/' + s.c + '" aria-label="' + esc(s.n) + '深入报告">深入报告 <span aria-hidden="true">↗</span></a>' : '';
-  }
-  function stockReportLink(s) {
-    const research = s.qualityResearch, source = research?.sources?.[0];
-    return source ? extLink(source.url + (source.businessPage ? '#page=' + source.businessPage : ''), reportLabel({reportDate: research.reportPeriod}) + ' · 业务依据') : '';
-  }
-  function stockReason(s) {
-    const research = s.qualityResearch, growth = s.financialGrowth3;
-    if (s.companySelection && state.stockTab !== 'dividend') return '<td class="stock-reason"><span>' + esc(M.stockSelectionReason(s, state.stockTab, true)) + '</span>' + stockReportLink(s) + '</td>';
-    if (state.stockTab === 'other') {
-      const exclusions = M.stockResearchStatus(s).exclusions.filter(e => e.id !== 'breakout');
-      return '<td class="stock-reason"><strong>' + esc(research?.title || '') + '</strong><span>' + esc(research?.thesis?.[0] || '') + '</span>' +
-        exclusions.map(e => '<span class="stock-exclusion-reason">' + esc(e.label + '：' + e.checks[0].reason) + '</span>').join('') + stockReportLink(s) + '</td>';
-    }
-    const currentGrowth = ['growth', 'breakout'].includes(state.stockTab);
-    const review = state.stockTab === 'breakout' ? s.breakoutReview : s.growthReview;
-    const thesis = currentGrowth ? research?.[state.stockTab]?.driver : s.longTermReview?.businessReview?.rationale || research?.longTerm?.durability;
-    return '<td class="stock-reason"><strong>' + esc(research?.title || '') + '</strong>' + (state.stockTab === 'breakout' ? '' : '<span>' + esc(research?.thesis?.[0] || '') + '</span>') +
-      '<span>' + esc(thesis || '') + '</span>' + (currentGrowth ? '<span class="stock-growth-basis">' + (state.stockTab === 'growth' ? '连续两季增长' : '连续两季归母、扣非翻倍') + ' · 扣非占比 ' + pct(review?.coreProfitRatio * 100, 1, false) + '</span>' : '<span class="stock-growth-basis">5年平均ROE ' + pct(s.longTermReview?.roe5, 1, false) + ' · 3年扣非复合增长 ' + pc(growth?.deductedProfit, 1) + '</span>') + stockReportLink(s) + '</td>';
-  }
-  function stockRisks(s) {
-    const business = s.companySelection?.risk ? s.companySelection.risk.split('；') : s.qualityResearch?.risks || [];
-    return [...new Set([...business, ...(s.qualityReview?.watchouts || []), ...(state.stockTab === 'breakout' && s.qualityResearch?.stageConstraint ? [s.qualityResearch.stageConstraint] : [])].map(t => t.trim()).filter(Boolean))];
-  }
-  function stockRisk(s) {
-    const risks = stockRisks(s);
-    return '<td class="stock-risk">' + risks.slice(0, 3).map(t => '<span>' + esc(t) + '</span>').join('') +
-      (risks.length > 3 ? action('查看其余 ' + (risks.length - 3) + ' 项', 'stock-detail', 'text-link', 'data-code="' + s.c + '"') : '') + '</td>';
-  }
-  function stockRoe(s) {
-    const r = s.latestFinancials;
-    return '<strong>' + pct(r?.roe, 2, false) + '</strong><span class="sub">' + esc(reportLabel(r)) + '</span>' +
-      (M.finite(r?.roePrevious) ? '<span class="stock-annual">上年同期 ' + pct(r.roePrevious, 2, false) + '</span>' : '<span class="sub">缺上年同期ROE</span>');
-  }
-  function stockDividendYield(s, detail = false) {
-    const value = M.finite(s.yield12) ? pct(s.yield12, 2, false) : '<span class="muted">' + esc(s.dividendMissing || '缺近12月分红证据') + '</span>';
-    return value + (detail && s.dividendBasis ? '<span class="sub">' + esc(s.dividendBasis) + '</span>' : '');
-  }
-  function stockValuationNotice(s) {
-    return s.valuationRefreshStatus === 'retained_previous_valuation' ? '<p class="notice warn">' + esc(s.valuationRefreshError) + '</p>' : '';
-  }
-  function stockValuationDate(s) {
-    return esc(s.valuationAsOf || '缺估值日期') + (s.valuationRefreshStatus === 'retained_previous_valuation' ? '<span class="sub">本次估值未更新</span>' : '');
-  }
-  function stockPercentile(s, years) {
-    const p = s.pePercentiles?.[years];
-    return M.finite(p?.value) ? '<span class="stock-percentile">' + pct(p.value, 1, false) + '</span><span class="sub">' + p.samples.toLocaleString('zh-CN') + '个交易日</span>' : '<span class="muted">—</span><span class="sub">' + esc(p?.reason || '缺历史估值') + '</span>';
-  }
-  function stockDynamic(s) {
-    return money(s.peDynamic, 2) + '<span class="sub">' + (M.finite(s.peDynamic) ? esc(reportLabel({ reportDate: s.peDynamicBasis?.reportDate })) + '利润年化' : s.peDynamicBasis?.status === 'loss' ? '本期亏损' : '缺当期利润或市值') + '</span>';
-  }
-  function stockCashCell(s) {
-    const c=M.stockCashQuality(s);
-    return (c.ratio===null?'缺TTM证据':pct(c.ratio*100,0,false)) + '<span class="sub">经营现金 / 归母利润</span><span class="sub">'+esc(c.period || '')+'</span>' + (c.pass?'':'<span class="negative small">关注营运资金占用</span>');
-  }
   function potential() {
-    return window.ChanghengPotential.view({ esc, money, pct, pc, action, modalTitle, openModal, render, renderStockView, annualControl, annual: state.annual, market: state.stockMarket });
+    return window.ChanghengPotential.view({ esc, money, pct, pc, action, modalTitle, openModal, render, renderStockView, annualControl, annual: state.annual, market: 'us' });
   }
   function stockActions() {
     return state.stockPotential ? '<a class="btn sm" href="' + esc(window.ChanghengPotential.reportPath()) + '" download>下载研究</a>' + action('研究口径', 'potential-method', 'btn sm') : '<a class="btn sm" href="#reports">研究报告</a>' + action('入选标准', 'stock-rules', 'btn sm');
   }
-  function stockMarkets() {
-    const count = market => new Set([...(market === 'us' ? window.OVERSEAS_STOCKS || [] : window.STOCKS || []).map(s => s.symbol || s.c), ...(window.ChanghengPotential?.companies() || window.POTENTIAL_RESEARCH?.companies || []).filter(c => c.market === market).map(c => c.id)]).size;
-    return '<div class="stock-market-nav" role="group" aria-label="个股市场">' + [['us', '美股', count('us')], ['cn', 'A股', count('cn')]].map(([id, label, total]) => action('<strong>' + label + '</strong><span>' + total + ' 家</span>', 'stock-market', 'stock-market-choice' + (state.stockMarket === id ? ' active' : ''), 'data-value="' + id + '" aria-pressed="' + (state.stockMarket === id) + '"')).join('') + '<span class="stock-market-context">' + (state.stockMarket === 'cn' ? 'A股 · 人民币' : '美股与ADR · 美元') + '</span>' + '</div>';
-  }
   function stocks() {
-    if (state.stockMarket === 'us') return head('US COMPANY RESEARCH', '个股深入', '从业务、盈利和估值，理解公司的长期价值。', stockActions()) + stockMarkets() + window.ChanghengOverseasStocks.view({
+    return head('US COMPANY RESEARCH', '个股深入', '从业务、盈利和估值，理解公司的长期价值。', stockActions()) + window.ChanghengOverseasStocks.view({
       esc, money, pct, pc, action, modalTitle, openModal, detailGrid, render, stockRows,
       periods: state.periods, periodHead, ret, returnControls, renderStockView,
       potentialActive: state.stockPotential, potentialView: potential, setPotential: value => { state.stockPotential = value; }
     });
-    const all = window.STOCKS || [], dividend = state.stockTab === 'dividend';
-    const financials = !dividend && state.stockView === 'financials', valuation = !dividend && state.stockView === 'valuation';
-    const groups = [['quality', '长期优质企业'], ['growth', '盈利成长企业'], ['breakout', '业绩爆发股'], ['dividend', '红利价值'], ['potential', '潜力研究'], ['other', '其他已收录']];
-    const activeGroup = state.stockPotential ? 'potential' : state.stockTab;
-    const tabs = '<div class="tabs stock-tabs" role="tablist" aria-label="个股研究分组">' + groups.map(([id, label]) => {
-      const count = id === 'potential' ? (window.ChanghengPotential?.companies() || window.POTENTIAL_RESEARCH?.companies || []).filter(c => c.market === 'cn').length : all.filter(s => stockPass(s, id) && (!state.hideGrowthBoards || M.stockBoard(s.c) === 'main')).length;
-      return action(label + '<span class="tab-count">' + count + '</span>', 'stock-tab', activeGroup === id ? 'active' : '', 'data-value="' + id + '" role="tab" aria-selected="' + (activeGroup === id) + '"');
-    }).join('') + '</div>';
-    if (state.stockPotential) return head('STOCK WATCHLIST', '个股深入', '从经营路径出发，检验未来五年每股价值的上限与代价。', stockActions()) + stockMarkets() + tabs + potential();
-    const pool = all.filter(s => M.stockVisibleInGroup(s, state.stockTab, state.stockIncludeExcluded) && (!state.hideGrowthBoards || M.stockBoard(s.c) === 'main'));
-    const categories = [...new Set(pool.map(s => s.researchCategory || s.ind))];
-    const rows = pool.filter(s => (state.stockCategory === 'all' || (s.researchCategory || s.ind) === state.stockCategory) &&
-      (!state.stockQuery || (s.c + s.n + s.ind + (s.businessLabel || '') + (s.researchCategory || '')).toLowerCase().includes(state.stockQuery.toLowerCase())));
-    const value = x => state.stockSort.startsWith('return:') ? ret(x.r[years.indexOf(+state.stockSort.split(':')[1])], +state.stockSort.split(':')[1], x) :
-      state.stockSort === 'growth:deductedProfit' && x.companySelection ? x.companySelection.coreGrowth?.value : state.stockSort.startsWith('growth:') ? x.latestFinancials?.[state.stockSort.split(':')[1] + 'Growth'] : state.stockSort.startsWith('percentile:') ? x.pePercentiles?.[state.stockSort.split(':')[1]]?.value : state.stockSort === 'latestRoe' ? x.latestFinancials?.roe : x[state.stockSort];
-    if (state.stockSort !== 'default') rows.sort((a, b) => M.compareNullable(value(a), value(b), state.stockDesc));
-    const sh = (n, k) => action(n + (state.stockSort === k ? state.stockDesc ? ' ↓' : ' ↑' : ''), 'stock-sort', '', 'data-value="' + k + '"');
-    const viewControl = dividend ? '' : '<div class="segmented stock-view" aria-label="个股研究视图">' + [['financials', '财务与理由'], ['valuation', '估值'], ['returns', '收益与分红']].map(([id, label]) => action(label, 'stock-view', state.stockView === id ? 'active' : '', 'data-value="' + id + '" aria-pressed="' + (state.stockView === id) + '"')).join('') + '</div>';
-    const financialHead = '<th>' + sh('资本回报 / ROE', 'latestRoe') + '</th><th>' + sh('营收同比', 'growth:revenue') + '</th><th>' + sh('归母利润同比', 'growth:netProfit') + '</th><th>' + sh('单季扣非同比', 'growth:deductedProfit') + '</th><th>现金回收 / TTM</th><th>' + (state.stockTab === 'other' ? '未入选原因' : state.stockIncludeExcluded ? '入选 / 未入选理由' : '入选理由') + '</th><th>风险</th>';
-    const valuationHead = '<th>' + sh('PE / TTM', 'pe') + '</th><th>' + sh('动态PE', 'peDynamic') + '</th><th>' + sh('静态PE', 'peStatic') + '</th><th>' + sh('PE分位 / 5年', 'percentile:5') + '</th><th>' + sh('PE分位 / 10年', 'percentile:10') + '</th><th>' + sh('PB / MRQ', 'pb') + '</th><th>' + sh('市值 / 亿元', 'mcap') + '</th><th>估值截至</th>';
-    const returnHead = '<th>现价</th>' + (dividend ? '<th>' + sh('PE / TTM', 'pe') + '</th><th>' + sh('PB / MRQ', 'pb') + '</th><th>' + sh('最新报告 ROE', 'latestRoe') + '</th><th>' + sh('市值 / 亿元', 'mcap') + '</th>' : '') + '<th>' + sh('近12月股息率', 'yield12') + '</th><th>5年分红年数<span class="sub">日历年 · 除息日</span></th>' + (dividend ? '<th>派息比率</th>' : '') + '' + state.periods.map(y => '<th>' + sh(periodHead(y), 'return:' + y) + '</th>').join('') + '<th>' + sh('5年最大回撤', 'mdd5') + '</th><th>收益截至</th>';
-    const financialRow = s => '<td class="stock-roe">' + stockRoe(s) + '</td>' + stockGrowthCell(s, 'revenue') + stockGrowthCell(s, 'netProfit') + stockGrowthCell(s, 'deductedProfit') + '<td>' + stockCashCell(s) + '</td>' + stockReason(s) + stockRisk(s);
-    const valuationRow = s => '<td>' + money(s.pe, 2) + '</td><td>' + stockDynamic(s) + '</td><td>' + money(s.peStatic, 2) + '</td><td>' + stockPercentile(s, 5) + '</td><td>' + stockPercentile(s, 10) + '</td><td>' + money(s.pb, 2) + '</td><td>' + money(s.mcap, 1) + '</td><td>' + stockValuationDate(s) + '</td>';
-    const returnRow = s => '<td>' + money(s.price, 2) + '</td>' + (dividend ? '<td>' + money(s.pe, 2) + '<span class="sub">' + stockValuationDate(s) + '</span></td><td>' + money(s.pb, 2) + '</td><td class="stock-roe">' + stockRoe(s) + '</td><td>' + money(s.mcap, 1) + '</td>' : '') + '<td>' + stockDividendYield(s) + '</td><td>' + (s.incomeReview?.dividendYears5 == null ? '—' : esc(s.incomeReview.dividendYears5) + ' / 5') + '</td>' + (dividend ? '<td>' + pct(M.finite(s.incomeReview?.payoutRatio) ? s.incomeReview.payoutRatio * 100 : null, 1, false) + '<span class="sub">' + esc(s.incomeReview?.payoutBasis) + '</span></td>' : '') + state.periods.map(y => '<td>' + pc(ret(s.r?.[years.indexOf(y)], y, s)) + '</td>').join('') + '<td>' + pc(s.mdd5, 1) + '</td><td>' + esc(s.returnAsOf || '—') + '</td>';
-    return head('STOCK WATCHLIST', '个股深入', dividend ? '关注现金分红、股息率与长期收益。' : state.stockTab === 'other' ? '查看未入选当前分组的公司及具体原因。' : state.stockTab === 'breakout' ? '核心盈利快速扩张，单独检验周期、并购和资本回报。' : state.stockTab === 'growth' ? '研究核心盈利的持续扩张、资本回报与现金回收。' : '长期经营能力，经得起多年财务与当前业绩的检验。', stockActions()) +
-      stockMarkets() + tabs +
-      (dividend ? '' : '<div class="stock-category-filter" role="group" aria-label="企业类别">' + [['all', '全部类别'], ...categories.map(c => [c, c])].map(([id, label]) => action(esc(label), 'stock-category', 'filter-chip' + (state.stockCategory === id ? ' active' : ''), 'data-value="' + esc(id) + '" aria-pressed="' + (state.stockCategory === id) + '"')).join('') + '</div>') +
-      '<div class="stock-controls"><div class="filters"><input type="search" id="stock-search" aria-label="搜索公司、代码或业务" placeholder="搜索公司、代码或业务" value="' + esc(state.stockQuery) + '">' + action('隐藏科创／创业板', 'stock-boards', 'board-filter' + (state.hideGrowthBoards ? ' active' : ''), 'aria-pressed="' + state.hideGrowthBoards + '"') + '</div>' + (dividend || state.stockTab === 'other' ? '' : '<div class="segmented stock-scope" aria-label="入选范围">' + [[false, '仅入选'], [true, '全部相关公司']].map(([id, label]) => action(label, 'stock-scope', state.stockIncludeExcluded === id ? 'active' : '', 'data-value="' + id + '" aria-pressed="' + (state.stockIncludeExcluded === id) + '"')).join('') + '</div>') + (dividend || state.stockView === 'returns' ? returnControls() : '') + '</div>' +
-      '<div class="card"><div class="table-caption stock-table-caption"><span><b>' + rows.length + '</b> / ' + pool.length + '家公司</span>' + (dividend || state.stockTab === 'other' ? '' : '<span class="stock-overlap-legend">绿色公司：质量与成长同时入选</span>') + viewControl + (state.stockSort === 'default' ? '' : '<span class="stock-sort-status">按' + M.stockSortLabel(state.stockSort) + (state.stockDesc ? '降序' : '升序') + action('恢复默认', 'stock-sort-reset', 'text-link small') + '</span>') + '</div><div class="table-wrap stock-table-wrap" tabindex="0" role="region" aria-label="个股研究表，可横向滚动"><table class="research-table stock-table' + (financials ? ' stock-financial-table' : '') + '"><thead><tr><th>公司 / 主营业务</th>' + (financials ? financialHead : valuation ? valuationHead : returnHead) + '</tr></thead><tbody data-list-body="stocks">' + stockRows(rows, s => '<tr data-stock-row="' + s.c + '">' + stockIdentity(s) + (financials ? financialRow(s) : valuation ? valuationRow(s) : returnRow(s)) + '</tr>') + (rows.length ? '' : '<tr><td colspan="' + (financials ? 8 : valuation ? 9 : (dividend ? 11 : 6) + state.periods.length) + '"><div class="empty">当前分组没有匹配的公司</div></td></tr>') + '</tbody></table></div>' + '</div>';
   }
   function reportsView() {
-    const reports = [...(window.STOCK_REPORTS?.reports || []), ...(window.OVERSEAS_REPORTS?.reports || [])];
+    const reports = window.OVERSEAS_REPORTS?.reports || [];
     const report = reports.find(r => r.code === state.reportCode);
     if (state.reportCode && !report) return head('COMPANY RESEARCH', '报告未收录', '', '<a class="btn" href="#reports">返回报告库</a>');
     if (!report) {
@@ -626,17 +456,13 @@
       const rows = reports.filter(r => !query || (r.name + r.code + r.business + r.category).toLowerCase().includes(query));
       return head('COMPANY RESEARCH', '研究报告', '业务、财务、估值与风险，放在同一份分析里。', '<a class="btn sm" href="#stocks">返回个股研究</a>') +
         '<div class="report-library-controls"><label for="report-search">' + reports.length + '份报告</label><input id="report-search" type="search" placeholder="搜索公司、代码或业务" aria-label="搜索研究报告" value="' + esc(state.reportQuery) + '"></div>' +
-        '<div class="report-library" data-list-body="reports">' + lazyRows('reports', rows, r => '<a class="report-cover" href="#stock-report/' + r.code + '"><div class="report-cover-top"><span>' + esc(r.code) + ' · ' + esc(r.category) + '</span><span>' + esc(r.asOf) + '</span></div><h2>' + esc(r.name) + stockBoardBadge(r.code) + '</h2><p class="report-cover-business">' + esc(r.business) + '</p><p>' + esc(r.summary) + '</p><div class="report-cover-bottom"><span>' + reportGroupLabel(r.groups) + '</span><span>阅读全文 <span aria-hidden="true">↗</span></span></div></a>', 18) + '</div>' + loadFooter('reports') + (rows.length ? '' : '<div class="empty">没有匹配的报告</div>');
+        '<div class="report-library" data-list-body="reports">' + lazyRows('reports', rows, r => '<a class="report-cover" href="#stock-report/' + r.code + '"><div class="report-cover-top"><span>' + esc(r.code) + ' · ' + esc(r.category) + '</span><span>' + esc(r.asOf) + '</span></div><h2>' + esc(r.name) + '</h2><p class="report-cover-business">' + esc(r.business) + '</p><p>' + esc(r.summary) + '</p><div class="report-cover-bottom"><span>' + reportGroupLabel(r.groups) + '</span><span>阅读全文 <span aria-hidden="true">↗</span></span></div></a>', 18) + '</div>' + loadFooter('reports') + (rows.length ? '' : '<div class="empty">没有匹配的报告</div>');
     }
-    const currentCompany=(window.STOCKS||[]).find(s=>s.c===report.code);
-    const currentReview=currentCompany?.longTermReview;
-    const currentStatus=currentCompany?M.stockResearchStatus(currentCompany):null;
-    const currentNote=currentReview?.checkedAt>report.asOf?'<p class="notice">当前分类（'+esc(currentReview.checkedAt)+'）：'+esc(currentStatus.groups.map(g=>g.label).join(' · ')||'其他已收录')+'。'+action('查看当前依据','stock-detail','text-link','data-code="'+esc(report.code)+'"')+'；下文保留 '+esc(report.asOf)+' 的历史研究结论。</p>':'';
     const table = t => '<div class="table-wrap" tabindex="0" role="region" aria-label="报告数据表，可横向滚动"><table><thead><tr>' + t.headers.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + t.rows.map(r => '<tr>' + r.map(v => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
     const section = s => '<section class="report-section" id="report-' + esc(s.id) + '"><h2>' + esc(s.title) + '</h2>' + (s.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('') + (s.bullets?.length ? '<ul>' + s.bullets.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') + (s.table ? table(s.table) : '') + (s.links?.length ? '<ul class="report-sources">' + s.links.map(l => '<li>' + extLink(l.url, l.label) + '</li>').join('') + '</ul>' : '') + '</section>';
-    return '<div class="report-topline"><a href="#stocks">← 个股研究</a><a href="#reports">全部报告</a>' + (report.markdown ? action('下载 Markdown', 'overseas-report-download', 'text-link', 'data-value="' + esc(report.code) + '"') : '<a href="' + esc(report.markdownPath) + '" download>下载 Markdown</a>') + '</div>' +
-      '<header class="report-header"><div class="eyebrow">COMPANY RESEARCH / ' + esc(report.code) + '</div><h1>' + esc(report.name) + stockBoardBadge(report.code) + '</h1><p class="report-business">' + esc(report.business) + '</p><div class="report-dates"><span>研究 ' + esc(report.asOf) + '</span><span>行情 ' + esc(report.marketAsOf) + '</span><span>财报 ' + esc(report.reportPeriod) + '</span><b>' + reportGroupLabel(report.groups) + '</b></div></header>' +
-      currentNote + '<div class="report-layout"><nav class="report-toc" aria-label="报告章节">' + report.sections.map((s, i) => action('<span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(s.title), 'report-section', '', 'data-value="' + esc(s.id) + '"')).join('') + '</nav><article class="report-article" aria-label="' + esc(report.name) + '深入分析">' + report.sections.map(section).join('') + (report.archivePath ? '<details class="report-archive"><summary>原版报告与修订记录</summary><p>原版日期为2026-09-02，已在文首追加更正；历史正文不代表当前结论。</p><a href="' + esc(report.archivePath) + '" download>下载原版与更正记录</a></details>' : '') + '</article></div>';
+    return '<div class="report-topline"><a href="#stocks">← 个股研究</a><a href="#reports">全部报告</a>' + (report.markdown ? action('下载 Markdown', 'overseas-report-download', 'text-link', 'data-value="' + esc(report.code) + '"') : '') + '</div>' +
+      '<header class="report-header"><div class="eyebrow">COMPANY RESEARCH / ' + esc(report.code) + '</div><h1>' + esc(report.name) + '</h1><p class="report-business">' + esc(report.business) + '</p><div class="report-dates"><span>研究 ' + esc(report.asOf) + '</span><span>行情 ' + esc(report.marketAsOf) + '</span><span>财报 ' + esc(report.reportPeriod) + '</span><b>' + reportGroupLabel(report.groups) + '</b></div></header>' +
+      '<div class="report-layout"><nav class="report-toc" aria-label="报告章节">' + report.sections.map((s, i) => action('<span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(s.title), 'report-section', '', 'data-value="' + esc(s.id) + '"')).join('') + '</nav><article class="report-article" aria-label="' + esc(report.name) + '深入分析">' + report.sections.map(section).join('') + '</article></div>';
   }
   function currentBuyData() {
     const data = window.BUY_LOCATION_DATA;
@@ -764,9 +590,8 @@
   }
   function openFund(code) {
     const f = funds.find(x => x.c === code); if (!f) return;
-    const cross = state.route === 'indices' && state.indexTab === 'crossborder';
-    const perf = cross ? crossPerformance(f) : f;
-    const basis = cross && f.exchange && state.crossBasis === 'market' ? '成交价复权 · 含溢价与分红' : '净值总回报 · 剔除溢价 · 分红再投';
+    const perf = f;
+    const basis = '净值总回报 · 剔除溢价 · 分红再投';
     const rule = (policy.byCode || {})[code];
     const fees = (f.fee || []).map(x => pct(x, 2, false));
     openModal(modalTitle(esc(f.n), esc(f.c) + ' · ' + esc(f.exchange ? '场内交易' : '场外申赎') + ' · ' + esc(f.ix)) +
@@ -790,17 +615,17 @@
           (f.priceAsOf || f.quotedAt ? '<span class="sub">报价时间：' + esc(f.priceAsOf || f.quotedAt) + '；快照非实时</span>' : '')] : null)
       ].filter(Boolean)) +
       (crossEvidence(code) ? '<div class="fund-distribution-summary"><strong>分红与溢价</strong><span>' + basis + '</span>' + action(distributionLabel(code) + ' · 查看记录', 'fund-actions', 'text-link', 'data-code="' + code + '"') + '</div>' : '') +
-      '<div class="actions">' + (cross ? extLink(perf.source, '当前回报原始来源') : '') + extLink(f.managerSourceUrl || 'https://fundf10.eastmoney.com/jjjl_' + code + '.html', '经理任职原文') + extLink('https://fund.eastmoney.com/' + code + '.html', '净值与基金资料') + extLink('https://fundf10.eastmoney.com/jjfl_' + code + '.html', '买入卖出费率') + extLink('https://fundf10.eastmoney.com/jjgg_' + code + '.html', '正式公告') + '</div>' +
-      '<p class="note">经理资料采集：' + esc(stamp(f.managerCheckedAt)) + '；持续费率采集：' + esc(stamp(f.feeCheckedAt)) + '。' + (f.exchange ? '交易佣金以实际券商约定为准，未知费项不按0处理。' : '赎回费旧档缺少持有期映射，不能用于精确估算；未知费用不按0处理。') + esc(f.note || '') + '</p><div class="dialog-footer">' + action((cross ? state.crossSelected : state.selected).has(code) ? '移出对比' : '加入对比', cross ? 'cross-select' : 'compare-toggle', 'btn primary', 'data-code="' + code + '"') + '</div>');
+      '<div class="actions">' + extLink(f.managerSourceUrl || 'https://fundf10.eastmoney.com/jjjl_' + code + '.html', '经理任职原文') + extLink('https://fund.eastmoney.com/' + code + '.html', '净值与基金资料') + extLink('https://fundf10.eastmoney.com/jjfl_' + code + '.html', '买入卖出费率') + extLink('https://fundf10.eastmoney.com/jjgg_' + code + '.html', '正式公告') + '</div>' +
+      '<p class="note">经理资料采集：' + esc(stamp(f.managerCheckedAt)) + '；持续费率采集：' + esc(stamp(f.feeCheckedAt)) + '。' + (f.exchange ? '交易佣金以实际券商约定为准，未知费项不按0处理。' : '赎回费旧档缺少持有期映射，不能用于精确估算；未知费用不按0处理。') + esc(f.note || '') + '</p><div class="dialog-footer">' + action(state.selected.has(code) ? '移出对比' : '加入对比', 'compare-toggle', 'btn primary', 'data-code="' + code + '"') + '</div>');
   }
   function openIndex(i) {
     const rows = indexRows();
     const x = rows[i]; if (!x) return;
     if (x.kind === 'stock') { openIndexStock(x); return; }
     if (x.symbol) { openOverseasEtf(x); return; }
-    const isDomestic = (window.INDEX_DATA || []).includes(x), displayCurrency = isDomestic ? 'cny' : state.currency;
-    const r = isDomestic ? x.r : x[displayCurrency];
-    const risk = isDomestic ? { mdd: x.mdd5, vol: x.vol5 } : x[displayCurrency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
+    const displayCurrency = state.currency;
+    const r = x[displayCurrency];
+    const risk = x[displayCurrency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
     openModal(modalTitle(esc(x.n), esc(x.c || x.symbol || x.tp || '')) + '<div class="notice">' + esc(basisText(x.basis)) + '。' + esc(x.note || '') + '</div>' + returnTable(r, x) +
       detailGrid([['数据截至', esc(x.asof || x.asOf || '未核验')], ['实际序列起点', esc(x.first || (x.periods && x.periods.length && x.periods[x.periods.length - 1].start) || '查看原始来源')], ['指数发布日', esc(x.launchDate || '见编制机构')], ['近5年回撤 / 年化波动', pct(risk.mdd, 2, false) + ' / ' + pct(risk.vol, 2, false) + '<span class="sub">' + (displayCurrency === 'usd' ? '美元' : '人民币') + '</span>'], ['数据源', esc(x.source || '见供应商日线')], ['周年窗口基准日', esc((x.baseDates || []).map((d, j) => years[j] + '年：' + (d || '不足')).join('；') || (x.periods || []).map(p => p.years + '年：' + p.start + ' → ' + p.end).join('；') || '各期间实际日期见原始数据')]]) +
       (risk.reason ? '<div class="notice warn">' + esc(risk.reason) + (risk.missingFxDates ? '。缺失日期：' + esc(risk.missingFxDates.join('、')) : '') + '</div>' : '') +
@@ -835,45 +660,6 @@
   }
   function openEtfDifferences() {
     openModal(modalTitle('QQQ、QQQI、VGT有何不同', '选股范围与回报来源不同') + '<div class="table-wrap"><table class="compare-table"><thead><tr><th>维度</th><th>QQQ</th><th>QQQI</th><th>VGT</th></tr></thead><tbody><tr><td>投资范围</td><td>纳斯达克100非金融企业，跨行业</td><td>纳指100股票组合 + NDX指数期权</td><td>美国信息科技行业，大中小盘</td></tr><tr><td>管理方式</td><td>被动指数跟踪</td><td>主动买卖看涨期权</td><td>被动行业指数跟踪</td></tr><tr><td>回报特征</td><td>主要参与股票上涨和下跌</td><td>偏向月分配；期权改变上涨参与和下跌表现</td><td>软件、硬件、半导体与设备的行业暴露</td></tr><tr><td>现行年费</td><td>0.18%</td><td>0.68%</td><td>0.09%</td></tr><tr><td>分配</td><td>季度</td><td>每月，可含资本返还</td><td>季度</td></tr></tbody></table></div><p class="notice">比较总回报：净值或价格变化 + 现金分配再投资。高分配率不代表高收益，期权策略也不保证本金安全。</p><div class="actions">' + ['QQQ', 'QQQI', 'VGT'].map(symbol => extLink((window.BM || []).find(b => b.symbol === symbol)?.identityUrl, symbol + '官方资料')).join('') + '</div>');
-  }
-  function openDividendStock(s) {
-    const income = s.incomeReview;
-    const evidence = income ? '<section class="stock-selection-detail"><h3>' + (income.qualified ? '已入选红利价值' : '未入选红利价值') + '</h3><p>' + esc(income.rationale) + '</p><p>' + esc(income.businessReview?.capitalReview || income.businessReview?.risk) + '</p><details><summary>分红覆盖与本期复核</summary><ul>' + income.checks.map(c => '<li>' + (c.pass ? '✓ ' : '— ') + esc(c.label) + (!c.pass ? '：' + esc(c.reason) : '') + '</li>').join('') + '</ul>' + extLink(income.businessReview?.sourceUrl, '本期复核来源') + '</details></section>' : '';
-    openModal('<div class="stock-detail stock-dividend-detail">' + modalTitle(esc(s.n) + stockBoardBadge(s.c), s.c + ' · ' + esc(s.businessLabel || s.ind)) + evidence +
-      '<h3 class="detail-heading">分红与长期收益</h3>' + detailGrid([
-        ['近12月股息率', stockDividendYield(s, true) + '<span class="sub">截至 ' + esc(s.dividendAsOf || '缺日期') + '</span>'],
-        ['5年分红年数 · 日历年', (income?.dividendYears5 == null ? '缺完整分红年度证据' : income.dividendYears5 + ' / 5') + '<span class="sub">按已实施分红的除息日计年</span>'],
-        ['现金派息比率', pct(M.finite(income?.payoutRatio) ? income.payoutRatio * 100 : null, 1, false) + '<span class="sub">' + esc(income?.payoutBasis) + '</span>'],
-        ['现价 / 市值', '¥' + money(s.price, 2) + ' / ' + money(s.mcap, 1) + '亿元'],
-        ['5年最大回撤 / 波动率', pct(s.mdd5, 2, false) + ' / ' + pct(s.vol5, 2, false)],
-      ]) + returnTable(s.r, s) + '<h3 class="detail-heading">估值与财务</h3>' + stockValuationNotice(s) + detailGrid([
-        ['PE / TTM', money(s.pe, 2)], ['动态PE', stockDynamic(s)], ['静态PE / PB（MRQ）', money(s.peStatic, 2) + ' / ' + money(s.pb, 2)],
-        ['PE-TTM分位 / 5年', stockPercentile(s, 5)], ['PE-TTM分位 / 10年', stockPercentile(s, 10)], ['最新报告 ROE', stockRoe(s)],
-      ]) + '<p class="note">' + esc(basisText(s.returnBasis)) + '；收益截至 ' + esc(s.returnAsOf || '未记录') + '，估值截至 ' + esc(s.valuationAsOf || '未记录') + '，风险截至 ' + esc(s.riskAsOf || '未记录') + '。</p><div class="actions">' + extLink(s.valuationSourceUrl, 'PE / PB 估值来源') + extLink(s.fundamentalsSourceUrl, '财报数据来源') + extLink(s.sourceUrl, '复权日线来源') + '</div></div>');
-  }
-  function openStock(code) {
-    const s = (window.STOCKS || []).find(x => x.c === code); if (!s) return;
-    if (state.stockTab === 'dividend' || s.group === 'dividend') { openDividendStock(s); return; }
-    const status = M.stockResearchStatus(s);
-    const review = (state.stockTab === 'breakout' ? s.breakoutReview : state.stockTab === 'growth' ? s.growthReview : s.longTermReview?.qualified ? s.longTermReview : s.growthReview || s.breakoutReview) || {}, research = s.qualityResearch || {};
-    const selection = '<section class="stock-selection-detail"><h3>' + esc(status.label) + '</h3>' + (s.companySelection ? '<p>' + esc(s.companySelection.rationale) + '</p><p><strong>风险：</strong>' + esc(s.companySelection.risk) + '</p><p><strong>重新评估的信号：</strong>' + esc(s.companySelection.invalidation) + '</p>' : '') + (!s.companySelection && !status.groups.length ? '<details><summary>各分组未入选依据</summary>' + status.exclusions.map(e => '<div><h4>' + esc(e.label) + ' · 未入选</h4><ul>' + e.checks.map(c => '<li><strong>' + esc(c.label) + '</strong><span>' + esc(c.reason) + '</span></li>').join('') + '</ul></div>').join('') + '</details>' : '') + '</section>';
-    const groupDetails = s.companySelection ? '<details class="stock-screen-details"><summary>分类依据与未入选原因</summary><div class="table-wrap"><table class="stock-selection-audit"><thead><tr><th>分类</th><th>当前结论</th><th>依据</th></tr></thead><tbody>' + [['quality', '长期优质企业'], ['growth', '盈利成长企业'], ['breakout', '业绩爆发股'], ['dividend', '红利价值']].filter(([id]) => M.stockResearchGroups(s).includes(id) || (id === 'dividend' && M.stockMatches(s, id))).map(([id, label]) => '<tr><td>' + label + '</td><td>' + (M.stockMatches(s, id) ? '已入选' : '未入选') + '</td><td>' + esc(M.stockSelectionReason(s, id)) + '</td></tr>').join('') + '</tbody></table></div></details>' : '';
-    const latest = s.latestFinancials;
-    const reports = [latest, ...(s.financialHistory5 || s.financialHistory || [])].filter((r, i, all) => r && all.findIndex(x => x?.reportDate === r.reportDate) === i);
-    const thesis = '<section class="stock-thesis"><div class="stock-thesis-title"><h3>' + (status.groups.length ? '入选理由' : '经营研究') + '</h3></div><p class="stock-business">' + esc(research.title) + '</p><ul class="stock-evidence-list">' +
-      [...(research.thesis || []), ...(review.reasons || []).filter(t => !t.startsWith('3年平均ROE'))].map(t => '<li>' + esc(t) + '</li>').join('') + '</ul><div class="actions">' + stockDeepLink(s, 'btn sm') + stockReportLink(s) + '</div></section>' +
-      '<section class="stock-watchouts"><h3>风险</h3><ul>' + stockRisks(s).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></section>';
-    const latestSummary = '<h3 class="detail-heading">' + esc(reportLabel(latest)) + '</h3><div class="stock-growth-summary">' +
-      [['报告期 ROE', pct(latest?.roe, 2, false), M.finite(latest?.roePrevious) ? '上年同期 ' + pct(latest.roePrevious, 2, false) : '缺上年同期ROE'], ['营收同比', stockGrowth(latest, 'revenue'), '与上年同期相比'], ['归母利润同比', stockGrowth(latest, 'netProfit'), '与上年同期相比'], ['扣非利润同比', stockGrowth(latest, 'deductedProfit'), '与上年同期相比']].map(([label, value, period]) => '<div><span>' + label + '</span><strong>' + value + '</strong><small>' + esc(period) + '</small></div>').join('') + '</div>';
-    const financials = '<details class="stock-screen-details"><summary>历史财务 · 营收、利润、现金流与年度 ROE</summary><p class="note">' + esc((s.financialHistory5 || []).map(r => r.year).sort().join('、')) + ' 年平均年度 ROE：' + pct(s.longTermReview?.roe5, 2, false) + '。</p><div class="table-wrap"><table class="stock-report-table"><thead><tr><th>报告期</th><th>营收 / 亿元</th><th>营收同比</th><th>归母利润 / 亿元</th><th>归母利润同比</th><th>扣非利润同比</th><th>经营现金流 / 亿元</th><th>加权平均ROE</th><th>公告日</th></tr></thead><tbody>' + reports.map(r => '<tr><td>' + esc(reportLabel(r)) + '</td><td>' + money(M.finite(r.revenue) ? r.revenue / 1e8 : null, 2) + '</td><td>' + stockGrowth(r, 'revenue') + '</td><td>' + money(M.finite(r.netProfit) ? r.netProfit / 1e8 : null, 2) + '</td><td>' + stockGrowth(r, 'netProfit') + '</td><td>' + stockGrowth(r, 'deductedProfit') + '</td><td>' + money(M.finite(r.operatingCashFlow) ? r.operatingCashFlow / 1e8 : null, 2) + '</td><td>' + pct(r.roe, 2, false) + '</td><td>' + esc(r.announcedAt) + '</td></tr>').join('') + '</tbody></table></div><p class="note">中报、季报均为年初至报告期末的累计金额；同比与上年同期比较。ROE 为该报告期数值，未将中报 ROE 年化。扣非利润为扣除非经常性损益后的归母净利润。</p></details>';
-    const checks = review.checks ? '<details class="stock-screen-details"><summary>财务条件与报告核对 · ' + review.checks.length + '项</summary><div class="stock-checks">' + review.checks.map(c => '<span class="' + (c.pass ? 'passed' : 'missed') + '">' + (c.pass ? '✓ ' : '— ') + esc(c.label) + (!c.pass && c.reason ? '<small>' + esc(c.reason) + '</small>' : '') + '</span>').join('') + '</div><p class="note">核算于 ' + esc(review.checkedAt) + '。业务依据对应所链接的公司报告；财报更新时重新核算，经营前景和估值仍有不确定性。</p></details>' : '';
-    const valuationBasis = '<details class="stock-screen-details"><summary>PE口径与历史分位</summary><p class="note">TTM使用最近12个月归母利润；静态PE使用上一完整年度利润；动态PE使用估值日已公告的最新累计归母利润，按报告月份年化，不是分析师预测，季节性会影响结果。动态PE所用报告：' + esc(s.peDynamicBasis?.reportDate || '缺报告') + '，公告于 ' + esc(s.peDynamicBasis?.announcedAt || '—') + '。</p><div class="table-wrap"><table><thead><tr><th>PE-TTM分位</th><th>取样窗口</th><th>实际首末记录</th><th>正PE样本</th><th>剔除非正 / 缺失PE</th></tr></thead><tbody>' + [5, 10].map(y => {
-      const p = s.pePercentiles?.[y];
-      return '<tr><td>' + y + '年 · ' + (M.finite(p?.value) ? pct(p.value, 1, false) : esc(p?.reason || '缺历史估值')) + '</td><td>' + esc(p?.start || '—') + ' → ' + esc(p?.end || '—') + '</td><td>' + esc(p?.observedStart || '—') + ' → ' + esc(p?.observedEnd || '—') + '</td><td>' + (p?.samples ?? '—') + '</td><td>' + (p?.excluded ?? '—') + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="note">分位按各交易日当时的PE-TTM计算；低于当前值的样本计1，相等计0.5，除以正PE样本数。PE统一保留两位小数，重复日期去重。2018年起采用东方财富，之前采用通过重叠区间核对的亿牛历史记录；两源历史修订与财报入库时点可能不同。分位越低代表相对自身历史越低，不代表未来收益越高。</p><div class="actions">' + extLink(s.peHistorySourceUrl, '每日PE历史') + (s.pePercentiles?.['10']?.legacySource ? extLink(s.pePercentiles['10'].legacySource, '2018年前历史来源') : '') + '</div></details>';
-    openModal('<div class="stock-detail">' + modalTitle(esc(s.n) + stockBoardBadge(s.c), s.c + ' · ' + esc(s.businessLabel || s.ind)) + selection + groupDetails + latestSummary + thesis + financials + checks +
-      '<h3 class="detail-heading">估值与股东回报</h3>' + stockValuationNotice(s) + detailGrid([['PE / TTM', money(s.pe, 2) + '<span class="sub">估值截至 ' + esc(s.valuationAsOf || '缺交易日期') + '</span>'], ['动态PE', stockDynamic(s)], ['静态PE / PB（MRQ）', money(s.peStatic, 2) + ' / ' + money(s.pb, 2)], ['PE-TTM分位 / 5年', stockPercentile(s, 5)], ['PE-TTM分位 / 10年', stockPercentile(s, 10)], ['现价 / 市值', '¥' + money(s.price, 2) + ' / ' + money(s.mcap, 1) + '亿元'], ['近12月股息率', stockDividendYield(s, true)], ['5年分红年数 · 日历年', s.incomeReview?.dividendYears5 == null ? '缺完整分红年度证据' : s.incomeReview.dividendYears5 + ' / 5']]) + valuationBasis + returnTable(s.r, s) +
-      '<p class="note">' + esc(basisText(s.returnBasis)) + '；收益截至 ' + esc(s.returnAsOf || '未记录') + '，风险截至 ' + esc(s.riskAsOf || '未记录') + '。分红窗口 ' + esc(s.dividendWindow || '未记录') + '，滚动股息截至 ' + esc(s.dividendAsOf || '未记录') + '。价格截至 ' + esc(s.priceAsOf || '未记录') + '。</p><div class="actions">' + (s.businessSourceUrl ? extLink(s.businessSourceUrl, '公司业务来源') : '') + extLink(s.valuationSourceUrl, 'PE / PB 估值来源') + extLink(s.fundamentalsSourceUrl, '财报数据来源') + extLink(s.sourceUrl, '复权日线来源') + '</div></div>');
   }
   function openCompare() {
     const selected = [...state.selected].map(c => funds.find(f => f.c === c)).filter(Boolean);
@@ -970,7 +756,6 @@
     if (hash === 'us') { state.fundTab = 'all'; state.poolCategory = 'overseas'; }
     if (hash === 'cn') state.fundTab = 'equity';
     const reportMatch = hash.match(/^stock-report\/(\d{6}|[A-Z]{1,6}(?:-[A-Z])?)$/);
-    if (reportMatch) state.stockMarket = /^[A-Z]/.test(reportMatch[1]) ? 'us' : 'cn';
     state.reportCode = reportMatch ? reportMatch[1] : null;
     const holdingMatch = hash.match(/^holding-period(?:\/([A-Z]{1,6}(?:-[A-Z])?))?$/);
     state.holdingSymbol = holdingMatch?.[1] || 'BRK-B';
@@ -989,7 +774,6 @@
       const tab = homeEntry.dataset.homeTab, target = homeEntry.getAttribute('href').slice(1);
       if (target === 'funds') { state.fundTab = tab; state.poolCategory = 'all'; state.fundFacets.clear(); state.fundSectors.clear(); state.channel = 'all'; state.purchasable = false; loadedCounts.delete('funds'); }
       if (target === 'indices') state.indexTab = tab;
-      if (target === 'stocks') { state.stockPotential = false; state.stockMarket = 'cn'; state.stockTab = tab; state.stockSort = 'default'; }
       if (location.hash === '#' + target) { event.preventDefault(); render(); }
       return;
     }
@@ -1010,7 +794,6 @@
     if (act.startsWith('portfolio-')) { window.ChanghengPortfolio.handleAction(button); return; }
     if (act.startsWith('money-flow-')) { window.ChanghengMoneyFlow.handleAction(button); return; }
     if (['fund-tab', 'fund-facet', 'fund-sector', 'fund-channel', 'fund-reset', 'fund-sort', 'fund-sort-reset', 'screen-reset', 'menu-choice', 'go-index-funds', 'find-index-funds'].includes(act)) loadedCounts.delete('funds');
-    if (['cross-type', 'cross-region', 'cross-channel', 'cross-premium', 'cross-reset', 'cross-sort', 'cross-basis'].includes(act)) loadedCounts.delete('cross');
     switch (act) {
       case 'etf-differences': openEtfDifferences(); return;
       case 'overseas-category':
@@ -1025,8 +808,6 @@
       case 'fund-facet': if (val === 'all') state.fundFacets.clear(); else if (state.fundFacets.has(val)) state.fundFacets.delete(val); else state.fundFacets.add(val); if (state.fundFacets.size && !state.fundFacets.has('sector')) state.fundSectors.clear(); break;
       case 'fund-sector': if (val === 'all') state.fundSectors.clear(); else if (state.fundSectors.has(val)) state.fundSectors.delete(val); else state.fundSectors.add(val); break;
       case 'fund-channel': state.channel = val; break;
-      case 'stock-market': state.stockMarket = val; break;
-      case 'stock-boards': state.hideGrowthBoards = !state.hideGrowthBoards; state.stockCategory = 'all'; break;
       case 'annual': state.annual = val === '1'; savePrefs(); if (state.route === 'stocks' && state.stockPotential) { renderStockView(); return; } break;
       case 'menu-choice':
         switch (button.dataset.menu) {
@@ -1055,33 +836,6 @@
         $$('#dialog [data-column]').forEach(el => { el.checked = state.columns.has(el.dataset.column); });
         renderFundResults(); return;
       case 'screen-reset': state.screen = { minA3: defaults.minA3, minA5: defaults.minA5, minA10: null };  state.fundSort = 'default'; break;
-      case 'cross-more-types': state.crossMoreTypes = !state.crossMoreTypes; break;
-      case 'cross-type':
-      case 'cross-region':
-      case 'cross-channel': {
-        const set = act === 'cross-type' ? state.crossTypes : act === 'cross-region' ? state.crossRegions : state.crossChannels;
-        if (val === 'all') set.clear(); else if (set.has(val)) set.delete(val); else set.add(val);
-        break;
-      }
-      case 'cross-premium': state.crossPremium = val === 'all' ? null : Number(val); break;
-      case 'cross-basis': state.crossBasis = val; break;
-      case 'cross-reset': state.crossTypes.clear(); state.crossRegions.clear(); state.crossMoreTypes = false; state.crossChannels.clear(); state.crossQuery = ''; state.crossPremium = null; state.crossPurchasable = false; state.crossSort = 'default'; break;
-      case 'cross-sort': ({sort:state.crossSort, descending:state.crossDesc} = M.cycleSort(state.crossSort, state.crossDesc, val, !['knownOngoingFee', 'prem', 'n'].includes(val))); break;
-      case 'cross-select':
-        if (state.crossSelected.has(code)) state.crossSelected.delete(code);
-        else if (state.crossSelected.size < 4) state.crossSelected.add(code);
-        else { toast('一次最多比较4只产品'); return; }
-        if ($('#dialog').open) { render(); openFund(code); return; }
-        break;
-      case 'cross-clear': state.crossSelected.clear(); break;
-      case 'cross-compare': openCrossCompare(); return;
-      case 'cross-method': openCrossMethod(); return;
-      case 'cross-export': {
-        const rows = crossRows();
-        download('长衡-跨境基金-' + state.crossBasis + '.csv', M.csv([['代码', '基金', '指数', '渠道', '收益口径', '年费口径', '估算有效年费%', '费用缺失说明', ...state.periods.map(periodHead), '收益截至', '快照溢价%', '报价日期', '持续费率%（已知）', '现金分红处理', '已收录分红次数', '申购状态', '日申购限额', '买入费用'], ...rows.map(f => {
-          const p = crossPerformance(f); return [f.c, f.n, f.ix, f.exchange ? '场内' : '场外', f.exchange && state.crossBasis === 'market' ? '成交价复权' : '净值总回报', feeBasisLabel(), feeInfo(f).rate, feeInfo(f).missing, ...state.periods.map(y => ret(p.r?.[years.indexOf(y)], y, p)), p.returnAsOf, f.prem, f.priceAsOf || f.quotedAt, f.knownOngoingFee, '已再投', crossEvidence(f.c)?.actions.cash.length, f.exchange ? '场内买卖' : f.st || '缺申购状态', f.exchange ? '不适用' : /暂停/.test(f.st || '') ? '暂停申购' : f.lm && f.lm !== '--' ? f.lm : '缺日限额记录', f.exchange ? '券商佣金' : f.buy || '未收录'];
-        })]), 'text/csv;charset=utf-8'); return;
-      }
       case 'fund-actions': {
         const f = funds.find(f => f.c === code); if (!f) return;
         openModal(modalTitle(esc(f.n) + ' · 分红与拆分', code) + distributionDetails(crossEvidence(code)?.actions)); return;
@@ -1094,11 +848,6 @@
         return;
       }
       case 'index-tab': state.indexTab = val; state.indexSort = 'default'; break;
-      case 'stock-scope': state.stockIncludeExcluded = val === 'true'; state.stockCategory = 'all'; break;
-      case 'stock-tab': state.stockPotential = val === 'potential'; if (!state.stockPotential) { state.stockTab = val; state.stockSort = 'default'; state.stockCategory = 'all'; } break;
-      case 'stock-category': state.stockCategory = val; break;
-      case 'stock-view': state.stockView = val; renderStockView(); return;
-      case 'stock-sort-reset': state.stockSort = 'default'; state.stockDesc = true; break;
       case 'index-sort':
         ({sort:state.indexSort, descending:state.indexDescending} = M.cycleSort(state.indexSort, state.indexDescending, val));
         break;
@@ -1136,8 +885,6 @@
       case 'compare-clear': state.selected.clear(); renderFundResults(); return;
       case 'compare-open': openCompare(); return;
       case 'screen-rules': openModal(modalTitle('长期权益，如何筛选', '规则生成日期 ' + esc(policy.asof || '未记录')) + '<div class="rule-list">' + (policy.rules || []).map((r, i) => '<div class="rule-item"><span class="rule-number">0' + (i + 1) + '</span><p>' + esc(r) + '</p></div>').join('') + '</div><p class="notice">原“综合分”保留为历史研究分；它不是未来概率，也不用于当前默认排序。完整研究池保留检索，研究候选不代表购买建议。</p>'); return;
-      case 'stock-sort': ({sort:state.stockSort, descending:state.stockDesc} = M.cycleSort(state.stockSort, state.stockDesc, val)); break;
-      case 'stock-detail': openStock(code); return;
       case 'buy-tax-product': if (['QQQI', 'QQQ', 'SPY', 'KO'].includes(val)) state.buyTaxProduct = val; break;
       case 'buy-tab': if (window.ChanghengInvestmentTax.tabs.some(([id]) => id === val)) state.buyView = val; break;
       case 'buy-basis': state.buyBasis = val; break;
@@ -1176,18 +923,10 @@
     if (el.id === 'report-search') { state.reportQuery = el.value; loadedCounts.delete('reports'); clearTimeout(searchTimer); searchTimer = setTimeout(render, 120); return; }
     if (el.id === 'fund-search') { state.query = el.value; loadedCounts.delete('funds'); clearTimeout(searchTimer); searchTimer = setTimeout(renderFundResults, 120); }
     if (el.id === 'overseas-search') { state.overseasQuery = el.value; clearTimeout(searchTimer); searchTimer = setTimeout(render, 120); }
-    if (el.id === 'cross-search') {
-      state.crossQuery = el.value; loadedCounts.delete('cross'); clearTimeout(searchTimer);
-      searchTimer = setTimeout(render, 180);
-    }
-    if (el.id === 'stock-search') {
-      state.stockQuery = el.value; clearTimeout(searchTimer);
-      searchTimer = setTimeout(render, 200);
-    }
   });
   document.addEventListener('compositionstart', () => clearTimeout(searchTimer));
   document.addEventListener('compositionend', e => {
-    if (e.target.matches('#fund-search,#stock-search,#cross-search,#report-search,#overseas-search,#portfolio-search,#os-stock-search,#potential-search')) e.target.dispatchEvent(new Event('input', { bubbles: true }));
+    if (e.target.matches('#fund-search,#report-search,#overseas-search,#portfolio-search,#os-stock-search,#potential-search')) e.target.dispatchEvent(new Event('input', { bubbles: true }));
   });
   document.addEventListener('change', e => {
     const el = e.target;
@@ -1206,7 +945,6 @@
       if (!el.value.trim()) delete state.annualFeeOverrides[code]; else state.annualFeeOverrides[code] = Number(el.value);
       savePrefs(); render(); openFund(code); return;
     }
-    if (el.id === 'cross-purchasable') { state.crossPurchasable = el.checked; loadedCounts.delete('cross'); render(); return; }
     if (el.dataset.buyFund) {
       if (!el.checkValidity() || !el.value.trim() || !Number.isFinite(Number(el.value))) { toast('请输入0至100之间的费率'); render(); return; }
       const code = el.dataset.buyFund, fee = el.dataset.fee;

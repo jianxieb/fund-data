@@ -2,7 +2,7 @@
 
 **Understand markets. Research assets. Test plans.**
 
-Changheng is built for individual investors in mainland China. It connects macro finance, indices and funds, company research, historical backtests and investing costs, so one question can be followed from "how has this asset behaved" to "what would buying it this way have cost and returned".
+Changheng is built for US stock investors, wherever they live. It connects macro finance, US indices and ETFs, US company research, historical backtests and investing costs, so one question can be followed from "how has this asset behaved" to "what would buying it this way have cost and returned".
 
 [Open Changheng](https://jianxieb.github.io/fund-data/) · [中文说明](README.md) · [How the English interface works](docs/i18n.md)
 
@@ -17,21 +17,21 @@ The English interface translates what the pages render. Names of Chinese funds, 
 | Question | Tools |
 | --- | --- |
 | How do the dollar, inflation and rates feed through to stocks, bonds, gold and property? | **Financial transmission, Historical events** |
-| Which market and instrument to study? Whose tenure drives a fund's return, and are a company's earnings durable? | **Index watch, Fund research, Stock deep dives** |
-| What happens if the same asset is bought in another month, held longer or bought in tranches? What about a whole portfolio? | **Holding-period study, Investing strategies, Portfolio simulator** |
+| Which indices and ETFs to study? Are a US company's earnings durable? Whose tenure drives a fund's return? | **Index watch, Fund research, Stock deep dives** |
+| What happens if the same asset is bought in another month, held longer or bought in tranches? What about a whole portfolio? | **Holding-period study, Portfolio simulator** |
 | Through which channel to hold it, how do taxes and fees change the result, and how does money go out, come back or get spent? | **Investment channels, Cross-border money flow** |
 
 The research overview gathers these entry points. **Data & methods** lists, for each dataset, its source, observation date, calculation checks and the specific evidence that is missing.
 
 ## What it covers
 
-- **Markets and assets**: indices, ETFs, funds and stocks, mainly in mainland China and the United States, including active equity, dividend, bond, broad-market, sector and overseas products.
+- **Markets and assets**: mainly US indices, US-listed ETFs and US stocks (including ADRs). Index watch has three tabs, in this order: overseas indices (S&P 500 and Nasdaq price indices, a Berkshire Hathaway stock reference, and regular and leveraged S&P 500 and Nasdaq-100 ETFs), other overseas ETFs (information technology, semiconductors, option income, momentum and short-term cash management) and US Treasury ETFs (ultra-short to long duration, the whole curve and TIPS). Fund research separately covers mainland China public funds: active equity, dividend, bond and overseas-index funds.
 - **Event studies**: performance after US midterm elections, after market conditions on the signal day, and around moving-average crossings.
-- **Companies and funds**: fund manager tenure, NAV return, risk and fees; financials, operations, valuation, dividends and in-depth reports for A-shares and US stocks; filtering, sorting, sources and export.
+- **Companies and funds**: financials, operations, valuation, dividends, potential research and in-depth reports for US stocks and ADRs, grouped as long-term quality, earnings growth, earnings breakout, dividend value and other covered companies; manager tenure, NAV return, risk and fees for mainland China public funds; filtering, sorting, sources and export.
 - **Holding and investing**: complete 1/2/3/5/10-year holding windows for overseas ETFs and US stocks in USD or CNY; lump-sum, tranche and recurring-investment simulations with money-weighted return and path risk shown separately.
 - **Return comparison**: indices, ETFs, funds and stocks on common dates, cumulative and annualized.
 - **Portfolio simulator**: custom weights over the covered ETFs, stocks and funds with contributions, rebalancing, fees and taxes; XIRR, trend, holding contributions, strategy comparison, start-date check and strategy search; configuration import/export, PDF and CSV.
-- **Channels and money**: tax, credit and withholding rules, bank and broker routes, ETF distributions and DRIP, and the cost of moving money between mainland China, Hong Kong and the US.
+- **Channels and money**: holding a US ETF directly versus through a mainland China exchange-traded or open-end fund on the same dates; tax, credit and withholding rules, bank and broker routes, ETF distributions and DRIP, and the step-by-step cost of moving money from mainland China through Hong Kong into a brokerage account and back.
 
 "Global" is the research viewpoint, not a claim that every country, security or period is covered. Counts, conclusions, observation dates and gaps come from the generated data, not from this file.
 

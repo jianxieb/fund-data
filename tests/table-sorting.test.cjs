@@ -9,10 +9,6 @@ test('every sortable app table returns to its original order on the third click'
   for (const [action, sortField, directionField, key, firstDescending] of [
     ['index-sort','indexSort','indexDescending','return:5',true],
     ['fund-sort','fundSort','descending','a5',true],
-    ['stock-sort','stockSort','stockDesc','latestRoe',true],
-    ['cross-sort','crossSort','crossDesc','return:5',true],
-    ['cross-sort','crossSort','crossDesc','knownOngoingFee',false],
-    ['cross-sort','crossSort','crossDesc','prem',false],
   ]) {
     const start = source.indexOf("case '" + action + "':");
     const end = source.indexOf('\n      case ', start + 1);

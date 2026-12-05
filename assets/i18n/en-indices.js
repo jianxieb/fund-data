@@ -24,7 +24,7 @@
     '近{0}月现金分配率': '{0}-month cash distribution rate',
     '美元 · 税前': 'USD · pre-tax',
     '含分红再投资 · 年费已计入': 'Dividends reinvested · annual fee included',
-    '查看指数、股票参照、美债与其他海外 ETF，以及境内跨境基金的长期表现。': 'See the long-term performance of indices, stock references, US Treasury and other overseas ETFs, and domestic cross-border funds.',
+    '比较美股指数、股票参照、海外ETF与美债ETF的长期表现。': 'Compare the long-term performance of US stock indices, stock references, overseas ETFs and US Treasury ETFs.',
     '境内跨境指数基金': 'Domestic cross-border index funds',
     '美债ETF': 'US Treasury ETFs',
     '海外其他ETF': 'Other overseas ETFs',
