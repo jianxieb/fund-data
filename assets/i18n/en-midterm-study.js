@@ -95,6 +95,7 @@
     '研究指数': 'Index studied',
     '研究指数：{*}': 'Index studied: {*0}',
     '简单移动平均线': 'Simple moving average',
+    '指数收盘': 'Index close',
     '简单移动平均线：{*}': 'Simple moving average: {*0}',
     '当次穿越方向': 'Direction of this crossing',
     '当次穿越方向：{*}': 'Direction of this crossing: {*0}',

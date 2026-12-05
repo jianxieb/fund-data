@@ -54,6 +54,7 @@
     '年化 · 按实际持有天数': 'Annualized · by actual days held',
     '累计 · 整段持有期': 'Cumulative · whole holding period',
     '最近区间': 'Latest period',
+    '历史中位': 'Historical median',
     '历史中间{0}%': 'Middle {0}% of history',
     '最差窗口': 'Worst window',
     '最好窗口': 'Best window',

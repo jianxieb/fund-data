@@ -417,5 +417,7 @@
     '境外所得抵免 ↗': 'Foreign income credit ↗',
     'A股股息持有期税率 ↗': 'A-share dividend holding-period rates ↗',
     '完整依据与公式 ↗': 'Full basis and formulas ↗',
+    '百分点': 'percentage points',
+    '{0}倍': '{0}x',
   };
 });

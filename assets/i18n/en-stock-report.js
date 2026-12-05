@@ -102,6 +102,7 @@
     '状态': 'Status',
     '近{0}日目录按机构保留最新一篇；标题不是本报告认可的结论。未逐篇核对EPS财年与股本口径，因此不合成为一致预期。': 'The directory for the last {0} days keeps the latest piece from each institution; the titles are not conclusions endorsed by this report. The EPS fiscal years and share count bases were not checked piece by piece, so they are not combined into a consensus forecast.',
     '本版财报期{0}，市场数据{1}，研究日{2}。以后行情刷新不代表本文业务判断同步更新。': 'This version uses the reporting period {0}, market data of {1:date} and research date {2:date}. Later quote refreshes do not mean the business judgments in this text have been updated with them.',
+    '估值': 'Valuation',
     '估值与股东回报': 'Valuation and shareholder returns',
     '近{0}月已实施税前现金分红，按截至日已实施送转折为当前每股 / 同日未复权股价': 'Pre-tax cash dividends implemented in the last {0} {0?month:months}, converted to current per-share amounts using bonus and split events implemented up to the date / the unadjusted share price of the same day',
   };

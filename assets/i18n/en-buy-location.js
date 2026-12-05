@@ -322,5 +322,7 @@
     '{0}年中期报告 · {1}.{2}、{3}.{4} ↗': '{0} interim report · {1}.{2}, {3}.{4} ↗',
     '{0} — {1}，基金收到股票股息 {2}万元，已计入基金资产和净值；这不是向ETF持有人另发的现金分红。': '{0:date} — {1:date}: the fund received stock dividends of CNY {2:wan}, already included in fund assets and NAV; this is not a separate cash dividend paid to ETF holders.',
     '{0} 官方公告 ↗': 'Official notice of {0:date} ↗',
+    '历史窗口': 'History window',
+    '价格涨跌': 'Price change',
   };
 });

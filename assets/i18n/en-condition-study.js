@@ -9,6 +9,9 @@
     // Condition study: controls and conditions
     '分位 {0}%': 'percentile {0}%',
     '勾选后': 'When ticked',
+    '历史分布': 'Historical distribution',
+    '历史中位数': 'Historical median',
+    '期间最大回撤': 'Max drawdown in period',
     '近 {0} 日涨跌': '{0}-day change',
     '查看 {0} 前后走势': 'View the path around {0}',
     '第 {0} 日 · {1}': 'Day {0} · {1}',

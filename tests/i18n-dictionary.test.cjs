@@ -60,6 +60,12 @@ for (const { name, entries } of dictionaries) {
   });
 }
 
+// These labels had their English in the dictionary of the removed percentile page; other pages still show them.
+test('labels once translated with the percentile page keep their English', () => {
+  const all = Object.assign({}, ...dictionaries.map(d => d.entries));
+  for (const key of ['历史分布', '历史中位数', '期间最大回撤', '期末收盘', '指数收盘', '历史中位', '历史窗口', '价格涨跌', '百分点', '{0}倍', '估值']) assert.ok(key in all, key);
+});
+
 test('no Chinese text is defined twice across dictionary files', () => {
   const seen = new Map();
   const clashes = [];
