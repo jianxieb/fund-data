@@ -142,13 +142,15 @@ function rowOf(html, id) {
 }
 const nameOf = m => ({ rN:'近 10 日涨跌', ddN:'距近 63 日最高收盘', drops:'近 21 日跌超 5% 的天数', sinceDrop:'距上次跌超 5% 的交易日数', recovery:'跌超 5% 后的收复比例',
   sinceOpen:'距未收复的跌超 5% 的交易日数', openRecovery:'未收复的跌超 5% 的收复比例', backAge:'当日收复的跌超 5% 距今交易日数',
-  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
+  peer1:'标普500当日涨跌', relN:'近 21 日相对标普500', maN:'收盘相对 20 日均线', runN:'20 日均线上方连续天数', maSlope:'20 日均线近 21 日变化',
+  runNp:'前一日 20 日均线上方连续天数' })[m.id] || m.label;
 // A row of a combo at the lookback the combo used.
 const itemName = it => ({ rN:'近 ' + it.lookback + ' 日涨跌', ddN:'距近 ' + it.lookback + ' 日最高收盘', drops:'近 21 日跌超 ' + it.lookback + '% 的天数',
   sinceDrop:'距上次跌超 ' + it.lookback + '% 的交易日数', recovery:'跌超 ' + it.lookback + '% 后的收复比例',
   sinceOpen:'距未收复的跌超 ' + it.lookback + '% 的交易日数', openRecovery:'未收复的跌超 ' + it.lookback + '% 的收复比例',
   backAge:'当日收复的跌超 ' + it.lookback + '% 距今交易日数', relN:'近 ' + it.lookback + ' 日相对标普500',
-  maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
+  maN:'收盘相对 ' + it.lookback + ' 日均线', runN:it.lookback + ' 日均线上方连续天数', maSlope:it.lookback + ' 日均线近 21 日变化',
+  runNp:'前一日 ' + it.lookback + ' 日均线上方连续天数' })[it.id] || nameOf(C.byId[it.id]);
 // The lookbacks an address carries: those that differ from the defaults, in the page's order.
 const lookbacks = params => Object.entries(C.params).filter(([k, spec]) => params[k] !== undefined && params[k] !== spec.fallback).map(([k]) => k + '=' + params[k] + '&').join('');
 
@@ -946,7 +948,11 @@ const keysOf = html => [...cardOf(html).matchAll(/data-cs-situation="([^"]+)"/g)
 const terms = { 1:'1日', 2:'2日', 3:'3日', 4:'4日', 5:'1周', 10:'2周', 21:'1个月', 63:'3个月', 126:'半年', 252:'1年', 504:'2年' };
 const H4 = [5, 21, 63, 252];
 function situationName(e, peer = '标普500') {
-  const t = e.tier, open = e.conditions.sinceOpen, line = e.params.maNDays;
+  const t = e.tier, open = e.conditions.sinceOpen, line = e.params.maNDays, slope = e.conditions.maSlope;
+  if (slope) {
+    const { lo, hi } = e.conditions.maN, depth = hi === null ? '不到 ' + -lo + '%' : lo === null ? ' ' + -hi + '% 以上' : ' ' + -hi + '% 至 ' + -lo + '%';
+    return '在' + (slope.lo === 0 ? '上升' : '下降') + '的 ' + line + ' 日均线下方' + depth;
+  }
   if (open) return '单日跌超 ' + t + '% 后第 ' + open.lo + ' 至 ' + open.hi + ' 个交易日' +
     { openBelow:'仍低于大跌当日收盘', openHalf:'收复不到一半', openMost:'已收复一半以上但仍未收复' }[e.family.replace(/\d+$/, '')];
   return {
@@ -961,7 +967,7 @@ function situationName(e, peer = '标普500') {
     newLow:'相隔 ' + t + ' 个交易日以上后当日再创 252 日新低',
     ['crossUp' + line]:'在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破', ['crossDown' + line]:'在 ' + line + ' 日均线上方 ' + t + ' 个交易日以上后当日跌破',
     golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
-    above200:'高于 200 日均线 ' + t + '% 以上', below200:'低于 200 日均线 ' + t + '% 以上',
+    above200:'高于 200 日均线 ' + t + '% 以上',
     vixHigh:'VIX ' + t + ' 以上', vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上',
     vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
     vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
@@ -989,18 +995,33 @@ function cellHtml(c, kind) {
 }
 // The big drop a situation follows on the reference date: its date, its fall and how much of it has come back.
 const fallHtml = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math.abs(f.move).toFixed(2) + '%，收复比例 ' + f.share.toFixed(1).replace('-', '−') + '%</small>' : '';
-function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null) {
+// The stay under the 200-day line a zone situation follows: since when, how long, and how far below now and at its deepest.
+const stayHtml = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' :
+  s.date + ' 跌破，已在下方 ' + s.days + ' 个交易日，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%，最深时 ' + Math.abs(s.deepest).toFixed(2) + '%') + '</small>';
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null) {
   const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
-  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
+  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
 }
 const headHtml = hs => '<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
   hs.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') + '</tr></thead>';
-const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) +
-  s.events.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall)).join('') + '</tbody>';
+// What the card follows every day, and the words for a close where none of it applies.
+const followText = t => '收在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '、单日跌超 ' + t.drop + '% 尚未收复') + '时每天列出';
+const unfollowedText = t => '不在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '，没有尚未收复的单日跌超 ' + t.drop + '% 的大跌');
+// Every trading day, then the situations followed every day and the rare ones, each group under its heading.
+function groupHtml(s, title, note, list, none) {
+  const span = 2 + 2 * s.horizons.length;
+  return '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' + (list.length ?
+    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay)).join('') :
+    '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
+}
+const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) + '</tbody>' +
+  groupHtml(s, '持续跟踪', followText(s.track), s.tracked, unfollowedText(s.track) + '。') + groupHtml(s, '少见情形', '历史上不到 1% 的交易日才有', s.events, '没有碰上历史上少见的情形。');
+// The situations the card lists, in its order.
+const listed = s => [...s.tracked, ...s.events];
 const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-const subtitle = date => '<p>' + date + ' 收盘碰上的、历史上不到 1% 的交易日才有的情形，与全部交易日比较之后的表现</p>';
+const subtitle = date => '<p>' + date + ' 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现</p>';
 // Horizons in a row read as one stretch.
 function stretch(list, all) {
   const runs = [];
@@ -1009,7 +1030,7 @@ function stretch(list, all) {
 }
 function summaryHtml(s) {
   const words = { ret:{ higher:'涨得更多', lower:'涨得更少' }, dip:{ lower:'跌得更深', higher:'回落更浅' } }, items = [], same = [], unclear = [], hs = s.horizons;
-  for (const e of s.events) {
+  for (const e of listed(s)) {
     const parts = [];
     for (const kind of ['ret', 'dip']) for (const v of Object.keys(words[kind])) {
       const list = hs.filter(h => e.cells[h][kind].verdict === v);
@@ -1038,7 +1059,7 @@ const CJK = /[㐀-鿿]/;
 const untranslated = html => [...html.replace(/<[^>]*>/g, '\u0000').split('\u0000'), ...[...html.matchAll(/aria-label="([^"]*)"/g)].map(m => m[1])]
   .map(t => t.trim()).filter(t => CJK.test(t)).filter(t => { const en = I18n.translate(t, { lang:'en' }); return en == null || CJK.test(en); });
 
-test('a reference date lists the rare situations of that close beside every trading day; using one types its ranges and lookbacks', async () => {
+test('a reference date lists the situations of that close followed every day and the rare ones, beside every trading day; using one types its ranges and lookbacks', async () => {
   const f = fixture();
   let html = await f.settle();
   assert.ok(!html.includes('<section class="cs-ev'), 'no card without a reference date');
@@ -1046,26 +1067,32 @@ test('a reference date lists the rare situations of that close beside every trad
   // The page draws first and says the run is going; the card fills in after it.
   const pending = f.renders.at(-1);
   assert.ok(pending.includes('<section class="cs-ev is-pending" aria-labelledby="cs-ev-title" aria-busy="true">'));
-  assert.ok(pending.includes('<p class="cs-ev-wait" role="status">正在查找 ' + f.data.asOf + ' 收盘碰上的少见情形…</p>' +
+  assert.ok(pending.includes('<p class="cs-ev-wait" role="status">正在查找 ' + f.data.asOf + ' 收盘的持续跟踪与少见情形…</p>' +
     '<div class="cs-ev-progress" aria-hidden="true"><span id="cs-events-bar" style="width:0.0%"></span></div>'));
   assert.ok(pending.includes('cs-conditions'), 'the rest of the page is already there');
   const drawn = f.renders.length;
   html = await f.done();
   assert.equal(f.renders.length - drawn, 1, 'the page is drawn again once, when the result is ready');
   const s = C.events(f.view, { ref:f.data.last });
-  assert.ok(s.events.length >= 2 && s.common.length >= 1, 'the fixture has rare situations and a common one');
+  assert.ok(s.tracked.length >= 2 && s.events.length >= 2 && s.common.length >= 1, 'the fixture has situations followed every day, rare ones and a common one');
+  assert.ok(s.tracked.some(e => e.family.startsWith('below200')) && s.tracked.some(e => e.family.startsWith('open')), 'under the 200-day line, after a big drop');
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
   const card = cardOf(html);
-  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的少见情形</h2>'));
+  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>'));
   assert.ok(card.includes(subtitle(f.data.asOf)));
   assert.ok(card.includes(summaryHtml(s)), 'the summary names each clear difference and the rest');
   assert.ok(card.includes(headHtml(H4)), 'each horizon heads its number column, with the verdict beside it');
-  // Every trading day first, then each rare situation with its two rows, in the model's order.
+  // Every trading day first, then each situation with its two rows, in the model's order: those followed every day, then
+  // the rare ones.
   assert.ok(card.includes(bodyHtml(s)), 'the rows are the model\'s');
-  assert.deepEqual(keysOf(html), s.events.map(e => e.key));
+  assert.deepEqual(keysOf(html), listed(s).map(e => e.key));
+  assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、单日跌超 ' + s.track.drop + '% 尚未收复时每天列出</small></th></tr>'));
+  const zone = s.tracked.find(e => e.family.startsWith('below200'));
+  assert.ok(card.includes(stayHtml(zone.stay)) && zone.stay.days > 1, 'the stay under the line is named under its name');
   for (const e of s.common) assert.ok(!card.includes(situationName(e)), e.key + ' is shared by too many days to be listed');
   assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何挑选和比较"'));
-  assert.ok(card.includes('<p>只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
+  assert.ok(card.includes('<p>持续跟踪的两类不论多常见都列出：收盘在 200 日均线下方的每一天，按低于均线多少和均线近 21 日是升是降分档；单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日。</p>'));
+  assert.ok(card.includes('<p>少见情形只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
   assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次才算明显不同；'));
   assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形|碰上的情形|常见情形/, 'nothing of the earlier cards is left');
 
@@ -1077,7 +1104,7 @@ test('a reference date lists the rare situations of that close beside every trad
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(e.params) + typed(e.conditions));
   assert.ok(cardOf(html).includes(useButton(e.key, true)), 'the card stays and knows which situation is in use');
-  assert.ok(s.events.filter(x => x.key !== e.key).every(x => cardOf(html).includes(useButton(x.key, false))));
+  assert.ok(listed(s).filter(x => x.key !== e.key).every(x => cardOf(html).includes(useButton(x.key, false))));
   for (const id of Object.keys(e.conditions)) assert.ok(checked(html, id) && rowOf(html, id).includes('>手动填写<'), id);
   for (const id of Object.keys(e.conditions).filter(id => C.byId[id].param))
     assert.ok(rowOf(html, id).includes('data-cs-param="' + C.byId[id].param + '" value="' + e.params[C.byId[id].param] + '"'), id + ' at its lookback');
@@ -1085,19 +1112,39 @@ test('a reference date lists the rare situations of that close beside every trad
   assert.deepEqual([month[1], month[2]], [e.cells[21].n.toLocaleString('zh-CN'), e.cells[21].upPct.toFixed(1) + '%'], 'the results table shows the same days and share');
   // Typed ranges and lookbacks leave the card as it was: it does not depend on them.
   assert.ok(cardOf(html).includes(summaryHtml(s)));
+  // The zone under the 200-day line types its depth, the close under the line and the line's direction, at 200 days.
+  press({ dataset:{ csSituation:zone.key } });
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&maNDays=200&' + typed(zone.conditions));
+  assert.match(f.location.hash, /&maN=[-\d~]+&runN=~-1&maSlope=(?:0~|~0)$/);
+  for (const id of ['maN', 'runN', 'maSlope']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
+  const inZone = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:zone.conditions }).episodes.length;
+  assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(html).includes(useButton(zone.key, true)));
 });
 
-test('a close in no rare situation says so, and a crash lists each one it set, a first ever without history', async () => {
+test('a close with nothing to follow or no rare situation says so, and a crash lists each one it set, a first ever without history', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
   await f.done();
   let quiet = f.data.last;
-  while (C.events(f.view, { ref:quiet }).events.length) quiet--;
-  const date = f.data.dates[quiet];
+  while (listed(C.events(f.view, { ref:quiet })).length) quiet--;
+  const date = f.data.dates[quiet], q = C.events(f.view, { ref:quiet });
   await f.setDate(date);
   let card = cardOf(await f.done());
   assert.ok(card.includes(subtitle(date)));
-  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘没有碰上历史上少见的情形。</p>'));
+  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，没有尚未收复的单日跌超 ' + q.track.drop + '% 的大跌，也没有碰上历史上少见的情形。</p>'));
+  assert.equal(unfollowedText(q.track), '不在 200 日均线下方，没有尚未收复的单日跌超 3% 的大跌');
   assert.ok(!card.includes('<table') && !card.includes('cs-ev-summary'), 'no table and no summary');
+  // Followed situations without a rare one, and a rare one with nothing to follow: the empty group says so.
+  const find = test => { let ref = f.data.last - 1; while (!test(C.events(f.view, { ref }))) ref--; return ref; };
+  for (const ref of [find(x => x.tracked.length && !x.events.length), find(x => !x.tracked.length && x.events.length)]) {
+    const x = C.events(f.view, { ref });
+    await f.setDate(f.data.dates[ref]);
+    card = cardOf(await f.done());
+    assert.ok(card.includes(bodyHtml(x)), f.data.dates[ref]);
+    assert.ok(card.includes(x.tracked.length ? '<tr class="cs-ev-none"><td colspan="10">没有碰上历史上少见的情形。</td></tr>' :
+      '<tr class="cs-ev-none"><td colspan="10">' + unfollowedText(x.track) + '。</td></tr>'), f.data.dates[ref]);
+    assert.deepEqual(untranslated(card), []);
+  }
   // A fall of 8% on the latest close: deeper than any day before it, and other rare readings at once. It comes in a decline
   // already more than 25% deep, ten sessions after the latest 252-day low, so neither the depth nor the low is new.
   const g = fixture({ hash:'#condition-study?date=latest&mode=manual', series:crashed() });
@@ -1130,7 +1177,7 @@ test('the card follows the chosen horizons, the one- to four-day ones included, 
   const g = fixture({ hash:'#condition-study?date=latest&mode=manual' });
   assert.deepEqual(untranslated(cardOf(await g.done())), []);
   let quiet = g.data.last;
-  while (C.events(g.view, { ref:quiet }).events.length) quiet--;
+  while (listed(C.events(g.view, { ref:quiet })).length) quiet--;
   await g.setDate(g.data.dates[quiet]);
   assert.deepEqual(untranslated(cardOf(await g.done())), []);
 });
@@ -1175,7 +1222,7 @@ test('a two-day reversal and a quick recovery are named in full', async () => {
   assert.equal(s.events.find(x => x.key === 'dropRally:3').fall, null, 'a two-day reversal follows no earlier drop');
 });
 
-test('a big drop not yet won back stays on the card, by how long ago it was and how much has come back', async () => {
+test('a big drop not yet won back stays on the card every day, by how long ago it was and how much has come back', async () => {
   // A fall of 6.4% twelve sessions before the latest close and a rebound short of the close before it; a later fall of
   // 5.6% is won back the next day. The card follows the first fall, not the later one.
   const closes = walk(2600, 2), n = closes.length, a = n - 13, b = n - 6, r = v => Number(v.toFixed(2));
@@ -1187,13 +1234,14 @@ test('a big drop not yet won back stays on the card, by how long ago it was and 
   for (let i = b + 2; i < n; i++) closes[i] = back(.3);
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual', series:sessions(closes) });
   let html = await f.done();
-  const s = C.events(f.view, { ref:f.data.last }), e = s.events.find(x => x.family.startsWith('open'));
+  const s = C.events(f.view, { ref:f.data.last }), e = listed(s).find(x => x.family.startsWith('open'));
   assert.equal(e.key, 'openHalf6:5');
+  assert.ok(s.tracked.includes(e) && s.track.drop <= 5, 'one-day falls of 5% are rare here, so it is followed every day');
   assert.equal(situationName(e), '单日跌超 5% 后第 6 至 21 个交易日收复不到一半');
   assert.deepEqual([e.fall.date, e.fall.move.toFixed(1), e.fall.share.toFixed(0)], [f.data.dates[a], '-6.4', '30']);
   assert.ok(cardOf(html).includes(rowsHtml(situationName(e), e.cells, useButton(e.key, false), H4, '信号日', e.fall)));
   assert.ok(cardOf(html).includes('<small class="cs-ev-fall">' + f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%</small>'));
-  assert.ok(!s.events.some(x => x.fall && x.fall.date === f.data.dates[b] && x.family.startsWith('open')), 'the fall won back is not followed');
+  assert.ok(!listed(s).some(x => x.fall && x.fall.date === f.data.dates[b] && x.family.startsWith('open')), 'the fall won back is not followed');
   // The page reads the same fall on its two rows, and applying the situation types them in.
   assert.ok(rowOf(html, 'sinceOpen').includes('<b>12 个交易日</b>') && rowOf(html, 'openRecovery').includes('<b>' + e.fall.share.toFixed(2) + '%</b>'));
   f.ui.view(f.H);
@@ -1264,9 +1312,9 @@ test('a setting changed before the run finishes shows only the result for the ne
   const [a, b] = [f.data.last - 300, f.data.last - 600].map(i => f.data.dates[i]);
   await f.setDate(a);
   await f.setDate(b);
-  assert.ok(f.renders.at(-1).includes('正在查找 ' + b + ' 收盘碰上的少见情形…'), 'still running right after the change');
+  assert.ok(f.renders.at(-1).includes('正在查找 ' + b + ' 收盘的持续跟踪与少见情形…'), 'still running right after the change');
   let html = await f.done();
-  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last - 600 }).events.map(e => e.key));
+  assert.deepEqual(keysOf(html), listed(C.events(f.view, { ref:f.data.last - 600 })).map(e => e.key));
   assert.ok(cardOf(html).includes(subtitle(b)) && !html.includes('正在查找 '));
   // Back to the latest close: the run picks up where it stopped and gives the same card as a run from the start.
   f.click('action', 'latest');
@@ -1286,14 +1334,14 @@ test('a setting changed before the run finishes shows only the result for the ne
   assert.equal(bar.style.width, stopped, 'no progress while away');
   f.location.hash = '#condition-study?date=' + a + '&mode=manual';
   html = await f.done();
-  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last - 300 }).events.map(e => e.key));
+  assert.deepEqual(keysOf(html), listed(C.events(f.view, { ref:f.data.last - 300 })).map(e => e.key));
 });
 
 test('settings of earlier cards in an old address are ignored and dropped at the next change', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&best=5&scene=below200&mode=manual' });
   const html = await f.done();
   assert.ok(!html.includes('data-cs-scene') && !html.includes('id="cs-best"'));
-  assert.deepEqual(keysOf(html), C.events(f.view, { ref:f.data.last }).events.map(e => e.key), 'the same card as without them');
+  assert.deepEqual(keysOf(html), listed(C.events(f.view, { ref:f.data.last })).map(e => e.key), 'the same card as without them');
   f.ui.choose('era', 'exclude_dotcom');
   await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&era=exclude_dotcom&mode=manual');

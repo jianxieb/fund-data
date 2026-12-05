@@ -412,11 +412,21 @@
     '已勾选 {0} 至 {1}，范围随参照日；取消勾选后匹配 {2} 天。': 'Ticked {0} to {1}, range follows the reference day; after unticking it matches {2} {2?day:days}.',
     '勾选后按参照日读数取 {0} 至 {1}，匹配 {2} 天。': 'When ticked, the reference reading {0} to {1} is used, matching {2} {2?day:days}.',
     // Condition study: the rare situations of the reference date
-    '这一天的少见情形': 'Rare situations on this day',
-    '{0} 收盘碰上的、历史上不到 {1}% 的交易日才有的情形，与全部交易日比较之后的表现':
-      'Situations of the {0} close that fewer than {1}% of past trading days share, and what followed compared with all trading days',
-    '正在查找 {0} 收盘碰上的少见情形…': 'Looking for rare situations on the {0} close…',
-    '{0} 收盘没有碰上历史上少见的情形。': 'The {0} close was in no situation that is rare in history.',
+    '这一天的持续跟踪与少见情形': 'Tracked and rare situations on this day',
+    '{0} 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现':
+      'Situations of the {0} close that are tracked every day and those that are rare, and what followed compared with all trading days',
+    '正在查找 {0} 收盘的持续跟踪与少见情形…': 'Looking for tracked and rare situations on the {0} close…',
+    '{0} 收盘不在 {1} 日均线下方，没有尚未收复的单日跌超 {2}% 的大跌，也没有碰上历史上少见的情形。':
+      'The {0} close is not below the {1}-day average, no one-day fall of more than {2}% is still to be won back, and no situation that is rare in history applies.',
+    '{0} 收盘不在 {1} 日均线下方，也没有碰上历史上少见的情形。': 'The {0} close is not below the {1}-day average, and no situation that is rare in history applies.',
+    '持续跟踪': 'Tracked',
+    '收在 {0} 日均线下方、单日跌超 {1}% 尚未收复时每天列出': 'Listed every day the close is below the {0}-day average or a one-day fall of more than {1}% is not yet won back',
+    '收在 {0} 日均线下方时每天列出': 'Listed every day the close is below the {0}-day average',
+    '少见情形': 'Rare',
+    '历史上不到 {0}% 的交易日才有': 'Shared by fewer than {0}% of past trading days',
+    '不在 {0} 日均线下方，没有尚未收复的单日跌超 {1}% 的大跌。': 'Not below the {0}-day average, and no one-day fall of more than {1}% still to be won back.',
+    '不在 {0} 日均线下方。': 'Not below the {0}-day average.',
+    '没有碰上历史上少见的情形。': 'No situation that is rare in history.',
     '历史上之后与平常明显不同：': 'Clearly different from usual afterwards:',
     '历史上之后没有一项与平常明显不同。': 'None was clearly different from usual afterwards.',
     '与平常差不多：': 'About the same as usual:',
@@ -482,8 +492,10 @@
     '正在读取纳斯达克{0}': 'Loading the Nasdaq-{0}',
     '缺同一对交易日收盘': 'No closes for both indexes on the same days',
     '这些情形如何挑选和比较': 'How these situations are chosen and compared',
-    '只列这一天碰上的、历史上不到 {0}% 的交易日才有的情形。更常见的情形，例如回撤 {1}%–{2}%、总统任期第 {3} 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。':
-      'Only situations of this day that fewer than {0}% of past trading days share are listed. More common ones, such as a {1}%–{2}% pullback or year {3} of the presidential term, cover a large part of history, so what followed them is close to all trading days anyway; they are left out.',
+    '持续跟踪的两类不论多常见都列出：收盘在 {0} 日均线下方的每一天，按低于均线多少和均线近 {1} 日是升是降分档；单日跌幅大到历史上不到 {2}% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 {3} 个交易日。':
+      'Two kinds are tracked however common they are: every day the close is below the {0}-day average, graded by how far below it is and whether the average has risen or fallen over the last {1} days; and a one-day fall so large that fewer than {2}% of past trading days fall as much, listed every day until a close is back at the pre-fall close, for up to {3} trading days.',
+    '少见情形只列这一天碰上的、历史上不到 {0}% 的交易日才有的情形。更常见的情形，例如回撤 {1}%–{2}%、总统任期第 {3} 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。':
+      'Rare situations are only those of this day that fewer than {0}% of past trading days share. More common ones, such as a {1}%–{2}% pullback or year {3} of the presidential term, cover a large part of history, so what followed them is close to all trading days anyway; they are left out.',
     '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 {0}% 记为「当日涨 {1}% 以上」，在 {2} 日均线下方 {3} 个交易日后升破记为「下方 {4} 个交易日以上」；挑选不看之后的涨跌。':
       'Situations and their round thresholds are set in advance, and the highest tier the day reaches is used: a {0}% gain is listed as “Up {1}% or more on the day”, and a cross above the {2}-day average after {3} trading days below it as “{4} trading days or more below”. What came after plays no part in the choice.',
     '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自信号日最大跌幅的中位数，期限与结果表相同。':
@@ -492,8 +504,8 @@
       'Each one compares every past trading day in the same situation with all trading days, at the horizons of the results table: the median change afterwards, and the median of the largest fall below the start-date close.',
     '互不重叠的时期不到 {0} 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 {1} 次（彼此间隔不变），差别这么大的不到 {2} 次才算明显不同；不明显时，差别在全部交易日四分位距的 {3}% 以内记为「差不多」，更大记为「看不清」。':
       'With fewer than {0} periods that do not overlap there is no verdict: “Unclear”. Otherwise those days are shifted together to {1} other places in history, keeping their spacing, and a difference is clear only when fewer than {2} of the shifts differ as much; if not, it reads “Similar” when the difference is within {3}% of the interquartile range of all trading days, and “Unclear” when it is larger.',
-    '设了参照日时，「这一天的少见情形」列出这一天碰上的、历史上不到 {0}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {1} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {2} 次，差别有这么大的不到 {3} 次才算明显不同。':
-      'With a reference date, “Rare situations on this day” lists the situations of that day that fewer than {0}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {1} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {2} other places in history, with a difference clear only when fewer than {3} of the shifts differ as much.',
+    '设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 {0} 日均线下方区域和尚未收复的大跌（单日跌幅历史上不到 {1}% 的交易日才有），另列这一天碰上的、历史上不到 {2}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {3} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {4} 次，差别有这么大的不到 {5} 次才算明显不同。':
+      'With a reference date, “Tracked and rare situations on this day” lists every day the zone below the {0}-day average the close is in and any one-day fall not yet won back that is rare in size (fewer than {1}% of past trading days fall as much), and then the situations of that day that fewer than {2}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {3} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {4} other places in history, with a difference clear only when fewer than {5} of the shifts differ as much.',
     // The situations, at the tier the day reached.
     '当日涨 {0}% 以上': 'Up {0}% or more on the day',
     '当日跌 {0}% 以上': 'Down {0}% or more on the day',
@@ -510,6 +522,14 @@
     '单日跌超 {0}% 后第 {1} 至 {2} 个交易日收复不到一半': 'Less than half of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
     '单日跌超 {0}% 后第 {1} 至 {2} 个交易日已收复一半以上但仍未收复': 'Half or more but not all of a one-day fall of more than {0}% won back, {1} to {2} trading days after it',
     '{0} 跌 {1}%，收复比例 {2}%': 'Fell {1}% on {0}; recovery {2}%',
+    '在上升的 {0} 日均线下方不到 {1}%': 'Less than {1}% below a rising {0}-day average',
+    '在上升的 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below a rising {0}-day average',
+    '在上升的 {0} 日均线下方 {1}% 以上': '{1}% or more below a rising {0}-day average',
+    '在下降的 {0} 日均线下方不到 {1}%': 'Less than {1}% below a falling {0}-day average',
+    '在下降的 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below a falling {0}-day average',
+    '在下降的 {0} 日均线下方 {1}% 以上': '{1}% or more below a falling {0}-day average',
+    '{0} 跌破，已在下方 {1} 个交易日，低于均线 {2}%，最深时 {3}%': 'Fell below on {0}; {1} trading {1?day:days} below; {2}% under the average, {3}% at the deepest',
+    '当日跌破，低于均线 {0}%': 'Fell below today; {0}% under the average',
     '距 {0} 日最高收盘的回撤首次达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% for the first time',
     '距历史最高收盘回撤 {0}% 以上后当日再创新高': 'New all-time high after a pullback of {0}% or more',
     '相隔 {0} 个交易日以上后当日再创 {1} 日新低': 'New {1}-day closing low, the first in {0} trading days or more',
@@ -523,7 +543,6 @@
     '{0} 日线当日升破 {1} 日线': 'The {0}-day line crossed above the {1}-day line on the day',
     '{0} 日线当日跌破 {1} 日线': 'The {0}-day line crossed below the {1}-day line on the day',
     '高于 {0} 日均线 {1}% 以上': '{1}% or more above the {0}-day average',
-    '低于 {0} 日均线 {1}% 以上': '{1}% or more below the {0}-day average',
     'VIX {0} 以上': 'VIX at {0} or above',
     'VIX {0} 以下': 'VIX at {0} or below',
     'VIX 当日升 {0}% 以上': 'VIX up {0}% or more on the day',
@@ -648,8 +667,16 @@
     '{0} 个百分点 至 {1} 个百分点': '{0} to {1} percentage points',
     '收盘相对 <0/> 日均线': 'Close versus the <0/>-day average',
     '均线的交易日数': 'Trading days of the moving average',
-    '收盘相对含当日的 N 日简单均线偏离多少；N 可填 {0}–{1}，与下一行共用。':
-      'How far the close is from the N-day simple moving average including today; N can be {0}–{1} and is shared with the next row.',
+    '收盘相对含当日的 N 日简单均线偏离多少；N 可填 {0}–{1}，与下两行共用。':
+      'How far the close is from the N-day simple moving average including today; N can be {0}–{1} and is shared with the next two rows.',
+    '{0} 日均线近 {1} 日变化': 'Change of the {0}-day average over the last {1} days',
+    '<0/> 日均线近 {0} 日变化<1>正值为均线上升</1>': 'Change of the <0/>-day average over the last {0} days<1>positive while the average rises</1>',
+    '{0}日线{1}日变化': '{1}-day change of the {0}-day line',
+    '正值为均线上升': 'positive while the average rises',
+    'N 日简单均线相对 {0} 个交易日前的同一条均线变化了多少；N 与上两行共用。':
+      'How much the N-day simple moving average has changed from the same average {0} trading days earlier; N is shared with the two rows above.',
+    '正值表示均线仍在上升，负值表示已拐头向下；与上两行一起看收在均线下方时趋势是否已经转弱。':
+      'A positive value means the average is still rising and a negative one that it has turned down; read it with the two rows above to see whether the trend has weakened while the close is below the average.',
     '用于 {0}、{1} 日以外的均线，例如 {2} 日或 {3} 日。': 'For averages other than the {0}- and {1}-day ones, for example {2} or {3} days.',
     '{0} 日均线上方连续天数': 'Days in a row above the {0}-day average',
     '<0/> 日均线上方连续天数<1>下方为负</1>': 'Days in a row above the <0/>-day average<1>negative below</1>',

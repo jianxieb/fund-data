@@ -311,7 +311,7 @@ test('the day before, the best day, up days and the year so far use the signal c
   assert.equal(rows[firstYear][0], rows.find(([date]) => date >= '2002')[0], 'the year so far is unknown in the first calendar year');
 });
 
-test('moving-average readings: the gap to any average, runs on one side of it and the day before, the averages below the close and the 50/200 run', () => {
+test('moving-average readings: the gap to any average, runs on one side of it and the day before, the line\'s 21-day change, the averages below the close and the 50/200 run', () => {
   const closes = walk(900, 5), d = C.compute(sessions(closes));
   const mean = (i, k) => closes.slice(i - k + 1, i + 1).reduce((a, b) => a + b, 0) / k;
   const sign = (a, b) => Math.abs(a - b) <= Math.abs(a) * 1e-10 ? 0 : Math.sign(a - b);
@@ -331,8 +331,12 @@ test('moving-average readings: the gap to any average, runs on one side of it an
       same(f.values.runN[i], run(i), 'runN ' + k + '@' + i);
       // The run as it stood at the close before, so a crossing after a long stay on the other side can be told apart.
       same(f.values.runNp[i], run(i - 1), 'runNp ' + k + '@' + i);
+      // The line against itself 21 sessions earlier, known once both averages are.
+      if (i - 21 - k + 1 < 0) assert.ok(Number.isNaN(f.values.maSlope[i]), 'maSlope ' + k + '@' + i);
+      else near(f.values.maSlope[i], (mean(i, k) / mean(i - 21, k) - 1) * 100, 1e-8);
     }
     assert.ok(f.values.runN.some(v => v >= 10) && f.values.runN.some(v => v <= -10), 'long runs on both sides at ' + k);
+    assert.ok(f.values.maSlope.some(v => v > 1) && f.values.maSlope.some(v => v < -1), 'the line rises and falls at ' + k);
   }
   const crossSide = i => i < 199 ? NaN : sign(mean(i, 50), mean(i, 200)), crossRun = runOf(crossSide);
   for (let i = 199; i < closes.length; i += 5) {
@@ -342,13 +346,15 @@ test('moving-average readings: the gap to any average, runs on one side of it an
   assert.equal(d.values.maCount.findIndex(Number.isFinite), 249);
   // A flat history sits on every average: no run, no average below the close.
   const flat = C.frame(C.compute(sessions(Array(300).fill(1234.56))), { params:{ maNDays:20 } });
-  assert.deepEqual(['maN', 'runN', 'runNp', 'maCount', 'crossRun'].map(id => flat.values[id][299]), [0, 0, 0, 0, 0]);
+  assert.deepEqual(['maN', 'runN', 'runNp', 'maSlope', 'maCount', 'crossRun'].map(id => flat.values[id][299]), [0, 0, 0, 0, 0, 0]);
   // The first close of a fresh history has no close before it in that history.
   const broken = sessions(walk(400, 9)), gapAt = 300;
   for (let i = gapAt; i < broken.length; i++) broken[i][0] = new Date(Date.parse(broken[i][0] + 'T00:00:00Z') + 60 * 86400000).toISOString().slice(0, 10);
   const split = C.frame(C.compute(broken), { params:{ maNDays:5 } });
   assert.equal(split.data.starts[gapAt], gapAt);
   assert.ok(Number.isNaN(split.values.runNp[gapAt]) && Number.isFinite(split.values.runNp[gapAt - 1]));
+  // The line's change needs 21 sessions after its first average inside the same history.
+  assert.ok(Number.isFinite(split.values.maSlope[gapAt - 1]) && split.values.maSlope.slice(gapAt, gapAt + 25).every(Number.isNaN) && Number.isFinite(split.values.maSlope[gapAt + 25]));
 });
 
 test('big-drop readings: sessions since the latest big drop, and how much of it the close has won back within 252 sessions', () => {
