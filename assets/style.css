@@ -281,6 +281,15 @@ html{scrollbar-gutter:stable}
 @media(min-width:651px) and (max-height:800px){.sidebar-bottom{padding-top:8px}.sidebar-bottom p{padding-top:6px;margin-top:4px;line-height:1.6}}
 .sidebar nav .nav-quality-mobile{display:none}
 @media(max-width:650px){.sidebar nav .nav-quality-mobile{display:flex}.sidebar-bottom{display:none}}
+/* Featured pages carry a gold icon and star. To feature another page, give its link class="nav-featured" and append the same .nav-featured-mark span. */
+.sidebar nav>a.nav-featured{color:#e3eadc}
+.sidebar nav>a.nav-featured .nav-icon{color:#d8b870;opacity:1}
+.sidebar nav>a.nav-featured>span:not(.nav-featured-mark){flex:1 1 auto;min-width:0}
+.nav-featured-mark{display:inline-flex;flex:none;margin-left:-4px;color:#d8b870;transition:color .15s,filter .15s}
+.nav-featured-mark svg{display:block;width:12px;height:12px;fill:currentColor;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.sidebar nav>a.nav-featured:hover:not(.active) .nav-featured-mark{color:#ecd08d;filter:drop-shadow(0 0 3px rgba(236,208,141,.5))}
+.sidebar nav>a.nav-featured.active{color:#2f4933}
+.sidebar nav>a.nav-featured.active :is(.nav-icon,.nav-featured-mark){color:#8a6824}
 
 
 

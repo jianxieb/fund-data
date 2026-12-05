@@ -37,6 +37,7 @@
     '收益对比': 'Return comparison',
     '组合模拟': 'Portfolio simulator',
     '数据与方法': 'Data & methods',
+    '精选页面': 'Featured page',
     '行情条件后表现': 'Performance after market conditions',
     '中期选举后表现': 'Performance after US midterm elections',
     '均线穿越后表现': 'Performance after moving-average crossovers',
