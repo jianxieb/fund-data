@@ -418,6 +418,11 @@ test('overseas ETF filters combine categories by union and product strategies by
   assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { query: 'momentum sr' })).map(p => p.symbol), ['MTUM']);
   assert.deepEqual(products.filter(p => p.section === 'main' && p.category === '标普500' && p.leverage === 1).map(p => p.symbol), ['SPY', 'VOO', 'IVV']);
   assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { categories: ['短期现金管理'], styles: ['箱式期权'], query: 'boxx' })).map(p => p.symbol), ['BOXX']);
+  assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { categories: ['全市场宽基'] })).map(p => p.symbol), ['VTI', 'VXUS']);
+  assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { categories: ['风格与因子'] })).map(p => p.symbol), ['SCHG', 'QUAL', 'SCHD']);
+  assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { categories: ['全市场宽基', '风格与因子'], styles: ['股息指数'] })).map(p => p.symbol), ['SCHD']);
+  assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { query: 'all cap ex us' })).map(p => p.symbol), ['VXUS']);
+  assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { query: 'sector neutral' })).map(p => p.symbol), ['QUAL']);
   assert.deepEqual(other.filter(p => M.overseasEtfMatches(p, { query: 'box spread' })).map(p => p.symbol), ['BOXX']);
 });
 

@@ -255,12 +255,21 @@
     const filterRow = (label, options, selected, act, field) => '<div class="fund-filter-row"><span>' + label + '<small>可多选</small></span><div class="filter-chips">' + action('全部', act, 'filter-chip' + (!selected.size ? ' active' : ''), 'data-value="all" aria-pressed="' + !selected.size + '"') + options.map(value => action(esc(value) + '<small>' + baseRows.filter(r => r[field] === value).length + '</small>', act, 'filter-chip' + (selected.has(value) ? ' active' : ''), 'data-value="' + esc(value) + '" aria-pressed="' + selected.has(value) + '"')).join('') + '</div></div>';
     const otherRows = baseRows.filter(r => M.overseasEtfMatches(r, { categories: [...state.overseasCategories], styles: [...state.overseasStyles], query: state.overseasQuery }));
     const otherFilters = '<section class="fund-filter-panel overseas-filters" aria-label="海外ETF筛选"><div class="fund-filter-heading"><h2>筛选海外ETF</h2>' + action('重置', 'overseas-reset', 'text-link small') + '</div>' + filterRow('投资方向', categories, state.overseasCategories, 'overseas-category', 'category') + filterRow('产品策略', styles, state.overseasStyles, 'overseas-style', 'style') + '<div class="overseas-search-row"><input id="overseas-search" type="search" placeholder="搜索代码、标的指数或策略" aria-label="搜索海外ETF" value="' + esc(state.overseasQuery) + '">' + action('QQQ、QQQI、VGT有何不同', 'etf-differences', 'text-link small') + '</div></section>';
+    const otherDescriptions = {
+      '全市场宽基': '美国全市场与美国以外股票 · 两者覆盖范围互补',
+      '风格与因子': '按成长、质量或股息规则选股 · 行业权重与全市场指数不同',
+      '短期现金管理': '箱式期权策略 · 历史总回报不等于当前收益率，不保本',
+      '动量策略': '按价格动量选股 · 比较基金实际总回报与回撤，趋势反转时可能落后',
+      '期权收益': '股票与期权策略 · 比较含分配总回报',
+      '半导体': '不同标的指数分别标明 · 杠杆为每日目标',
+      '纳斯达克100': '纳指100低费率产品 · 按各自成立以来的实际历史计算'
+    };
     const treasuryTables = () => '<p class="basis-note">含利息分配再投资的历史回报，非当前到期收益率。长债对利率变化更敏感；ETF持续滚动持仓，没有固定到期兑付日。</p>' +
       indexTable(baseRows.filter(b => b.category === '美国国债'), '美国国债 ETF', '按持仓期限从短到长排列，另列全期限产品；使用每只基金自身历史') +
       indexTable(baseRows.filter(b => b.category === '通胀保值国债'), '通胀保值国债 ETF', '底层债券本金随美国通胀调整，基金价格仍受实际利率影响');
     const tables = state.indexTab === 'treasury' ? treasuryTables() : state.indexTab === 'other' ? otherFilters + (otherRows.length ? categories.map(category => {
       const rows = otherRows.filter(r => r.category === category);
-      return rows.length ? indexTable(rows, category, category === '短期现金管理' ? '箱式期权策略 · 历史总回报不等于当前收益率，不保本' : category === '动量策略' ? '按价格动量选股 · 比较基金实际总回报与回撤，趋势反转时可能落后' : category === '期权收益' ? '股票与期权策略 · 比较含分配总回报' : category === '半导体' ? '不同标的指数分别标明 · 杠杆为每日目标' : category === '纳斯达克100' ? '纳指100低费率产品 · 按各自成立以来的实际历史计算' : '信息科技行业指数 · 与纳指100的选股范围不同') : '';
+      return rows.length ? indexTable(rows, category, otherDescriptions[category] || '信息科技行业指数 · 与纳指100的选股范围不同') : '';
     }).join('') : '<div class="empty">没有匹配的海外ETF</div>') : indexTable(baseRows.filter(b => !b.symbol), '海外指数', '价格指数 · 不含分红') + indexTable(baseRows.filter(b => b.kind === 'stock'), '公司股票参照', '复权股价回报 · 与指数使用相同收益周期') + ['标普500', '纳斯达克100'].map(category => indexTable(baseRows.filter(b => b.category === category), category + ' ETF', '普通ETF与每日2倍、3倍产品 · 长期收益不按倍数计算')).join('');
     return head('MARKET OBSERVATORY', '指数观察', '比较美股指数、股票参照、海外ETF与美债ETF的长期表现。') +
       '<div class="tabs" role="tablist">' + tabNames.map(([id, n]) => action(n, 'index-tab', state.indexTab === id ? 'active' : '', 'data-value="' + id + '" role="tab" aria-selected="' + (state.indexTab === id) + '"')).join('') + '</div>' +
