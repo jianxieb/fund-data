@@ -34,19 +34,51 @@ const historicalCN = code => {
   return structuredClone({...fixture.cn[code],companySelection:fixture.companies['cn:'+code]});
 };
 
-test('US companies default to selected companies and retain the rightmost unselected tab', () => {
-  const p=page(), html=p.view();
-  const names=['长期优质企业','盈利成长企业','业绩爆发股','红利价值','潜力研究','其他已收录'];
+test('US companies open on the rightmost all-companies tab, after the unselected tab', () => {
+  const p=page(), html=p.view(), rows=p.ctx.OVERSEAS_STOCKS;
+  const names=['长期优质企业','盈利成长企业','业绩爆发股','红利价值','潜力研究','其他已收录','全部公司'];
   let previous=-1;
-  for (const name of names) { const i=html.indexOf(name); assert.ok(i>previous); previous=i; }
-  assert.match(html, /data-value="other"/);
-  assert.match(html, /全部相关公司/);
-  assert.equal(html.includes('stock-overlap-company'), p.ctx.OVERSEAS_STOCKS.some(s =>
+  for (const name of names) { const i=html.indexOf(name); assert.ok(i>previous, name); previous=i; }
+  const tabs=html.slice(0, html.indexOf('</div>'));
+  assert.match(tabs, /class="active" data-value="all" role="tab" aria-selected="true">全部公司<span class="tab-count">(\d+)<\/span><\/button>$/);
+  assert.equal(+tabs.match(/全部公司<span class="tab-count">(\d+)/)[1], rows.length);
+  assert.deepEqual([...p.symbols()], Array.from(rows, s => s.symbol));
+  // Every company carries its groups or the specific reason it is in none, whatever the view.
+  for (const view of ['financials','valuation','returns']) {
+    p.click('view',view);
+    assert.equal(p.view().match(/class="stock-decision (selected|excluded)"/g).length, rows.length);
+  }
+  p.click('view','financials');
+  assert.match(p.view(), /入选 \/ 未入选理由/);
+  assert.doesNotMatch(html, /stock-scope|全部相关公司/, 'the all tab already includes every company');
+  assert.equal(html.includes('stock-overlap-company'), rows.some(s =>
     s.screening.groups.includes('quality') && s.screening.groups.includes('growth')));
+  p.click('group','quality');
+  assert.match(p.view(), /全部相关公司/);
   for (const group of ['quality','growth','breakout','dividend']) {
     p.click('group',group); p.view();
-    assert.deepEqual([...p.symbols()], Array.from(p.ctx.OVERSEAS_STOCKS.filter(s => s.screening.groups.includes(group)), s => s.symbol));
+    assert.deepEqual([...p.symbols()], Array.from(rows.filter(s => s.screening.groups.includes(group)), s => s.symbol));
   }
+  p.click('group','all'); p.view();
+  assert.deepEqual([...p.symbols()], Array.from(rows, s => s.symbol));
+});
+
+test('the all-companies tab names each company’s groups, or the missing review, filing data or failed check', () => {
+  const rows=structuredClone(require('./fixtures/stock-view-20261020.json').us);
+  const [both, pending, missing, excluded]=rows;
+  Object.assign(both.companySelection,{groups:['quality','growth'],status:'selected'}); both.screening.groups=['quality','growth'];
+  Object.assign(pending.companySelection,{groups:['other'],status:'pending',rationale:'缺对应最新财报的公司入选复核：2026-09-30；现有复核仅覆盖2026-06-30'}); pending.screening.groups=['other'];
+  Object.assign(missing.companySelection,{groups:['other'],status:'pending'}); missing.screening.groups=['other']; missing.financials={...missing.financials,missingFields:['NetIncome']};
+  Object.assign(excluded.companySelection,{groups:['other'],status:'excluded'}); excluded.screening.groups=['other'];
+  const p=page([both,pending,missing,excluded]), html=p.view();
+  const badge=s => html.slice(html.indexOf('data-stock-row="'+s.symbol+'"')).match(/class="stock-decision (\w+)">([^<]+)</).slice(1);
+  assert.deepEqual(badge(both),['selected','长期优质 · 盈利成长']);
+  assert.deepEqual(badge(pending),['excluded','缺本期评审']);
+  assert.deepEqual(badge(missing),['excluded','财报缺项']);
+  assert.deepEqual(badge(excluded),['excluded','未入选']);
+  assert.match(html, /缺对应最新财报的公司入选复核：2026-09-30；现有复核仅覆盖2026-06-30/);
+  assert.match(html, new RegExp('data-stock-row="'+both.symbol+'"><td class="stock-identity overseas-company stock-overlap-company"'));
+  assert.doesNotMatch(html, /NaN|undefined/);
 });
 
 test('the unselected tab shows the whole remaining roster regardless of the previous selection scope', () => {
@@ -180,7 +212,7 @@ test('switching financial views preserves both directions and loaded rows', () =
 });
 
 test('US table third header click restores the original companies and keeps the active filter', () => {
-  const p=page(); p.view(); p.click('scope','true'); p.click('view','valuation'); p.view();
+  const p=page(); p.view(); p.click('group','quality'); p.click('scope','true'); p.click('view','valuation'); p.view();
   const original=[...p.symbols()];
   p.click('sort','pe'); assert.match(p.view(), /按PE \/ TTM降序/);
   p.click('sort','pe'); assert.match(p.view(), /按PE \/ TTM升序/);
