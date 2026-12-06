@@ -153,34 +153,32 @@
   }
   function entryArrow() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>'; }
   function home() {
-    const companyCount = '已覆盖 ' + (window.OVERSEAS_STOCKS || []).length + ' 家美股';
     const markets = [
       ['标普500', (window.BM || []).find(b => b.n === '标普500指数')],
       ['纳斯达克100', (window.BM || []).find(b => b.n === '纳斯达克100指数')],
-      ['沪深300', (window.INDEX_DATA || []).find(b => b.c === '000300')],
-      ['中证500', (window.INDEX_DATA || []).find(b => b.c === '000905')]
+      ['纳斯达克综合', (window.BM || []).find(b => b.n === '纳斯达克综合指数')]
     ];
-    const marketOverview = '<section class="home-markets" aria-label="市场一览"><div class="home-section-title"><h2>市场一览</h2><span>近5年年化 · 人民币 · 价格指数</span></div><div class="home-market-grid">' + markets.map(([name, b]) => {
-      const r = b && (b.cny || b.r);
+    const marketOverview = '<section class="home-markets" aria-label="市场一览"><div class="home-section-title"><h2>市场一览</h2><span>近5年年化 · 美元 · 价格指数</span></div><div class="home-market-grid">' + markets.map(([name, b]) => {
+      const r = b && b.usd;
       return '<div class="home-market"><span>' + name + '</span><strong class="num">' + pc(M.annualized(r?.[3], duration(b, 5))) + '</strong><small>截至 ' + esc(b?.asOf || b?.asof || '—') + '</small></div>';
     }).join('') + '</div></section>';
     const entries = [
-      ['indices', 'us', '海外指数与ETF', '标普500、纳指100，以及股票参照、海外其他ETF与美债ETF的长期表现。', '01', '市场与工具', (window.BM || []).filter(b => b.symbol).length + '只海外ETF', '指数表现 / ETF费用'],
-      ['funds', 'equity', '长期主动权益基金', '多年回报、经理任期与回撤，放在一起衡量。', '02', '基金与经理', funds.filter(f => fundTabPass(f, 'equity')).length + '只研究候选', '长期收益 / 经理任期'],
-      ['funds', 'income', '红利、债券与固收', '从股息到利息，观察不同收益来源的表现与风险。', '03', '收益与防守', funds.filter(f => fundTabPass(f, 'income')).length + '只观察产品', '红利权益 / 债券固收'],
+      ['indices', 'us', '海外指数与ETF', '标普500、纳指100，以及股票参照与海外其他ETF的长期表现。', '01', '市场与工具', (window.BM || []).filter(b => b.symbol && b.section !== 'treasury').length + '只海外ETF', '指数表现 / ETF费用'],
+      ['stocks', '', '美股公司', '从业务、盈利和估值出发，结合财报证据与深入报告研究长期经营能力。', '02', '公司与经营', (window.OVERSEAS_STOCKS || []).length + '家美股', '业务与盈利 / 估值口径'],
+      ['indices', 'treasury', '美债ETF', '超短至长债、全期限国债和通胀保值国债，比较利息回报与利率风险。', '03', '收益与防守', (window.BM || []).filter(b => b.section === 'treasury').length + '只美债ETF', '持有期限 / 利率风险'],
       ['holding-period', '', '持有期与买入时点', '换个月份买入，持有同样久，看看历史结果差多少。', '04', '时间与回报', '1 / 2 / 3 / 5 / 10年', '回报分布 / 亏损月份']
     ];
     const followups = [
       ['condition-study', 'MARKET EVENT STUDIES', '事件后表现', '按近期涨跌、回撤、均线、VIX 与大跌后的收复情况匹配历史行情，并比较美国中期选举和均线穿越之后的收益与回撤。', ['行情条件', '大跌与收复', '美国中期选举', '均线穿越']],
       ['financial-events', 'HISTORICAL EVENTS', '历史事件', '沿时间线观察重大事件的市场结果，分析政策、信用与能源冲击的传导。', ['15个历史阶段', '实际收益叠图', '事件后回报']],
       ['global-finance', 'GLOBAL FINANCE', '金融传导', '从美元、通胀与利率出发，理解政策怎样影响黄金、债券、股票与生活。', ['传导关系', '政策现场', '计算实验']],
-      ['stocks', 'COMPANY RESEARCH', '个股深入', companyCount + '，结合财务、业务证据与深入报告研究长期经营能力。', ['业务与盈利', '估值口径', '收益与股息']],
-      ['buy-location', 'INVESTMENT CHANNELS', '投资渠道', '比较海外ETF与境内渠道的历史税后结果，分别查看税种、分红实例与账户扣缴。', ['渠道成本', '税种与抵免', '银行与券商']],
-      ['money-flow', 'CROSS-BORDER MONEY', '跨境资金', '沿内地银行、香港银行、买股账户和回款路径，逐步查看费用与可用余额。', ['汇款与换汇', '账户费用', '回款与消费']],
+      ['funds', 'FUND RESEARCH', '基金研究', '中国内地公募基金的多年回报、经理任期、费用与回撤。', ['主动权益', '红利与债券', '指数基金']],
+      ['buy-location', 'INVESTMENT CHANNELS', '投资渠道', '比较直接持有美国ETF与通过内地基金持有的历史税后结果，查看股息预扣税、分红实例与账户扣缴。', ['渠道成本', '税种与抵免', '银行与券商']],
+      ['money-flow', 'CROSS-BORDER MONEY', '跨境资金', '资金从内地经香港进入美股账户、再回款或消费，逐步查看每一步的费用与可用余额。', ['汇款与换汇', '账户费用', '回款与消费']],
       ['return-comparison', 'RETURN EXPLORER', '收益对比', '指数、基金、个股的同区间收益曲线、回报柱状图与逐年表现。', ['跨资产叠图', '年化标注', '逐年收益']],
       ['portfolio', 'PORTFOLIO RESEARCH', '组合模拟', '把ETF、个股和基金组合起来，检验权重、定投和再平衡后的实际资金收益。', ['自由配置', '资金与组合收益', '持仓贡献']]
     ];
-    return head('GLOBAL INVESTMENT RESEARCH', '理解市场，研究资产，检验方案。', '面向中国个人投资者的全球投资研究工作台。从宏观与公司研究，到历史回测、组合模拟、税费与资金路径，为投资判断提供依据。') + marketOverview +
+    return head('GLOBAL INVESTMENT RESEARCH', '理解市场，研究资产，检验方案。', '面向美股投资者的全球投资研究工作台，不论身在何地。从宏观与公司研究，到历史回测、组合模拟、税费与资金路径，为投资判断提供依据。') + marketOverview +
       '<div class="home-section-title home-research-title"><h2>从资产与持有期开始</h2><span>回报 · 风险 · 成本</span></div><div class="research-entry-grid home-four">' + entries.map(([route, id, title, desc, no, group, count, topics]) =>
         '<a class="home-entry" href="#' + route + '" data-home-tab="' + id + '"><span class="home-entry-top"><span class="eyebrow">' + no + ' / ' + group + '</span><span class="home-entry-arrow" aria-hidden="true">' + entryArrow() + '</span></span><span class="home-entry-body"><strong>' + title + '</strong><span>' + desc + '</span></span><span class="home-entry-foot"><b>' + count + '</b><span>' + topics + '</span></span></a>').join('') + '</div>' +
       '<div class="home-section-title home-research-title"><h2>继续研究市场、公司与投资方案</h2></div><div class="home-secondary">' + followups.map(([route, group, title, desc, tags]) =>
@@ -772,8 +770,8 @@
     const homeEntry = event.target.closest('[data-home-tab]');
     if (homeEntry) {
       const tab = homeEntry.dataset.homeTab, target = homeEntry.getAttribute('href').slice(1);
-      if (target === 'funds') { state.fundTab = tab; state.poolCategory = 'all'; state.fundFacets.clear(); state.fundSectors.clear(); state.channel = 'all'; state.purchasable = false; loadedCounts.delete('funds'); }
-      if (target === 'indices') state.indexTab = tab;
+      if (target === 'indices') { state.indexTab = tab; state.indexSort = 'default'; }
+      if (target === 'stocks') state.stockPotential = false;
       if (location.hash === '#' + target) { event.preventDefault(); render(); }
       return;
     }

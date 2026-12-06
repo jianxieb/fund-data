@@ -154,7 +154,7 @@ html{scrollbar-gutter:stable}
 .home-section-title h2{font-size:16px;font-weight:550}
 .home-section-title>span{font-size:11px;color:var(--muted)}
 .home-markets{padding:20px 24px 22px;border:1px solid var(--line);border-radius:12px;background:#f0f3e9}
-.home-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+.home-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
 .home-market{display:grid;gap:5px;padding:0 25px;border-left:1px solid #dce3d4}
 .home-market:first-child{border:0;padding-left:0}
 .home-market>span{font-size:12px;color:#61705d}

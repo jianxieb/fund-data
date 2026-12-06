@@ -11,8 +11,8 @@
     '长衡首页': 'Changheng home',
     '长衡 · 全球投资研究工作台': 'Changheng · Global Investment Research Workbench',
     '长衡 · {*}': 'Changheng · {*0}',
-    '长衡：面向中国个人投资者的全球投资研究工作台。理解市场、研究资产、检验投资方案，结合历史回测、组合模拟、税费与跨境资金路径。':
-      'Changheng: a global investment research workbench for individual investors in China. Understand markets, research assets and test investment plans with historical backtests, portfolio simulation, taxes and fees, and cross-border money routes.',
+    '长衡：面向美股投资者的全球投资研究工作台。理解市场、研究资产、检验投资方案，结合历史回测、组合模拟、税费与跨境资金路径。':
+      'Changheng: a global investment research workbench for US stock investors, wherever they live. Understand markets, research assets and test investment plans with historical backtests, portfolio simulation, taxes and fees, and cross-border money routes.',
     '跳转到主要内容': 'Skip to main content',
     '主导航': 'Main navigation',
     '理解市场，检验方案。': 'Understand markets. Test plans.',
