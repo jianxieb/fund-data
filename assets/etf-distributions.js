@@ -12,6 +12,8 @@
   const source = key => link(Tax.sources[key][1], Tax.sources[key][0]);
   const sourceLine = (...keys) => `<p class="etf-div-sources">${keys.map(source).join(' ')}</p>`;
   const checkedAt = '2026-10-16';
+  // Bare 年度 is "Year" elsewhere (the PDF table header); as a payout frequency it reads "Annual".
+  const frequencyEn = n => n === '年度' ? ' data-en="Annual"' : '';
   const brokers = Object.freeze([
     { id: 'ibkr', name: 'IBKR 盈透', status: '支持符合条件的标的',
       enable: 'Client Portal → Settings → Trading → Dividend Election；可选择现金或再投，持仓列表可覆盖默认设置。',
@@ -159,7 +161,7 @@
     const item = data?.products?.[product.symbol];
     if (!item) return '<p class="notice warn">缺这只ETF的逐笔现金分配记录。</p>';
     const latest = item.records[0], t = item.metrics?.trailing, kind = taxCase(product.symbol, data);
-    return `<div class="etf-div-detail"><div class="etf-div-summary"><div><span>近12月现金分配率</span><strong>${percent(t?.rate)}</strong><small>${Number.isFinite(t?.cashPerShare) ? '每份 ' + amount(t.cashPerShare) + ' ÷ 截至日股价 ' + usd(t.price) : esc(t?.reason || item.metricsMissingEvidence || '缺分配率价格证据')}</small></div><div><span>最近单次分配率</span><strong>${percent(latest?.pricePercent)}</strong><small>${latest ? amount(latest.perShare) + ' / 份 · 除息 ' + esc(latest.exDate) + (Number.isFinite(latest.pricePercent) ? '' : ' · 缺除息前收盘价') : '此区间未记录现金'}</small></div><div><span>${latest ? '有现金分配' : '现金记录'} · 频率</span><strong>${esc(item.frequency)}</strong><small>记录截至 ${esc(item.through)}</small></div></div>
+    return `<div class="etf-div-detail"><div class="etf-div-summary"><div><span>近12月现金分配率</span><strong>${percent(t?.rate)}</strong><small>${Number.isFinite(t?.cashPerShare) ? '每份 ' + amount(t.cashPerShare) + ' ÷ 截至日股价 ' + usd(t.price) : esc(t?.reason || item.metricsMissingEvidence || '缺分配率价格证据')}</small></div><div><span>最近单次分配率</span><strong>${percent(latest?.pricePercent)}</strong><small>${latest ? amount(latest.perShare) + ' / 份 · 除息 ' + esc(latest.exDate) + (Number.isFinite(latest.pricePercent) ? '' : ' · 缺除息前收盘价') : '此区间未记录现金'}</small></div><div><span>${latest ? '有现金分配' : '现金记录'} · 频率</span><strong${frequencyEn(item.frequency)}>${esc(item.frequency)}</strong><small>记录截至 ${esc(item.through)}</small></div></div>
       ${item.status === 'stale' ? `<p class="notice warn">${esc(item.missingEvidence)}</p>` : ''}
       <p class="etf-div-caption">近12月分配率按截至日美元股价计算，不把单次派息乘次数年化，也不等于投资收益率。${product.category === '期权收益' ? '现金可能包含ROC返还本金。' : ''}</p>
       ${returnBreakdown(item, kind)}${annualTable(item, kind)}${historySection(product.symbol, item)}
