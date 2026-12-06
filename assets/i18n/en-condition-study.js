@@ -419,16 +419,29 @@
     '{0} 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现':
       'Situations of the {0} close that are tracked every day and those that are rare, and what followed compared with all trading days',
     '正在查找 {0} 收盘的持续跟踪与少见情形…': 'Looking for tracked and rare situations on the {0} close…',
-    '{0} 收盘不在 {1} 日均线下方，没有尚未收复的单日跌超 {2}% 的大跌，也没有碰上历史上少见的情形。':
-      'The {0} close is not below the {1}-day average, no one-day fall of more than {2}% is still to be won back, and no situation that is rare in history applies.',
-    '{0} 收盘不在 {1} 日均线下方，也没有碰上历史上少见的情形。': 'The {0} close is not below the {1}-day average, and no situation that is rare in history applies.',
+    '{0} 收盘不在 {1} 日均线下方，距 {2} 日最高收盘回撤不到 {3}%，VIX 低于 {4}，{5} 日 RSI 高于 {6}，没有尚未收复的单日跌超 {7}% 的大跌，也没有碰上历史上少见的情形。':
+      'The {0} close is not below the {1}-day average and less than {3}% below the {2}-day high close, with VIX below {4} and the {5}-day RSI above {6}; no one-day fall of more than {7}% is still to be won back, and no situation that is rare in history applies.',
+    '{0} 收盘不在 {1} 日均线下方，距 {2} 日最高收盘回撤不到 {3}%，VIX 低于 {4}，{5} 日 RSI 高于 {6}，也没有碰上历史上少见的情形。':
+      'The {0} close is not below the {1}-day average and less than {3}% below the {2}-day high close, with VIX below {4} and the {5}-day RSI above {6}, and no situation that is rare in history applies.',
+    '{0} 收盘不在 {1} 日均线下方，距 {2} 日最高收盘回撤不到 {3}%，{4} 日 RSI 高于 {5}，没有尚未收复的单日跌超 {6}% 的大跌，也没有碰上历史上少见的情形。':
+      'The {0} close is not below the {1}-day average and less than {3}% below the {2}-day high close, with the {4}-day RSI above {5}; no one-day fall of more than {6}% is still to be won back, and no situation that is rare in history applies.',
+    '{0} 收盘不在 {1} 日均线下方，距 {2} 日最高收盘回撤不到 {3}%，{4} 日 RSI 高于 {5}，也没有碰上历史上少见的情形。':
+      'The {0} close is not below the {1}-day average and less than {3}% below the {2}-day high close, with the {4}-day RSI above {5}, and no situation that is rare in history applies.',
     '持续跟踪': 'Tracked',
-    '收在 {0} 日均线下方、单日跌超 {1}% 尚未收复时每天列出': 'Listed every day the close is below the {0}-day average or a one-day fall of more than {1}% is not yet won back',
-    '收在 {0} 日均线下方时每天列出': 'Listed every day the close is below the {0}-day average',
+    '收在 {0} 日均线下方、距 {1} 日最高收盘回撤 {2}% 以上、VIX {3} 以上、{4} 日 RSI {5} 以下、单日跌超 {6}% 尚未收复时每天列出':
+      'Listed every day the close is below the {0}-day average or {2}% or more below the {1}-day high close, VIX is at {3} or above, the {4}-day RSI is at {5} or below, or a one-day fall of more than {6}% is not yet won back',
+    '收在 {0} 日均线下方、距 {1} 日最高收盘回撤 {2}% 以上、VIX {3} 以上、{4} 日 RSI {5} 以下时每天列出':
+      'Listed every day the close is below the {0}-day average or {2}% or more below the {1}-day high close, VIX is at {3} or above, or the {4}-day RSI is at {5} or below',
     '少见情形': 'Rare',
     '历史上不到 {0}% 的交易日才有': 'Shared by fewer than {0}% of past trading days',
-    '不在 {0} 日均线下方，没有尚未收复的单日跌超 {1}% 的大跌。': 'Not below the {0}-day average, and no one-day fall of more than {1}% still to be won back.',
-    '不在 {0} 日均线下方。': 'Not below the {0}-day average.',
+    '不在 {0} 日均线下方，距 {1} 日最高收盘回撤不到 {2}%，VIX 低于 {3}，{4} 日 RSI 高于 {5}，没有尚未收复的单日跌超 {6}% 的大跌。':
+      'Not below the {0}-day average, less than {2}% below the {1}-day high close, VIX below {3}, the {4}-day RSI above {5}, and no one-day fall of more than {6}% still to be won back.',
+    '不在 {0} 日均线下方，距 {1} 日最高收盘回撤不到 {2}%，VIX 低于 {3}，{4} 日 RSI 高于 {5}。':
+      'Not below the {0}-day average, less than {2}% below the {1}-day high close, VIX below {3}, and the {4}-day RSI above {5}.',
+    '不在 {0} 日均线下方，距 {1} 日最高收盘回撤不到 {2}%，{3} 日 RSI 高于 {4}，没有尚未收复的单日跌超 {5}% 的大跌。':
+      'Not below the {0}-day average, less than {2}% below the {1}-day high close, the {3}-day RSI above {4}, and no one-day fall of more than {5}% still to be won back.',
+    '不在 {0} 日均线下方，距 {1} 日最高收盘回撤不到 {2}%，{3} 日 RSI 高于 {4}。':
+      'Not below the {0}-day average, less than {2}% below the {1}-day high close, and the {3}-day RSI above {4}.',
     '没有碰上历史上少见的情形。': 'No situation that is rare in history.',
     '历史上之后与平常明显不同：': 'Clearly different from usual afterwards:',
     '历史上之后没有一项与平常明显不同。': 'None was clearly different from usual afterwards.',
@@ -495,10 +508,10 @@
     '正在读取纳斯达克{0}': 'Loading the Nasdaq-{0}',
     '缺同一对交易日收盘': 'No closes for both indexes on the same days',
     '这些情形如何挑选和比较': 'How these situations are chosen and compared',
-    '持续跟踪的三类不论多常见都列出：收盘在 {0} 日均线下方的每一天；单日跌幅大到历史上不到 {1}% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 {2} 个交易日；{3} 个交易日内接连两次这样的大跌，两次都收复之前每天列出。':
-      'Three kinds are tracked however common they are: every day the close is below the {0}-day average; a one-day fall so large that fewer than {1}% of past trading days fall as much, listed every day until a close is back at the pre-fall close, for up to {2} trading days; and two such falls within {3} trading days, listed every day until both are won back.',
-    '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（{0}% 减收复比例）各取这一天读数的 {1} 至 {2} 倍并取整，例如大跌后第 {3} 个交易日与第 {4} 至 {5} 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。':
-      'Tracked situations are compared with past trading days whose readings are close to this day\'s: the trading days, the depth below the average and the part still to be won back ({0}% less the recovery share) each span {1} to {2} times this day\'s reading, widened to whole numbers, so day {3} after a fall is compared with days {4} to {5}; rising and falling averages are kept apart. Ranges this narrow are rare by construction, so they are only tracked, never listed as rare.',
+    '持续跟踪的六类不论多常见都列出：收盘在 {0} 日均线下方、距 {1} 日最高收盘回撤 {2}% 以上、VIX {3} 以上或 {4} 日 RSI {5} 以下的每一天；单日跌幅大到历史上不到 {6}% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 {7} 个交易日；{8} 个交易日内接连两次这样的大跌，两次都收复之前每天列出。回撤和 RSI 在平常的读数上，之后与全部交易日几乎一样，所以从回调（{9}%）和超卖（{10}）起才列出。':
+      'Six kinds are tracked however common they are: every day the close is below the {0}-day average or {2}% or more below the {1}-day high close, VIX is at {3} or above, or the {4}-day RSI is at {5} or below; a one-day fall so large that fewer than {6}% of past trading days fall as much, listed every day until a close is back at the pre-fall close, for up to {7} trading days; and two such falls within {8} trading days, listed every day until both are won back. At ordinary readings, what followed a drawdown or an RSI reading was about the same as after any trading day, so these two are listed only from a correction ({9}%) and from oversold ({10}).',
+    '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度、回撤、VIX 高于 {0} 的部分、RSI 低于 {1} 的部分和尚未收复的部分（{2}% 减收复比例）各取这一天读数的 {3} 至 {4} 倍并取整，例如大跌后第 {5} 个交易日与第 {6} 至 {7} 个交易日比较，VIX {8} 与 {9} 至 {10} 比较；均线另分上升和下降。这些范围随这一天的读数而定，只跟踪，不再判断是否少见。':
+      'Tracked situations are compared with past trading days whose readings are close to this day\'s: the trading days, the depth below the average, the drawdown, how far VIX is above {0}, how far RSI is below {1} and the part still to be won back ({2}% less the recovery share) each span {3} to {4} times this day\'s reading, widened to whole numbers, so day {5} after a fall is compared with days {6} to {7}, and VIX {8} with {9} to {10}; rising and falling averages are kept apart. These ranges follow the day\'s readings, so they are only tracked, never judged rare.',
     '少见情形只列这一天碰上的、历史上不到 {0}% 的交易日才有的情形。更常见的情形，例如回撤 {1}%–{2}%、总统任期第 {3} 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。':
       'Rare situations are only those of this day that fewer than {0}% of past trading days share. More common ones, such as a {1}%–{2}% pullback or year {3} of the presidential term, cover a large part of history, so what followed them is close to all trading days anyway; they are left out.',
     '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 {0}% 记为「当日涨 {1}% 以上」，在 {2} 日均线下方 {3} 个交易日后升破记为「下方 {4} 个交易日以上」；挑选不看之后的涨跌。':
@@ -509,8 +522,8 @@
       'Each one compares every past trading day in the same situation with all trading days, at the horizons of the results table: the median change afterwards, and the median of the largest fall below the start-date close.',
     '互不重叠的时期不到 {0} 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 {1} 次（彼此间隔不变），差别这么大的不到 {2} 次才算明显不同；不明显时，差别在全部交易日四分位距的 {3}% 以内记为「差不多」，更大记为「看不清」。':
       'With fewer than {0} periods that do not overlap there is no verdict: “Unclear”. Otherwise those days are shifted together to {1} other places in history, keeping their spacing, and a difference is clear only when fewer than {2} of the shifts differ as much; if not, it reads “Similar” when the difference is within {3}% of the interquartile range of all trading days, and “Unclear” when it is larger.',
-    '设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 {0} 日均线下方区域、尚未收复的大跌（单日跌幅历史上不到 {1}% 的交易日才有）和 {2} 个交易日内接连两次这样的大跌，与读数在这一天 {3} 至 {4} 倍以内的历史交易日比较；另列这一天碰上的、历史上不到 {5}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {6} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {7} 次，差别有这么大的不到 {8} 次才算明显不同。':
-      'With a reference date, “Tracked and rare situations on this day” lists every day the zone below the {0}-day average the close is in, any one-day fall not yet won back that is rare in size (fewer than {1}% of past trading days fall as much) and two such falls within {2} trading days, each compared with past trading days whose readings are {3} to {4} times this day\'s; it then lists the situations of that day that fewer than {5}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {6} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {7} other places in history, with a difference clear only when fewer than {8} of the shifts differ as much.',
+    '设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 {0} 日均线下方区域、距 {1} 日最高收盘 {2}% 以上的回撤、{3} 以上的 VIX、{4} 以下的 {5} 日 RSI、尚未收复的大跌（单日跌幅历史上不到 {6}% 的交易日才有）和 {7} 个交易日内接连两次这样的大跌，与读数在这一天 {8} 至 {9} 倍以内的历史交易日比较；另列这一天碰上的、历史上不到 {10}% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 {11} 段时不下结论，否则把同样这些交易日整体平移到历史上别处 {12} 次，差别有这么大的不到 {13} 次才算明显不同。':
+      'With a reference date, “Tracked and rare situations on this day” lists every day the zone below the {0}-day average the close is in, a drawdown of {2}% or more from the {1}-day high close, VIX at {3} or above, a {5}-day RSI at {4} or below, any one-day fall not yet won back that is rare in size (fewer than {6}% of past trading days fall as much) and two such falls within {7} trading days, each compared with past trading days whose readings are {8} to {9} times this day\'s; it then lists the situations of that day that fewer than {10}% of past trading days share: thresholds are round tiers set in advance, the highest tier reached is used, and what came after plays no part. Each is compared with all trading days on the median change and the largest fall at the chosen horizons; with fewer than {11} periods that do not overlap there is no verdict, and otherwise the same days are shifted together to {12} other places in history, with a difference clear only when fewer than {13} of the shifts differ as much.',
     // The situations, at the tier the day reached.
     '当日涨 {0}% 以上': 'Up {0}% or more on the day',
     '当日跌 {0}% 以上': 'Down {0}% or more on the day',
@@ -536,6 +549,14 @@
     '在 {0} 日均线下方 {1}% 至 {2}%': '{1}% to {2}% below the {0}-day average',
     '{0} 跌破，已在下方 {1} 个交易日，低于均线 {2}%，最深时 {3}%': 'Fell below on {0}; {1} trading {1?day:days} below; {2}% under the average, {3}% at the deepest',
     '当日跌破，低于均线 {0}%': 'Fell below today; {0}% under the average',
+    '距 {0} 日最高收盘回撤 {1}% 至 {2}%': '{1}% to {2}% below the {0}-day high close',
+    '{0} 为最高收盘，已过 {1} 个交易日，回撤 {2}%，最深时 {3}%': 'High close on {0}, {1} trading {1?day:days} ago; {2}% below it, {3}% at the deepest',
+    'VIX {0} 至 {1}': 'VIX at {0} to {1}',
+    '当日升到 {0} 以上，VIX {1}': 'Rose to {0} or above today; VIX {1}',
+    '{0} 起在 {1} 以上，已 {2} 个交易日，VIX {3}，最高时 {4}': 'At {1} or above since {0}, {2} trading {2?day:days}; VIX {3}, {4} at the highest',
+    '{0} 日 RSI {1} 至 {2}': '{0}-day RSI at {1} to {2}',
+    '当日跌到 {0} 以下，RSI {1}': 'Fell to {0} or below today; RSI {1}',
+    '{0} 起在 {1} 以下，已 {2} 个交易日，RSI {3}，最低时 {4}': 'At {1} or below since {0}, {2} trading {2?day:days}; RSI {3}, {4} at the lowest',
     '距 {0} 日最高收盘的回撤首次达到 {1}%': 'Pullback from the {0}-day closing high reached {1}% for the first time',
     '距历史最高收盘回撤 {0}% 以上后当日再创新高': 'New all-time high after a pullback of {0}% or more',
     '相隔 {0} 个交易日以上后当日再创 {1} 日新低': 'New {1}-day closing low, the first in {0} trading days or more',
@@ -549,7 +570,6 @@
     '{0} 日线当日升破 {1} 日线': 'The {0}-day line crossed above the {1}-day line on the day',
     '{0} 日线当日跌破 {1} 日线': 'The {0}-day line crossed below the {1}-day line on the day',
     '高于 {0} 日均线 {1}% 以上': '{1}% or more above the {0}-day average',
-    'VIX {0} 以上': 'VIX at {0} or above',
     'VIX {0} 以下': 'VIX at {0} or below',
     'VIX 当日升 {0}% 以上': 'VIX up {0}% or more on the day',
     'VIX 当日降 {0}% 以上': 'VIX down {0}% or more on the day',
@@ -560,7 +580,6 @@
     '当日比{*}强 {0} 个百分点以上': 'Ahead of {*0} by {0} {0?point:points} or more on the day',
     '当日比{*}弱 {0} 个百分点以上': 'Behind {*0} by {0} {0?point:points} or more on the day',
     '{0} 日 RSI {1} 以上': '{0}-day RSI at {1} or above',
-    '{0} 日 RSI {1} 以下': '{0}-day RSI at {1} or below',
     '年初至今涨 {0}% 以上': 'Up {0}% or more year to date',
     '年初至今跌 {0}% 以上': 'Down {0}% or more year to date',
     '中期选举前一周内': 'Within a week before a midterm election',

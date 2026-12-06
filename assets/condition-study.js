@@ -580,10 +580,11 @@
   function eventInfo() {
     const o = C.eventDefaults;
     return info('events', '这些情形如何挑选和比较', '这些情形如何挑选和比较', [
-      '持续跟踪的三类不论多常见都列出：收盘在 200 日均线下方的每一天；单日跌幅大到历史上不到 ' + o.rare * 100 +
-        '% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。',
-      '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（100% 减收复比例）各取这一天读数的 0.6 至 1.5 倍并取整，' +
-        '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。',
+      '持续跟踪的六类不论多常见都列出：收盘在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 20 以上或 14 日 RSI 30 以下的每一天；单日跌幅大到历史上不到 ' + o.rare * 100 +
+        '% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。' +
+        '回撤和 RSI 在平常的读数上，之后与全部交易日几乎一样，所以从回调（10%）和超卖（30）起才列出。',
+      '持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度、回撤、VIX 高于 20 的部分、RSI 低于 50 的部分和尚未收复的部分（100% 减收复比例）各取这一天读数的 0.6 至 1.5 倍并取整，' +
+        '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较，VIX 30 与 26 至 35 比较；均线另分上升和下降。这些范围随这一天的读数而定，只跟踪，不再判断是否少见。',
       '少见情形只列这一天碰上的、历史上不到 ' + o.rare * 100 + '% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。',
       '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」，在 200 日均线下方 9 个交易日后升破记为「下方 5 个交易日以上」；挑选不看之后的涨跌。',
       '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
@@ -598,6 +599,9 @@
   function eventName(e) {
     const t = e.tier, peer = peerName(), c = e.conditions, line = e.params.maNDays, slope = c.maSlope;
     if (e.family === 'zone') return '在' + (slope ? (slope.lo === 0 ? '上升的 ' : '下降的 ') : ' ') + line + ' 日均线下方' + depthText(c.maN);
+    if (e.family === 'ddZone') return '距 252 日最高收盘回撤 ' + c.dd252.lo + '% 至 ' + c.dd252.hi + '%';
+    if (e.family === 'vixZone') return 'VIX ' + c.vix.lo + ' 至 ' + c.vix.hi;
+    if (e.family === 'rsiZone') return '14 日 RSI ' + c.rsi14.lo + ' 至 ' + c.rsi14.hi;
     if (e.family === 'open') return '单日跌超 ' + t + '% 后第 ' + c.sinceOpen.lo + ' 至 ' + c.sinceOpen.hi + ' 个交易日收复比例 ' + shareText(c.openRecovery);
     if (e.family === 'pair') return '21 个交易日内第二次单日跌超 ' + t + '% 后第 ' + c.pairAge.lo + ' 至 ' + c.pairAge.hi + ' 个交易日';
     if (/^crossUp/.test(e.family)) return '在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破';
@@ -614,9 +618,9 @@
       newLow:'相隔 ' + t + ' 个交易日以上后当日再创 252 日新低',
       golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
       above200:'高于 200 日均线 ' + t + '% 以上',
-      vixHigh:'VIX ' + t + ' 以上', vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
+      vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上', vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
       vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
-      rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
+      rsiHigh:'14 日 RSI ' + t + ' 以上',
       beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
       beatPeerWeek:'近 5 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerWeek:'近 5 日比' + peer + '弱 ' + t + ' 个百分点以上',
       beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
@@ -672,9 +676,25 @@
   // now and was at its deepest.
   const stayNote = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' : s.date + ' 跌破，已在下方 ' + s.days +
     ' 个交易日，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%，最深时 ' + Math.abs(s.deepest).toFixed(2) + '%') + '</small>';
-  // What is followed every day, and the words for a close where none of it applies.
-  const followNote = t => '收在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '、单日跌超 ' + t.drop + '% 尚未收复') + '时每天列出';
-  const unfollowed = t => '不在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '，没有尚未收复的单日跌超 ' + t.drop + '% 的大跌');
+  // How long a followed level has lasted and how far it has gone: since the 252-day high for a fall, since VIX rose to its
+  // threshold or RSI fell to its threshold for those.
+  function spellNote(e, t) {
+    const s = e.spell;
+    if (!s) return '';
+    const text = e.family === 'ddZone' ? s.date + ' 为最高收盘，已过 ' + s.days + ' 个交易日，回撤 ' + s.value.toFixed(2) + '%，最深时 ' + s.extreme.toFixed(2) + '%' :
+      e.family === 'vixZone' ? (s.days === 1 ? '当日升到 ' + t.vix + ' 以上，VIX ' + s.value.toFixed(2) : s.date + ' 起在 ' + t.vix + ' 以上，已 ' + s.days + ' 个交易日，VIX ' + s.value.toFixed(2) + '，最高时 ' + s.extreme.toFixed(2)) :
+      (s.days === 1 ? '当日跌到 ' + t.rsi + ' 以下，RSI ' + s.value.toFixed(1) : s.date + ' 起在 ' + t.rsi + ' 以下，已 ' + s.days + ' 个交易日，RSI ' + s.value.toFixed(1) + '，最低时 ' + s.extreme.toFixed(1));
+    return '<small class="cs-ev-stay">' + text + '</small>';
+  }
+  // What is followed every day, and the words for a close where none of it applies; with VIX unknown on the day, nothing
+  // is said about it (the gap note names it).
+  const followNote = t => '收在 ' + t.line + ' 日均线下方、距 252 日最高收盘回撤 ' + t.dip + '% 以上、VIX ' + t.vix + ' 以上、14 日 RSI ' + t.rsi + ' 以下' +
+    (t.drop === null ? '' : '、单日跌超 ' + t.drop + '% 尚未收复') + '时每天列出';
+  const unfollowed = s => {
+    const t = s.track, vix = !s.unknown.some(u => u.family === 'vixZone');
+    return '不在 ' + t.line + ' 日均线下方，距 252 日最高收盘回撤不到 ' + t.dip + '%，' + (vix ? 'VIX 低于 ' + t.vix + '，' : '') + '14 日 RSI 高于 ' + t.rsi +
+      (t.drop === null ? '' : '，没有尚未收复的单日跌超 ' + t.drop + '% 的大跌');
+  };
   // A situation's two rows: the median result with its up share and verdict, then the median deepest close below the
   // start with its verdict. Each horizon has two columns: the number under the horizon's heading, with the up share below
   // it, and the verdict beside it, with the number of separate periods below it when there are too few to tell. A
@@ -709,20 +729,20 @@
     const s = entry.main, date = data.dates[ref];
     let body;
     if (!s) body = '<p class="cs-ev-wait" role="status">正在查找 ' + date + ' 收盘的持续跟踪与少见情形…</p>' + meter(entry);
-    else if (!s.tracked.length && !s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘' + unfollowed(s.track) + '，也没有碰上历史上少见的情形。</p>' + eventGaps(s);
+    else if (!s.tracked.length && !s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘' + unfollowed(s) + '，也没有碰上历史上少见的情形。</p>' + eventGaps(s);
     else {
       const span = 2 + 2 * s.horizons.length;
       const rows = list => list.map(e => {
         const used = inUse(e);
         const use = '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + esc(e.key) + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall) + stayNote(e.stay) + pairNote(e.pair));
+        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall) + stayNote(e.stay) + spellNote(e, s.track) + pairNote(e.pair));
       }).join('');
       const group = (title, note, list, none) => '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' +
         (list.length ? rows(list) : '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
       body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
         s.horizons.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') +
         '</tr></thead><tbody>' + eventRows('全部交易日', s.normal, s.horizons, null) + '</tbody>' +
-        group('持续跟踪', followNote(s.track), s.tracked, unfollowed(s.track) + '。') +
+        group('持续跟踪', followNote(s.track), s.tracked, unfollowed(s) + '。') +
         group('少见情形', '历史上不到 ' + s.rare * 100 + '% 的交易日才有', s.events, '没有碰上历史上少见的情形。') + '</table></div>';
     }
     return '<section class="cs-ev' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !s + '"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>' +
@@ -971,7 +991,7 @@
       '<p>信号日读数只用当天及以前的收盘：涨跌与 N 个交易日前的收盘比较；回撤取含当天的 N 个收盘中的最高点；均线含当天；波动率为 21 个日对数收益的样本标准差年化；RSI 为 14 日 Wilder 平滑；「信号前一日」各项截至前一交易日；周线以周一至周五为一周；日历各项只看日期。范围两端都包含在内，留空表示不限。</p>' +
       '<p>设置观察期后，信号日之后的 N 个交易日用于判断是否收复前一日收盘、是否跌破信号日收盘等；观察期走完才计入样本，后续收益从观察期末收盘起算。按盘中最高价判定时，观察期内每天都须有已收盘的最高价。</p>' +
       '<p>每个满足全部条件的交易日都单独计入，相近日期的较长期限结果大量重叠。按参照日匹配时，依次尝试' + esc(fitList()) + '；每项取参照日读数附近的范围，读数处于历史最低或最高的 10% 时改为单侧，加入后不足 10 天的项目不勾选。VIX 为 Cboe 官方日收盘，只按同一日期配对。</p>' +
-      '<p>设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 200 日均线下方区域、尚未收复的大跌（单日跌幅历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有）' +
+      '<p>设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 200 日均线下方区域、距 252 日最高收盘 10% 以上的回撤、20 以上的 VIX、30 以下的 14 日 RSI、尚未收复的大跌（单日跌幅历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有）' +
         '和 21 个交易日内接连两次这样的大跌，与读数在这一天 0.6 至 1.5 倍以内的历史交易日比较；' +
         '另列这一天碰上的、历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。' +
         '每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 ' + C.eventDefaults.minPeriods + ' 段时不下结论，否则把同样这些交易日整体平移到历史上别处 ' +

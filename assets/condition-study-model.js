@@ -827,12 +827,16 @@
   // crosses an average line after nine sessions on the other side reads as "five sessions or more". An event that marks a
   // change on the day (a line crossed, a new high or low, a depth or level reached) is graded by what it ended or reached,
   // so its rare cases are told from the routine ones. When even the strongest tier met is too common, the family is left out.
-  // Three kinds of situation are followed every day they last, however common: a close under its 200-day average, a big
-  // drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of counted days fall that much),
-  // and two such drops at most 21 sessions apart, until both are won back. A followed situation is compared with the days
-  // around its own readings rather than with fixed bands: from 0.6 to 1.5 times each reading, widened to whole numbers, so
-  // day 20 after a drop is set beside days 12 to 30. Such narrow ranges are rare by construction, so they are only followed,
-  // never listed as rare.
+  // Six kinds of situation are followed every day they last, however common: a close under its 200-day average; a fall
+  // of 10% or more from the 252-day high (a correction); VIX at 20 or above (its long-run average); a 14-day RSI of 30 or
+  // below (oversold); a big drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of
+  // counted days fall that much); and two such drops at most 21 sessions apart, until both are won back. A followed
+  // situation is compared with the days around its own readings rather than with fixed bands: from 0.6 to 1.5 times each
+  // reading, widened to whole numbers, so day 20 after a drop is set beside days 12 to 30. A level is read as its distance
+  // from where it starts: the fall from the high itself, VIX above 20, RSI below 50 (its middle). Such ranges are rare or
+  // close to it by construction, so they are only followed, never listed as rare. Drawdown and RSI at ordinary readings,
+  // the fall from the all-time high, realized volatility and the gap above the 200-day line are not followed: compared
+  // with days around their own readings they cover a fifth or more of history and read about the same as every day.
   // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
   // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
   // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
@@ -842,7 +846,7 @@
   // followed.
   const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), rare:0.01, shifts:1000, alpha:0.005, margin:0.25, minPeriods:10 });
   const atLeast = (id, t) => ({ [id]:{ lo:t, hi:null } }), atMost = (id, t) => ({ [id]:{ lo:null, hi:t } });
-  // `track` marks a family followed every day it lasts ('line') or while its drop is rare in size ('drop'). A followed
+  // `track` marks a family followed every day it lasts ('line', 'level') or while its drop is rare in size ('drop'). A followed
   // family's tiers only say when it applies; `stage(view, e, at)` gives the ranges around the readings of close `at`, and
   // `subject(view, e, at)` names what a tier follows, so a drop met at several sizes is listed once, at the largest.
   const family = (key, tiers, conditions, params = () => ({}), more = {}) => Object.freeze({ key, tiers:Object.freeze(tiers), conditions, params, ...more });
@@ -860,6 +864,18 @@
       const depth = around(-eventSeries(view, 'maN', e.params)[at], 0), slope = eventSeries(view, 'maSlope', e.params)[at];
       return { maN:{ lo:-depth.hi, hi:-depth.lo + 0 }, ...(Number.isFinite(slope) ? { maSlope:slope >= 0 ? { lo:0, hi:null } : { lo:null, hi:0 } } : {}) };
     } });
+  // Three levels investors watch, each followed from its usual threshold (the tier) and compared by its distance from
+  // where it starts. A fall of 10% or more from the 252-day high, by the depth itself.
+  const ddZone = family('ddZone', [10], t => atLeast('dd252', t), () => ({}), { track:'level',
+    stage:(view, e, at) => ({ dd252:around(view.values.dd252[at], e.tier, 100) }) });
+  // VIX at or above 20, its long-run average, by how far above.
+  const vixBase = 20;
+  const vixZone = family('vixZone', [vixBase], t => atLeast('vix', t), () => ({}), { track:'level',
+    stage:(view, e, at) => { const r = around(view.values.vix[at] - vixBase, 0); return { vix:{ lo:vixBase + r.lo, hi:vixBase + r.hi } }; } });
+  // A 14-day RSI of 30 or below, by how far below 50, its middle.
+  const rsiMiddle = 50;
+  const rsiZone = family('rsiZone', [30], t => atMost('rsi14', t), () => ({}), { track:'level',
+    stage:(view, e, at) => { const r = around(rsiMiddle - view.values.rsi14[at], rsiMiddle - e.tier, rsiMiddle); return { rsi14:{ lo:rsiMiddle - r.hi, hi:rsiMiddle - r.lo } }; } });
   // A big drop the close has not yet won back, followed until it is, for a year at most: by how long ago it was and how
   // much is still to win back (100 less the recovery share), its tiers the size of the drop.
   const open = family('open', dropTiers, () => ({ sinceOpen:{ lo:1, hi:252 } }), t => ({ dropsPct:t }), { track:'drop',
@@ -881,6 +897,9 @@
     family('crossDown' + days, stays, t => ({ runN:{ lo:-1, hi:-1 }, runNp:{ lo:t, hi:null } }), () => ({ maNDays:days }))]);
   const eventFamilies = Object.freeze([
     zone,
+    ddZone,
+    vixZone,
+    rsiZone,
     family('up1', [3, 4, 5, 7, 10], t => atLeast('r1', t)),
     family('down1', dropTiers, t => atMost('r1', -t)),
     // A second big fall within a month: the day's fall, with one of at least the same size among the 21 sessions before.
@@ -914,7 +933,6 @@
     family('golden', [1], () => ({ crossRun:{ lo:1, hi:1 } })),
     family('death', [1], () => ({ crossRun:{ lo:-1, hi:-1 } })),
     family('above200', [10, 20, 30, 40], t => atLeast('ma200', t)),
-    family('vixHigh', [30, 40, 50, 60, 70], t => atLeast('vix', t)),
     // VIX closing at a level for the first time in 63 sessions.
     family('vixSpike', [20, 30, 40, 50], t => ({ vix:{ lo:t, hi:null }, vix63p:{ lo:null, hi:t - 0.01 } })),
     family('vixLow', [12, 11, 10], t => atMost('vix', t)),
@@ -923,7 +941,6 @@
     family('vixSurge', [50, 75, 100], t => atLeast('vix5', t)),
     family('vixEase', [40, 50], t => atLeast('vixdd', t)),
     family('rsiHigh', [75, 80, 85], t => atLeast('rsi14', t)),
-    family('rsiLow', [30, 25, 20], t => atMost('rsi14', t)),
     family('beatPeerDay', [2, 3, 4], t => atLeast('relN', t), () => ({ relNDays:1 })),
     family('lagPeerDay', [2, 3, 4], t => atMost('relN', -t), () => ({ relNDays:1 })),
     family('beatPeerWeek', [5, 8, 10], t => atLeast('relN', t), () => ({ relNDays:5 })),
@@ -997,24 +1014,51 @@
     for (let i = at - k + 1; i <= at; i++) deepest = Math.min(deepest, gap[i]);
     return { date:view.dates[at - k + 1], days:k, gap:gap[at], deepest };
   }
+  // How long a followed level has lasted on close `at` and how far it has gone. A fall from the 252-day high: the date of
+  // the high, the sessions since, the fall now and at its deepest since. VIX at 20 or above, or RSI at 30 or below: the
+  // first session of the stretch, its length, the reading now and at its highest (VIX) or lowest (RSI); a missing reading
+  // ends the stretch. Null for any other situation.
+  function spellOf(view, e, at) {
+    const v = view.values, c = view.closes;
+    if (e.family === 'ddZone') {
+      const back = v.since252[at], high = at - back;
+      let deepest = 0;
+      for (let i = high + 1; i <= at; i++) deepest = Math.max(deepest, (1 - c[i] / c[high]) * 100);
+      return { date:view.dates[high], days:back, value:v.dd252[at], extreme:deepest };
+    }
+    const id = { vixZone:'vix', rsiZone:'rsi14' }[e.family];
+    if (!id) return null;
+    const base = familyByKey[e.family].conditions(e.tier)[id], reading = v[id], up = base.lo !== null;
+    let k = 0, extreme = reading[at];
+    while (at - k >= view.starts[at] && inRange(reading[at - k], base)) {
+      extreme = up ? Math.max(extreme, reading[at - k]) : Math.min(extreme, reading[at - k]);
+      k++;
+    }
+    return k ? { date:view.dates[at - k + 1], days:k, value:reading[at], extreme } : null;
+  }
   // Which outside history a situation reads, so a gap can be named: VIX, the other index, or neither.
   const eventSource = e => Object.keys(e.conditions).map(id => byId[id].source).find(s => s === 'vix' || s === 'peer') || null;
   // The situations of close `at`: the strongest tier of each family it meets. A followed family gives each thing it follows
   // once, oldest first, at the smallest size it is followed at (`follows(f, t)`), so it is set beside the most days, with
-  // the ranges around this close. A family whose VIX or other-index reading is unknown there is listed apart, since it may
-  // or may not apply.
+  // the ranges around this close. A family whose VIX or other-index reading is unknown there, followed or not, is listed
+  // apart, since it may or may not apply.
   function eventsOn(view, at, follows = () => true) {
     const found = [], unknown = [];
     for (const f of eventFamilies) {
       if (f.stage) {
         const seen = new Map();
+        let state = false;
         for (const t of f.tiers) {
-          const e = eventOf(f.key, t);
-          if (!follows(f, t) || !inEvent(view, e, at)) continue;
+          if (!follows(f, t)) continue;
+          const e = eventOf(f.key, t), s = inEvent(view, e, at);
+          if (s === null) state = null;
+          if (!s) continue;
           const subject = f.subject ? f.subject(view, e, at) : 0;
           if (!seen.has(subject)) seen.set(subject, staged(view, e, at));
         }
         found.push(...[...seen].sort((a, b) => a[0] - b[0]).map(([, e]) => e));
+        const source = state === null && !seen.size ? eventSource(eventOf(f.key, f.tiers[0])) : null;
+        if (source) unknown.push({ family:f.key, source });
         continue;
       }
       let state = false;
@@ -1126,9 +1170,10 @@
     const view = framed(data), at = refOf(view, ref), list = checkHorizons(horizons), o = { ...eventDefaults, shifts };
     checkStudy(era);
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
-    // What is followed every day, however common: a close under the line, and drops of at least the followed size.
-    const track = { line:zoneLine, drop:followedDrop(view, era, o.rare) };
-    const follows = (f, t) => f.track === 'line' || (f.track === 'drop' && track.drop !== null && t >= track.drop);
+    // What is followed every day, however common: a close under the line, the three levels from their thresholds, and drops
+    // of at least the followed size.
+    const track = { line:zoneLine, dip:ddZone.tiers[0], vix:vixBase, rsi:rsiZone.tiers[0], drop:followedDrop(view, era, o.rare) };
+    const follows = (f, t) => f.track !== 'drop' || (track.drop !== null && t >= track.drop);
     const { found, unknown } = eventsOn(view, at, follows), progress = { done:0, total:found.length * list.length || 1 };
     const universe = eventUniverse(view, era), tracked = [], events = [], common = [];
     for (const e of found) {
@@ -1140,7 +1185,7 @@
         for (let i = 0; i < view.n; i++) inside[i] = inEvent(view, e, i) ? 1 : 0;
       };
       const { days, share } = eventShare(view, era, e), follow = !!familyByKey[e.family].track;
-      const notes = { fall:fallOf(view, e, at), stay:stayOf(view, e, at), pair:pairOf(view, e, at), days, share };
+      const notes = { fall:fallOf(view, e, at), stay:stayOf(view, e, at), spell:spellOf(view, e, at), pair:pairOf(view, e, at), days, share };
       if (!follow && share >= o.rare) {
         common.push({ ...e, ...notes });
         progress.done += list.length;

@@ -123,8 +123,8 @@ test('every situation is a set of the page\'s own conditions, with the lookbacks
   // A stronger tier holds only days of a milder one, except where the tiers are different events: a pullback that first
   // reached 20% that day had reached 10% before, as a VIX close first at 30 had passed 20; a recovery from a fall of 3% or
   // 5%; and a fall of 7%, or two of them, still followed while a later fall of 5% is followed at the milder tier.
-  assert.deepEqual([...followedFamilies], ['zone', 'open', 'pair']);
-  assert.equal(C.eventFamilies.length, 59);
+  assert.deepEqual([...followedFamilies], ['zone', 'ddZone', 'vixZone', 'rsiZone', 'open', 'pair']);
+  assert.equal(C.eventFamilies.length, 60);
   const apart = new Set(['drawdown', 'vixSpike', 'quickRecovery', 'open', 'pair']);
   for (const f of C.eventFamilies) {
     if (apart.has(f.key)) continue;
@@ -145,7 +145,8 @@ test('a close takes the strongest tier of each family it meets, whatever came af
     const s = C.events(view, { ref, shifts:50 });
     const expected = C.eventFamilies.filter(f => !f.stage).map(f => { const t = strongest(view, f, ref); return t === undefined ? null : f.key + ':' + t; }).filter(Boolean);
     assert.deepEqual(plain(s), expected, view.dates[ref]);
-    assert.ok(expected.length >= 1, 'a situation on ' + view.dates[ref]);
+    // The ordinary close may meet none of them.
+    if (ref === fall || ref === rally) assert.ok(expected.length >= 1, 'a situation on ' + view.dates[ref]);
     assert.deepEqual([s.ref, s.date, s.era, s.horizons, s.shifts], [ref, view.dates[ref], 'all', H, 50]);
   }
   // Other results after the same closes leave the situations of a close unchanged.
@@ -160,19 +161,20 @@ test('only situations that fewer than 1% of counted days share are judged; the m
   for (const [source, era] of [[view, 'all'], [earlyView, 'exclude_dotcom'], [frameAt(view, {}, 2), 'all']]) {
     // How rare a situation is counts every day with a result one session later, over the same range and period.
     const universe = countedDays(source, era, 1), shareOf = e => universe.filter(d => meets(source, e, d) === true).length / universe.length;
-    // Followed every day, however common: a close under the 200-day line, and a drop not yet won back, or two of them, of a
-    // size whose one-day falls are themselves rare. Their narrow ranges are never listed as rare.
+    // Followed every day, however common: a close under the 200-day line, 10% or more below the 252-day high, with VIX at
+    // 20 or above or a 14-day RSI at 30 or below, and a drop not yet won back, or two of them, of a size whose one-day falls
+    // are themselves rare. Their narrow ranges are never listed as rare.
     const drop = [3, 4, 5, 7, 10].find(t => shareOf(C.eventOf('down1', t)) < .01) ?? null;
     const follows = e => followedFamilies.has(e.family);
     for (const ref of [fall, rally, 1777, source.last]) {
       const s = C.events(source, { ref, era, shifts:20 });
-      assert.deepEqual([s.rare, s.universe, s.track], [.01, universe.length, { line:200, drop }]);
+      assert.deepEqual([s.rare, s.universe, s.track], [.01, universe.length, { line:200, dip:10, vix:20, rsi:30, drop }]);
       for (const e of [...s.tracked, ...s.events, ...s.common]) {
         const days = universe.filter(d => meets(source, e, d) === true).length;
         assert.deepEqual([e.days, close(e.share, days / universe.length)], [days, true], e.key + ' ' + era);
         assert.equal(s.tracked.includes(e), follows(e), e.key + ' on ' + source.dates[ref]);
         assert.equal(s.events.includes(e), !follows(e) && days / universe.length < .01, e.key + ' on ' + source.dates[ref] + ', ' + days + ' days');
-        if (follows(e) && e.family !== 'zone') assert.ok(drop !== null && e.tier >= drop, e.key + ' is of a followed size');
+        if (['open', 'pair'].includes(e.family)) assert.ok(drop !== null && e.tier >= drop, e.key + ' is of a followed size');
       }
       assert.ok(s.common.every(e => e.cells === undefined), 'a common situation is not judged');
       assert.ok(s.tracked.every(e => Object.keys(e.cells).length === H.length), 'a followed situation is judged');
@@ -372,6 +374,63 @@ test('a close under its 200-day line is followed every day it stays there, besid
   assert.deepEqual(zoneOn(fv.last), [['zone:200@maN=-15~-5,maSlope=~0', 5, flat[260][0]]]);
 });
 
+test('10% or more under the 252-day high, VIX at 20 or above and a 14-day RSI at 30 or below are followed every day, beside days as far from where each starts', () => {
+  const v = view.values, c = view.closes;
+  // Each level read as a distance: the fall itself, from 10%; VIX above 20; the RSI below 50, from 20 (RSI 30) to 50 (RSI 0).
+  const levels = {
+    ddZone:{ tier:10, applies:at => v.dd252[at] >= 10, ranges:at => ({ dd252:around(v.dd252[at], 10, 100) }) },
+    vixZone:{ tier:20, applies:at => v.vix[at] >= 20, ranges:at => { const r = around(v.vix[at] - 20, 0); return { vix:{ lo:20 + r.lo, hi:20 + r.hi } }; } },
+    rsiZone:{ tier:30, applies:at => v.rsi14[at] <= 30, ranges:at => { const r = around(50 - v.rsi14[at], 20, 50); return { rsi14:{ lo:50 - r.hi, hi:50 - r.lo } }; } },
+  };
+  // The spell each one follows, found again from the closes and readings: the 252-day high close (ties keep the latest) and
+  // the deepest close below it since, or the run of sessions at the level up to this close and its extreme.
+  const run = (reading, at, inside) => { let first = at; while (first > 0 && inside(reading[first - 1])) first--; return first; };
+  const spells = {
+    ddZone:at => {
+      let high = at - 251;
+      for (let j = at - 250; j <= at; j++) if (c[j] >= c[high]) high = j;
+      return { date:view.dates[high], days:at - high, value:(1 - c[at] / c[high]) * 100, extreme:Math.max(...c.slice(high + 1, at + 1).map(x => (1 - x / c[high]) * 100)) };
+    },
+    vixZone:at => { const first = run(v.vix, at, x => x >= 20); return { date:view.dates[first], days:at - first + 1, value:v.vix[at], extreme:Math.max(...v.vix.slice(first, at + 1)) }; },
+    rsiZone:at => { const first = run(v.rsi14, at, x => x <= 30); return { date:view.dates[first], days:at - first + 1, value:v.rsi14[at], extreme:Math.min(...v.rsi14.slice(first, at + 1)) }; },
+  };
+  const seen = { ddZone:0, vixZone:0, rsiZone:0 }, past = { ddZone:0, vixZone:0, rsiZone:0 }, first = { vixZone:0, rsiZone:0 };
+  for (let ref = 300; ref <= view.last; ref += 4) {
+    const s = C.events(view, { ref, shifts:1, horizons:[5] }), all = [...s.tracked, ...s.events, ...s.common];
+    for (const [family, level] of Object.entries(levels)) {
+      const found = all.filter(e => e.family === family);
+      if (!level.applies(ref)) { assert.deepEqual(found, [], family + ' on ' + view.dates[ref]); continue; }
+      assert.equal(found.length, 1, family + ' on ' + view.dates[ref]);
+      const e = found[0], ranges = level.ranges(ref), [id] = Object.keys(ranges);
+      assert.ok(s.tracked.includes(e), 'followed however common');
+      assert.deepEqual([e.key, e.tier, e.params, e.conditions], [family + ':' + level.tier + '@' + id + '=' + C.formatRange(ranges[id]), level.tier, {}, ranges], view.dates[ref]);
+      assert.equal(meets(view, e, ref), true, 'the close is inside its own range');
+      const spell = spells[family](ref);
+      assert.deepEqual([e.spell.date, e.spell.days], [spell.date, spell.days], family + ' on ' + view.dates[ref]);
+      assert.ok(close(e.spell.value, spell.value) && close(e.spell.extreme, spell.extreme), family + ' on ' + view.dates[ref]);
+      seen[family]++;
+      if (spell.extreme !== spell.value) past[family]++;
+      if (family !== 'ddZone' && spell.days === 1) first[family]++;
+    }
+    // The other followed families say nothing of a spell.
+    for (const e of s.tracked) if (!(e.family in levels)) assert.equal(e.spell, null, e.key);
+  }
+  assert.ok(seen.ddZone >= 40 && seen.vixZone >= 40 && seen.rsiZone >= 3, JSON.stringify(seen));
+  assert.ok(past.ddZone >= 10 && past.vixZone >= 10 && first.vixZone >= 3, JSON.stringify([past, first]));
+  // By hand: a close 13.86% under a flat high is set beside days 10% to 21% under theirs; VIX first at 30 beside days at 26
+  // to 35 (6 to 15 above 20), and back at 25 the next day beside days at 23 to 28. With no gain in 14 days the RSI is 0,
+  // 50 below its middle: days 30 to 50 below, an RSI of 0 to 20.
+  const flat = sessions([...Array(260).fill(100), 86.14, 86.14]);
+  const quiet = flat.map(([date], i) => [date, i === 260 ? 30 : i === 261 ? 25 : 15]), fv = C.frame(C.compute(flat, { vix:quiet }));
+  const on = ref => C.events(fv, { ref, shifts:1, horizons:[5] }).tracked.filter(e => e.family in levels).map(e => [e.key, e.spell]);
+  const high = { date:flat[259][0], days:1, value:13.86, extreme:13.86 }, rounded = list => list.map(([k, sp]) => [k, Object.fromEntries(Object.entries(sp).map(([x, y]) => [x, typeof y === 'number' ? Number(y.toFixed(6)) : y]))]);
+  const oversold = { date:flat[260][0], days:1, value:0, extreme:0 };
+  assert.deepEqual(rounded(on(260)), [['ddZone:10@dd252=10~21', high], ['vixZone:20@vix=26~35', { date:flat[260][0], days:1, value:30, extreme:30 }],
+    ['rsiZone:30@rsi14=0~20', oversold]]);
+  assert.deepEqual(rounded(on(261)), [['ddZone:10@dd252=10~21', { ...high, days:2 }], ['vixZone:20@vix=23~28', { date:flat[260][0], days:2, value:25, extreme:30 }],
+    ['rsiZone:30@rsi14=0~20', { ...oversold, days:2 }]]);
+});
+
 test('a drop not yet won back is followed every day when one-day falls of its size are rare, beside days as long after such a drop with as much to win back', () => {
   // Wider daily swings, so a 3% fall is routine and only larger ones are rare.
   const rows = sessions(walk(2600, 21, { vol:.02 })), wide = C.frame(C.compute(rows, { vix:vixOf(rows) }));
@@ -410,7 +469,7 @@ test('a drop not yet won back is followed every day when one-day falls of its si
   // A fall of 8%, then one of 5.6% thirty sessions later, neither won back: both are followed, the first at 7%, the
   // smallest size at which the later one does not take its place.
   const both = [...Array(300).fill(100), 92, ...Array(29).fill(95), 89.7, ...Array(5).fill(90)], bv = C.frame(C.compute(sessions(both)));
-  assert.deepEqual(C.events(bv, { ref:bv.last, shifts:1, horizons:[5] }).tracked.filter(x => x.family !== 'zone').map(x => [x.key, x.fall.date]),
+  assert.deepEqual(C.events(bv, { ref:bv.last, shifts:1, horizons:[5] }).tracked.filter(x => x.family === 'open').map(x => [x.key, x.fall.date]),
     [['open:7@sinceOpen=21~53,openRecovery=-88~25', bv.dates[300]], ['open:3@sinceOpen=3~8,openRecovery=-42~44', bv.dates[330]]]);
 });
 
@@ -450,10 +509,13 @@ test('two big drops at most 21 sessions apart are followed from the second until
   assert.ok(followed >= 20, followed + ' followed');
   for (const i of [510, 1201, 1915]) assert.ok(seconds.has(wide.dates[i]), 'the planted pair ending ' + wide.dates[i]);
   assert.ok(!seconds.has(wide.dates[2331]), 'two falls 31 sessions apart are not a pair');
-  // The same two falls ten sessions apart: both are followed, and so is the pair, from the second.
+  // The same two falls ten sessions apart: both are followed, and so is the pair, from the second. The close is also 10%
+  // under its 252-day high (10% to 15%) and its 14-day RSI near 17 (33 below 50: 20 to 50 below, so 0 to 30).
   const near = [...Array(300).fill(100), 92, ...Array(9).fill(95), 89.7, ...Array(5).fill(90)], nv = C.frame(C.compute(sessions(near)));
   const s = C.events(nv, { ref:nv.last, shifts:1, horizons:[5] }), pair = s.tracked.find(x => x.family === 'pair');
-  assert.deepEqual(s.tracked.map(x => x.key), ['zone:200@maN=-15~-5,maSlope=~0', 'open:7@sinceOpen=9~23,openRecovery=-88~25', 'open:3@sinceOpen=3~8,openRecovery=-42~44', 'pair:3@pairAge=3~8']);
+  assert.deepEqual(s.tracked.map(x => x.key), ['zone:200@maN=-15~-5,maSlope=~0', 'ddZone:10@dd252=10~15', 'rsiZone:30@rsi14=0~30',
+    'open:7@sinceOpen=9~23,openRecovery=-88~25', 'open:3@sinceOpen=3~8,openRecovery=-42~44', 'pair:3@pairAge=3~8']);
+  assert.ok(Math.abs(nv.values.rsi14[nv.last] - 16.98) < .01, 'RSI ' + nv.values.rsi14[nv.last]);
   assert.deepEqual([pair.pair.first.date, pair.pair.second.date], [nv.dates[300], nv.dates[310]]);
   // Back at 100, the close before the first fall, both are won back and nothing is followed.
   const back = C.frame(C.compute(sessions([...near, 100])));

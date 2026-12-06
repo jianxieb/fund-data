@@ -955,6 +955,9 @@ function situationName(e, peer = '标普500') {
   if (e.family === 'open') return '单日跌超 ' + t + '% 后第 ' + c.sinceOpen.lo + ' 至 ' + c.sinceOpen.hi + ' 个交易日收复比例 ' + minus(c.openRecovery.lo) + '%' +
     (c.openRecovery.hi === null ? ' 以上' : ' 至 ' + minus(c.openRecovery.hi) + '%');
   if (e.family === 'pair') return '21 个交易日内第二次单日跌超 ' + t + '% 后第 ' + c.pairAge.lo + ' 至 ' + c.pairAge.hi + ' 个交易日';
+  if (e.family === 'ddZone') return '距 252 日最高收盘回撤 ' + c.dd252.lo + '% 至 ' + c.dd252.hi + '%';
+  if (e.family === 'vixZone') return 'VIX ' + c.vix.lo + ' 至 ' + c.vix.hi;
+  if (e.family === 'rsiZone') return '14 日 RSI ' + c.rsi14.lo + ' 至 ' + c.rsi14.hi;
   return {
     up1:'当日涨 ' + t + '% 以上', down1:'当日跌 ' + t + '% 以上', repeatDrop:'21 个交易日内再次单日跌 ' + t + '% 以上',
     dropRally:'前一日跌 ' + t + '% 以上后当日涨 ' + t + '% 以上', rallyDrop:'前一日涨 ' + t + '% 以上后当日跌 ' + t + '% 以上',
@@ -968,10 +971,10 @@ function situationName(e, peer = '标普500') {
     ['crossUp' + line]:'在 ' + line + ' 日均线下方 ' + t + ' 个交易日以上后当日升破', ['crossDown' + line]:'在 ' + line + ' 日均线上方 ' + t + ' 个交易日以上后当日跌破',
     golden:'50 日线当日升破 200 日线', death:'50 日线当日跌破 200 日线',
     above200:'高于 200 日均线 ' + t + '% 以上',
-    vixHigh:'VIX ' + t + ' 以上', vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上',
+    vixSpike:'VIX 前 63 个交易日都低于 ' + t + ' 后当日收于 ' + t + ' 以上',
     vixLow:'VIX ' + t + ' 以下', vixJump:'VIX 当日升 ' + t + '% 以上', vixDrop:'VIX 当日降 ' + t + '% 以上',
     vixSurge:'VIX 近 5 日升 ' + t + '% 以上', vixEase:'VIX 距近 21 日最高回落 ' + t + '% 以上',
-    rsiHigh:'14 日 RSI ' + t + ' 以上', rsiLow:'14 日 RSI ' + t + ' 以下',
+    rsiHigh:'14 日 RSI ' + t + ' 以上',
     beatPeerDay:'当日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerDay:'当日比' + peer + '弱 ' + t + ' 个百分点以上',
     beatPeerWeek:'近 5 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeerWeek:'近 5 日比' + peer + '弱 ' + t + ' 个百分点以上',
     beatPeer:'近 21 日比' + peer + '强 ' + t + ' 个百分点以上', lagPeer:'近 21 日比' + peer + '弱 ' + t + ' 个百分点以上',
@@ -998,29 +1001,42 @@ const fallHtml = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math
 // The stay under the 200-day line a zone situation follows: since when, how long, and how far below now and at its deepest.
 const stayHtml = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' :
   s.date + ' 跌破，已在下方 ' + s.days + ' 个交易日，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%，最深时 ' + Math.abs(s.deepest).toFixed(2) + '%') + '</small>';
+// How long a followed level has lasted: since the 252-day high close and how far below it, or since VIX rose to 20 or the
+// RSI fell to 30, with the reading now and at its extreme.
+const spellHtml = e => {
+  const s = e.spell;
+  if (!s) return '';
+  return '<small class="cs-ev-stay">' + (e.family === 'ddZone' ? s.date + ' 为最高收盘，已过 ' + s.days + ' 个交易日，回撤 ' + s.value.toFixed(2) + '%，最深时 ' + s.extreme.toFixed(2) + '%' :
+    e.family === 'vixZone' ? (s.days === 1 ? '当日升到 20 以上，VIX ' + s.value.toFixed(2) : s.date + ' 起在 20 以上，已 ' + s.days + ' 个交易日，VIX ' + s.value.toFixed(2) + '，最高时 ' + s.extreme.toFixed(2)) :
+    (s.days === 1 ? '当日跌到 30 以下，RSI ' + s.value.toFixed(1) : s.date + ' 起在 30 以下，已 ' + s.days + ' 个交易日，RSI ' + s.value.toFixed(1) + '，最低时 ' + s.extreme.toFixed(1))) + '</small>';
+};
 // The two big drops a pair situation follows.
 const pairHtml = p => !p ? '' : '<small class="cs-ev-fall">' + p.first.date + ' 跌 ' + Math.abs(p.first.move).toFixed(2) + '%，' + p.second.date + ' 跌 ' +
   Math.abs(p.second.move).toFixed(2) + '%</small>';
-function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null, pair = null) {
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null, pair = null, spell = '') {
   const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
-  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + pairHtml(pair) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
+  return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + spell + pairHtml(pair) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
 }
 const headHtml = hs => '<thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
   hs.map(h => '<th scope="col" class="cs-ev-num">' + terms[h] + '</th><th scope="col" class="cs-ev-mark"><span class="cs-ev-hidden">判断</span></th>').join('') + '</tr></thead>';
-// What the card follows every day, and the words for a close where none of it applies.
-const followText = t => '收在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '、单日跌超 ' + t.drop + '% 尚未收复') + '时每天列出';
-const unfollowedText = t => '不在 ' + t.line + ' 日均线下方' + (t.drop === null ? '' : '，没有尚未收复的单日跌超 ' + t.drop + '% 的大跌');
+// What the card follows every day, and the words for a close where none of it applies; with VIX unknown on the day,
+// nothing is said about it.
+const followText = t => '收在 ' + t.line + ' 日均线下方、距 252 日最高收盘回撤 ' + t.dip + '% 以上、VIX ' + t.vix + ' 以上、14 日 RSI ' + t.rsi + ' 以下' +
+  (t.drop === null ? '' : '、单日跌超 ' + t.drop + '% 尚未收复') + '时每天列出';
+const unfollowedText = (t, vix = true) => '不在 ' + t.line + ' 日均线下方，距 252 日最高收盘回撤不到 ' + t.dip + '%，' + (vix ? 'VIX 低于 ' + t.vix + '，' : '') + '14 日 RSI 高于 ' + t.rsi +
+  (t.drop === null ? '' : '，没有尚未收复的单日跌超 ' + t.drop + '% 的大跌');
+const vixKnown = s => !s.unknown.some(u => u.family === 'vixZone');
 // Every trading day, then the situations followed every day and the rare ones, each group under its heading.
 function groupHtml(s, title, note, list, none) {
   const span = 2 + 2 * s.horizons.length;
   return '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' + (list.length ?
-    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay, e.pair)).join('') :
+    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay, e.pair, spellHtml(e))).join('') :
     '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
 }
 const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) + '</tbody>' +
-  groupHtml(s, '持续跟踪', followText(s.track), s.tracked, unfollowedText(s.track) + '。') + groupHtml(s, '少见情形', '历史上不到 1% 的交易日才有', s.events, '没有碰上历史上少见的情形。');
+  groupHtml(s, '持续跟踪', followText(s.track), s.tracked, unfollowedText(s.track, vixKnown(s)) + '。') + groupHtml(s, '少见情形', '历史上不到 1% 的交易日才有', s.events, '没有碰上历史上少见的情形。');
 // The situations the card lists, in its order.
 const listed = s => [...s.tracked, ...s.events];
 const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
@@ -1089,15 +1105,17 @@ test('a reference date lists the situations of that close followed every day and
   // the rare ones.
   assert.ok(card.includes(bodyHtml(s)), 'the rows are the model\'s');
   assert.deepEqual(keysOf(html), listed(s).map(e => e.key));
-  assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、单日跌超 ' + s.track.drop + '% 尚未收复时每天列出</small></th></tr>'));
+  assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 20 以上、14 日 RSI 30 以下、单日跌超 ' +
+    s.track.drop + '% 尚未收复时每天列出</small></th></tr>'));
   const zone = s.tracked.find(e => e.family === 'zone');
   assert.ok(card.includes(stayHtml(zone.stay)) && zone.stay.days > 1, 'the stay under the line is named under its name');
   for (const e of s.common) assert.ok(!card.includes(situationName(e)), e.key + ' is shared by too many days to be listed');
   assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何挑选和比较"'));
-  assert.ok(card.includes('<p>持续跟踪的三类不论多常见都列出：收盘在 200 日均线下方的每一天；单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；' +
-    '21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。</p>'));
-  assert.ok(card.includes('<p>持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度和尚未收复的部分（100% 减收复比例）各取这一天读数的 0.6 至 1.5 倍并取整，' +
-    '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较；均线另分上升和下降。这样的范围本来就少见，所以只跟踪，不列为少见情形。</p>'));
+  assert.ok(card.includes('<p>持续跟踪的六类不论多常见都列出：收盘在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 20 以上或 14 日 RSI 30 以下的每一天；' +
+    '单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。' +
+    '回撤和 RSI 在平常的读数上，之后与全部交易日几乎一样，所以从回调（10%）和超卖（30）起才列出。</p>'));
+  assert.ok(card.includes('<p>持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度、回撤、VIX 高于 20 的部分、RSI 低于 50 的部分和尚未收复的部分（100% 减收复比例）' +
+    '各取这一天读数的 0.6 至 1.5 倍并取整，例如大跌后第 20 个交易日与第 12 至 30 个交易日比较，VIX 30 与 26 至 35 比较；均线另分上升和下降。这些范围随这一天的读数而定，只跟踪，不再判断是否少见。</p>'));
   assert.ok(card.includes('<p>少见情形只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
   assert.ok(card.includes('把这些交易日整体平移到历史上别处 1,000 次（彼此间隔不变），差别这么大的不到 5 次才算明显不同；'));
   assert.doesNotMatch(card, /特别之处|最少见|胜率|最佳组合|最接近的历史情形|碰上的情形|常见情形/, 'nothing of the earlier cards is left');
@@ -1137,8 +1155,9 @@ test('a close with nothing to follow or no rare situation says so, and a crash l
   await f.setDate(date);
   let card = cardOf(await f.done());
   assert.ok(card.includes(subtitle(date)));
-  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，没有尚未收复的单日跌超 ' + q.track.drop + '% 的大跌，也没有碰上历史上少见的情形。</p>'));
-  assert.equal(unfollowedText(q.track), '不在 200 日均线下方，没有尚未收复的单日跌超 3% 的大跌');
+  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 20，14 日 RSI 高于 30，' +
+    '没有尚未收复的单日跌超 ' + q.track.drop + '% 的大跌，也没有碰上历史上少见的情形。</p>'));
+  assert.equal(unfollowedText(q.track, vixKnown(q)), '不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 20，14 日 RSI 高于 30，没有尚未收复的单日跌超 3% 的大跌');
   assert.ok(!card.includes('<table') && !card.includes('cs-ev-summary'), 'no table and no summary');
   // Followed situations without a rare one, and a rare one with nothing to follow: the empty group says so.
   const find = test => { let ref = f.data.last - 1; while (!test(C.events(f.view, { ref }))) ref--; return ref; };
@@ -1163,6 +1182,57 @@ test('a close with nothing to follow or no rare situation says so, and a crash l
   assert.ok(card.includes('<td class="cs-ev-num">—</td><td class="cs-ev-mark"><small>无历史</small></td>'));
   assert.ok(card.includes('<b>历史太少，看不清：</b>') && card.includes(summaryHtml(s)));
   assert.ok(card.includes(bodyHtml(s)));
+});
+
+test('a fall from the 252-day high, VIX at 20 or above and an oversold RSI each say how long they have lasted, read in English and type their range when used', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  await f.done();
+  const press = target => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? target : null } });
+  const levels = ['ddZone', 'vixZone', 'rsiZone'], en = t => I18n.translate(t, { lang:'en' });
+  // The first day VIX closed at 20 or above; eight sessions into an oversold RSI, with VIX still up; and the latest close,
+  // past its deepest fall from the high.
+  const notes = {
+    '2010-09-23':{ vixZone:['VIX 20 至 21', '当日升到 20 以上，VIX 20.21', 'VIX at 20 to 21', 'Rose to 20 or above today; VIX 20.21'] },
+    '2010-10-05':{ rsiZone:['14 日 RSI 14 至 30', '2010-09-24 起在 30 以下，已 8 个交易日，RSI 26.2，最低时 21.2', '14-day RSI at 14 to 30',
+      'At 30 or below since 2010-09-24, 8 trading days; RSI 26.2, 21.2 at the lowest'] },
+    [f.data.asOf]:{ ddZone:['距 252 日最高收盘回撤 11% 至 29%', '2010-01-15 为最高收盘，已过 241 个交易日，回撤 18.96%，最深时 25.44%', '11% to 29% below the 252-day high close',
+      'High close on 2010-01-15, 241 trading days ago; 18.96% below it, 25.44% at the deepest'] }
+  };
+  for (const [date, expected] of Object.entries(notes)) {
+    const ref = f.data.dates.indexOf(date), s = C.events(f.view, { ref });
+    await f.setDate(date);
+    const html = await f.done(), card = cardOf(html);
+    assert.ok(card.includes(bodyHtml(s)), date);
+    for (const [family, [name, note, enName, enNote]] of Object.entries(expected)) {
+      const e = s.tracked.find(x => x.family === family);
+      assert.ok(card.includes('<th scope="row" rowspan="2" class="cs-ev-name">' + name + '<small class="cs-ev-stay">' + note + '</small><small>'), date + ' ' + family);
+      assert.deepEqual([situationName(e), en(name), en(note)], [name, enName, enNote]);
+    }
+    assert.ok(s.tracked.filter(x => levels.includes(x.family)).every(x => card.includes(spellHtml(x))), 'every followed level says how long it has lasted');
+    assert.deepEqual(untranslated(card), [], date);
+    // Used as a condition, each types its one range, and the results count the days the page counts with it.
+    for (const e of s.tracked.filter(x => levels.includes(x.family))) {
+      press({ dataset:{ csSituation:e.key } });
+      const typedHtml = await f.settle();
+      assert.equal(f.location.hash, '#condition-study?date=' + (date === f.data.asOf ? 'latest' : date) + '&' + typed(e.conditions));
+      const matched = C.study(f.frameFor(), { conditions:e.conditions }).episodes.length;
+      assert.ok(typedHtml.includes('匹配 <b>' + matched.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(typedHtml).includes(useButton(e.key, true)), e.key);
+      press({ dataset:{ csSituation:e.key } });
+      await f.settle();
+    }
+  }
+  // Without VIX the quiet close says nothing about it; the note names the missing VIX history.
+  const g = fixture({ hash:'#condition-study?date=latest&mode=manual', vixMode:'down' });
+  await g.done();
+  let quiet = g.data.last;
+  while (listed(C.events(g.view, { ref:quiet })).length) quiet--;
+  const q = C.events(g.view, { ref:quiet }), date = g.data.dates[quiet];
+  assert.ok(!vixKnown(q));
+  await g.setDate(date);
+  const card = cardOf(await g.done());
+  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，14 日 RSI 高于 30，没有尚未收复的单日跌超 ' + q.track.drop +
+    '% 的大跌，也没有碰上历史上少见的情形。</p><p class="cs-ev-note">缺 VIX 日线，VIX 相关的 '), date);
+  assert.deepEqual(untranslated(card), []);
 });
 
 test('the card follows the chosen horizons, the one- to four-day ones included, and reads in English', async () => {
@@ -1193,7 +1263,9 @@ test('every situation has one plain name, without commas or brackets, that trans
   const ranges = {
     zone:[{ maN:{ lo:-7, hi:-2 }, maSlope:{ lo:0, hi:null } }, { maN:{ lo:-2, hi:0 }, maSlope:{ lo:null, hi:0 } }, { maN:{ lo:-29, hi:-11 } }, { maN:{ lo:-1, hi:0 } }],
     open:[{ sinceOpen:{ lo:12, hi:30 }, openRecovery:{ lo:-28, hi:49 } }, { sinceOpen:{ lo:1, hi:2 }, openRecovery:{ lo:42, hi:null } }, { sinceOpen:{ lo:120, hi:252 }, openRecovery:{ lo:-335, hi:-73 } }],
-    pair:[{ pairAge:{ lo:5, hi:14 } }, { pairAge:{ lo:1, hi:2 } }]
+    pair:[{ pairAge:{ lo:5, hi:14 } }, { pairAge:{ lo:1, hi:2 } }],
+    ddZone:[{ dd252:{ lo:10, hi:21 } }, { dd252:{ lo:33, hi:83 } }], vixZone:[{ vix:{ lo:21, hi:23 } }, { vix:{ lo:32, hi:50 } }],
+    rsiZone:[{ rsi14:{ lo:17, hi:30 } }, { rsi14:{ lo:0, hi:20 } }]
   };
   for (const fam of C.eventFamilies) for (const t of fam.tiers) for (const extra of ranges[fam.key] || [{}]) {
     const base = C.eventOf(fam.key, t), e = { ...base, conditions:{ ...base.conditions, ...extra } }, name = situationName(e);
