@@ -1001,13 +1001,13 @@ const fallHtml = f => f ? '<small class="cs-ev-fall">' + f.date + ' 跌 ' + Math
 // The stay under the 200-day line a zone situation follows: since when, how long, and how far below now and at its deepest.
 const stayHtml = s => !s ? '' : '<small class="cs-ev-stay">' + (s.days === 1 ? '当日跌破，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%' :
   s.date + ' 跌破，已在下方 ' + s.days + ' 个交易日，低于均线 ' + Math.abs(s.gap).toFixed(2) + '%，最深时 ' + Math.abs(s.deepest).toFixed(2) + '%') + '</small>';
-// How long a followed level has lasted: since the 252-day high close and how far below it, or since VIX rose to 20 or the
+// How long a followed level has lasted: since the 252-day high close and how far below it, or since VIX rose to 22 or the
 // RSI fell to 30, with the reading now and at its extreme.
 const spellHtml = e => {
   const s = e.spell;
   if (!s) return '';
   return '<small class="cs-ev-stay">' + (e.family === 'ddZone' ? s.date + ' 为最高收盘，已过 ' + s.days + ' 个交易日，回撤 ' + s.value.toFixed(2) + '%，最深时 ' + s.extreme.toFixed(2) + '%' :
-    e.family === 'vixZone' ? (s.days === 1 ? '当日升到 20 以上，VIX ' + s.value.toFixed(2) : s.date + ' 起在 20 以上，已 ' + s.days + ' 个交易日，VIX ' + s.value.toFixed(2) + '，最高时 ' + s.extreme.toFixed(2)) :
+    e.family === 'vixZone' ? (s.days === 1 ? '当日升到 22 以上，VIX ' + s.value.toFixed(2) : s.date + ' 起在 22 以上，已 ' + s.days + ' 个交易日，VIX ' + s.value.toFixed(2) + '，最高时 ' + s.extreme.toFixed(2)) :
     (s.days === 1 ? '当日跌到 30 以下，RSI ' + s.value.toFixed(1) : s.date + ' 起在 30 以下，已 ' + s.days + ' 个交易日，RSI ' + s.value.toFixed(1) + '，最低时 ' + s.extreme.toFixed(1))) + '</small>';
 };
 // The two big drops a pair situation follows.
@@ -1105,15 +1105,15 @@ test('a reference date lists the situations of that close followed every day and
   // the rare ones.
   assert.ok(card.includes(bodyHtml(s)), 'the rows are the model\'s');
   assert.deepEqual(keysOf(html), listed(s).map(e => e.key));
-  assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 20 以上、14 日 RSI 30 以下、单日跌超 ' +
+  assert.ok(card.includes('<tr class="cs-ev-group"><th scope="rowgroup" colspan="10">持续跟踪<small>收在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 22 以上、14 日 RSI 30 以下、单日跌超 ' +
     s.track.drop + '% 尚未收复时每天列出</small></th></tr>'));
   const zone = s.tracked.find(e => e.family === 'zone');
   assert.ok(card.includes(stayHtml(zone.stay)) && zone.stay.days > 1, 'the stay under the line is named under its name');
   for (const e of s.common) assert.ok(!card.includes(situationName(e)), e.key + ' is shared by too many days to be listed');
   assert.ok(card.includes('popovertarget="cs-info-events" aria-label="这些情形如何挑选和比较"'));
-  assert.ok(card.includes('<p>持续跟踪的六类不论多常见都列出：收盘在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 20 以上或 14 日 RSI 30 以下的每一天；' +
+  assert.ok(card.includes('<p>持续跟踪的六类不论多常见都列出：收盘在 200 日均线下方、距 252 日最高收盘回撤 10% 以上、VIX 22 以上或 14 日 RSI 30 以下的每一天；' +
     '单日跌幅大到历史上不到 1% 的交易日才有的大跌，收盘回到跌前收盘之前每天列出，最多 252 个交易日；21 个交易日内接连两次这样的大跌，两次都收复之前每天列出。' +
-    '回撤和 RSI 在平常的读数上，之后与全部交易日几乎一样，所以从回调（10%）和超卖（30）起才列出。</p>'));
+    '回撤和 RSI 在平常的读数上、VIX 在 20 至 22 时，之后都与全部交易日几乎一样，所以从回调（10%）、VIX 22 和超卖（30）起才列出。</p>'));
   assert.ok(card.includes('<p>持续跟踪的情形与读数相近的历史交易日比较：交易日数、低于均线的幅度、回撤、VIX 高于 20 的部分、RSI 低于 50 的部分和尚未收复的部分（100% 减收复比例）' +
     '各取这一天读数的 0.6 至 1.5 倍并取整，例如大跌后第 20 个交易日与第 12 至 30 个交易日比较，VIX 30 与 26 至 35 比较；均线另分上升和下降。这些范围随这一天的读数而定，只跟踪，不再判断是否少见。</p>'));
   assert.ok(card.includes('<p>少见情形只列这一天碰上的、历史上不到 1% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。</p>'));
@@ -1155,9 +1155,9 @@ test('a close with nothing to follow or no rare situation says so, and a crash l
   await f.setDate(date);
   let card = cardOf(await f.done());
   assert.ok(card.includes(subtitle(date)));
-  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 20，14 日 RSI 高于 30，' +
+  assert.ok(card.includes('<p class="cs-ev-wait" role="status">' + date + ' 收盘不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 22，14 日 RSI 高于 30，' +
     '没有尚未收复的单日跌超 ' + q.track.drop + '% 的大跌，也没有碰上历史上少见的情形。</p>'));
-  assert.equal(unfollowedText(q.track, vixKnown(q)), '不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 20，14 日 RSI 高于 30，没有尚未收复的单日跌超 3% 的大跌');
+  assert.equal(unfollowedText(q.track, vixKnown(q)), '不在 200 日均线下方，距 252 日最高收盘回撤不到 10%，VIX 低于 22，14 日 RSI 高于 30，没有尚未收复的单日跌超 3% 的大跌');
   assert.ok(!card.includes('<table') && !card.includes('cs-ev-summary'), 'no table and no summary');
   // Followed situations without a rare one, and a rare one with nothing to follow: the empty group says so.
   const find = test => { let ref = f.data.last - 1; while (!test(C.events(f.view, { ref }))) ref--; return ref; };
@@ -1184,17 +1184,21 @@ test('a close with nothing to follow or no rare situation says so, and a crash l
   assert.ok(card.includes(bodyHtml(s)));
 });
 
-test('a fall from the 252-day high, VIX at 20 or above and an oversold RSI each say how long they have lasted, read in English and type their range when used', async () => {
+test('a fall from the 252-day high, VIX at 22 or above and an oversold RSI each say how long they have lasted, read in English and type their range when used', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
   await f.done();
   const press = target => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? target : null } });
   const levels = ['ddZone', 'vixZone', 'rsiZone'], en = t => I18n.translate(t, { lang:'en' });
-  // The first day VIX closed at 20 or above; eight sessions into an oversold RSI, with VIX still up; and the latest close,
-  // past its deepest fall from the high.
+  // The first day VIX closed at 22 or above, its range kept at 22 or more (22.51 is 2.51 above 20: 2 to 4, not 1 to 4);
+  // three sessions later, VIX still up and eight sessions into an oversold RSI; and the latest close, past its deepest fall
+  // from the high.
   const notes = {
-    '2010-09-23':{ vixZone:['VIX 20 至 21', '当日升到 20 以上，VIX 20.21', 'VIX at 20 to 21', 'Rose to 20 or above today; VIX 20.21'] },
-    '2010-10-05':{ rsiZone:['14 日 RSI 14 至 30', '2010-09-24 起在 30 以下，已 8 个交易日，RSI 26.2，最低时 21.2', '14-day RSI at 14 to 30',
-      'At 30 or below since 2010-09-24, 8 trading days; RSI 26.2, 21.2 at the lowest'] },
+    '2010-10-01':{ vixZone:['VIX 22 至 24', '当日升到 22 以上，VIX 22.51', 'VIX at 22 to 24', 'Rose to 22 or above today; VIX 22.51'] },
+    '2010-10-05':{
+      vixZone:['VIX 23 至 29', '2010-10-01 起在 22 以上，已 3 个交易日，VIX 25.51，最高时 25.51', 'VIX at 23 to 29',
+        'At 22 or above since 2010-10-01, 3 trading days; VIX 25.51, 25.51 at the highest'],
+      rsiZone:['14 日 RSI 14 至 30', '2010-09-24 起在 30 以下，已 8 个交易日，RSI 26.2，最低时 21.2', '14-day RSI at 14 to 30',
+        'At 30 or below since 2010-09-24, 8 trading days; RSI 26.2, 21.2 at the lowest'] },
     [f.data.asOf]:{ ddZone:['距 252 日最高收盘回撤 11% 至 29%', '2010-01-15 为最高收盘，已过 241 个交易日，回撤 18.96%，最深时 25.44%', '11% to 29% below the 252-day high close',
       'High close on 2010-01-15, 241 trading days ago; 18.96% below it, 25.44% at the deepest'] }
   };

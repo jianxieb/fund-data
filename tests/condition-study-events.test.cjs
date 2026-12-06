@@ -162,13 +162,13 @@ test('only situations that fewer than 1% of counted days share are judged; the m
     // How rare a situation is counts every day with a result one session later, over the same range and period.
     const universe = countedDays(source, era, 1), shareOf = e => universe.filter(d => meets(source, e, d) === true).length / universe.length;
     // Followed every day, however common: a close under the 200-day line, 10% or more below the 252-day high, with VIX at
-    // 20 or above or a 14-day RSI at 30 or below, and a drop not yet won back, or two of them, of a size whose one-day falls
+    // 22 or above or a 14-day RSI at 30 or below, and a drop not yet won back, or two of them, of a size whose one-day falls
     // are themselves rare. Their narrow ranges are never listed as rare.
     const drop = [3, 4, 5, 7, 10].find(t => shareOf(C.eventOf('down1', t)) < .01) ?? null;
     const follows = e => followedFamilies.has(e.family);
     for (const ref of [fall, rally, 1777, source.last]) {
       const s = C.events(source, { ref, era, shifts:20 });
-      assert.deepEqual([s.rare, s.universe, s.track], [.01, universe.length, { line:200, dip:10, vix:20, rsi:30, drop }]);
+      assert.deepEqual([s.rare, s.universe, s.track], [.01, universe.length, { line:200, dip:10, vix:22, rsi:30, drop }]);
       for (const e of [...s.tracked, ...s.events, ...s.common]) {
         const days = universe.filter(d => meets(source, e, d) === true).length;
         assert.deepEqual([e.days, close(e.share, days / universe.length)], [days, true], e.key + ' ' + era);
@@ -374,12 +374,13 @@ test('a close under its 200-day line is followed every day it stays there, besid
   assert.deepEqual(zoneOn(fv.last), [['zone:200@maN=-15~-5,maSlope=~0', 5, flat[260][0]]]);
 });
 
-test('10% or more under the 252-day high, VIX at 20 or above and a 14-day RSI at 30 or below are followed every day, beside days as far from where each starts', () => {
+test('10% or more under the 252-day high, VIX at 22 or above and a 14-day RSI at 30 or below are followed every day, beside days as far from where each starts', () => {
   const v = view.values, c = view.closes;
-  // Each level read as a distance: the fall itself, from 10%; VIX above 20; the RSI below 50, from 20 (RSI 30) to 50 (RSI 0).
+  // Each level read as a distance, never past where it is listed from: the fall itself, from 10%; VIX above 20, from 2
+  // (VIX 22); the RSI below 50, from 20 (RSI 30) to 50 (RSI 0).
   const levels = {
     ddZone:{ tier:10, applies:at => v.dd252[at] >= 10, ranges:at => ({ dd252:around(v.dd252[at], 10, 100) }) },
-    vixZone:{ tier:20, applies:at => v.vix[at] >= 20, ranges:at => { const r = around(v.vix[at] - 20, 0); return { vix:{ lo:20 + r.lo, hi:20 + r.hi } }; } },
+    vixZone:{ tier:22, applies:at => v.vix[at] >= 22, ranges:at => { const r = around(v.vix[at] - 20, 2); return { vix:{ lo:20 + r.lo, hi:20 + r.hi } }; } },
     rsiZone:{ tier:30, applies:at => v.rsi14[at] <= 30, ranges:at => { const r = around(50 - v.rsi14[at], 20, 50); return { rsi14:{ lo:50 - r.hi, hi:50 - r.lo } }; } },
   };
   // The spell each one follows, found again from the closes and readings: the 252-day high close (ties keep the latest) and
@@ -391,7 +392,7 @@ test('10% or more under the 252-day high, VIX at 20 or above and a 14-day RSI at
       for (let j = at - 250; j <= at; j++) if (c[j] >= c[high]) high = j;
       return { date:view.dates[high], days:at - high, value:(1 - c[at] / c[high]) * 100, extreme:Math.max(...c.slice(high + 1, at + 1).map(x => (1 - x / c[high]) * 100)) };
     },
-    vixZone:at => { const first = run(v.vix, at, x => x >= 20); return { date:view.dates[first], days:at - first + 1, value:v.vix[at], extreme:Math.max(...v.vix.slice(first, at + 1)) }; },
+    vixZone:at => { const first = run(v.vix, at, x => x >= 22); return { date:view.dates[first], days:at - first + 1, value:v.vix[at], extreme:Math.max(...v.vix.slice(first, at + 1)) }; },
     rsiZone:at => { const first = run(v.rsi14, at, x => x <= 30); return { date:view.dates[first], days:at - first + 1, value:v.rsi14[at], extreme:Math.min(...v.rsi14.slice(first, at + 1)) }; },
   };
   const seen = { ddZone:0, vixZone:0, rsiZone:0 }, past = { ddZone:0, vixZone:0, rsiZone:0 }, first = { vixZone:0, rsiZone:0 };
@@ -418,17 +419,21 @@ test('10% or more under the 252-day high, VIX at 20 or above and a 14-day RSI at
   assert.ok(seen.ddZone >= 40 && seen.vixZone >= 40 && seen.rsiZone >= 3, JSON.stringify(seen));
   assert.ok(past.ddZone >= 10 && past.vixZone >= 10 && first.vixZone >= 3, JSON.stringify([past, first]));
   // By hand: a close 13.86% under a flat high is set beside days 10% to 21% under theirs; VIX first at 30 beside days at 26
-  // to 35 (6 to 15 above 20), and back at 25 the next day beside days at 23 to 28. With no gain in 14 days the RSI is 0,
-  // 50 below its middle: days 30 to 50 below, an RSI of 0 to 20.
-  const flat = sessions([...Array(260).fill(100), 86.14, 86.14]);
-  const quiet = flat.map(([date], i) => [date, i === 260 ? 30 : i === 261 ? 25 : 15]), fv = C.frame(C.compute(flat, { vix:quiet }));
+  // to 35 (6 to 15 above 20), back at 25 the next day beside days at 23 to 28, then at 22.5 beside days at 22 to 24, not 21
+  // to 24; at 21.9 it is not followed. With no gain in 14 days the RSI is 0, 50 below its middle: days 30 to 50 below, an
+  // RSI of 0 to 20.
+  const flat = sessions([...Array(260).fill(100), ...Array(4).fill(86.14)]);
+  const quiet = flat.map(([date], i) => [date, [30, 25, 22.5, 21.9][i - 260] ?? 15]), fv = C.frame(C.compute(flat, { vix:quiet }));
   const on = ref => C.events(fv, { ref, shifts:1, horizons:[5] }).tracked.filter(e => e.family in levels).map(e => [e.key, e.spell]);
   const high = { date:flat[259][0], days:1, value:13.86, extreme:13.86 }, rounded = list => list.map(([k, sp]) => [k, Object.fromEntries(Object.entries(sp).map(([x, y]) => [x, typeof y === 'number' ? Number(y.toFixed(6)) : y]))]);
   const oversold = { date:flat[260][0], days:1, value:0, extreme:0 };
-  assert.deepEqual(rounded(on(260)), [['ddZone:10@dd252=10~21', high], ['vixZone:20@vix=26~35', { date:flat[260][0], days:1, value:30, extreme:30 }],
+  assert.deepEqual(rounded(on(260)), [['ddZone:10@dd252=10~21', high], ['vixZone:22@vix=26~35', { date:flat[260][0], days:1, value:30, extreme:30 }],
     ['rsiZone:30@rsi14=0~20', oversold]]);
-  assert.deepEqual(rounded(on(261)), [['ddZone:10@dd252=10~21', { ...high, days:2 }], ['vixZone:20@vix=23~28', { date:flat[260][0], days:2, value:25, extreme:30 }],
+  assert.deepEqual(rounded(on(261)), [['ddZone:10@dd252=10~21', { ...high, days:2 }], ['vixZone:22@vix=23~28', { date:flat[260][0], days:2, value:25, extreme:30 }],
     ['rsiZone:30@rsi14=0~20', { ...oversold, days:2 }]]);
+  assert.deepEqual(rounded(on(262)), [['ddZone:10@dd252=10~21', { ...high, days:3 }], ['vixZone:22@vix=22~24', { date:flat[260][0], days:3, value:22.5, extreme:30 }],
+    ['rsiZone:30@rsi14=0~20', { ...oversold, days:3 }]]);
+  assert.deepEqual(on(263).map(([key]) => key), ['ddZone:10@dd252=10~21', 'rsiZone:30@rsi14=0~20']);
 });
 
 test('a drop not yet won back is followed every day when one-day falls of its size are rare, beside days as long after such a drop with as much to win back', () => {

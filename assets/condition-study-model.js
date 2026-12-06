@@ -828,15 +828,15 @@
   // change on the day (a line crossed, a new high or low, a depth or level reached) is graded by what it ended or reached,
   // so its rare cases are told from the routine ones. When even the strongest tier met is too common, the family is left out.
   // Six kinds of situation are followed every day they last, however common: a close under its 200-day average; a fall
-  // of 10% or more from the 252-day high (a correction); VIX at 20 or above (its long-run average); a 14-day RSI of 30 or
-  // below (oversold); a big drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of
-  // counted days fall that much); and two such drops at most 21 sessions apart, until both are won back. A followed
+  // of 10% or more from the 252-day high (a correction); VIX at 22 or above; a 14-day RSI of 30 or below (oversold); a
+  // big drop not yet won back whose size is itself rare as a one-day move (fewer than `rare` of counted days fall that
+  // much); and two such drops at most 21 sessions apart, until both are won back. A followed
   // situation is compared with the days around its own readings rather than with fixed bands: from 0.6 to 1.5 times each
   // reading, widened to whole numbers, so day 20 after a drop is set beside days 12 to 30. A level is read as its distance
-  // from where it starts: the fall from the high itself, VIX above 20, RSI below 50 (its middle). Such ranges are rare or
-  // close to it by construction, so they are only followed, never listed as rare. Drawdown and RSI at ordinary readings,
-  // the fall from the all-time high, realized volatility and the gap above the 200-day line are not followed: compared
-  // with days around their own readings they cover a fifth or more of history and read about the same as every day.
+  // from where it starts: the fall from the high itself, VIX above 20 (its long-run average), RSI below 50 (its middle).
+  // Such ranges are rare or close to it by construction, so they are only followed, never listed as rare. Drawdown and RSI
+  // at ordinary readings, VIX from 20 to 22, the fall from the all-time high, realized volatility and the gap above the
+  // 200-day line are not followed: their days are common and read about the same as every day.
   // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
   // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
   // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
@@ -864,14 +864,15 @@
       const depth = around(-eventSeries(view, 'maN', e.params)[at], 0), slope = eventSeries(view, 'maSlope', e.params)[at];
       return { maN:{ lo:-depth.hi, hi:-depth.lo + 0 }, ...(Number.isFinite(slope) ? { maSlope:slope >= 0 ? { lo:0, hi:null } : { lo:null, hi:0 } } : {}) };
     } });
-  // Three levels investors watch, each followed from its usual threshold (the tier) and compared by its distance from
-  // where it starts. A fall of 10% or more from the 252-day high, by the depth itself.
+  // Three levels investors watch, each followed from a threshold (the tier) and compared by its distance from where it
+  // starts, never past the threshold. A fall of 10% or more from the 252-day high, by the depth itself.
   const ddZone = family('ddZone', [10], t => atLeast('dd252', t), () => ({}), { track:'level',
     stage:(view, e, at) => ({ dd252:around(view.values.dd252[at], e.tier, 100) }) });
-  // VIX at or above 20, its long-run average, by how far above.
+  // VIX at 22 or above, by how far above 20, its long-run average. From 20 to 22, about one close in eleven, what followed
+  // matched every day's, so those closes are neither listed nor compared.
   const vixBase = 20;
-  const vixZone = family('vixZone', [vixBase], t => atLeast('vix', t), () => ({}), { track:'level',
-    stage:(view, e, at) => { const r = around(view.values.vix[at] - vixBase, 0); return { vix:{ lo:vixBase + r.lo, hi:vixBase + r.hi } }; } });
+  const vixZone = family('vixZone', [22], t => atLeast('vix', t), () => ({}), { track:'level',
+    stage:(view, e, at) => { const r = around(view.values.vix[at] - vixBase, e.tier - vixBase); return { vix:{ lo:vixBase + r.lo, hi:vixBase + r.hi } }; } });
   // A 14-day RSI of 30 or below, by how far below 50, its middle.
   const rsiMiddle = 50;
   const rsiZone = family('rsiZone', [30], t => atMost('rsi14', t), () => ({}), { track:'level',
@@ -1015,7 +1016,7 @@
     return { date:view.dates[at - k + 1], days:k, gap:gap[at], deepest };
   }
   // How long a followed level has lasted on close `at` and how far it has gone. A fall from the 252-day high: the date of
-  // the high, the sessions since, the fall now and at its deepest since. VIX at 20 or above, or RSI at 30 or below: the
+  // the high, the sessions since, the fall now and at its deepest since. VIX at 22 or above, or RSI at 30 or below: the
   // first session of the stretch, its length, the reading now and at its highest (VIX) or lowest (RSI); a missing reading
   // ends the stretch. Null for any other situation.
   function spellOf(view, e, at) {
@@ -1172,7 +1173,7 @@
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
     // What is followed every day, however common: a close under the line, the three levels from their thresholds, and drops
     // of at least the followed size.
-    const track = { line:zoneLine, dip:ddZone.tiers[0], vix:vixBase, rsi:rsiZone.tiers[0], drop:followedDrop(view, era, o.rare) };
+    const track = { line:zoneLine, dip:ddZone.tiers[0], vix:vixZone.tiers[0], rsi:rsiZone.tiers[0], drop:followedDrop(view, era, o.rare) };
     const follows = (f, t) => f.track !== 'drop' || (track.drop !== null && t >= track.drop);
     const { found, unknown } = eventsOn(view, at, follows), progress = { done:0, total:found.length * list.length || 1 };
     const universe = eventUniverse(view, era), tracked = [], events = [], common = [];
