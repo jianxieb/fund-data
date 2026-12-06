@@ -1146,6 +1146,27 @@ test('a reference date lists the situations of that close followed every day and
   assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(html).includes(useButton(zone.key, true)));
 });
 
+test('the line under the reference match reads in English whether every condition was kept or some were left out', async () => {
+  // With every condition kept, in the plural and the singular.
+  const en = t => I18n.translate(t, { lang:'en' });
+  assert.equal(en('已按 2026-11-16 的读数选取 9 项，保留至少 10 天历史。改任一数字即转为自选。'),
+    'Selected 9 conditions from the readings of 2026-11-16, keeping at least 10 days of history. Changing any number switches to manual choice.');
+  assert.equal(en('已按 2026-11-16 的读数选取 1 项，保留至少 10 天历史。改任一数字即转为自选。'),
+    'Selected 1 condition from the readings of 2026-11-16, keeping at least 10 days of history. Changing any number switches to manual choice.');
+  // The page's own line on a close where some readings were left out, and on one where none were.
+  const f = fixture({ hash:'#condition-study?date=latest' });
+  let html = await f.settle();
+  const line = html => html.match(/已按 [^<]*改任一数字即转为自选。/)?.[0];
+  assert.ok(C.fit(f.view).skipped.length && line(html).includes('未勾选'));
+  assert.deepEqual(untranslated(line(html)), []);
+  let ref = f.data.last;
+  while (C.fit(f.view, { ref }).skipped.length) ref--;
+  await f.setDate(f.data.dates[ref]);
+  html = await f.settle();
+  assert.ok(!line(html).includes('未勾选'), f.data.dates[ref]);
+  assert.deepEqual(untranslated(line(html)), [], f.data.dates[ref]);
+});
+
 test('a close with nothing to follow or no rare situation says so, and a crash lists each one it set, a first ever without history', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
   await f.done();

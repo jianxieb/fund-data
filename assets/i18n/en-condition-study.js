@@ -381,6 +381,7 @@
     '另有 {0} 个交易日满足信号日条件、仍在观察期内（最近 {1}）': '{0} more trading {0?day:days} meet the signal-day conditions and are still inside the observation window (latest {1:date})',
     '已选 {*}；改为不限后匹配 {0} 天。': '{*0} selected; {0} {0?day:days} would match if set to no limit.',
     '每个满足日单独计；相近日期的较长期限结果大量重叠，样本数不等于独立行情的次数；已排除 {0}—{1} 年的信号。': 'Each qualifying day is counted separately; longer-horizon results of nearby dates overlap heavily, so the sample count is not the number of independent market episodes; signals from {0}—{1} are excluded.',
+    '已按 {0} 的读数选取 {1} 项，保留至少 {2} 天历史。改任一数字即转为自选。': 'Selected {1} {1?condition:conditions} from the readings of {0:date}, keeping at least {2} {2?day:days} of history. Changing any number switches to manual choice.',
     '已按 {0} 的读数选取 {1} 项，保留至少 {2} 天历史；{*} 加入后不足 {3} 天，未勾选。改任一数字即转为自选。': 'Selected {1} {1?condition:conditions} from the readings of {0:date}, keeping at least {2} {2?day:days} of history; after adding {*0} fewer than {3} {3?day:days} remain, so they are left unticked. Changing any number switches to manual choice.',
     '按参照日匹配第 {0} 项：取 {1}% 至 {2}%，加入时只剩 {3} 天，少于 {4} 天，未勾选；按现有条件勾选会剩 {5} 天。': 'Reference-day match, item {0}: takes {1}% to {2}%; adding it leaves only {3} {3?day:days}, fewer than {4}, so it is left unticked; ticking it with the current conditions would leave {5}.',
     '按参照日匹配第 {0} 项：取 {1}% 至 {2}%，加入时只剩 {3} 天，少于 {4} 天，未勾选。': 'Reference-day match, item {0}: takes {1}% to {2}%; adding it leaves only {3} {3?day:days}, fewer than {4}, so it is left unticked.',
