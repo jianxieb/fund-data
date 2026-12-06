@@ -269,11 +269,9 @@ html{scrollbar-gutter:stable}
 .sidebar-bottom>a{display:flex;align-items:center;gap:10px;min-height:36px;white-space:nowrap}
 .sidebar-bottom>a:is(:hover,:focus-visible,.active){color:var(--lime)}
 .sidebar-bottom .status-dot{width:5px;height:5px;margin-left:auto;flex:none;border-radius:50%;background:#d8b57b}
-.sidebar-bottom p{border-top:1px solid #46604b;margin:16px 0 0;padding-top:16px;font-family:serif;line-height:2}
-.sidebar-bottom p span{color:#a8b8a6;font:10px var(--font);letter-spacing:2px}
 @media(min-width:651px){.sidebar>.brand{flex:none}.sidebar>nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#607768 transparent;padding:2px;margin:-2px}}
 @media(min-width:651px) and (max-width:900px){.sidebar-bottom{padding-left:14px;padding-right:8px}}
-@media(min-width:651px) and (max-height:800px){.sidebar-bottom{padding-top:8px}.sidebar-bottom p{padding-top:6px;margin-top:4px;line-height:1.6}}
+@media(min-width:651px) and (max-height:800px){.sidebar-bottom{padding-top:8px}}
 .sidebar nav .nav-quality-mobile{display:none}
 @media(max-width:650px){.sidebar nav .nav-quality-mobile{display:flex}.sidebar-bottom{display:none}}
 /* Featured pages carry a gold icon and star. To feature another page, give its link class="nav-featured" and append the same .nav-featured-mark span. */
@@ -285,21 +283,20 @@ html{scrollbar-gutter:stable}
 .sidebar nav>a.nav-featured:hover:not(.active) .nav-featured-mark{color:#ecd08d;filter:drop-shadow(0 0 3px rgba(236,208,141,.5))}
 .sidebar nav>a.nav-featured.active{color:#2f4933}
 .sidebar nav>a.nav-featured.active :is(.nav-icon,.nav-featured-mark){color:#8a6824}
-/* Minor pages sit last in their group and stay hidden until 显示全部页面 is on; the current page always shows. */
+/* Minor pages sit last in their group and stay hidden while the sidebar's bottom switch is on 精简; the current page always shows. */
 .sidebar nav>a.nav-minor:not(.active){display:none}
-.sidebar nav:has(.nav-all-input:checked)>a.nav-minor{display:flex}
+.sidebar:has(.nav-scope input[value="all"]:checked) nav>a.nav-minor{display:flex}
 .sidebar nav>a.nav-minor:not(.active,:hover){color:#93a695}
 .sidebar nav>a.nav-minor:not(.active,:hover) .nav-icon{opacity:.5}
-.nav-all{position:relative;display:flex;align-items:center;gap:12px;margin:16px 0 4px;padding:9px 16px 9px 22px;border-radius:8px;font-size:12px;letter-spacing:.4px;color:#97aa98;cursor:pointer;user-select:none;transition:background .15s,color .15s}
-.nav-all:hover{background:#2a4538;color:#e3eadc}
-.nav-all .nav-icon{transition:transform .2s}
-.nav-all-input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.nav-all-hide,.nav-all:has(.nav-all-input:checked) .nav-all-show{display:none}
-.nav-all:has(.nav-all-input:checked) .nav-all-hide{display:inline}
-.nav-all:has(.nav-all-input:checked) .nav-icon{transform:rotate(180deg)}
-html[data-input-mode=keyboard] .nav-all:has(.nav-all-input:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
-@media(max-width:900px){.nav-all{padding-left:14px;gap:10px}}
-@media(max-width:650px){.nav-all{margin:0;padding:11px 12px;min-height:42px;white-space:nowrap;border-radius:6px 6px 0 0}}
+/* The 精简 | 全部 switch copies the 中文 | EN pill (.lang-switch in i18n.css) and sits just above it. */
+.sidebar-switches{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #46604b}
+.nav-scope{display:inline-flex;gap:2px;padding:2px;border:1px solid #46604b;border-radius:999px;background:rgba(255,255,255,.04)}
+.nav-scope label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:26px;padding:0 10px;border-radius:999px;color:#b9c7b8;font:500 11px/1 var(--font);letter-spacing:.5px;white-space:nowrap;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.nav-scope label:hover{color:#fff}
+.nav-scope label:has(input:checked){background:var(--lime);color:#2f4933;font-weight:600}
+.nav-scope input{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:inherit;opacity:0;cursor:pointer}
+html[data-input-mode=keyboard] .nav-scope label:has(input:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
+@media(min-width:651px) and (max-height:800px){.sidebar-switches{margin-top:4px;padding-top:8px;gap:6px}}
 
 
 

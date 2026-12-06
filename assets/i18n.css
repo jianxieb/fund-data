@@ -4,7 +4,6 @@
 .lang-switch button:hover{color:#fff}
 .lang-switch button[aria-pressed="true"]{background:var(--lime);color:#2f4933;font-weight:600}
 .lang-switch button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.sidebar-bottom .lang-switch{margin-top:14px}
 .lang-switch-top{display:none}
 @media(max-width:650px){
   .sidebar{position:relative}
@@ -17,7 +16,6 @@ html[lang="en"] .sidebar{width:284px}
 html[lang="en"] .app-shell{margin-left:284px}
 html[lang="en"] .sidebar nav>a{letter-spacing:0}
 html[lang="en"] .brand{gap:10px;font-size:22px;letter-spacing:.2px}
-html[lang="en"] .sidebar-bottom p{font-family:var(--font)}
 @media(max-width:1150px){html[lang="en"] .sidebar{width:264px}html[lang="en"] .app-shell{margin-left:264px}}
 @media(max-width:900px){html[lang="en"] .sidebar{width:210px}html[lang="en"] .app-shell{margin-left:210px}html[lang="en"] .brand{font-size:19px}}
 @media(max-width:650px){html[lang="en"] .sidebar{width:100%}html[lang="en"] .app-shell{margin-left:0}}

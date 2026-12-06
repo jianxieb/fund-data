@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#233d32">
   <title>长衡 · 全球投资研究工作台</title>
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
-  <link rel="stylesheet" href="assets/style.css?v=de03719d5141">
+  <link rel="stylesheet" href="assets/style.css?v=742b9d4f4538">
   <link rel="stylesheet" href="assets/table-scroll.css?v=8ed78573d567">
   <link rel="stylesheet" href="assets/investment-tax.css?v=ffdad2c97c8e">
   <link rel="stylesheet" href="assets/etf-distributions.css?v=c8831a2efcf8">
@@ -20,14 +20,14 @@
   <link rel="stylesheet" href="assets/ma-study.css?v=942d8e488765">
   <link rel="stylesheet" href="assets/financial-events.css?v=79f77cf7122d">
   <link rel="stylesheet" href="assets/potential-stocks.css?v=cd25b7dd2d0a">
-  <link rel="stylesheet" href="assets/i18n.css?v=577c9e38ec1b">
+  <link rel="stylesheet" href="assets/i18n.css?v=aca30385075a">
   <meta id="financial-events-source" data-src="data/financial-events.json?v=3ea0accc5fd6">
   <meta id="financial-events-history-source" data-src="data/financial-events-history.json?v=173ab72fa68c">
   <meta id="us-midterms-source" data-src="data/us-midterms-history.json?v=9ecacd3d8a70">
   <meta id="us-midterms-congress-source" data-src="data/us-midterms-congress.json?v=e40a018233bd">
   <meta id="return-index-source" data-src="data/return-comparison/catalog.json?v=2ef9fae43790">
   <script defer src="assets/i18n.js?v=b078b0309d1f"></script>
-  <script defer src="assets/i18n/en-core.js?v=c766f3aff625"></script>
+  <script defer src="assets/i18n/en-core.js?v=b84a802ebcf4"></script>
   <script defer src="assets/i18n/en-overview.js?v=8d146ce6f6c5"></script>
   <script defer src="assets/i18n/en-indices.js?v=e682c3f3e74a"></script>
   <script defer src="assets/i18n/en-funds.js?v=a46ae013e18a"></script>
@@ -125,14 +125,18 @@
       <a href="#portfolio" data-route="portfolio" class="nav-featured"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9h9A9 9 0 0 0 12 3ZM8.5 3.7A9 9 0 1 0 20.3 15.5H8.5Z"/></svg><span>组合模拟</span><span class="nav-featured-mark" role="img" aria-label="精选页面" title="精选页面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.72 5.95 6.5.73-4.84 4.4 1.33 6.4L12 17.02l-5.71 3.26 1.33-6.4-4.84-4.4 6.5-.73Z"/></svg></span></a>
       <a href="#return-comparison" data-route="return-comparison" class="nav-minor"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h17M6 16l4-6 4 3 6-8M6 18l6-3 4 2 4-5"/></svg><span>收益对比</span></a>
       <a href="#quality" data-route="quality" class="nav-quality-mobile">数据与方法</a>
-      <label class="nav-all"><input type="checkbox" class="nav-all-input" autocomplete="off" aria-label="显示全部页面"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="nav-all-show">显示全部页面</span><span class="nav-all-hide">收起次要页面</span></label>
     </nav>
     <div class="sidebar-bottom">
       <a href="#quality" data-route="quality"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6ZM15 3v5h4M9 12h7M9 16h5"/></svg><span>数据与方法</span><span id="quality-dot" class="status-dot" aria-hidden="true"></span></a>
-      <p>理解市场，检验方案。<br><span>资产 · 风险 · 成本</span></p>
-      <div class="lang-switch" role="group" aria-label="语言 / Language" translate="no">
-        <button type="button" data-lang-set="zh" lang="zh-CN" aria-pressed="true">中文</button>
-        <button type="button" data-lang-set="en" lang="en" aria-pressed="false">EN</button>
+      <div class="sidebar-switches">
+        <div class="nav-scope" role="radiogroup" aria-label="菜单页面">
+          <label title="隐藏次要页面"><input type="radio" name="nav-scope" value="main" checked autocomplete="off"><span>精简</span></label>
+          <label title="显示全部页面"><input type="radio" name="nav-scope" value="all" autocomplete="off"><span>全部</span></label>
+        </div>
+        <div class="lang-switch" role="group" aria-label="语言 / Language" translate="no">
+          <button type="button" data-lang-set="zh" lang="zh-CN" aria-pressed="true">中文</button>
+          <button type="button" data-lang-set="en" lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </aside>
