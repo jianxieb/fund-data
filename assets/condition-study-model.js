@@ -719,10 +719,14 @@
     }
     return out;
   }
-  // Every matching close is a sample of its own.
-  function matching(matches) {
+  // How close matching closes may be and still form one sample, in sessions; 1 counts every matching close on its own.
+  const gaps = Object.freeze([1, 5, 10, 21, 63, 126, 252]);
+  const validGap = value => gaps.includes(value);
+  // The first matching close opens a sample; closes inside the next `gap` sessions are absorbed.
+  function space(matches, gap) {
     const out = [];
-    for (let i = 0; i < matches.length; i++) if (matches[i]) out.push(i);
+    let next = 0;
+    for (let i = 0; i < matches.length; i++) if (matches[i] && i >= next) { out.push(i); next = i + gap; }
     return out;
   }
   // Historical: at least `mature` sessions of results after the anchor, inside the same history. Only these
@@ -731,13 +735,17 @@
     const end = i + view.wait + mature;
     return end <= view.last && view.starts[end] === view.starts[i];
   };
-  function checkStudy(era) {
+  function checkEra(era) {
     if (!validEra(era)) throw new Error('未知的历史范围');
   }
-  function count(data, conditions, era = 'all') {
+  function checkStudy(gap, era) {
+    if (!validGap(gap)) throw new Error('未知的样本间隔');
+    checkEra(era);
+  }
+  function count(data, conditions, gap = 21, era = 'all') {
     const view = framed(data);
-    checkStudy(era);
-    return matching(mask(view, ordered(view, conditions), era)).filter(i => historical(view, i)).length;
+    checkStudy(gap, era);
+    return space(mask(view, ordered(view, conditions), era), gap).filter(i => historical(view, i)).length;
   }
   const refOf = (view, ref) => {
     if (ref === undefined || ref === null) return view.last;
@@ -769,20 +777,20 @@
   }
   // Greedy and deterministic: try each metric in the fixed order around the reference close and keep
   // it only while enough separate historical samples remain to read a distribution.
-  function fit(data, { era = 'all', ref, minEpisodes = fitDefaults.minEpisodes, width = fitDefaults.width } = {}) {
+  function fit(data, { gap = 21, era = 'all', ref, minEpisodes = fitDefaults.minEpisodes, width = fitDefaults.width } = {}) {
     const view = framed(data), at = refOf(view, ref);
-    checkStudy(era);
+    checkStudy(gap, era);
     const conditions = {}, added = [], skipped = [], steps = [];
     for (const id of fitOrder) {
       const band = suggest(view, id, { ref:at, width });
       if (!band) { skipped.push({ id, episodes:null }); steps.push({ id, band:null, episodes:null, kept:false }); continue; }
-      const trial = { ...conditions, [id]:band }, episodes = count(view, trial, era), kept = episodes >= minEpisodes;
+      const trial = { ...conditions, [id]:band }, episodes = count(view, trial, gap, era), kept = episodes >= minEpisodes;
       if (kept) { conditions[id] = band; added.push(id); }
       else skipped.push({ id, episodes });
       steps.push({ id, band, episodes, kept });
     }
-    return { conditions, added, skipped, steps, ref:at, date:view.dates[at], asOf:view.asOf, era, minEpisodes,
-      episodes:count(view, conditions, era) };
+    return { conditions, added, skipped, steps, ref:at, date:view.dates[at], asOf:view.asOf, gap, era, minEpisodes,
+      episodes:count(view, conditions, gap, era) };
   }
 
   // A row at one of its lookbacks, read from the closes as the page reads it once that lookback is set.
@@ -1169,7 +1177,7 @@
   // on the frame and reused.
   function* eventsRun(data, { ref, era = 'all', horizons = eventDefaults.horizons, shifts = eventDefaults.shifts } = {}) {
     const view = framed(data), at = refOf(view, ref), list = checkHorizons(horizons), o = { ...eventDefaults, shifts };
-    checkStudy(era);
+    checkEra(era);
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
     // What is followed every day, however common: a close under the line, the three levels from their thresholds, and drops
     // of at least the followed size.
@@ -1275,12 +1283,15 @@
   }
 
   // `ref` is the reference close, the latest one when left out; `ref:null` studies the conditions without one.
-  function study(data, { conditions = {}, era = 'all', horizons:requested = defaultHorizons, ref, width = fitDefaults.width } = {}) {
+  function study(data, { conditions = {}, gap = 21, era = 'all', horizons:requested = defaultHorizons, ref, width = fitDefaults.width } = {}) {
     const view = framed(data), at = ref === null ? null : refOf(view, ref), list = checkHorizons(requested);
-    checkStudy(era);
-    const entries = ordered(view, conditions), matches = mask(view, entries, era), indices = matching(matches), longest = list[list.length - 1];
+    checkStudy(gap, era);
+    const entries = ordered(view, conditions), matches = mask(view, entries, era), indices = space(matches, gap), longest = list[list.length - 1];
+    // `merged`: later matching closes inside the sample's spacing. They belong to it and add no results of their own.
     const segments = indices.map(i => {
-      return { index:i, date:view.dates[i], close:view.closes[i], values:snapshot(view, i), observation:observation(view, i),
+      const merged = [];
+      for (let j = i + 1; j < Math.min(view.n, i + gap); j++) if (matches[j]) merged.push(view.dates[j]);
+      return { index:i, date:view.dates[i], close:view.closes[i], merged, values:snapshot(view, i), observation:observation(view, i),
         outcomes:Object.fromEntries(list.map(h => [h, outcome(view, i, h)])), fall:fall(view, i, i + view.wait + longest) };
     });
     // The samples are the historical segments. `uncounted` ones (too new, or cut by an outage) stay out of every count, summary and chart.
@@ -1296,19 +1307,22 @@
     for (const m of metrics) {
       const rest = Object.fromEntries(entries.filter(([id]) => id !== m.id)), active = Object.hasOwn(conditions, m.id);
       if (m.source === 'obs' && !view.obs) previews[m.id] = null;
-      else if (m.choice) previews[m.id] = { kind:'choice', yes:count(view, { ...rest, [m.id]:{ lo:1, hi:1 } }, era),
-        no:count(view, { ...rest, [m.id]:{ lo:0, hi:0 } }, era), without:active ? count(view, rest, era) : null };
-      else if (active) previews[m.id] = { kind:'without', episodes:count(view, rest, era) };
+      else if (m.choice) previews[m.id] = { kind:'choice', yes:count(view, { ...rest, [m.id]:{ lo:1, hi:1 } }, gap, era),
+        no:count(view, { ...rest, [m.id]:{ lo:0, hi:0 } }, gap, era), without:active ? count(view, rest, gap, era) : null };
+      else if (active) previews[m.id] = { kind:'without', episodes:count(view, rest, gap, era) };
       else {
         const band = at === null ? null : suggest(view, m.id, { ref:at, width });
-        previews[m.id] = band ? { kind:'with', range:band, episodes:count(view, { ...conditions, [m.id]:band }, era) } : null;
+        previews[m.id] = band ? { kind:'with', range:band, episodes:count(view, { ...conditions, [m.id]:band }, gap, era) } : null;
       }
     }
     let reference = null;
     if (at !== null) {
       const failing = entries.filter(([id, range]) => !inRange(view.values[id][at], range)).map(([id]) => id);
+      const containing = [...indices].reverse().find(i => i <= at);
       reference = { index:at, date:view.dates[at], close:view.closes[at], values:snapshot(view, at), observation:observation(view, at),
-        excluded:excluded(era, view.dates[at]), matches:entries.length > 0 && matches[at] === 1, failing };
+        excluded:excluded(era, view.dates[at]), matches:entries.length > 0 && matches[at] === 1, failing,
+        // The reference close may be absorbed into a sample that started earlier.
+        episode:matches[at] && containing !== undefined && at < containing + gap ? view.dates[containing] : null };
     }
     // Closes that already meet every signal-day condition but are still inside their observation period.
     let observing = null;
@@ -1318,8 +1332,11 @@
       for (let i = 0; i <= view.last; i++) if (view.obs.status[i] === PENDING && !excluded(era, view.dates[i]) &&
           signalEntries.every(([id, range]) => inRange(view.values[id][i], range))) { observing.count++; observing.latest = view.dates[i]; }
     }
-    return { first:view.first, asOf:view.asOf, era, wait:view.wait, basis:view.basis, horizons:list, conditions:Object.fromEntries(entries),
-      episodes:episodes.reverse(), uncounted:uncounted.reverse(), summary, baseline:baseline(view, era, list), previews, reference, observing };
+    // Matching closes of the samples: each signal day and the days merged into it.
+    let matchingDays = 0;
+    for (const e of episodes) matchingDays += 1 + e.merged.length;
+    return { first:view.first, asOf:view.asOf, gap, era, wait:view.wait, basis:view.basis, horizons:list, conditions:Object.fromEntries(entries),
+      episodes:episodes.reverse(), uncounted:uncounted.reverse(), summary, baseline:baseline(view, era, list), previews, reference, observing, matchingDays };
   }
 
   // Index paths around a signal, set to 100 at its close. Paths stop at an outage or the latest close.
@@ -1394,10 +1411,10 @@
     if (peak) { p.ddNDays = peak.days; conditions.ddN = { lo:peak.min, hi:null }; }
     if (loss) { p.rNDays = loss.days; conditions.rN = { lo:null, hi:-loss.min }; }
     return { market:pick('market', ['ndx', 'spx'], 'ndx'), wait, basis:pick('recovery', ['close', 'high'], 'close'),
-      era:pick('era', ['all', 'exclude_dotcom'], 'all'), params:p, conditions };
+      era:pick('era', ['all', 'exclude_dotcom'], 'all'), gap:1, params:p, conditions };
   }
 
-  return { horizonChoices, defaultHorizons, waits, eras, lookback, chartAfter, mature, groups, params, metrics, byId, fitOrder, fitDefaults,
+  return { horizonChoices, defaultHorizons, gaps, waits, eras, lookback, chartAfter, mature, groups, params, metrics, byId, fitOrder, fitDefaults,
     eventDefaults, eventFamilies, eventOf, compute, frame, study, fit, events, eventsRun, suggest, count, validRange, rangeIssue, validParam,
-    validWait, validEra, parseRange, formatRange, quantile, summarize, path, spread, percentile, sessionOn, isDrop, fromDropStudy };
+    validWait, validGap, validEra, parseRange, formatRange, quantile, summarize, path, spread, percentile, sessionOn, isDrop, fromDropStudy };
 });

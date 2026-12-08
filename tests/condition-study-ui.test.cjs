@@ -85,6 +85,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   const click = (kind, value) => kind === 'event' ? press('[data-cs-event]', { dataset:{ csEvent:value } }) : press('[data-cs-action]', { dataset:{ csAction:value }, disabled:false });
   const chip = (h, disabled = false) => press('[data-cs-horizon]', { dataset:{ csHorizon:String(h) }, disabled });
   const choice = (id, value) => press('[data-cs-choice]', { dataset:{ csChoice:id, value } });
+  const spacing = gap => press('[data-cs-gap]', { dataset:{ csGap:String(gap) } });
   function toggle(id, checked) { listeners.change({ target:{ dataset:{ csToggle:id }, checked } }); }
   // Typed values apply on the next timer tick, after focus has moved on.
   async function enter(id, side, value) {
@@ -131,7 +132,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   // Both index files are the same walk here, so the other index's move equals the index's own.
   const frameFor = (options = {}) => C.frame(data, { peer:series, ...options });
   return { ui, H, series, vix, highs, data, view:frameFor(), frameFor, first, location, listeners, downloads, modals, renders, toasts, state, nodes,
-    click, chip, choice, toggle, enter, param, setDate, submitWait, settle, flush, done };
+    click, chip, choice, spacing, toggle, enter, param, setDate, submitWait, settle, flush, done };
 }
 const checked = (html, id) => new RegExp('id="cs-' + id + '-on"[^>]*\\schecked').test(html);
 const inputValue = (html, id, side) => html.match(new RegExp('id="cs-' + id + '-' + side + '"[^>]*value="([^"]*)"'))?.[1];
@@ -172,7 +173,7 @@ test('the page starts with no reference date or condition, and one or two typed 
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?r1=~-2');
   const one = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, ref:null });
-  assert.ok(html.includes('自选 1 项条件') && html.includes('匹配 <b>' + one.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('自选 1 项条件') && html.includes('匹配 <b>' + one.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.doesNotMatch(html, /cs-now-status|>手动填写<|>随参照日<|cs-tag|cs-line-now|最近 63 个交易日/);
   assert.ok(html.includes('<figcaption>每条路径以信号日收盘为 100。'));
   assert.ok(rowOf(html, 'r1').includes('<small>取消勾选后</small>'));
@@ -187,7 +188,7 @@ test('the page starts with no reference date or condition, and one or two typed 
   html = await f.settle();
   const two = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 }, vix:{ lo:25, hi:null } }, ref:null });
   assert.ok(two.episodes.length > 0 && two.episodes.length < one.episodes.length);
-  assert.ok(html.includes('自选 2 项条件') && html.includes('匹配 <b>' + two.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('自选 2 项条件') && html.includes('匹配 <b>' + two.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
 });
 
 test('without a reference date a ticked row waits for numbers; a date can be set, matched and cleared again', async () => {
@@ -235,7 +236,7 @@ test('without a reference date a ticked row waits for numbers; a date can be set
   f.click('action', 'no-date');
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?' + C.metrics.filter(m => fit.added.includes(m.id)).map(m => m.id + '=' + C.formatRange(fit.conditions[m.id])).join('&'));
-  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:fit.conditions, ref:null }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:fit.conditions, ref:null }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.ok(html.includes('value=""><button type="button" class="text-link" data-cs-action="latest">用最新收盘</button>'));
   // Emptying the field does the same; a following row with no reading has nothing to keep and is dropped.
   const g = fixture({ hash:'#condition-study?obs=2&r1=~-2&rebound=ref' });
@@ -273,7 +274,7 @@ test('with a reference date and no conditions, the page matches that close and s
   assert.equal(f.location.hash, '#condition-study?date=latest');
   assert.match(html, /data-cs-action="fit" aria-pressed="true">✓ 已按参照日匹配/);
   const skipped = fit.steps.filter(s => s.band && !s.kept).map(s => short[s.id]);
-  assert.ok(html.includes('已按 ' + f.data.asOf + ' 的读数选取 ' + fit.added.length + ' 项，保留至少 10 天历史；' + skipped.join('、') + ' 加入后不足 10 天，未勾选。改任一数字即转为自选。'));
+  assert.ok(html.includes('已按 ' + f.data.asOf + ' 的读数选取 ' + fit.added.length + ' 项，保留至少 10 段历史；' + skipped.join('、') + ' 加入后不足 10 段，未勾选。改任一数字即转为自选。'));
   for (const m of C.metrics) if (!m.choice) assert.equal(checked(html, m.id), fit.added.includes(m.id), m.id);
   for (const id of fit.added) {
     assert.equal(inputValue(html, id, 'lo'), String(fit.conditions[id].lo ?? ''));
@@ -281,10 +282,13 @@ test('with a reference date and no conditions, the page matches that close and s
     assert.ok(rowOf(html, id).includes('>随参照日</small>'), id);
   }
   assert.ok(html.includes('<span>范围（含边界）</span><span>改选后匹配</span>'));
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.ok(html.includes(f.data.asOf + ' 收盘满足全部 ' + fit.added.length + ' 项条件'));
-  // The latest close matches but has no result yet, so it is named beside the count, not listed.
-  assert.ok(html.includes('<small title="未计入的信号日：' + f.data.asOf) && !html.includes('cs-tag'));
+  // The latest close matches but has no result yet. Opening a segment of its own, it is named beside the count, not listed;
+  // merged into an older segment that counts, that row is tagged.
+  const home = r.reference.episode;
+  if (r.uncounted.some(e => e.date === home)) assert.ok(html.includes('<small title="未计入的信号日：' + home) && !html.includes('cs-tag'));
+  else assert.ok(html.includes('>' + home + '</button><small class="cs-tag">含参照日</small></th>') || html.includes('<small class="cs-tag">含参照日</small></th>'));
   for (const [g, title] of C.groups) assert.equal(html.includes('<legend>' + title + '</legend>'), g !== 'obs', g);
   assert.ok(html.includes('<input id="cs-ref" type="date" min="' + f.data.first + '" max="' + f.data.asOf + '" value="' + f.data.asOf + '"><small>最新收盘</small>' +
     '<button type="button" class="text-link" data-cs-action="no-date">清除</button>'));
@@ -313,8 +317,8 @@ test('ticking or editing a condition switches to manual and keeps readable range
   assert.deepEqual([inputValue(html, extra, 'lo'), inputValue(html, extra, 'hi')], [String(band.lo ?? ''), String(band.hi ?? '')]);
   assert.ok(rowOf(html, extra).includes('>随参照日</small>'));
   const r = C.study(f.view, { conditions:{ ...fit.conditions, [extra]:band } });
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
-  assert.ok(rowOf(html, extra).includes('<small>取消勾选后</small><b>' + r.previews[extra].episodes.toLocaleString('zh-CN') + '</b> 天'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
+  assert.ok(rowOf(html, extra).includes('<small>取消勾选后</small><b>' + r.previews[extra].episodes.toLocaleString('zh-CN') + '</b> 段'));
 
   // Typing a number fixes that row as shown, other bound included; the other rows still follow the date.
   const id = fit.added[0], { lo, hi } = fit.conditions[id];
@@ -362,11 +366,12 @@ test('a chosen reference date re-reads every row and the match, and returns to t
     '<button type="button" class="text-link" data-cs-action="no-date">清除</button>'));
   assert.ok(html.includes('<span>指标</span><span>' + date + '</span>'), 'the readings column is headed by the reference date');
   assert.ok(html.includes(date + ' 收盘满足全部 ' + fit.added.length + ' 项条件'));
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.ok(html.includes('参照日 ' + date + ' 前后'));
-  // The reference close is a sample of its own, tagged in the table.
-  assert.ok(r.episodes.some(e => e.index === at));
-  if (r.episodes.slice(0, 15).some(e => e.index === at)) assert.ok(html.includes('>' + date + '</button><small class="cs-tag">参照日</small></th>'));
+  // The reference close is tagged in the table: on its own row when it opens a segment, otherwise on the segment it joined.
+  const home = r.episodes.find(e => e.date === r.reference.episode);
+  assert.ok(home, 'the reference close belongs to a counted segment');
+  if (r.episodes.slice(0, 15).includes(home)) assert.ok(html.includes(home.index === at ? '>' + date + '</button><small class="cs-tag">参照日</small></th>' : '<small class="cs-tag">含参照日</small></th>'));
   for (const id of fit.added) assert.equal(inputValue(html, id, 'lo'), String(fit.conditions[id].lo ?? ''), id);
 
   // A weekend resolves to the session before it; a hand-typed one says which session it used.
@@ -425,7 +430,7 @@ test('a new reference date takes every chosen range again, typed ones included; 
     assert.ok(rowOf(html, id).includes('>随参照日</small>'), id);
   }
   const r = C.study(f.view, { conditions, ref:at });
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.equal(r.reference.matches, true);
   assert.ok(html.includes(date + ' 收盘满足全部 3 项条件'));
 
@@ -465,7 +470,7 @@ test('a new reference date takes every chosen range again, typed ones included; 
   assert.equal(C.suggest(v, 'rebound'), null);
   assert.ok(html.includes('自选 1 项条件；收回比例 参照日无读数，暂不生效'));
   assert.ok(checked(html, 'rebound') && rowOf(html, 'rebound').includes('参照日无读数，暂不生效'));
-  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ r1:{ lo:null, hi:-2 } } }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ r1:{ lo:null, hi:-2 } } }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   // On a day with a finished period and a down signal day, the same row applies, beside a one-day range taken from that day.
   let day = v.last;
   while (day > 0 && !C.suggest(v, 'rebound', { ref:day })) day--;
@@ -474,7 +479,7 @@ test('a new reference date takes every chosen range again, typed ones included; 
   assert.equal(g.location.hash, '#condition-study?date=' + v.dates[day] + '&obs=2&r1=ref&rebound=ref');
   assert.ok(html.includes('自选 2 项条件'));
   assert.equal(inputValue(html, 'rebound', 'lo'), String(rebound.lo ?? ''));
-  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ r1, rebound }, ref:day }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ r1, rebound }, ref:day }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
 });
 
 test('a latest close that has just matched is not a sample: counts, records, chart and CSV leave it out and say so', async () => {
@@ -489,11 +494,11 @@ test('a latest close that has just matched is not a sample: counts, records, cha
   const latest = f.data.asOf, r = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-8 } } });
   assert.deepEqual(r.episodes.map(e => e.index), [2000, 1000]);
   assert.deepEqual(r.uncounted.map(e => e.date), [latest]);
-  assert.ok(html.includes('匹配 <b>2</b> 个交易日<small title="未计入的信号日：' + latest + '">另有 1 天后续不足 5 个交易日，未计入</small>'));
+  assert.ok(html.includes('匹配 <b>2</b> 段 · 2 个交易日满足条件<small title="未计入的信号日：' + latest + '">另有 1 段后续不足 5 个交易日，未计入</small>'));
   assert.ok(html.includes(latest + ' 收盘满足全部 1 项条件'));
   assert.ok(!html.includes('data-cs-event="' + latest + '"') && !html.includes('cs-tag'));
-  assert.ok(html.includes('每个满足条件的交易日都是信号日 · 2 天'));
-  assert.ok(html.includes(' 个交易日 · 2 个匹配日'));
+  assert.ok(html.includes('每段取首个满足条件的交易日为信号日 · 2 段'));
+  assert.ok(html.includes(' 个交易日 · 2 段匹配样本'));
   // Two samples carry the median to the end of the chart; a middle-50% band needs three.
   const end = C.spread(f.data, [2000, 1000]).find(x => x.k === C.chartAfter);
   assert.equal(end.n, 2);
@@ -506,8 +511,8 @@ test('a latest close that has just matched is not a sample: counts, records, cha
   assert.equal(lines.length, 3);
   assert.ok(lines[1].includes('"' + r.episodes[0].date + '"') && lines[2].includes('"' + r.episodes[1].date + '"'));
 
-  // With no earlier match, the empty table says the latest close matched but does not count yet.
-  const only = fixture({ hash:'#condition-study?r1=~-8', series:crash([2600]) });
+  // With no earlier match, the empty table says the latest close matched but does not count yet, here counting each day.
+  const only = fixture({ hash:'#condition-study?gap=1&r1=~-8', series:crash([2600]) });
   html = await only.settle();
   assert.ok(html.includes('匹配 <b>0</b> 个交易日<small title="未计入的信号日：' + only.data.asOf + '">另有 1 天后续不足 5 个交易日，未计入</small>'));
   assert.ok(html.includes('只有 1 天满足全部条件，后续不足 5 个交易日，未计入。可去掉或放宽一项：每行右侧显示去掉它之后的天数。'));
@@ -521,10 +526,10 @@ test('an observation period adds the recovery rows, moves where results start an
   assert.ok(html.includes('<div id="cs-basis">收复判定：收盘</div>'));
   assert.match(html, /从信号后第 2 个交易日（观察期末）收盘起算/);
   assert.ok(html.includes('<th scope="col">观察 2 日结果</th><th scope="col">起算日</th>'));
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.match(html, /<line class="cs-mark"/);
   const p = r.previews.recov;
-  assert.ok(html.includes('data-cs-choice="recov" data-value="no" aria-pressed="false">始终未收复<small>' + p.no + ' 天</small>'));
+  assert.ok(html.includes('data-cs-choice="recov" data-value="no" aria-pressed="false">始终未收复<small>' + p.no + ' 段</small>'));
   assert.ok(html.includes('data-cs-choice="recov" data-value="any" aria-pressed="true">不限</button>'));
   assert.match(html, /先收复再跌回也算曾收复/);
 
@@ -533,8 +538,8 @@ test('an observation period adds the recovery rows, moves where results start an
   assert.equal(f.location.hash, '#condition-study?obs=2&r1=~-2&recov=no');
   const unrecovered = C.study(v, { conditions:{ r1:{ lo:null, hi:-2 }, recov:{ lo:0, hi:0 } } }), e = unrecovered.episodes[0];
   assert.equal(unrecovered.episodes.length, p.no, 'the count on the choice is the sample it leaves');
-  assert.ok(html.includes('匹配 <b>' + unrecovered.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
-  assert.ok(html.includes('<small>改为不限后</small><b>' + C.count(v, { r1:{ lo:null, hi:-2 } }) + '</b> 天'));
+  assert.ok(html.includes('匹配 <b>' + unrecovered.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
+  assert.ok(html.includes('<small>改为不限后</small><b>' + C.count(v, { r1:{ lo:null, hi:-2 } }) + '</b> 段'));
   assert.ok(html.includes('始终未收复<small>观察期 ' + pct(e.observation.move)));
   assert.ok(html.includes('<td>' + e.observation.anchorDate + '</td>'));
   f.click('event', e.date);
@@ -575,7 +580,7 @@ test('the intraday-high basis uses closed-session highs that agree with the publ
   assert.ok(f.state.fetches.some(url => url.startsWith('data/drop-study/catalog.json')));
   const v = f.frameFor({ wait:2, basis:'high', highs:f.highs }), r = C.study(v, { conditions:{ r1:{ lo:null, hi:-2 } } });
   assert.ok(html.includes('<div id="cs-basis">收复判定：盘中最高价</div>'));
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.ok(html.includes('观察期 · 信号后 2 个交易日 · 按盘中最高价判定收复'));
   const touched = r.episodes.slice(0, 15).find(e => e.observation.recovered);
   if (touched) assert.match(html, /盘中曾触及，期末/);
@@ -586,13 +591,13 @@ test('the intraday-high basis uses closed-session highs that agree with the publ
   html = await mismatch.settle();
   const odd = mismatch.series.length - 300, kept = mismatch.highs.filter((_, i) => i !== odd);
   const expected = C.study(mismatch.frameFor({ wait:2, basis:'high', highs:kept }), { conditions:{ r1:{ lo:-100, hi:null } } });
-  assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'), 'a high whose close disagrees is left out, not trusted');
+  assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 段'), 'a high whose close disagrees is left out, not trusted');
 
   const down = fixture({ hash:'#condition-study?obs=2&basis=high&r1=~-2', highsMode:'down' });
   html = await down.settle();
   assert.match(html, /盘中最高价未能读取：最高价目录加载失败（503）/);
   assert.match(html, /data-cs-action="retry-high"/);
-  assert.match(html, /匹配 <b>0<\/b> 个交易日/);
+  assert.match(html, /匹配 <b>0<\/b> 段/);
   const stale = fixture({ hash:'#condition-study?obs=2&basis=high&r1=~-2', highsMode:'stale' });
   assert.ok((await stale.settle()).includes('最高价最近一次更新失败，沿用截至 ' + stale.data.asOf + ' 的数据。'));
 });
@@ -631,7 +636,7 @@ test('look-back numbers typed into a row name re-read that row and keep its rang
   assert.equal(f.location.hash, '#condition-study?rNDays=20&rN=~-3');
   html = await f.settle();
   const v = f.frameFor({ params:{ rNDays:20 } });
-  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ rN:{ lo:null, hi:-3 } } }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(v, { conditions:{ rN:{ lo:null, hi:-3 } } }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   assert.ok(html.includes('aria-label="关于近 20 日涨跌"'));
   input = await f.param('rNDays', '0');
   assert.equal(input.error, '请输入 1–2520 的整数');
@@ -666,7 +671,7 @@ test('clearing leaves an honest empty state, and the match button restores the f
   assert.match(html, /✓ 已按参照日匹配/);
   const fit = C.fit(f.view);
   assert.ok(html.includes('选取 ' + fit.added.length + ' 项'));
-  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:fit.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:fit.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
 });
 
 test('unknown address values fall back to the defaults instead of half-applying', async () => {
@@ -684,12 +689,12 @@ test('unknown address values fall back to the defaults instead of half-applying'
 test('when nothing matches, each row shows what removing it would leave and export is off', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&r1=50~&dd252=0~' });
   const html = await f.settle();
-  assert.match(html, /匹配 <b>0<\/b> 个交易日/);
+  assert.match(html, /匹配 <b>0<\/b> 段/);
   assert.match(html, /没有同时满足全部条件的交易日/);
   assert.match(html, /data-cs-action="csv" disabled/);
   assert.match(html, /不满足：当日涨跌/);
-  assert.ok(html.includes('<small>取消勾选后</small><b>' + C.count(f.view, { dd252:{ lo:0, hi:null } }).toLocaleString('zh-CN') + '</b> 天'));
-  assert.match(html, /<small>勾选后<\/small><b>0<\/b> 天/);
+  assert.ok(html.includes('<small>取消勾选后</small><b>' + C.count(f.view, { dd252:{ lo:0, hi:null } }).toLocaleString('zh-CN') + '</b> 段'));
+  assert.match(html, /<small>勾选后<\/small><b>0<\/b> 段/);
   assert.ok(rowOf(html, 'r1').includes('>手动填写</small>'), 'ranges from the address are typed ones');
   f.click('action', 'csv');
   assert.equal(f.downloads.length, 0);
@@ -722,25 +727,67 @@ test('CSV holds every episode and the condition source; paging reaches the rest 
   assert.match(await f.settle(), /第 1 \/ \d+ 页/);
 });
 
-test('every matching day is a sample of its own, in the count, the table, the detail and the CSV', async () => {
+test('nearby matching days merge into one segment by default, shown in the count, the table, the detail and the CSV; each day can count on its own', async () => {
   const f = fixture({ hash:'#condition-study?h=1,2,5,21&r1=~-2' });
-  const html = await f.settle();
-  const r = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, horizons:[1, 2, 5, 21] }), e = r.episodes[0];
-  assert.ok(r.episodes.some((x, i) => i && r.episodes[i - 1].index - x.index < 5), 'the fixture needs matching days close together');
-  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
-  assert.ok(html.includes('每个满足条件的交易日都是信号日 · ' + r.episodes.length + ' 天'));
-  assert.ok(html.includes('每个满足日单独计；相近日期的较长期限结果大量重叠'));
-  assert.doesNotMatch(html, /data-cs-gap|合并为一段|每天单独计|并入|相近满足日/);
-  assert.equal(r.summary[1].n + r.summary[1].pending + r.summary[1].gap, r.episodes.length, 'every counted day has a 1-day result or a status');
+  let html = await f.settle();
+  const r = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, gap:21, horizons:[1, 2, 5, 21] }), merged = r.matchingDays - r.episodes.length;
+  const e = r.episodes.slice(0, 15).find(x => x.merged.length);
+  assert.ok(e, 'the first page needs a segment with merged days');
+  assert.ok(html.includes('<span id="cs-gap-label">相近满足日</span><div class="segmented" role="group" aria-labelledby="cs-gap-label">' +
+    '<button type="button" class="" data-cs-gap="1" aria-pressed="false">每天单独计</button><button type="button" class="active" data-cs-gap="21" aria-pressed="true">合并为一段</button></div>' +
+    '<span class="cs-gap-menu"><div id="cs-gap">合并范围：21 个交易日内 · 约1个月</div></span>'));
+  assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段 · ' + r.matchingDays.toLocaleString('zh-CN') + ' 个交易日满足条件<small>其中 ' + merged.toLocaleString('zh-CN') + ' 天并入所在段</small>'));
+  const last = e.merged.at(-1), until = last.slice(0, 4) === e.date.slice(0, 4) ? last.slice(5) : last;
+  assert.ok(html.includes('<small title="并入的满足日：' + e.merged.join('、') + '">并入 ' + e.merged.length + ' 天 · 至 ' + until + '</small>'));
+  assert.ok(html.includes('<h2>逐段记录</h2><p>每段取首个满足条件的交易日为信号日 · ' + r.episodes.length + ' 段</p>'));
+  assert.ok(html.includes('每段只从首个满足日起算，另 ' + merged.toLocaleString('zh-CN') + ' 个满足日不计入；后续区间仍可能重叠'));
+  assert.ok(html.includes(' 段匹配样本</p>') && html.includes('各段实际走势'));
   f.click('event', e.date);
-  assert.doesNotMatch(f.modals.at(-1), /并入/);
+  assert.ok(f.modals.at(-1).includes('并入本段的 ' + e.merged.length + ' 个满足日：'));
   f.click('action', 'csv');
-  const lines = f.downloads.at(-1)[1].replace(/^\uFEFF/, '').split('\r\n');
+  let lines = f.downloads.at(-1)[1].replace(/^﻿/, '').split('\r\n');
   assert.equal(lines.length, r.episodes.length + 1);
-  assert.ok(!lines[0].includes('相近满足日') && !lines[0].includes('并入的满足日'));
-  // An old address that asked for merged segments counts every day too.
-  const old = fixture({ hash:'#condition-study?gap=21&h=1,2,5,21&r1=~-2' });
-  assert.ok((await old.settle()).includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(lines[0].includes('"条件","相近满足日","观察期交易日"') && lines[0].includes('"信号收盘","并入的满足日"'));
+  assert.ok(lines.find(line => line.includes('"' + e.date + '"')).includes('"合并 21 个交易日内"'));
+  assert.ok(lines.some(line => line.includes('"' + e.date + '"') && line.includes('"' + e.merged.join(' ') + '"')));
+
+  // Each day on its own: the window stays in place, greyed out, and the page reads days again.
+  f.spacing(1);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?gap=1&h=1,2,5,21&r1=~-2');
+  const days = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, gap:1, horizons:[1, 2, 5, 21] });
+  assert.equal(days.episodes.length, r.matchingDays, 'every merged day becomes a sample of its own');
+  assert.ok(html.includes('data-cs-gap="1" aria-pressed="true">每天单独计</button><button type="button" class="" data-cs-gap="21" aria-pressed="false">合并为一段</button></div>' +
+    '<span class="cs-gap-menu is-idle" title="选择后改为合并为一段"><div id="cs-gap">合并范围：21 个交易日内 · 约1个月</div></span>'));
+  assert.ok(html.includes('匹配 <b>' + days.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('<h2>逐日记录</h2><p>每个满足条件的交易日都是信号日 · ' + days.episodes.length + ' 天</p>'));
+  assert.ok(html.includes('每个满足日单独计；相近日期的较长期限结果大量重叠'));
+  assert.doesNotMatch(html, /天并入所在段|并入 \d+ 天 · 至/);
+  assert.equal(days.summary[1].n + days.summary[1].pending + days.summary[1].gap, days.episodes.length, 'every counted day has a 1-day result or a status');
+  f.click('event', days.episodes[0].date);
+  assert.doesNotMatch(f.modals.at(-1), /并入本段/);
+  f.click('action', 'csv');
+  lines = f.downloads.at(-1)[1].replace(/^﻿/, '').split('\r\n');
+  assert.equal(lines.length, days.episodes.length + 1);
+  assert.ok(lines[1].includes('"每天单独计"'));
+
+  // Picking a window while each day counts merges again with that window; merging again returns to the last one.
+  f.ui.choose('gap', '63');
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?gap=63&h=1,2,5,21&r1=~-2');
+  assert.ok(html.includes('匹配 <b>' + C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, gap:63, horizons:[1, 2, 5, 21] }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
+  f.spacing(1);
+  html = await f.settle();
+  assert.ok(html.includes('data-cs-gap="63" aria-pressed="false">合并为一段') && html.includes('合并范围：63 个交易日内 · 约3个月'));
+  f.spacing(63);
+  await f.settle();
+  assert.equal(f.location.hash, '#condition-study?gap=63&h=1,2,5,21&r1=~-2');
+  f.ui.choose('gap', '21');
+  await f.settle();
+  assert.equal(f.location.hash, '#condition-study?h=1,2,5,21&r1=~-2', 'the default window stays out of the address');
+  // An address with a window the page does not offer falls back to the default.
+  const odd = fixture({ hash:'#condition-study?gap=7&h=1,2,5,21&r1=~-2' });
+  assert.ok((await odd.settle()).includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段'));
 });
 
 test('an episode opens its own path, outcomes, fall and readings', async () => {
@@ -787,7 +834,7 @@ test('the chart tooltip follows the keyboard and the pointer, and hides when foc
   key('ArrowRight', true);
   assert.equal(lines()[0], '信号后 21 个交易日');
   assert.ok(lines().includes(pct(spread.get(21).median - 100) + ' 中位数'));
-  assert.ok(lines().includes(spread.get(21).n + ' 天 有数据的样本'));
+  assert.ok(lines().includes(spread.get(21).n + ' 段 有数据的样本'));
   assert.ok(!lines().some(x => x.endsWith('最新')));
   key('Home');
   assert.equal(lines()[0], '信号前 63 个交易日');
@@ -887,11 +934,11 @@ test('each indicator explains itself, and the match explains why it ticked or sk
   assert.ok(rule.includes('依次尝试 ' + C.fitOrder.length + ' 项：距252日高点、近21日、近5日、当日、距200日线、VIX、波动率、近3日、近63日。'));
   assert.ok(rule.includes('其余项目不自动尝试，可手动勾选或填写。'));
   const kept = fit.steps.find(s => s.kept), keptAt = C.fitOrder.indexOf(kept.id) + 1;
-  assert.ok(pop(kept.id).includes('按参照日匹配第 ' + keptAt + ' 项：') && pop(kept.id).includes('加入时仍有 ' + kept.episodes + ' 天，已勾选。'), kept.id);
+  assert.ok(pop(kept.id).includes('按参照日匹配第 ' + keptAt + ' 项：') && pop(kept.id).includes('加入时仍有 ' + kept.episodes + ' 段，已勾选。'), kept.id);
   const skipped = fit.steps.find(s => s.band && !s.kept);
-  assert.ok(pop(skipped.id).includes('加入时只剩 ' + skipped.episodes + ' 天，少于 10 天，未勾选'), skipped.id);
+  assert.ok(pop(skipped.id).includes('加入时只剩 ' + skipped.episodes + ' 段，少于 10 段，未勾选'), skipped.id);
   const now = r.previews[skipped.id].episodes;
-  if (now !== skipped.episodes) assert.ok(pop(skipped.id).includes('按现有条件勾选会剩 ' + now + ' 天'));
+  if (now !== skipped.episodes) assert.ok(pop(skipped.id).includes('按现有条件勾选会剩 ' + now + ' 段'));
   assert.ok(pop('rsi14').includes('按参照日匹配不尝试此项。勾选后按参照日读数取 '), 'a reading outside the automatic list says so');
   assert.match(pop('ddMax'), /收盘比 2001 年数据起点以来的最高收盘低多少/);
   assert.match(pop('vix'), /研究纳斯达克100时也用它/);
@@ -901,7 +948,7 @@ test('each indicator explains itself, and the match explains why it ticked or sk
   f.toggle('rsi14', true);
   const manual = await f.settle();
   const after = id => manual.match(new RegExp('<div id="cs-info-' + id + '" class="cs-info-pop" popover>(.*?)</div>'))?.[1] || '';
-  assert.match(after('rsi14'), /已勾选 (?:[≥≤] \d+|\d+ 至 \d+)，范围随参照日；取消勾选后匹配 \d+ 天。/);
+  assert.match(after('rsi14'), /已勾选 (?:[≥≤] \d+|\d+ 至 \d+)，范围随参照日；取消勾选后匹配 \d+ 段。/);
   assert.match(after('up'), /勾选后按参照日读数取 |参照日读数未知/);
 });
 
@@ -928,15 +975,16 @@ test('an info popover opens under its button, inside the window, and upward near
 test('old 指数大跌 links open here with the same settings', async () => {
   const f = fixture();
   await f.settle();
-  assert.equal(f.ui.legacy('#drop-study'), '#condition-study?obs=2&r1=~-5&recov=no');
+  assert.equal(f.ui.legacy('#drop-study'), '#condition-study?obs=2&gap=1&r1=~-5&recov=no');
   assert.equal(f.ui.legacy('#drop-study?threshold=7&wait=5&group=recovered&recovery=high&trend=below&market=spx'),
-    '#condition-study?market=spx&obs=5&basis=high&dropsPct=7&r1=~-7&ma200p=~0&recov=yes');
+    '#condition-study?market=spx&obs=5&basis=high&gap=1&dropsPct=7&r1=~-7&ma200p=~0&recov=yes');
   const g = fixture({ hash:f.ui.legacy('#drop-study?threshold=3&repeat=first') });
   const html = await g.settle();
   assert.ok(html.includes('<div id="cs-wait">信号后观察期：2 个交易日</div>'));
+  assert.ok(html.includes('data-cs-gap="1" aria-pressed="true">每天单独计'));
   assert.ok(html.includes('data-cs-choice="recov" data-value="no" aria-pressed="true"'));
   assert.ok(html.includes('近 21 日跌超 <input class="cs-param" type="number" inputmode="decimal" data-cs-param="dropsPct" value="3"'));
-  const expected = C.study(g.frameFor({ wait:2, params:{ dropsPct:3 } }), { conditions:{ r1:{ lo:null, hi:-3 }, drops:{ lo:0, hi:0 }, recov:{ lo:0, hi:0 } } });
+  const expected = C.study(g.frameFor({ wait:2, params:{ dropsPct:3 } }), { conditions:{ r1:{ lo:null, hi:-3 }, drops:{ lo:0, hi:0 }, recov:{ lo:0, hi:0 } }, gap:1 });
   assert.ok(html.includes('匹配 <b>' + expected.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
 });
 
@@ -1155,7 +1203,7 @@ test('a reference date lists the situations of that close followed every day and
   assert.match(f.location.hash, /&maN=[-\d~]+&runN=~-1&maSlope=(?:0~|~0)$/);
   for (const id of ['maN', 'runN', 'maSlope']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
   const inZone = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:zone.conditions }).episodes.length;
-  assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(html).includes(useButton(zone.key, true)));
+  assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 段') && cardOf(html).includes(useButton(zone.key, true)));
 });
 
 test('adding a situation keeps the conditions on the page, narrows a row both name to the overlap, says why when the two cannot hold together, and either button pressed again takes it out', async () => {
@@ -1167,7 +1215,7 @@ test('adding a situation keeps the conditions on the page, narrows a row both na
   const use = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:key } } : null } });
   const add = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-add]' ? { dataset:{ csAdd:key } } : null } });
   const go = hash => { f.location.hash = hash; return f.done(); };
-  const count = html => html.match(/匹配 <b>([\d,]+)<\/b> 个交易日/)?.[1];
+  const count = html => html.match(/匹配 <b>([\d,]+)<\/b> 段/)?.[1];
   // With no condition on the page there is nothing to add to: the button stays, greyed out, and says so when pressed.
   assert.ok(listed(s).every(e => cardOf(html).includes(useButton(e.key, false))));
   add(zone.key);
@@ -1331,7 +1379,7 @@ test('a fall from the 252-day high, VIX at 22 or above and an oversold RSI each 
       const typedHtml = await f.settle();
       assert.equal(f.location.hash, '#condition-study?date=' + (date === f.data.asOf ? 'latest' : date) + '&' + typed(e.conditions));
       const matched = C.study(f.frameFor(), { conditions:e.conditions }).episodes.length;
-      assert.ok(typedHtml.includes('匹配 <b>' + matched.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(typedHtml).includes(useButton(e.key, true)), e.key);
+      assert.ok(typedHtml.includes('匹配 <b>' + matched.toLocaleString('zh-CN') + '</b> 段') && cardOf(typedHtml).includes(useButton(e.key, true)), e.key);
       press({ dataset:{ csSituation:e.key } });
       await f.settle();
     }
@@ -1458,7 +1506,7 @@ test('a big drop not yet won back stays on the card every day, by how long ago i
   f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:e.key } } : null } });
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&dropsPct=3&sinceOpen=7~18&openRecovery=-5~59');
-  assert.ok(html.includes('匹配 <b>' + C.study(f.frameFor({ params:{ dropsPct:3 } }), { conditions:e.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + C.study(f.frameFor({ params:{ dropsPct:3 } }), { conditions:e.conditions }).episodes.length.toLocaleString('zh-CN') + '</b> 段'));
   // In English the name, the fall and both rows read in full.
   assert.deepEqual(untranslated(cardOf(html)), []);
   assert.equal(I18n.translate(f.data.dates[a] + ' 跌 6.40%，收复比例 30.0%', { lang:'en' }), 'Fell 6.40% on ' + f.data.dates[a] + '; recovery 30.0%');
@@ -1489,7 +1537,7 @@ test('a crossing names its line and how long the close stayed on the other side;
   assert.equal(f.location.hash, '#condition-study?date=latest&maNDays=200&runN=1~1&runNp=~-5');
   for (const id of ['runN', 'runNp']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
   const typedIn = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:e.conditions }).episodes.length;
-  assert.ok(html.includes('匹配 <b>' + typedIn.toLocaleString('zh-CN') + '</b> 个交易日'));
+  assert.ok(html.includes('匹配 <b>' + typedIn.toLocaleString('zh-CN') + '</b> 段'));
   assert.deepEqual(untranslated(cardOf(html)), []);
   // A fall of 6.4% nine sessions before the latest close, half won back, then won back in full on the latest close.
   closes = walk(2600, 2);
@@ -1574,4 +1622,21 @@ test('the card names the missing VIX or other-index history that leaves situatio
   card = cardOf(await p.done());
   assert.ok(card.includes('<p class="cs-ev-note">缺标普500日线，与标普500比较的 ' + peerFamilies + ' 项未判断。</p>'));
   assert.ok(!card.includes('cs-ev-note">缺 VIX'), 'VIX is there');
+});
+
+test('the conditions, chart, results and records read in English whether nearby days are merged or each day counts', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&h=1,2,5,21' });
+  // From the conditions to the end of the page: the toggle, the match line, the fit notes and previews, the chart, the
+  // results and the records. Text cut around a row's inline inputs is translated as one sentence on the page, so only the
+  // wording that names segments, days or merging is checked here.
+  const counting = html => untranslated(html.slice(html.indexOf('<section class="cs-conditions')))
+    .filter(t => /段|天|并入|合并|单独计|相近满足日|逐日/.test(t) && t !== '日均线上方连续天数');
+  let html = await f.settle();
+  assert.ok(html.includes('合并为一段') && html.includes('逐段记录') && html.includes('并入 '));
+  assert.deepEqual(counting(html), []);
+  f.spacing(1);
+  html = await f.settle();
+  assert.ok(html.includes('cs-gap-menu is-idle') && html.includes('逐日记录'));
+  assert.deepEqual(counting(html), []);
+  assert.equal(I18n.translate('选择后改为合并为一段', { lang:'en' }), 'Picking a window merges nearby days into one period');
 });

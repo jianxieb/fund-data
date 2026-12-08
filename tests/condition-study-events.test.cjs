@@ -193,7 +193,7 @@ test('only situations that fewer than 1% of counted days share are judged; the m
   for (const h of H) assert.deepEqual(first.cells[h], { n:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } });
 });
 
-test('each situation counts the days the page counts once it is applied, for every history range, observation period and horizon', () => {
+test('each situation counts the days the page counts once it is applied and each day counts on its own, for every history range, observation period and horizon', () => {
   // The card follows the page's horizons, the one- to four-day ones included.
   const HS = [1, 2, 3, 4, ...H];
   for (const [source, era, wait] of [[view, 'all', 0], [earlyView, 'exclude_dotcom', 0], [frameAt(view, {}, 2), 'all', 2]]) {
@@ -204,7 +204,7 @@ test('each situation counts the days the page counts once it is applied, for eve
       const frame = frameAt(source, e.params, wait);
       assert.deepEqual(Object.keys(e.cells).map(Number), HS);
       for (const h of HS) {
-        const study = C.study(frame, { conditions:e.conditions, era, horizons:[h], ref }), sum = study.summary[h], cell = e.cells[h];
+        const study = C.study(frame, { conditions:e.conditions, gap:1, era, horizons:[h], ref }), sum = study.summary[h], cell = e.cells[h];
         assert.deepEqual([cell.n, close(cell.upPct, sum.upPct), close(cell.median, sum.median), close(cell.low, sum.low.median)], [sum.n, true, true, true], e.key + ' ' + h + ' ' + era + ' ' + wait);
         // Separate periods: each starts h sessions or more after the one before.
         const starts = study.episodes.filter(x => x.outcomes[h].status === 'complete').map(x => x.index).sort((a, b) => a - b);

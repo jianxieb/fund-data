@@ -393,6 +393,7 @@
     // CSV: market condition, moving-average and midterm studies
     '行情截至': 'Quotes as of',
     '条件来源': 'Condition source',
+    '并入的满足日': 'Merged qualifying dates',
     '观察期交易日': 'Observation-window trading days',
     '信号收盘': 'Signal close',
     '期末收盘': 'Closing level at the end',
