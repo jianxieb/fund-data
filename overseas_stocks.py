@@ -26,6 +26,33 @@ EVIDENCE = json.loads((DATA / 'overseas-stock-evidence.json').read_text())['comp
 RESEARCH = json.loads((DATA / 'overseas-stock-research.json').read_text())
 HISTORY_PATH = DATA / 'us-financial-history.json'
 SEC_HISTORY = json.loads(HISTORY_PATH.read_text()).get('companies', {}) if HISTORY_PATH.exists() else {}
+
+
+def published_history(path=DATA / 'overseas-stocks.js'):
+    try:
+        line = next(l for l in path.read_text().splitlines() if l.startswith('var OVERSEAS_STOCKS='))
+        return {r['symbol']: r.get('financialHistory', {}) for r in json.loads(line.split('=', 1)[1].rstrip(';'))}
+    except (OSError, StopIteration, ValueError, KeyError, TypeError):
+        return {}
+
+
+PUBLISHED_HISTORY = published_history()
+
+
+def retain_published_periods(facts, published):
+    """Keep published periods newer than the source now returns.
+
+    Providers can list an early-reported quarter (for example EPS only) and
+    later withdraw it. Dropping it would move fundamentalsAsOf backwards and
+    reject the whole refresh; the published record keeps its own source/date
+    until the provider returns that period again.
+    """
+    for prefix, rows in facts.items():
+        latest = max(rows) if rows else ''
+        for period, record in published.get(prefix, {}).items():
+            if period > latest:
+                rows[period] = dict(record)
+    return facts
 METRICS = ['TotalRevenue', 'NetIncome', 'TotalOperatingIncomeAsReported', 'GrossProfit',
            'StockholdersEquity', 'OperatingCashFlow', 'DilutedEPS']
 UA = {'User-Agent': 'Mozilla/5.0'}
@@ -358,6 +385,7 @@ def build_stock(company, end, offline=False):
                 rows[key].update(entry.get(prefix, {}))
                 rows[key].update(reportDate=entry['reportDate'], dateBasis='issuer_report_end',
                     sourceUrl=entry['sourceUrl'], publishedAt=entry.get('publishedAt'), note=entry.get('note'))
+    retain_published_periods(facts, PUBLISHED_HISTORY.get(symbol, {}))
     try:
         financials = financial_summary(facts)
     except ValueError as exc:

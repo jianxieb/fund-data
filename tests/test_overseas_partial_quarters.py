@@ -168,3 +168,27 @@ class PartialOverseasQuarterTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WithdrawnProviderQuarterTests(unittest.TestCase):
+    def test_withdrawn_early_quarter_keeps_the_published_record_and_date(self):
+        july = {'period': '2026-07', 'reportDate': '2026-07-26', 'TotalRevenue': 9.1e9, 'NetIncome': 2.5e9}
+        october = {'period': '2026-10', 'reportDate': '2026-10-31', 'dateBasis': 'provider_month_end',
+                   'DilutedEPS': 3.4, 'sourceUrl': 'https://finance.yahoo.com/quote/AMAT/financials/'}
+        published = {'quarterly': {'2026-07': july, '2026-10': october}, 'annual': {}}
+        facts = {'quarterly': {'2026-07': dict(july)}, 'annual': {}}
+        stocks.retain_published_periods(facts, published)
+        self.assertEqual(facts['quarterly']['2026-10'], october)
+        self.assertEqual(stocks.financial_summary(facts)['reportDate'], '2026-10-31')
+
+    def test_source_period_replaces_the_published_record(self):
+        published = {'quarterly': {'2026-10': {'period': '2026-10', 'DilutedEPS': 3.4}}}
+        fresh = {'period': '2026-10', 'DilutedEPS': 3.4, 'TotalRevenue': 9.9e9, 'NetIncome': 2.7e9}
+        facts = {'quarterly': {'2026-10': dict(fresh)}}
+        stocks.retain_published_periods(facts, published)
+        self.assertEqual(facts['quarterly']['2026-10'], fresh)
+
+    def test_published_history_reads_the_saved_rows(self):
+        history = stocks.published_history()
+        self.assertIn('2026-10', history['AMAT']['quarterly'])
+        self.assertEqual(stocks.published_history(Path('/nonexistent/overseas-stocks.js')), {})
