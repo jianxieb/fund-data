@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-10-07",
+  "checkedAt": "2026-12-08",
   "companies": {
     "LITE": [
       {
@@ -25,6 +25,22 @@
       }
     ],
     "NVDA": [
+      {
+        "providerPeriod": "2026-10",
+        "reportDate": "2026-10-25",
+        "publishedAt": "2026-11-17",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+        "quarterly": {
+          "TotalRevenue": 115844000000.0,
+          "GrossProfit": 86676000000.0,
+          "TotalOperatingIncomeAsReported": 77520000000.0,
+          "NetIncome": 65287000000.0,
+          "OperatingCashFlow": 48253000000.0,
+          "StockholdersEquity": 266666000000.0,
+          "DilutedEPS": 2.7
+        },
+        "note": "2027财年第三季度截至2026-10-25；金额取自业绩发布中的合并利润表、资产负债表与现金流量表（百万美元）。"
+      },
       {
         "providerPeriod": "2026-07",
         "reportDate": "2026-07-26",
@@ -58,6 +74,18 @@
       }
     ],
     "TSM": [
+      {
+        "providerPeriod": "2026-09",
+        "reportDate": "2026-09-30",
+        "publishedAt": "2026-10-15",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+        "currency": "TWD",
+        "quarterly": {
+          "TotalRevenue": 1494240000000,
+          "ListingDilutedEPSUSD": 4.6
+        },
+        "note": "业绩发布以十亿新台币保留两位小数：营业收入14942.4亿元新台币；每ADR摊薄EPS 4.60美元。"
+      },
       {
         "providerPeriod": "2026-06",
         "reportDate": "2026-06-30",
@@ -161,6 +189,16 @@
     ],
     "NEE": [
       {
+        "providerPeriod": "2026-09",
+        "reportDate": "2026-09-30",
+        "publishedAt": "2026-10-21",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/37634/000075330826000077/neeq32026exhibit99.htm",
+        "quarterly": {
+          "TotalRevenue": 8090000000.0
+        },
+        "note": "业绩发布的初步分部表：FPL 54.21亿、NEER 25.16亿、公司及其他1.53亿美元，合计80.90亿美元营业收入。"
+      },
+      {
         "providerPeriod": "2026-06",
         "reportDate": "2026-06-30",
         "publishedAt": "2026-07-24",
@@ -196,6 +234,16 @@
       }
     ],
     "DUK": [
+      {
+        "providerPeriod": "2026-09",
+        "reportDate": "2026-09-30",
+        "publishedAt": "2026-11-05",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000048/er-20260930xearningsreleas.htm",
+        "quarterly": {
+          "TotalRevenue": 9104000000.0
+        },
+        "note": "业绩发布合并经营表：受监管电力86.77亿、受监管燃气3.58亿、非监管及其他0.69亿美元，合计91.04亿美元。"
+      },
       {
         "providerPeriod": "2026-06",
         "reportDate": "2026-06-30",
@@ -392,6 +440,33 @@
           }
         },
         "note": "原始EPS另存，按2026-09-02一拆二换算当前上市每股口径；不改变收入利润或净资产。"
+      }
+    ],
+    "AMAT": [
+      {
+        "providerPeriod": "2026-10",
+        "reportDate": "2026-10-25",
+        "publishedAt": "2026-11-12",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm",
+        "quarterly": {
+          "TotalRevenue": 10409000000.0,
+          "GrossProfit": 5251000000.0,
+          "TotalOperatingIncomeAsReported": 3658000000.0,
+          "NetIncome": 2718000000.0,
+          "OperatingCashFlow": 3300000000.0,
+          "StockholdersEquity": 26106000000.0,
+          "DilutedEPS": 3.4
+        },
+        "annual": {
+          "TotalRevenue": 34446000000.0,
+          "GrossProfit": 17219000000.0,
+          "TotalOperatingIncomeAsReported": 11087000000.0,
+          "NetIncome": 10088000000.0,
+          "OperatingCashFlow": 8868000000.0,
+          "StockholdersEquity": 26106000000.0,
+          "DilutedEPS": 12.62
+        },
+        "note": "2026财年第四季度及全年截至2026-10-25；金额取自业绩发布中的合并报表（百万美元）。"
       }
     ]
   }

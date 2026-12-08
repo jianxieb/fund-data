@@ -118,10 +118,12 @@ class OverseasStockTests(unittest.TestCase):
             metric = 'quarterly' + key
             entries.append({'meta': {'symbol': ['NVDA'], 'type': [metric]}, metric: [{'asOfDate': '2026-07-31', 'periodType': '3M', 'currencyCode': 'USD', 'reportedValue': {'raw': amount}}]})
         payload = {'timeseries': {'result': entries}}
-        parsed = stocks.parse_facts(payload, 'NVDA', 'USD')
-        self.assertAlmostEqual(stocks.financial_summary(parsed)['operatingMargin'], 1.8)
-        payload['timeseries']['result'] = entries[:-1]
-        self.assertIsNone(stocks.financial_summary(stocks.parse_facts(payload, 'NVDA', 'USD'))['operatingMargin'])
+        # Isolate the provider rows from NVDA's saved issuer-filing overlays.
+        with patch.dict(stocks.EVIDENCE, {}, clear=True):
+            parsed = stocks.parse_facts(payload, 'NVDA', 'USD')
+            self.assertAlmostEqual(stocks.financial_summary(parsed)['operatingMargin'], 1.8)
+            payload['timeseries']['result'] = entries[:-1]
+            self.assertIsNone(stocks.financial_summary(stocks.parse_facts(payload, 'NVDA', 'USD'))['operatingMargin'])
 
     def test_overseas_equities_are_stocks_in_portfolio_universe(self):
         assets = {r['id']: r for r in portfolio.universe()}
