@@ -193,7 +193,7 @@
       '<a href="#' + route + '"' + (state.route === route ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
     return head(...args) + '<nav class="event-study-nav" aria-label="事件类型">' + links + '</nav>';
   }
-  function conditionStudy() { return window.ChanghengConditionStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download }); }
+  function conditionStudy() { return window.ChanghengConditionStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download, toast }); }
   function midtermStudy() { return window.ChanghengMidtermStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download }); }
   function maStudy() { return window.ChanghengMAStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download }); }
   function financialEvents() { return window.ChanghengFinancialEvents.view({ head, render }); }

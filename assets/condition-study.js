@@ -639,6 +639,41 @@
     return Object.keys(result.conditions).length === ids.length && ids.every(id => result.conditions[id] && C.formatRange(result.conditions[id]) === C.formatRange(e.conditions[id])) &&
       Object.entries(e.params).every(([k, v]) => st.params[k] === v);
   };
+  // Adding a situation keeps every condition on the page and narrows it: a row both name keeps only the overlap, typed, and
+  // the situation's other rows join as typed ones. A lookback has one length on the page and ranges with no overlap match
+  // no day, so either leaves the page as it is and says why. Null when there is nothing to add to or the page already is
+  // the situation; `within` when the page's conditions already meet it; otherwise the selection to write.
+  function stackOf(e) {
+    if (!Object.keys(result.conditions).length || inUse(e)) return null;
+    const base = picked();
+    for (const [k, v] of Object.entries(e.params)) {
+      const m = st.params[k] === v ? null : C.metrics.find(x => x.param === k && (base.conditions[x.id] || base.follow.includes(x.id)));
+      if (m) return { issue:'当前条件用「' + label(m) + '」，这一情形用「' + label(m, { ...st.params, [k]:v }) + '」，无法叠加' };
+    }
+    const conditions = { ...base.conditions };
+    let follow = base.follow, changed = Object.entries(e.params).some(([k, v]) => st.params[k] !== v);
+    for (const [id, range] of Object.entries(e.conditions)) {
+      const now = result.conditions[id], end = (a, b, pick) => a === null ? b : b === null ? a : pick(a, b);
+      const merged = now ? { lo:end(now.lo, range.lo, Math.max), hi:end(now.hi, range.hi, Math.min) } : { ...range };
+      if (now && C.rangeIssue(id, merged) === 'order') return { issue:'「' + label(C.byId[id]) + '」的范围与当前条件没有重叠，无法叠加' };
+      if (now && merged.lo === now.lo && merged.hi === now.hi) continue;
+      conditions[id] = merged;
+      follow = follow.filter(x => x !== id);
+      changed = true;
+    }
+    return changed ? { next:{ conditions, follow, params:{ ...st.params, ...e.params } } } : { within:true };
+  }
+  // Use replaces the page's conditions with the situation's; add keeps them and adds the situation's, when they can hold
+  // together.
+  function situationActions(e) {
+    const used = inUse(e), stack = stackOf(e), key = esc(e.key);
+    const use = '<button type="button" class="btn cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '"' + (stack ? ' title="以这一情形替换现有条件"' : '') + '>' +
+      (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+    const add = !stack ? '' : stack.within ? '<button type="button" class="btn cs-ev-add" disabled>✓ 已在条件中</button>' :
+      '<button type="button" class="btn cs-ev-add" data-cs-add="' + key + '"' + (stack.issue ? ' aria-disabled="true" title="' + esc(stack.issue) + '"' :
+        ' title="保留现有条件，再加上这一情形"') + '>＋ 叠加条件</button>';
+    return '<span class="cs-ev-actions">' + use + add + '</span>';
+  }
   // Horizons in a row read as one stretch: 1周至3个月; others are listed.
   function stretch(list, all) {
     const runs = [];
@@ -732,11 +767,8 @@
     else if (!s.tracked.length && !s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘' + unfollowed(s) + '，也没有碰上历史上少见的情形。</p>' + eventGaps(s);
     else {
       const span = 2 + 2 * s.horizons.length;
-      const rows = list => list.map(e => {
-        const used = inUse(e);
-        const use = '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + esc(e.key) + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-        return eventRows(esc(eventName(e)), e.cells, s.horizons, use, fallNote(e.fall) + stayNote(e.stay) + spellNote(e, s.track) + pairNote(e.pair));
-      }).join('');
+      const rows = list => list.map(e => eventRows(esc(eventName(e)), e.cells, s.horizons, situationActions(e),
+        fallNote(e.fall) + stayNote(e.stay) + spellNote(e, s.track) + pairNote(e.pair))).join('');
       const group = (title, note, list, none) => '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' +
         (list.length ? rows(list) : '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
       body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
@@ -1049,13 +1081,24 @@
     else return;
     write(next);
   }
+  // The listed situation a button names.
+  const situation = key => card?.main && [...card.main.tracked, ...card.main.events].find(x => x.key === key);
   // A situation's ranges replace the page's conditions as typed ones, with the lookbacks it needs.
   function applySituation(key) {
-    const e = card?.main && [...card.main.tracked, ...card.main.events].find(x => x.key === key);
+    const e = situation(key);
     if (!e) return;
     drafts.clear();
     const state = readState(), conditions = Object.fromEntries(Object.entries(e.conditions).map(([id, range]) => [id, { ...range }]));
     write({ ...state, manual:true, conditions, follow:[], params:{ ...state.params, ...e.params } });
+  }
+  // Adding keeps the other conditions and any row still waiting for a typed number; a reason shows when they cannot hold
+  // together.
+  function addSituation(key) {
+    const e = situation(key), stack = e && stackOf(e);
+    if (!stack || stack.within) return;
+    if (stack.issue) { H.toast(stack.issue); return; }
+    for (const id of Object.keys(e.conditions)) drafts.delete(id);
+    write({ ...readState(), manual:true, ...stack.next });
   }
   function askWait() {
     H.openModal(H.modalTitle('自定义观察期', '信号日之后观察的交易日数；后续收益从观察期末收盘起算。') +
@@ -1175,8 +1218,10 @@
     }
     const pick = target.closest?.('[data-cs-choice]');
     if (pick && result) { pickChoice(pick.dataset.csChoice, pick.dataset.value); return; }
-    const situation = target.closest?.('[data-cs-situation]');
-    if (situation && result) { applySituation(situation.dataset.csSituation); return; }
+    const use = target.closest?.('[data-cs-situation]');
+    if (use && result) { applySituation(use.dataset.csSituation); return; }
+    const add = target.closest?.('[data-cs-add]');
+    if (add && result) { addSituation(add.dataset.csAdd); return; }
     const button = target.closest?.('[data-cs-action]');
     if (!button || button.disabled) return;
     switch (button.dataset.csAction) {

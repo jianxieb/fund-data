@@ -36,7 +36,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   const assets = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, kind:'index', currency:'USD', basis:'price_index' }));
   if (badIdentity) assets[0].basis = 'etf_price';
   let ticks = 0;
-  const location = { hash }, listeners = {}, downloads = [], modals = [], renders = [], state = { fail, fetches:[] }, nodes = {}, paints = [];
+  const location = { hash }, listeners = {}, downloads = [], modals = [], renders = [], toasts = [], state = { fail, fetches:[] }, nodes = {}, paints = [];
   const vixRow = { id:'index:^VIX', code:'^VIX', basis:'implied_volatility_index', status:'available', first:vix[0][0], asOf:vix.at(-1)[0],
     historyUrl:'data/condition-study/VIX-0123456789abcdef.json', sha256:'0'.repeat(64), ...(vixMode === 'stale' ? { refreshMissing:'source timed out' } : {}) };
   const vixHistory = { schemaVersion:1, id:vixRow.id, basis:vixRow.basis, field:'CLOSE', closedSessionsOnly:true, first:vixRow.first, asOf:vixRow.asOf,
@@ -79,7 +79,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   const H = { head:(_, title, desc) => '<h1>' + title + '</h1><p>' + desc + '</p>',
     menu:(id, label, choices, value) => '<div id="' + id + '">' + label + '：' + choices.find(x => x[0] === value)?.[1] + '</div>',
     render:() => renders.push(ui.view(H)), openModal:html => modals.push(html), modalTitle:(title, subtitle) => '<h2>' + title + '</h2><p>' + subtitle + '</p>',
-    download:(...args) => downloads.push(args) };
+    download:(...args) => downloads.push(args), toast:message => toasts.push(message) };
   // Each control is found by the attribute the page listens for.
   function press(selector, target) { listeners.click({ target:{ closest:s => s === selector ? target : null } }); }
   const click = (kind, value) => kind === 'event' ? press('[data-cs-event]', { dataset:{ csEvent:value } }) : press('[data-cs-action]', { dataset:{ csAction:value }, disabled:false });
@@ -130,7 +130,7 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   const data = C.compute(series, ['ok', 'stale'].includes(vixMode) ? { vix } : {});
   // Both index files are the same walk here, so the other index's move equals the index's own.
   const frameFor = (options = {}) => C.frame(data, { peer:series, ...options });
-  return { ui, H, series, vix, highs, data, view:frameFor(), frameFor, first, location, listeners, downloads, modals, renders, state, nodes,
+  return { ui, H, series, vix, highs, data, view:frameFor(), frameFor, first, location, listeners, downloads, modals, renders, toasts, state, nodes,
     click, chip, choice, toggle, enter, param, setDate, submitWait, settle, flush, done };
 }
 const checked = (html, id) => new RegExp('id="cs-' + id + '-on"[^>]*\\schecked').test(html);
@@ -1039,7 +1039,13 @@ const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.
   groupHtml(s, '持续跟踪', followText(s.track), s.tracked, unfollowedText(s.track, vixKnown(s)) + '。') + groupHtml(s, '少见情形', '历史上不到 1% 的交易日才有', s.events, '没有碰上历史上少见的情形。');
 // The situations the card lists, in its order.
 const listed = s => [...s.tracked, ...s.events];
-const useButton = (key, used) => '<button type="button" class="text-link cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '">' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+// A situation's buttons: use it in place of the page's conditions and, while the page has other conditions, add it to them;
+// `add` is 'add', 'within' (the conditions already meet it) or the reason the two cannot hold together.
+const useTag = (key, used, titled) => '<button type="button" class="btn cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '"' +
+  (titled ? ' title="以这一情形替换现有条件"' : '') + '>' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
+const addTag = (key, add) => add === 'within' ? '<button type="button" class="btn cs-ev-add" disabled>✓ 已在条件中</button>' :
+  '<button type="button" class="btn cs-ev-add" data-cs-add="' + key + '"' + (add === 'add' ? ' title="保留现有条件，再加上这一情形"' : ' aria-disabled="true" title="' + add + '"') + '>＋ 叠加条件</button>';
+const useButton = (key, used, add = null) => '<span class="cs-ev-actions">' + useTag(key, used, !!add) + (add ? addTag(key, add) : '') + '</span>';
 const subtitle = date => '<p>' + date + ' 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现</p>';
 // Horizons in a row read as one stretch.
 function stretch(list, all) {
@@ -1128,7 +1134,7 @@ test('a reference date lists the situations of that close followed every day and
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(e.params) + typed(e.conditions));
   assert.ok(cardOf(html).includes(useButton(e.key, true)), 'the card stays and knows which situation is in use');
-  assert.ok(listed(s).filter(x => x.key !== e.key).every(x => cardOf(html).includes(useButton(x.key, false))));
+  assert.ok(listed(s).filter(x => x.key !== e.key).every(x => cardOf(html).includes('<span class="cs-ev-actions">' + useTag(x.key, false, true) + '<button type="button" class="btn cs-ev-add"')));
   for (const id of Object.keys(e.conditions)) assert.ok(checked(html, id) && rowOf(html, id).includes('>手动填写<'), id);
   for (const id of Object.keys(e.conditions).filter(id => C.byId[id].param))
     assert.ok(rowOf(html, id).includes('data-cs-param="' + C.byId[id].param + '" value="' + e.params[C.byId[id].param] + '"'), id + ' at its lookback');
@@ -1144,6 +1150,69 @@ test('a reference date lists the situations of that close followed every day and
   for (const id of ['maN', 'runN', 'maSlope']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
   const inZone = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:zone.conditions }).episodes.length;
   assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(html).includes(useButton(zone.key, true)));
+});
+
+test('adding a situation keeps the conditions on the page, narrows a row both name to the overlap, and says why when the two cannot hold together', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  let html = await f.done();
+  const s = C.events(f.view, { ref:f.data.last }), en = t => I18n.translate(t, { lang:'en' });
+  const [zone, dd, open] = ['zone', 'ddZone', 'open'].map(family => s.tracked.find(e => e.family === family));
+  assert.ok(zone && dd && open, 'the latest close is under the 200-day line, below its high and after a big drop not yet won back');
+  const use = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:key } } : null } });
+  const add = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-add]' ? { dataset:{ csAdd:key } } : null } });
+  const go = hash => { f.location.hash = hash; return f.done(); };
+  const count = html => html.match(/匹配 <b>([\d,]+)<\/b> 个交易日/)?.[1];
+  // With no condition on the page there is nothing to add to.
+  assert.ok(listed(s).every(e => cardOf(html).includes(useButton(e.key, false))) && !html.includes('cs-ev-add'));
+  // Used, the zone under the 200-day line is the page's conditions, and the big drop adds to it: the page counts the days
+  // both hold on, each at its lookback, and both are then in the conditions.
+  use(zone.key);
+  html = await f.settle();
+  assert.ok(cardOf(html).includes(useButton(zone.key, true)) && cardOf(html).includes(useButton(open.key, false, 'add')));
+  add(open.key);
+  html = await f.settle();
+  const both = { ...zone.conditions, ...open.conditions }, params = { ...zone.params, ...open.params };
+  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(params) + typed(both));
+  const matched = C.study(f.frameFor({ params }), { conditions:both }).episodes.length;
+  assert.equal(count(html), matched.toLocaleString('zh-CN'));
+  assert.ok(matched < C.study(f.frameFor({ params }), { conditions:zone.conditions }).episodes.length, 'adding narrows the match');
+  for (const e of [zone, open]) assert.ok(cardOf(html).includes(useButton(e.key, false, 'within')), e.key);
+  assert.ok(cardOf(html).includes(useButton(dd.key, false, 'add')));
+  // A row both name keeps only the overlap, typed; a row that follows the reference date keeps following it.
+  const { lo, hi } = dd.conditions.dd252;
+  await go('#condition-study?date=latest&r21=ref&dd252=' + (lo - 3) + '~' + (lo + 2));
+  add(dd.key);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&r21=ref&dd252=' + lo + '~' + Math.min(lo + 2, hi));
+  assert.ok(cardOf(html).includes(useButton(dd.key, false, 'within')));
+  // Added to the automatic match, the matched rows keep following the reference date.
+  const fit = C.fit(f.view, { ref:f.data.last });
+  assert.ok(Object.keys(zone.conditions).every(id => !fit.conditions[id]));
+  await go('#condition-study?date=latest');
+  add(zone.key);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&maNDays=200&' + C.metrics.filter(m => fit.conditions[m.id] || zone.conditions[m.id])
+    .map(m => m.id + '=' + (zone.conditions[m.id] ? C.formatRange(zone.conditions[m.id]) : 'ref')).join('&'));
+  assert.equal(count(html), C.study(f.frameFor({ params:zone.params }), { conditions:{ ...fit.conditions, ...zone.conditions } }).episodes.length.toLocaleString('zh-CN'));
+  // A lookback has one length on the page, so the 200-day zone cannot join a row read at 50 days, and ranges with no
+  // overlap match no day: the button says why, pressing it says so again, and the page stays as it was.
+  const clash = '当前条件用「收盘相对 50 日均线」，这一情形用「收盘相对 200 日均线」，无法叠加';
+  html = await go('#condition-study?date=latest&maNDays=50&maN=-5~5');
+  assert.ok(cardOf(html).includes(useButton(zone.key, false, clash)));
+  add(zone.key);
+  await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&maNDays=50&maN=-5~5');
+  const apart = '「距 252 日最高收盘」的范围与当前条件没有重叠，无法叠加', below = '#condition-study?date=latest&dd252=' + (lo - 5) + '~' + (lo - 1);
+  html = await go(below);
+  assert.ok(cardOf(html).includes(useButton(dd.key, false, apart)));
+  add(dd.key);
+  await f.settle();
+  assert.equal(f.location.hash, below);
+  assert.deepEqual(f.toasts, [clash, apart]);
+  assert.deepEqual([clash, apart, '＋ 叠加条件', '✓ 已在条件中', '以这一情形替换现有条件', '保留现有条件，再加上这一情形'].map(en), [
+    'The current conditions use “Close versus the 50-day average” and this situation uses “Close versus the 200-day average”, so it cannot be added',
+    'The range for “Below the 252-day high close” does not overlap the current conditions, so it cannot be added',
+    '+ Add to conditions', '✓ Already in the conditions', 'Replace the current conditions with this situation', 'Keep the current conditions and add this situation']);
 });
 
 test('the line under the reference match reads in English whether every condition was kept or some were left out', async () => {
@@ -1245,6 +1314,9 @@ test('a fall from the 252-day high, VIX at 22 or above and an oversold RSI each 
       press({ dataset:{ csSituation:e.key } });
       await f.settle();
     }
+    // The next close starts with no condition, so its situations offer only to be used.
+    f.click('action', 'clear');
+    await f.settle();
   }
   // Without VIX the quiet close says nothing about it; the note names the missing VIX history.
   const g = fixture({ hash:'#condition-study?date=latest&mode=manual', vixMode:'down' });
