@@ -26,8 +26,9 @@ const rowIds = html => [...html.matchAll(/data-stock-row="([^"]+)"/g)].map(x=>x[
 
 test('one cumulative list deduplicates all research and has no round navigation', () => {
   const f=fixture(), all=f.api.companies();
-  assert.ok(all.length>=100);
-  assert.ok(all.every(c=>['us','cn'].includes(c.market)));
+  assert.ok(all.length>=80);
+  assert.ok(all.every(c=>c.market==='us'), 'A-share research was retired on 2026-12-08');
+  assert.match(f.html,/股价快照 \/ 美元/);
   assert.ok(rowIds(f.html).includes('VICR'), 'legacy US market spelling must remain visible');
   assert.equal(new Set(all.map(c=>c.market+':'+c.id)).size,all.length);
   for (const id of ['BLZE','TSSI','VKTX','AMPX','AEHR','GCT']) assert.ok(rowIds(f.html).includes(id),id);
@@ -85,16 +86,6 @@ test('each company preserves dated evidence, readable business and currency in t
   assert.match(f.modal,/636.64/);assert.match(f.modal,/盘前/);
   f.click('potential-screen-detail','QNST');assert.match(f.modal,/50.025/);
   f.click('potential-screen-detail','AMPX');assert.match(f.modal,/打开公司既有材料/);
-});
-
-test('existing market controls expose A shares directly and do not mix currencies', () => {
-  const f=fixture();f.H.market='cn';f.H.render();
-  for (const id of ['688050','688389','300832','688582']) assert.ok(rowIds(f.html).includes(id),id);
-  assert.doesNotMatch(f.html,/A股暂无本轮|stock-market-nav|potential-market/);
-  assert.match(f.html,/股价快照 \/ 人民币/);
-  f.click('potential-screen-detail','688582');
-  assert.match(f.modal,/30.70 元/);assert.doesNotMatch(f.modal,/股价 30.70 美元/);
-  f.H.market='us';f.H.render();assert.ok(!rowIds(f.html).includes('688582'));
 });
 
 test('unified download includes every company and escapes source text in the product', () => {

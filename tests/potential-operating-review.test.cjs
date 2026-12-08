@@ -34,7 +34,7 @@ test('new discoveries extend the cumulative input without duplicates and resolve
   const { researchSections } = await import('../scripts/potential_research_sections.mjs');
   const prior = require('../data/potential-screening-round4.json');
   const old = new Set([prior, require('../data/potential-screening-prior.json'), require('../data/potential-stocks.json')].flatMap(d => [...d.companies, ...d.comparisons || []]).map(c=>c.id));
-  assert.ok(data.companies.length >= 29);
+  assert.ok(data.companies.length >= 21);
   assert.equal(data.newScreenCount, data.companies.length);
   assert.equal(new Set(data.companies.map(c=>c.id)).size, data.companies.length);
   assert.ok(data.companies.every(c=>!old.has(c.id)));
@@ -78,14 +78,3 @@ test('a strong storage operating case still does not prove tenfold net profit af
 });
 
 // Evidence-only reviews must not fabricate a tenfold model just to render facts.
-test('an evidence-only CNY review renders without a dollar quote or PE assumptions', async () => {
-  const { researchSections } = await import('../scripts/potential_research_sections.mjs');
-  const c = structuredClone(data.companies.find(c=>c.id==='688630'));
-  c.quote = quotes.quotes.find(q=>q.symbol===c.id);
-  const sections=researchSections(c);
-  assert.equal(c.quote.priceUsd,undefined);
-  assert.equal(c.research.hurdle,undefined);
-  assert.ok(sections.some(s=>s.title.includes('费用摊薄')));
-  assert.ok(sections.every(s=>s.title!=='当前价格要求多大的利润'));
-  assert.doesNotMatch(JSON.stringify(sections),/NaN|undefined/);
-});

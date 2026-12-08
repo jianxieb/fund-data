@@ -38,8 +38,6 @@
     '海外指数与ETF基准': 'Overseas index & ETF benchmarks',
     '人民币风险缺汇率': 'RMB risk missing exchange rate',
     '完整人民币日风险缺少实际汇率（{0}）；未沿用美元风险或填补汇率': 'Full RMB daily risk lacks the actual exchange rate ({0:date}); USD risk was not reused and the rate was not filled in',
-    '股票观察清单': 'Stock watchlist',
-    '历史收益已重算 {0} / {1}': 'Historical returns recomputed {0} / {1}',
     '历史收益已复算 {0} / {1}': 'Historical returns recomputed {0} / {1}',
     '扩展基金研究池': 'Extended fund research pool',
     '申赎费率缺项': 'Subscription/redemption fees missing',

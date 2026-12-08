@@ -33,27 +33,3 @@ export function dataServiceFunding(c, M, sources, n) {
   out += table(['乐观收入对应净营运占用比例假设','终点占用 / 百万美元'],a.workingCapitalRatios.map(r=>[n(r*100)+'%',n(bull.revenue*r)]));
   return out + a.fundingNote + '\n\n' + sources(['inod-q','inod-atm']) + '\n\n';
 }
-
-export function chemicalScreenAudit(c, M, sources, n) {
-  const a=c.audit,f=a.cash,s=a.capital;
-  const money=rows=>rows.map(([label,...values])=>[label,...values.map(v=>n(v,6))]);
-  let out='#### 化学品收入、回款与产能阶段\n\n';
-  out+=table(['2026H1 / 百万元','收入','成本','毛利率'],a.products.map(p=>[p.label,n(p.revenue,6),n(p.cost,6),n((1-p.cost/p.revenue)*100)+'%']));
-  out+=a.businessNote+'\n\n';
-  out+=table(['现金桥 / 百万元','金额'],money([['期初现金等价物',f.start],['经营现金',f.operating],['投资现金',f.investing],['筹资现金',f.financing],['汇率影响',f.fx],['期末现金等价物',f.end],['另有受限资金',f.restricted],['另有交易性金融资产',f.tradingAssets]]));
-  out+=table(['现金与营运资金 / 百万元','金额'],money([['经营现金减资本开支',f.operating-f.capex],['理财/投资收回',f.investmentRecovered],['投资收益收现',f.investmentIncome],['投资购买',-f.investmentPaid],['借款',f.borrowed],['还款',-f.repaid],['分红及付息',-f.dividendsInterest],['其他筹资流出',-f.otherFinancing],['期末应收净额',f.receivables],['期初应收净额',f.priorReceivables],['应收票据',f.notes],['应收融资',f.receivablesFinancing],['存货',f.inventory],['短期借款',f.shortDebt]]));
-  out+=a.cashNote+'\n\n'+sources(['tiancheng-h1'])+'\n\n';
-  out+='#### 激励目标、库存股过户与H股筹划\n\n';
-  out+=table(['收入考核年度','目标 / 百万元'],s.targets.map(p=>[p.year,n(p.revenue)]));
-  out+=table(['首次授予预计费用年度','金额 / 百万元'],s.expenseByYear.map((v,i)=>[2026+i,n(v,4)]));
-  out+=a.capitalNote+'\n\n'+sources(['tiancheng-old-vest','tiancheng-grant','tiancheng-plan','tiancheng-h'])+'\n\n';
-  out+='#### 当前买入价与未来股数压力\n\n';
-  out+=table(['条件（均为研究假设）','期末股数 / 百万','归母净利率','PE','十倍所需收入 / 亿元','相对2026考核目标'],a.hurdleCases.map(p=>{
-    const rev=c.price.value*10*p.shares/p.margin/p.pe;
-    return [p.label,n(p.shares,6),n(p.margin*100)+'%',p.pe,n(rev/100),n(rev/c.anchorRevenue)+'×'];
-  }));
-  const p=M.project({price:c.price,shares:{value:c.shares},financials:{anchorRevenue:null}}, {...a.scaleExample,dividends:0});
-  out+=`收入 ${n(a.scaleExample.revenue/100,4)}亿元、净利率 ${n(a.scaleExample.margin*100)}%、${a.scaleExample.pe}倍PE、期末 ${n(a.scaleExample.shares)}百万股，对应 ${n(p.price)}元、股价 ${n(p.priceMultiple)}倍。${a.scaleNote}\n\n`;
-  out+=a.milestones.map(m=>'- '+m.when+'：'+m.test).join('\n')+'\n\n';
-  return out;
-}

@@ -226,7 +226,6 @@
     '搜索名称、代码或行业': 'Search name, code or sector',
     '全部市场': 'All markets',
     '境内': 'Domestic',
-    '隐藏科创板 / 创业板个股': 'Hide STAR Market / ChiNext stocks',
     '添加{*}': 'Add {*0}',
     '{*}的历史收益与回撤': '{*0}: historical return and drawdown',
     '{*}的分配本金': '{*0}: allocated principal',

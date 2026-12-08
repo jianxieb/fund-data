@@ -2,7 +2,7 @@
 export function operatingScreenAudit(c, M, sources, n) {
   const a = c.audit;
   if (a?.kind !== 'operating_screen') return '';
-  const unit = c.currency === 'USD' ? '美元' : '人民币';
+  const unit = c.currency === 'USD' ? '美元' : c.currency;
   const table = (headers, rows) => '| ' + headers.join(' | ') + ' |\n| ' + headers.map(() => '---').join(' | ') + ' |\n' + rows.map(r => '| ' + r.map(v => typeof v === 'number' ? n(v, 6) : v).join(' | ') + ' |').join('\n') + '\n\n';
   let out = '#### 报表利润与现金\n\n';
   out += table(['期间 / 百万' + unit, '收入', '毛利率', '集团营业利润', a.netLabel || '归母净利', '经营现金'], a.periods.map(p => [p.label, p.revenue, n((1-p.cost/p.revenue)*100) + '%', p.operating, p.net, p.operatingCash ?? '未单列季度数']));

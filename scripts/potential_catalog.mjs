@@ -1,32 +1,21 @@
 // One company list for the product. Source files retain the evidence's provenance.
 const legacyBusinesses = {
   AMPX: ['materials', '设计和销售高能量密度硅负极电芯，面向无人机、电动航空等客户。'],
-  '688389': ['health', '销售临床诊断仪器、配套试剂及治疗康复设备。'],
   ACMR: ['semis', '向晶圆厂销售清洗、电镀及其他半导体工艺设备。'],
   INOD: ['software', '为AI模型开发商提供训练数据、评测和数据工程服务。'],
   OUST: ['semis', '销售激光雷达及感知软件，用于工业、交通和机器人。'],
-  '688050': ['health', '销售人工晶状体、角膜塑形镜和隐形眼镜等眼科产品。'],
   AEHR: ['semis', '向芯片厂销售老化测试设备、接触器及配套服务。'],
-  '300832': ['health', '销售化学发光免疫分析仪器及持续消耗的检测试剂。'],
-  '688603': ['materials', '为PCB及先进封装制造提供电子化学品。'],
   PDFS: ['software', '为半导体制造提供良率、测试和生产数据分析软件。'],
-  '300054': ['materials', '供应半导体抛光材料、显示材料及打印耗材。'],
   RDW: ['space', '为航天和国防客户提供太空基础设施、任务组件及无人系统。'],
-  '603061': ['semis', '制造用于半导体封装测试的分选机。'],
   COHU: ['semis', '供应半导体测试、检测和处理设备及接触器。'],
-  '688677': ['health', '供应医用内窥镜光学器件、组件和成像产品。'],
   GCT: ['consumer', '经营大件商品交易与仓储物流平台。'],
-  '688150': ['materials', '供应OLED发光材料及相关中间体。'],
   VICR: ['semis', '销售高密度电源转换模块，并许可相关电源技术。'],
-  '688361': ['semis', '为晶圆制造提供量测与缺陷检测设备。'],
   XPER: ['software', '向电视及汽车客户提供娱乐软件、内容发现和广告服务。'],
   CEVA: ['semis', '许可无线连接、感知和边缘AI芯片IP，并收取量产版税。'],
   AIP: ['semis', '向芯片设计商许可片上互联及验证相关IP。'],
-  '688167': ['semis', '提供半导体激光、光学组件及光通信相关产品。'],
   AOSL: ['semis', '设计和制造计算、消费及工业应用的功率半导体。'],
   HIMX: ['semis', '设计显示驱动芯片、图像及光学相关芯片。'],
-  AMBA: ['semis', '设计用于汽车、安防和机器人视觉的边缘AI芯片。'],
-  '688582': ['semis', '设计和销售MEMS惯性传感器及相关芯片。']
+  AMBA: ['semis', '设计用于汽车、安防和机器人视觉的边缘AI芯片。']
 };
 const groups = [
   ['infra', '数据中心与电力'], ['semis', '半导体与电子'],
@@ -49,7 +38,7 @@ const remap = (value, ids) => typeof value === 'string' ? (ids.get(value) || val
   : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k,v])=>[k,remap(v,ids)])) : value;
 function canonicalMarket(value) {
   const market=String(value).toLowerCase();
-  if (!['us','cn'].includes(market)) throw new Error('Unsupported research market: '+value);
+  if (market!=='us') throw new Error('Unsupported research market: '+value);
   return market;
 }
 export function buildCatalog(history, legacy) {
@@ -74,7 +63,7 @@ export function buildCatalog(history, legacy) {
         reviewedAt:original.reviewedAt || d.reviewedAt,
         quoteSource:ids.get('screen-quotes'), priceBasis:d.priceBasis,
         priorityRank:original.priorityRank ?? (c.selected ? 10 : c.priority==='次级观察' ? 30 : c.research?.modelStatus==='withdrawn' ? 100 : 60),
-        quote:{...c.quote, priceValue:c.quote.priceValue ?? c.quote.priceUsd, currency:c.quote.currency || (c.market==='cn'?'CNY':'USD')}
+        quote:{...c.quote, priceValue:c.quote.priceValue ?? c.quote.priceUsd, currency:c.quote.currency || 'USD'}
       });
       companies.push(c);
     }

@@ -1,7 +1,7 @@
 {
   "retrievedAt": "2026-10-19",
   "source": "web.finance / Yahoo chart",
-  "note": "美股为逐项标注的盘前／盘后美元报价；新增A股为人民币收盘报价。原始供应商市值不作估值依据：IES、Nova、CECO等存在拆股、收购或稀释后的股数差异；关键估值采用公告股数并注明口径。",
+  "note": "美股为逐项标注的盘前／盘后美元报价。原始供应商市值不作估值依据：IES、Nova、CECO等存在拆股、收购或稀释后的股数差异；关键估值采用公告股数并注明口径。",
   "quotes": [
     {
       "symbol": "BLZE",
@@ -203,78 +203,6 @@
       "sessionLabel": "盘前",
       "label": "10月19日 · 盘前",
       "marketCapUse": "reference_only"
-    },
-    {
-      "symbol": "688630",
-      "priceValue": 300.25,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:00:01",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/688630.SS?range=5d&interval=1d"
-    },
-    {
-      "symbol": "603929",
-      "priceValue": 114.65,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:00:00",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/603929.SS?range=5d&interval=1d"
-    },
-    {
-      "symbol": "688652",
-      "priceValue": 135.54,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:00:02",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/688652.SS?range=5d&interval=1d"
-    },
-    {
-      "symbol": "603757",
-      "priceValue": 58.37,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:00:00",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/603757.SS?range=5d&interval=1d"
-    },
-    {
-      "symbol": "301018",
-      "priceValue": 74.33,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:04:40",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/301018.SZ?range=5d&interval=1d"
-    },
-    {
-      "symbol": "002837",
-      "priceValue": 44.46,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:04:09",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/002837.SZ?range=5d&interval=1d"
-    },
-    {
-      "symbol": "300990",
-      "priceValue": 105.07,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:04:07",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/300990.SZ?range=5d&interval=1d"
-    },
-    {
-      "symbol": "688102",
-      "priceValue": 24.84,
-      "currency": "CNY",
-      "tradeTimeUtc": "2026-10-19 07:00:00",
-      "sessionLabel": "收盘",
-      "label": "10月19日 · 收盘",
-      "sourceUrl": "https://query1.finance.yahoo.com/v8/finance/chart/688102.SS?range=5d&interval=1d"
     }
   ]
 }

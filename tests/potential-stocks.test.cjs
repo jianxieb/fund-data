@@ -21,8 +21,8 @@ test('stockholder return divides terminal value by diluted shares, not starting 
 });
 
 test('cash dividends stay separate from the price multiple and compound over five years', () => {
-  const c = byId('688389'), base = M.scenario(c, 'base'), p = M.project(c, base);
-  near(p.totalMultiple - p.priceMultiple, 2.5 / 10.82);
+  const c = byId('AMPX'), base = { ...M.scenario(c, 'base'), dividends: 2.5 }, p = M.project(c, base);
+  near(p.totalMultiple - p.priceMultiple, 2.5 / c.price.value);
   near(M.returnPercent(10, false), 900);
   near(M.returnPercent(10, true), (10 ** .2 - 1) * 100);
   near(M.returnPercent(0, true), -100);
@@ -61,8 +61,8 @@ test('the price start, provenance, unit build and scenario claims reconcile for 
     assert.equal(q.currency, c.currency);
     assert.equal(c.price.asOf, data.priceDate);
     assert.equal(c.price.basis, 'regular_close_unadjusted');
-    const ids = [c.financials.source, c.shares.source, ...(c.shares.sources || []), ...c.facts.flatMap(f => f.sources), ...c.guidance.flatMap(g => g.sources), ...c.fundingSources, ...c.marketTest.sources, ...c.alternatives.flatMap(a => a.sources), ...c.calibration.flatMap(a => a.sources), ...(c.financingCheck?.sources || []), ...(c.earningsAdjustment?.sources || []), ...(c.productCheck?.sources || []), ...(c.profitCheck?.sources || []), ...(c.cashCheck?.sources || []), ...(c.ownershipCheck?.sources || [])];
-    for (const audit of [c.cashAudit, c.awardAudit, c.dilutionAudit, c.liquidityCheck, c.medicalAudit, c.diagnosticAudit, c.sensingAudit, c.dataServiceAudit]) ids.push(...(audit?.sources || []));
+    const ids = [c.financials.source, c.shares.source, ...(c.shares.sources || []), ...c.facts.flatMap(f => f.sources), ...c.guidance.flatMap(g => g.sources), ...c.fundingSources, ...c.marketTest.sources, ...c.alternatives.flatMap(a => a.sources), ...c.calibration.flatMap(a => a.sources), ...(c.financingCheck?.sources || []), ...(c.earningsAdjustment?.sources || []), ...(c.profitCheck?.sources || []), ...(c.cashCheck?.sources || []), ...(c.ownershipCheck?.sources || [])];
+    for (const audit of [c.cashAudit, c.awardAudit, c.dilutionAudit, c.liquidityCheck, c.sensingAudit, c.dataServiceAudit]) ids.push(...(audit?.sources || []));
     ids.forEach(id => assert.ok(sourceIds.has(id), `${c.id}: unknown source ${id}`));
     if (c.marketTest.kind === 'segment_growth') {
       near(c.marketTest.parts.reduce((sum, p) => sum + p.reportedRevenue, 0), c.financials.revenue);
@@ -70,13 +70,6 @@ test('the price start, provenance, unit build and scenario claims reconcile for 
         near(p.baseRevenue, p.reportedRevenue * 2);
         assert.ok(p.priorRevenue > 0 && p.revenue > 0);
         assert.equal(p.units, undefined, 'do not invent device counts from revenue');
-      }
-    } else if (c.marketTest.kind === 'annual_segments') {
-      near(c.marketTest.parts.reduce((sum,p)=>sum+p.baseRevenue,0), c.diagnosticAudit.history.annual.revenue);
-      assert.equal(c.marketTest.targetYear - c.marketTest.baseYear, 6, '2025 annual actual to 2031 is six years, independent of five-year stock return');
-      for (const p of c.marketTest.parts) {
-        assert.ok(p.baseRevenue > 0 && p.revenue > 0);
-        assert.equal(p.units, undefined, 'new installations must not become the active installed base');
       }
     } else for (const p of c.marketTest.parts) {
       if (p.kind === 'annual_revenue') {
@@ -111,115 +104,6 @@ test('the price start, provenance, unit build and scenario claims reconcile for 
       }
     };
     checkSources(c.audit);
-  }
-});
-
-test('Novelbeam reconciles consolidated cash with parent profit and keeps all investing and financing uses', () => {
-  const c=data.comparisons.find(c=>c.id==='688677'),a=c.audit,e=a.earnings,f=a.cash,p=a.periods.at(-1);
-  near(p.revenue-p.cost-e.surcharge-e.selling-e.admin-e.research-e.finance+e.otherIncome+e.investment+e.fairValue+e.creditLoss+e.assetLoss+e.disposal,p.operating);
-  near(p.operating+e.nonOperatingIncome-e.nonOperatingExpense-e.tax,e.totalNet);
-  near(e.totalNet-e.minorityNet,p.net);
-  near(e.totalNet+e.cashAdjustments.reduce((s,x)=>s+x,0),f.operating);
-  near(f.assetDisposals-f.capex-f.investPaid,f.investing);
-  near(f.borrowed-f.debtRepaid-f.dividendAndInterest-f.buyback-f.leaseCash-f.dividendFees,f.financing);
-  near(f.start+f.operating+f.investing+f.financing+f.fx,f.end);
-  near(f.operating-f.capex,41.64838203);
-  assert.equal(f.capexPrepaid,0,'a balance-sheet equipment prepayment is not a second cash outflow');
-  assert.match(a.cashNote,/0\.436.*未见独立净额解释/);
-});
-
-test('Novelbeam preserves the repair disclosure gap and separates customer revenue from receivables', () => {
-  const c=data.comparisons.find(c=>c.id==='688677'),a=c.audit,p=a.products;
-  near(p.current.reduce((s,x)=>s+x,0),a.periods[1].revenue);
-  near(p.prior.reduce((s,x)=>s+x,0),a.periods[0].revenue);
-  near(p.cost.reduce((s,x)=>s+x,0),a.periods[1].cost);
-  near(p.largestCustomer/a.periods[1].revenue,.701459353550748);
-  assert.notEqual(p.largestCustomer/a.periods[1].revenue,p.largestReceivableShare);
-  assert.ok(p.current[2]/p.prior[2]-1<.002);
-  assert.ok((p.current[2]+p.current[3])/p.prior[2]-1<.11);
-  assert.equal(p.repairGrowthReconciled,false);
-  assert.equal(p.reportedRepairGrowthApprox,.3);
-  assert.equal(p.newOpticsGrossMarginVerified,null);
-  assert.equal(p.expected2026Units,100000);
-  assert.ok(p.expected2026Units<p.newOpticsOrderUnits);
-  assert.ok(p.ownBrand2025Selling+p.ownBrand2025Research>p.ownBrand2025BroaderScope);
-  for(const parts of p.scenarioParts) near(Object.entries(parts).filter(([k])=>k!=='id').reduce((s,[,v])=>s+v,0),a.scenarios.find(s=>s.id===parts.id).revenue);
-});
-
-test('Novelbeam treasury-funded awards restore outstanding shares once and financing uses a separate denominator', () => {
-  const c=data.comparisons.find(c=>c.id==='688677'),a=c.audit,k=a.capital,f=a.funding;
-  near(k.registered-k.treasuryAfter,k.outstanding);
-  near(k.treasuryBefore+k.newBuyback,k.treasuryAfter);
-  near(k.outstanding+k.treasuryResaleAssumed+k.granted+k.reservedNotGranted+k.futureAwardsAssumed,k.preFinancingShares);
-  near(k.registered+k.newAwardIssuedAssumed,k.preFinancingShares);
-  assert.equal(k.postJuneFullAwardLedgerVerified,false);
-  assert.equal(k.granted,.8);assert.equal(k.reservedNotGranted,.2);
-  assert.ok(!Object.hasOwn(k,'controllerIssuance'),'shareholder transfers do not finance the issuer');
-  for(const s of a.scenarios) {
-    near(s.shares,k.preFinancingShares+f.paths[s.id].netRaise/(1-f.feeRate)/c.price.value);
-    const company={price:c.price,shares:{value:c.shares},financials:{anchorRevenue:null}};
-    near(M.project(company,s).price,s.revenue*s.margin*s.pe/s.shares);
-  }
-  for(const h of a.hurdleCases) {
-    const revenue=c.price.value*10*h.shares/h.margin/h.pe;
-    near(revenue*h.margin*h.pe/h.shares/c.price.value,10);
-  }
-});
-
-test('Novelbeam cash restrictions, lagged dividends and low-price funding stress reconcile', () => {
-  const c=data.comparisons.find(c=>c.id==='688677'),a=c.audit,f=a.funding,k=a.capital;
-  near(f.startCash,f.cashAtJune-f.ipoBankReserved-f.temporaryFundsReturnReserved-f.debtAndLeaseCarryingReserved-f.postJuneBuyback-f.uncalledFundReserved+f.h2FreeCashAssumed);
-  near(f.openingNetRaise,19.73175716);
-  for(const [id,path] of Object.entries(f.paths)) {
-    let cash=f.startCash+f.openingNetRaise,previousRevenue=f.anchorRevenueAssumed,previousNet=680*.23,raised=f.openingNetRaise;
-    for(const y of path.years) {
-      near(y.net,y.revenue*y.margin);near(y.da,y.revenue*f.daRatio);
-      near(y.workingCapital,(y.revenue-previousRevenue)*f.workingCapitalRatio);
-      near(y.dividend,id==='bear'?0:previousNet*.3);
-      near(y.fcf,y.net+y.da-y.capex-y.workingCapital-y.dividend-f.newLeaseCashPerYear);
-      near(y.netRaise,Math.max(0,f.minimumCash-cash-y.fcf));
-      cash+=y.fcf+y.netRaise;raised+=y.netRaise;near(y.cashEnd,cash);
-      previousRevenue=y.revenue;previousNet=y.net;
-    }
-    near(path.netRaise,raised);
-  }
-  let stress=f.startCash+f.openingNetRaise,previousRevenue=f.anchorRevenueAssumed,raised=f.openingNetRaise;
-  for(const y of f.years) {
-    near(y.stressFcf,y.revenue*(y.margin-f.stressMarginReduction)+y.da-y.capex-f.stressExtraCapexPerYear-(y.revenue-previousRevenue)*f.stressWorkingCapitalRatio-f.newLeaseCashPerYear);
-    near(y.stressNetRaise,Math.max(0,f.minimumCash-stress-y.stressFcf));
-    stress+=y.stressFcf+y.stressNetRaise;raised+=y.stressNetRaise;
-    near(stress,y.stressCashEnd);previousRevenue=y.revenue;
-  }
-  near(raised,f.stressNetRaise);near(raised,421.73175716);
-  for(const x of f.priceCases) {
-    near(x.financingShares,raised/(1-f.feeRate)/x.price);
-    near(x.futureAwardShares,Math.max(k.futureAwardsAssumed,k.futureAwardValueStress/x.price));
-    near(x.totalShares,k.outstanding+k.treasuryResaleAssumed+k.granted+k.reservedNotGranted+x.futureAwardShares+x.financingShares);
-    near(x.priceMultiple,2200*.19*22.5/x.totalShares/c.price.value);
-  }
-  assert.ok(f.priceCases.at(-1).priceMultiple<f.priceCases[0].priceMultiple);
-  const bull=a.scenarios.find(s=>s.id==='bull');
-  near(f.paths.bull.dividendCash,427.62);
-  near(f.bullDividendPerOriginalShareConservative,427.62/bull.shares);
-  near(f.bullWealthMultiple,(2200*.27*30/bull.shares+427.62/bull.shares)/c.price.value);
-});
-
-test('Novelbeam new dossier exposes the evidence gaps and scenarios in both outputs', () => {
-  const c=data.comparisons.find(c=>c.id==='688677'),sourceIds=new Set(data.sources.map(s=>s.id));
-  c.sources.forEach(id=>assert.ok(sourceIds.has(id)));
-  c.audit.sections.flatMap(s=>s.sources).forEach(id=>assert.ok(sourceIds.has(id)));
-  const q=quotes.find(q=>q.symbol===c.price.symbol);
-  near(c.price.value,Math.round(q.observations.at(-1).close*100)/100);
-  assert.equal(q.observations.at(-1).date,'2026-10-16');
-  const f=fixture();f.H.market='cn';f.api.handleInput({value:'688677'});f.H.render();f.click('potential-comparisons');
-  const md=fs.readFileSync('docs/research/potential-stocks-2026-10-18.md','utf8').split('海泰新光 · 688677').at(-1);
-  for(const output of [f.modal,md]) {
-    assert.match(output,/维修披露存在未解释差异/);
-    assert.match(output,/70\.15%/);assert.match(output,/93\.05/);
-    assert.match(output,/低利润、垫资与低价融资压力/);
-    assert.match(output,/2\.36×/);
-    assert.match(output,/2032年分红未计入/);
-    assert.doesNotMatch(output,/NaN|undefined/);
   }
 });
 
@@ -342,36 +226,8 @@ test('PDF Solutions reconciles cash, capitalized compensation, primary issuance 
   assert.match(a.cashNote,/未担保残值/);
 });
 
-test('Dinglong separates acquisition cash, disposal cash, minorities and convertible dilution', () => {
-  const c=data.comparisons.find(c=>c.id==='300054'),a=c.audit,f=a.cash,s=a.capital,b=a.acquisition;
-  near(f.start+f.operating+f.investing+f.financing+f.fx,f.end);
-  near(f.investRecovered+f.investIncome+f.ppeDisposals-f.capex-f.investPaid-f.acquisitionNet-f.otherInvesting,f.investing);
-  near(f.equityCash+f.borrowed-f.debtRepaid-f.dividendsAndInterest-f.leaseCash,f.financing);
-  near(f.disposalNetOut+f.otherInvestingRest,f.otherInvesting);
-  near(f.operating-f.capex,276.50575984);
-  near(b.cashPaid-b.acquiredCash,f.acquisitionNet);
-  near(b.consideration-b.netAssetsAttributable,b.goodwill);
-  assert.equal(b.netIncome,null,'redacted acquiree earnings must remain unknown');
-  assert.equal(b.operatingCash,null,'redacted acquiree cash must remain unknown');
-  near(s.juneRegistered+s.q3ConvertedShares+s.q3OtherIncrease,s.septRegistered);
-  near(c.shares,s.septRegistered);
-  near(s.convertibleFace/s.conversionPrice,32.04892177589852);
-  assert.match(c.shareBasis,/含138.562万股回购专户股份/);
-  assert.match(a.cashNote,/不能再从净现金重复扣一次/);
-  assert.ok(a.sections.some(s=>s.paragraphs.some(p=>p.includes('未来转股不能再计一次现金'))));
-  const forecast=a.preliminary;
-  assert.equal(forecast.asOf,'2026-10-09');
-  assert.equal(forecast.audited,false);
-  assert.equal(forecast.operatingCash,null,'earnings guidance cannot fill a missing quarter cash flow');
-  near(forecast.parentNetRange[0]-forecast.adjustedNetRange[0],forecast.nonRecurringApprox);
-  near(forecast.parentNetRange[1]-forecast.adjustedNetRange[1],forecast.nonRecurringApprox);
-  near(c.anchorRevenue,forecast.revenueApprox*4/3);
-  near(forecast.photoresistApprox,10.24);
-  assert.ok(a.periods.every(p=>p.label!=='2026前三季度'),'preliminary results stay separate from statement periods');
-});
-
 test('comparison scenarios and tenfold hurdles use their own diluted denominators', () => {
-  for(const id of ['PDFS','300054','RDW','603061','COHU']) {
+  for(const id of ['PDFS','RDW','COHU']) {
     const c=data.comparisons.find(c=>c.id===id),a=c.audit;
     const company={price:c.price,shares:{value:c.shares},financials:{anchorRevenue:null}};
     assert.deepEqual(a.scenarios.map(s=>s.id),['bear','base','bull']);
@@ -393,7 +249,7 @@ test('comparison scenarios and tenfold hurdles use their own diluted denominator
 
 test('new comparison dossiers expose financial evidence and scenario conditions', () => {
   const f=fixture();
-  for(const [id,market,name,amount,source] of [['PDFS','us','PDF Solutions','4.59','pdfs20260630_10q'],['300054','cn','鼎龙股份','2.39','1225596727'],['RDW','us','Redwire','4.19','000181981026000124'],['603061','cn','金海通','1.65','12607453.PDF'],['COHU','us','Cohu','2.91','cohu20260627_10q']]) {
+  for(const [id,market,name,amount,source] of [['PDFS','us','PDF Solutions','4.59','pdfs20260630_10q'],['RDW','us','Redwire','4.19','000181981026000124'],['COHU','us','Cohu','2.91','cohu20260627_10q']]) {
     f.H.market=market;
     f.api.handleInput({value:id});f.H.render();f.click('potential-comparisons');
     assert.match(f.modal,new RegExp(name));
@@ -403,69 +259,6 @@ test('new comparison dossiers expose financial evidence and scenario conditions'
     assert.match(f.modal,/十倍反算/);
     assert.ok(f.modal.includes(source));
     assert.doesNotMatch(f.modal,/undefined|NaN/);
-  }
-});
-
-test('JHT reconciles reported profit, working capital and all cash activities', () => {
-  const a=data.comparisons.find(c=>c.id==='603061').audit,p=a.periods.at(-1),e=a.earnings,f=a.cash;
-  near(p.revenue-p.cost-e.surcharge-e.selling-e.admin-e.research-e.finance+e.otherIncome+e.investment+e.fairValue+e.creditLoss+e.assetLoss+e.disposal,p.operating);
-  near(p.operating+e.nonOperatingIncome-e.nonOperatingExpense-e.tax,p.net);
-  near(p.net+e.cashAdjustments.reduce((sum,v)=>sum+v,0),p.operatingCash);
-  near(e.cashAdjustments.at(-1),e.sbc);
-  near(f.start+f.operating+f.investing+f.financing+f.fx,f.end);
-  near(f.investRecovered+f.investIncome+f.assetDisposals-f.investPaid-f.capex,f.investing);
-  near(f.borrowed-f.debtRepaid-f.dividendAndInterest-f.leaseCash-f.issueFeePrepaid,f.financing);
-  near(f.operating-f.capex,-66.90175688);
-});
-
-test('JHT separates dated preliminary earnings, capacity moves and existing employee shares', () => {
-  const c=data.comparisons.find(c=>c.id==='603061'),a=c.audit,p=a.products,s=a.capital,r=a.collections;
-  near(p.mix.reduce((sum,x)=>sum+x.revenue,0),p.h1DeviceRevenueApprox);
-  near(p.deviceAverageDerived*p.h1Sales,p.h1DeviceRevenueApprox);
-  near(p.h1DeviceRevenueApprox+p.h1OtherRevenueDerived,a.periods.at(-1).revenue);
-  const cap=p.capacity;
-  near(cap.tianjinPlanned+cap.malaysiaPlanned+cap.newShanghaiPlanned,cap.oldMovedTotal);
-  near(cap.oldMovedTotal+cap.oldShanghai,cap.oldRetainedTotal);
-  for(const v of p.scenarioUnits) near(v.units*v.price+v.partsAndOther,a.scenarios.find(s=>s.id===v.id).revenue);
-  near(s.preTransfer*s.transferFactor,c.shares);
-  assert.ok(Math.abs(s.esopBeforeTransfer*s.transferFactor-s.esopIncluded)<=.000001,'transfer rounding within one share');
-  assert.ok(s.esopUnlocked<=s.esopInitialAfterTransfer && s.esopIncluded<c.shares);
-  assert.equal(s.actualConversionPrice,null,'a proposed bond has no assumed actual conversion price');
-  assert.equal(c.shareDate,s.date);
-  assert.equal(r.asOf,'2026-08-18');
-  assert.ok(r.cohorts[0].date>r.cohorts[1].date,'collection cohorts have unequal follow-up windows');
-  assert.equal(r.demoCutoff,null,'the Demo paragraph does not identify a cutoff date');
-  assert.equal(r.demoBasis,'issuer_reported_amount_ratio_not_unit_win_rate');
-  const q=a.preliminary;
-  assert.equal(q.revenue,null);assert.equal(q.operatingCash,null);assert.equal(q.audited,false);
-  assert.ok(q.asOf>c.price.asOf,'post-price disclosure is explicitly dated');
-  q.parentNetRange.forEach((v,i)=>near(v-a.periods.at(-1).net,q.q3NetDerivedRange[i]));
-  assert.ok(a.periods.every(p=>p.label!==q.period),'preliminary earnings do not become a complete quarterly statement');
-});
-
-test('JHT cash stress funds the deficit once and carries conversion and new-award dilution', () => {
-  const c=data.comparisons.find(c=>c.id==='603061'),a=c.audit,f=a.funding;
-  near(f.startCash,f.cashAtJune-f.ipoBankReservedApprox-f.shortDebtReserved-f.h2OtherCashUse);
-  near(f.bondNetAssumed,f.bondGrossAssumed*(1-f.feeRate));
-  let revenue=f.anchorRevenueAssumed,cash=f.startCash+f.bondNetAssumed,stress=cash;
-  for(const y of f.years) {
-    near(y.net,y.revenue*y.margin);near(y.da,y.revenue*f.daRatio);near(y.newSbc,y.revenue*f.newSbcRatio);
-    near(y.workingCapital,(y.revenue-revenue)*f.workingCapitalRatio);
-    near(y.stressWorkingCapital,(y.revenue-revenue)*f.stressWorkingCapitalRatio);
-    near(y.fcf,y.net+y.da+y.newSbc-y.capex-f.leasePrincipalPerYear-y.workingCapital);
-    near(y.stressFcf,y.revenue*(y.margin-f.stressMarginReduction)+y.da+y.newSbc-y.capex-f.leasePrincipalPerYear-y.stressWorkingCapital);
-    near(y.netRaise,Math.max(0,f.minimumCash-stress-y.stressFcf));
-    cash+=y.fcf;stress+=y.stressFcf+y.netRaise;
-    near(cash,y.cashEnd);near(stress,y.stressCashEnd);assert.ok(stress>=f.minimumCash-1e-8);revenue=y.revenue;
-  }
-  near(f.netRaise,f.years.reduce((sum,y)=>sum+y.netRaise,0));
-  near(f.futureSbc,f.years.reduce((sum,y)=>sum+y.newSbc,0));
-  near(a.project.manufacturingTotal+a.project.researchTotal+a.project.workingCapital,f.bondGrossAssumed);
-  for(const p of f.priceCases) {
-    near(p.conversionShares,f.bondGrossAssumed/p.price);
-    near(p.financingShares,f.netRaise/(1-f.feeRate)/p.price);
-    near(p.awardShares,f.futureSbc/p.price);
-    near(p.totalShares,c.shares+p.conversionShares+p.financingShares+p.awardShares);
   }
 });
 
@@ -600,31 +393,6 @@ test('Innodata gross ATM proceeds determine new shares while commission reduces 
   assert.throws(()=>M.dataServiceFunding({...c,dataServiceAudit:{capital:{...c.dataServiceAudit.capital,commissionMax:1}}},50),RangeError);
 });
 
-test('Tiancheng cash and treasury-funded old vesting stay separate from its new incentive targets and H-share plans', () => {
-  const c=data.comparisons.find(c=>c.id==='688603'),a=c.audit,f=a.cash,s=a.capital;
-  near(a.products.reduce((v,p)=>v+p.revenue,0),a.financials.revenue);
-  near(a.products.reduce((v,p)=>v+p.cost,0),a.financials.cost);
-  near(f.start+f.operating+f.investing+f.financing+f.fx,f.end);
-  near(f.investmentRecovered+f.investmentIncome-f.investmentPaid-f.capex,f.investing);
-  near(f.borrowed-f.repaid-f.dividendsInterest-f.otherFinancing,f.financing);
-  near(f.end+f.restricted,f.monetary);
-  near(f.operating-f.capex,-18.37101017);
-  near(c.shares,s.registered);
-  near(s.oldTreasuryTransferred,.136113);
-  assert.match(c.shareBasis,/未改变总股本/);
-  near(s.firstGrant+s.reserve,s.totalPlan);
-  near(s.expenseByYear.reduce((v,x)=>v+x,0),s.expenseTotal);
-  assert.deepEqual(s.targets.map(p=>p.revenue),[700,1050,1575,2363]);
-  assert.match(c.anchorLabel,/非业绩指引/);
-  assert.equal(s.hShareStatus,'planning_terms_unknown');
-  assert.equal(s.source,'new_shares_and_or_treasury');
-  near(a.scaleExample.revenue,5316.75);
-  const p=M.project({price:c.price,shares:{value:c.shares},financials:{anchorRevenue:null}},{...a.scaleExample,dividends:0});
-  near(p.price,250.64678571428573);
-  assert.ok(p.priceMultiple < 3);
-  near(c.price.value*10*140/.22/30,19203.333333333332);
-});
-
 test('new research details expose the cash caveat, share stress, comparison targets and original evidence', () => {
   const f=fixture();
   assert.match(f.html,/Innodata/);
@@ -644,20 +412,7 @@ test('new research details expose the cash caveat, share stress, comparison targ
   assert.doesNotMatch(f.modal,/undefined|NaN/);
   f.click('potential-comparisons');
   assert.match(f.modal,/Aehr Test Systems/);
-  assert.doesNotMatch(f.modal,/天承科技/);
-  f.H.market='cn';f.H.render();
-  f.click('potential-comparisons');
-  assert.match(f.modal,/新产业/);
-  assert.match(f.modal,/天承科技/);
-  assert.match(f.modal,/23\.63/);
-  assert.match(f.modal,/1575|15\.75/);
-  assert.match(f.modal,/H股尚未给出发行规模/);
-  assert.match(f.modal,/1225606038/);
-  assert.doesNotMatch(f.modal,/Aehr Test Systems|undefined|NaN/);
-  f.api.handleInput({value:'688603'});f.H.render();
-  f.click('potential-comparisons');
-  assert.match(f.modal,/天承科技/);
-  assert.doesNotMatch(f.modal,/新产业/);
+  assert.doesNotMatch(f.modal,/undefined|NaN/);
 });
 
 test('Ouster compares both reported and combined historical revenue without inventing software ARR', () => {
@@ -734,194 +489,6 @@ test('Ouster retail contract price constrains a sensitivity, not an assumed coun
   assert.match(k.note,/硬性购买下限/);
   assert.match(s.note,/无已证实的一一关系/);
   assert.match(a.commercial.find(r=>r.label==='犹他州扩单').boundary,/不能写成全部完成/);
-});
-
-test('Pumen price-volume evidence keeps new domestic installations distinct from overseas sell-in', () => {
-  const c = byId('688389'), a = c.diagnosticAudit;
-  assert.equal(a.unit, 'million_CNY');
-  near(a.mainRevenue.find(p=>p.label==='诊断试剂').current, 528.3995);
-  assert.ok(Math.abs(a.mainRevenue.reduce((s,p)=>s+p.current,0)-a.mainRevenueTotal)<.0002, 'rounded source revenue allows only a small rounding difference');
-  for (const p of a.products) assert.ok(Math.abs((1+p.volumeGrowth)*(1+p.priceGrowth)-1-p.revenueGrowth)<.0002, p.label);
-  const ecl = a.products.find(p=>p.label==='化学发光试剂');
-  assert.ok(ecl.volumeGrowth>0 && ecl.revenueGrowth<0 && ecl.priceGrowth<0);
-  assert.equal(a.installations.find(p=>p.label==='化学发光境内').deviceBasis,'new_domestic_installations');
-  assert.equal(a.installations.find(p=>p.label==='化学发光境外').deviceBasis,'foreign_shipments');
-  assert.deepEqual(a.installations.find(p=>p.label==='特定蛋白境外').devices,[null,null]);
-  near(a.reagentTargets.reduce((s,p)=>s+p.base,0),a.reagentRevenue);
-  near(a.reagentTargets.reduce((s,p)=>s+p.target,0),c.marketTest.parts.find(p=>p.label==='诊断试剂').revenue);
-  near((1800/a.reagentRevenue)**(1/a.targetYears)/.95-1,.291203652511568);
-});
-
-test('Pumen cash, bank debt and signed income rows reconcile without adding restricted deposits or pretax FX twice', () => {
-  const c = byId('688389'), a = c.diagnosticAudit, f = a.cash;
-  near(a.profitRows.reduce((s,p)=>s+p.current,0),a.history.current.netIncome);
-  near(a.profitRows.reduce((s,p)=>s+p.prior,0),a.history.prior.netIncome);
-  near(a.financeRows.reduce((s,p)=>s+p.current,0),23.24441347);
-  near(a.financeRows.reduce((s,p)=>s+p.prior,0),-20.11832897);
-  near(f.start+f.operating+f.investing+f.financing+f.fx,f.end);
-  near(f.end+f.termDeposits+f.accruedInterest+f.frozen,f.monetaryFunds);
-  near(f.investmentReceipts-f.investmentPayments-f.capex+f.assetDisposalCash,f.investing);
-  near(f.borrowed-f.repaid-f.dividendsAndInterest-f.otherFinancingOut,f.financing);
-  near(f.shortDebtStart+f.borrowed-f.repaid,f.shortDebtEnd);
-  near(f.operating-f.capex,64.66006148);
-  near(c.financials.cash,f.end);
-  near(c.financials.debt,f.shortDebtEnd);
-  assert.ok(f.dividendsAndInterest>f.operating-f.capex);
-  assert.ok(f.termDeposits>100*f.frozen, 'term deposits must not all be described as frozen cash');
-  const g=a.goodwill;
-  near(g.openingProvision+g.annualCharge-g.disposedImpaired,g.endingProvision);
-  near(g.selected.reduce((s,p)=>s+p.impairment,0),g.endingProvision);
-  near(g.endingGross-g.endingProvision,g.endingNet);
-});
-
-test('Pumen post-half filing audit advances issued-share evidence but not the date of outstanding options', () => {
-  const c=byId('688389'), a=c.diagnosticAudit.shares;
-  const inv=JSON.parse(fs.readFileSync('docs/research/pumen-filings-2026-10-18.json'));
-  assert.equal(inv.records.length,inv.reportedTotal);
-  assert.equal(inv.records.length,a.directoryCount);
-  assert.equal(new Set(inv.records.map(r=>r.id)).size,28);
-  assert.ok(inv.records.every(r=>r.publishedAt>='2026-07-01' && r.publishedAt<=data.reviewedAt));
-  assert.equal(inv.confirmedIssuedShares.asOf,c.shares.asOf);
-  assert.ok(inv.records.some(r=>r.id===inv.confirmedIssuedShares.sourceId));
-  near(inv.confirmedIssuedShares.value/1e6,c.shares.value);
-  assert.equal(c.shares.knownPotentialAsOf,'2026-06-30');
-  assert.equal(a.q2Exercised,0);
-  assert.ok(a.exercisePrices.every(p=>p>c.price.value));
-  assert.match(c.shares.gap,/登记结算/);
-  assert.equal(a.confirmedDate,'2026-09-04');
-});
-
-test('Aibo award rollforward includes the split, final registration and treasury shares once', () => {
-  const c = byId('688050'), a = c.medicalAudit.incentives;
-  assert.equal(a.unit, 'actual_shares');
-  let remaining = a.originalAwards, vested = 0, canceled = 0;
-  for (const r of a.rollforward) {
-    near(r.opening, remaining);
-    remaining = remaining * r.multiplier - r.vested - r.canceled;
-    vested = vested * r.multiplier + r.vested;
-    canceled = canceled * r.multiplier + r.canceled;
-    near(remaining, r.remaining);
-  }
-  near(vested, a.adjustedVested);
-  near(canceled, a.adjustedCanceled);
-  near(vested + canceled + remaining, a.adjustedAwards);
-  near(a.registeredBefore + a.rollforward.at(-1).vested, a.registeredAfter);
-  near(a.registeredAfter / 1e6, c.shares.value);
-  near(a.remaining / 1e6, c.shares.knownPotential);
-  near(a.dividendEligible + a.treasury, a.registeredAfter);
-  near(a.dividendEligible * a.dividendPerShare, a.cashDividend);
-  assert.equal(c.shares.knownPotentialAsOf, '2026-06-30');
-  near(M.scenario(c, 'bull').shares, 230);
-  assert.match(c.shares.futureBasis, /未来融资|未来增股/);
-  const inv = JSON.parse(fs.readFileSync('docs/research/aibo-filings-2026-10-18.json'));
-  assert.equal(inv.records.length, inv.reportedTotal);
-  assert.equal(new Set(inv.records.map(r => r.id)).size, inv.reportedTotal);
-  assert.equal(inv.records.filter(r => r.publishedAt > '2026-06-30').length, a.postJuneCount);
-  assert.ok(inv.records.every(r => r.publishedAt <= data.reviewedAt));
-  assert.deepEqual(inv.pagesFetched, [1, 2, 3]);
-});
-
-test('Aibo cash reconciles net acquisition cash without double counting financing or minorities', () => {
-  const c = byId('688050'), a = c.medicalAudit, f = a.cash, d = a.debt;
-  near(f.acquisitionOutflow - f.acquisitionRelatedReceipt, f.acquisitionNet);
-  near(f.currentCombinationsPaid - f.acquiredCash + f.priorCombinationsPaid, f.acquisitionNet);
-  near(f.start + f.operating + f.investing + f.financing + f.fx, f.end);
-  near(f.equityCash + f.borrowed + f.otherFinanceIn - f.repaid - f.dividendsAndInterest - f.otherFinanceOut, f.financing);
-  near(f.operating - f.capex, 42.06008660);
-  near(f.end, c.financials.cash);
-  near(f.operating, c.financials.operatingCash);
-  const bank = i => d.short[i] + d.long[i] + d.currentLong[i];
-  near(bank(0), c.financials.debt);
-  near(bank(0) - bank(1), f.borrowed - f.repaid + d.bankNonCashIncrease - d.bankNonCashDecrease);
-  near(bank(0) - d.cash[0], 549.37447281);
-  assert.ok(bank(1) - d.cash[1] < 0);
-  assert.ok(f.minorityPurchases < f.otherFinanceOut);
-  assert.ok(f.acquisitionNet > 15 * (f.operating - f.capex));
-});
-
-test('Aibo product mix and acquired goodwill reconcile while source limitations remain visible', () => {
-  const c = byId('688050'), a = c.medicalAudit, h = a.history, g = a.goodwill, p = a.project;
-  near(a.products.reduce((sum, r) => sum + r.revenue, 0), c.financials.revenue);
-  near(a.products.reduce((sum, r) => sum + r.cost, 0), a.totalCost);
-  near(h.annual.revenue + h.current.revenue - h.prior.revenue, 1628.77845593);
-  near(h.annual.netIncome + h.current.netIncome - h.prior.netIncome, 237.46452554);
-  for (const x of a.acquisitions) {
-    near(x.cashCost + x.previousInterest, x.cost);
-    near(x.cost - x.netAssetsShare, x.goodwill);
-  }
-  near(a.acquisitions.reduce((sum, x) => sum + x.goodwill, 0), g.additions);
-  near(g.startGross + g.additions, g.endGross);
-  near(g.endGross - g.impairmentBalance, g.net);
-  near(a.commitment.targets.reduce((s, v) => s + v, 0), a.commitment.cumulative);
-  assert.match(a.acquisitionNote, /未写经营现金流/);
-  assert.match(a.acquisitionNote, /7月15日/);
-  assert.match(a.commitment.note, /未经审计/);
-  assert.match(a.commitment.note, /不是全年违约/);
-  near(p.historicIssueShares * p.historicIssuePrice, p.historicIssueGross);
-  near(p.fundedBudget - p.spentAtJuly, 174.5939);
-  assert.equal(p.newReady, '2028-10');
-  assert.ok(Math.abs(p.spentAtJuly / p.fundedBudget - p.reportedProgress) < .00005);
-});
-
-test('Snibe rolling financials and product totals use matching reporting periods', () => {
-  const c = data.comparisons.find(c => c.id === '300832'), a = c.audit, f = a.financials;
-  const trailing = key => f.annual[key] + f.current[key] - f.prior[key];
-  near(trailing('revenue'), c.anchorRevenue);
-  near(trailing('netIncome'), 1716.88870050);
-  near(trailing('adjustedNetIncome'), 1662.33716328);
-  near(trailing('operatingCash') - trailing('capex'), 1639.65605545);
-  for (const [i, period] of [f.current, f.prior].entries()) {
-    near(a.products.rows.reduce((sum, r) => sum + r.revenue[i], 0), period.revenue);
-    near(a.products.regions.reduce((sum, r) => sum + r.revenue[i], 0), period.revenue);
-  }
-  near(a.products.rows.reduce((sum, r) => sum + r.cost[0], 0), 704.68098521);
-  const review = JSON.parse(fs.readFileSync('docs/research/' + a.filingReview.file, 'utf8'));
-  assert.equal(new Set(review.announcements.map(x => x.id)).size, review.reportedTotal);
-  assert.equal(review.announcements.length, a.filingReview.count);
-  assert.equal(review.pages.at(-1).hasMore, false);
-  assert.ok(review.announcements.every(x => x.date <= data.reviewedAt && x.url.includes('/' + x.date + '/')));
-});
-
-test('Snibe collection analysis includes the current portion of installment receivables once', () => {
-  const r = data.comparisons.find(c => c.id === '300832').audit.receivables;
-  for (let i = 0; i < 2; i++) {
-    near(r.gross[i] - r.allowance[i], r.net[i]);
-    near(r.installmentLongGross[i] - r.installmentAllowance[i], r.installmentLongNet[i]);
-    near((i ? r.agingPrior : r.agingCurrent).reduce((sum, v) => sum + v, 0), r.gross[i]);
-  }
-  near(r.installmentLongGross[0] + r.installmentCurrentNet[0], r.installmentTotalGross);
-  near(r.installmentTotalGross - r.installmentAllowance[0], 676.72684477);
-  near(r.net[0] + r.installmentLongNet[0] + r.installmentCurrentNet[0], 1671.31272673);
-  assert.equal(Math.round(r.topFiveAmount / r.gross[0] * 10000) / 10000, r.topFiveShare);
-  assert.notEqual(r.topFiveShare, r.riskSectionTopFiveShare, 'the two filing disclosures remain separately recorded');
-});
-
-test('Snibe cash sources reconcile without erasing distinct dividend and investment bases', () => {
-  const a = data.comparisons.find(c => c.id === '300832').audit, f = a.cash;
-  near(Object.values(a.ocfBridge).reduce((sum, v) => sum + v, 0), f.operatingCash);
-  near(f.investmentRecovered + f.investmentIncomeReceived + f.ppeDisposals - f.investmentPaid - f.capexAndIntangibles, f.investingCash);
-  near(f.otherFinancingIn - f.dividendProfitInterestCashOut - f.otherFinancingOut, f.financingCash);
-  near(f.buybackCashIncludingFees + f.returnedDeposit + f.leaseCash, f.otherFinancingOut);
-  near(f.startCashEquivalents + f.operatingCash + f.investingCash + f.financingCash + f.fxEffect, f.endCashEquivalents);
-  near(f.startMoneyBalance - f.startRestricted, f.startCashEquivalents);
-  near(f.bankWealthProducts + f.derivatives, f.tradingFinancialAssets[0]);
-  near(a.reconciliationGaps[0].left - a.reconciliationGaps[0].right, 4.87353610);
-  near(a.reconciliationGaps[1].left - a.reconciliationGaps[1].right, .06406288);
-  near(a.reconciliationGaps[2].left - a.reconciliationGaps[2].right, .06229264);
-});
-
-test('Snibe repurchased shares fund awards without a second increase to registered capital', () => {
-  const c = data.comparisons.find(c => c.id === '300832'), s = c.audit.capital, a = s.award;
-  near(s.buybacks.reduce((sum, b) => sum + b.shares, 0), s.treasury);
-  near(s.fromMarch + s.fromAugust, a.shares);
-  near(s.treasury - a.shares, s.residualTreasury);
-  near(s.registered - s.treasury + a.shares + s.residualTreasury, c.shares);
-  near(s.registered - s.dividend.treasury, s.dividend.eligibleShares);
-  near(s.dividend.eligibleShares * s.dividend.perShare, s.dividend.grossAmount);
-  near(a.expenseYears.reduce((sum, v) => sum + v, 0), a.expenseTotal);
-  near(a.vesting.reduce((sum, v) => sum + v, 0), 1);
-  const early = Date.parse(s.dividend.exDate), start = Date.parse(c.price.asOf);
-  assert.ok(early < start, 'the already-paid dividend precedes the future-return start');
 });
 
 test('Aehr separates the fiscal transition and reconciles reported product revenue', () => {
@@ -1017,22 +584,12 @@ test('cash reconciliation separates funding proceeds, operating burn and the iss
   near(f.financingTotal, 332.598);
 });
 
-test('reconstructed option balances exclude canceled awards instead of retaining original grants', () => {
-  const c = byId('688389'), plans = c.shares.rollforward;
-  for (const p of plans) near(p.granted - p.exercised - p.canceled.reduce((s, x) => s + x, 0), p.remaining);
-  near(plans.reduce((s, p) => s + p.remaining, 0), c.shares.knownPotential);
-  near(c.shares.knownPotential, 19.994);
-});
-
 test('cost refunds and acquisition-related products cannot silently inflate operating evidence', () => {
   const a = byId('OUST').earningsAdjustment;
   near(M.adjustedGrossMargin(a.revenue, a.reportedCost, a.costBenefit), 21.285 / 54.626);
   near(M.adjustedGrossMargin(a.priorRevenue, a.priorReportedCost, a.priorCostBenefit), 14.142 / 35.049);
   assert.throws(() => M.adjustedGrossMargin(0, 2, 1), RangeError);
   assert.throws(() => M.adjustedGrossMargin(10, 2, null), RangeError);
-  const p = byId('688050').productCheck;
-  near(p.current.reduce((s, x) => s + x, 0), 808.13489042);
-  near(p.prior.reduce((s, x) => s + x, 0), 779.25557159);
 });
 
 test('financing pressure reserves awards and exposes the feedback from a lower issue price', () => {
@@ -1044,7 +601,7 @@ test('financing pressure reserves awards and exposes the feedback from a lower i
   near(low.balanceBeforeOtherFlows, -4.957632);
   near(high.balanceBeforeOtherFlows, 123.167736);
   assert.ok(M.fundingStress(c, bull, low.currentRatio, 4).balanceBeforeOtherFlows < low.balanceBeforeOtherFlows);
-  assert.equal(M.fundingStress(byId('688050'), M.scenario(byId('688050'), 'bull'), .25, 4), null);
+  assert.equal(M.fundingStress(byId('ACMR'), M.scenario(byId('ACMR'), 'bull'), .25, 4), null);
   assert.throws(() => M.fundingStress({ ...c, shares: { ...c.shares, knownPotential: null } }, bull, .25, 4), RangeError);
   assert.throws(() => M.fundingStress(c, { ...bull, shares: 160 }, .25, 4), RangeError);
 });
@@ -1146,7 +703,7 @@ test('filtering and the three-step sort cycle return to the research order', () 
   state.query = ''; state.status = 'watch';
   assert.deepEqual(ids(), ['OUST']);
   state.market = 'cn';
-  assert.deepEqual(ids(), ['688050']);
+  assert.deepEqual(ids(), [], 'the retired A-share market has no companies');
 });
 
 function fixture() {
@@ -1188,9 +745,9 @@ test('switching financial, valuation and return views preserves sort and uses th
   assert.match(f.html, /data-action="annual"/);
 });
 
-test('both markets, empty search recovery and every detail tab expose complete evidence', () => {
+test('the US list, empty search recovery and every detail tab expose complete evidence', () => {
   const f = fixture();
-  for (const market of ['us', 'cn']) {
+  for (const market of ['us']) {
     f.H.market = market; f.H.render();
     assert.doesNotMatch(f.html, /stock-market-nav|potential-market/);
     for (const c of data.companies.filter(c => c.market === market)) {
@@ -1207,19 +764,6 @@ test('both markets, empty search recovery and every detail tab expose complete e
       if (c.cashAudit) {
         assert.match(f.modal, /现金复核/);
         assert.match(f.modal, /20\.126/);
-      }
-      if (c.medicalAudit) {
-        assert.match(f.modal, /并购现金与债务/);
-        assert.match(f.modal, /640\.716/);
-        assert.match(f.modal, /2028-10/);
-        assert.match(f.modal, /未写经营现金流/);
-      }
-      if (c.diagnosticAudit) {
-        assert.match(f.modal, /试剂量价/);
-        assert.match(f.modal, /境外出货/);
-        assert.match(f.modal, /H100Plus/);
-        assert.match(f.modal, /64\.660/);
-        assert.match(f.modal, /不能直接全部加回归母/);
       }
       if (c.sensingAudit) {
         assert.match(f.modal, /软件收费与项目交付/);
@@ -1240,12 +784,6 @@ test('both markets, empty search recovery and every detail tab expose complete e
         assert.match(f.modal, /H1简单年化/);
         assert.doesNotMatch(f.modal, /单位净收入<\/th>/);
       }
-      if (c.marketTest.kind === 'annual_segments') {
-        assert.match(f.modal, /所需6年增速/);
-        assert.match(f.modal, /试剂增长与降价压力/);
-        assert.match(f.modal, /2026-09-04/);
-        assert.doesNotMatch(f.modal, /单位净收入<\/th>|NaN|undefined/);
-      }
       if (c.sensingAudit) {
         assert.match(f.modal, /渠道实收敏感性/);
         assert.match(f.modal, /112,?500/);
@@ -1254,11 +792,6 @@ test('both markets, empty search recovery and every detail tab expose complete e
         assert.doesNotMatch(f.modal, /NaN|undefined/);
       }
       if (c.financingCheck) assert.match(f.modal, /融资敏感性/);
-      if (c.medicalAudit) {
-        assert.match(f.modal, /2021激励计划完整归属记录/);
-        assert.match(f.modal, /193,437,735/);
-        assert.doesNotMatch(f.modal, /潜在余额未知|NaN|undefined/);
-      }
       if (c.liquidityCheck) {
         assert.match(f.modal, /逐年现金与融资/);
         assert.match(f.modal, /216\.929/);
@@ -1274,7 +807,7 @@ test('both markets, empty search recovery and every detail tab expose complete e
   f.api.handleInput({ value: 'no matching company' }); f.H.render();
   assert.match(f.html, /当前条件没有匹配公司/);
   f.click('potential-reset');
-  assert.match(f.html, /普门科技/);
+  assert.match(f.html, /Amprius/);
   f.click('potential-method');
   assert.match(f.modal, /10倍终值相当于累计\+900%/);
   assert.match(f.modal, /报价记录 JSON/);
