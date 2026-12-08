@@ -1,21 +1,127 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-06T10:36:54+00:00",
-  "asOf": "2026-12-06",
+  "checkedAt": "2026-12-08T03:55:35+00:00",
+  "asOf": "2026-12-08",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 4,
-    "unverified": 73
+    "warnings": 20,
+    "unverified": 76
   },
   "datasets": [
     {
+      "id": "source_refresh",
+      "label": "本次未更新的来源",
+      "asOf": null,
+      "dateRange": null,
+      "records": 0,
+      "issues": [
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000242：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:000242"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005844：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:005844"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:090007：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:090007"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005598：Remote end closed connection without response；保留历史截至2026-12-04",
+          "affected": "fund:005598"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003293：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:003293"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:004390：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:004390"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:163822：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:163822"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005576：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:005576"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002407：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:002407"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:004674：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-04",
+          "affected": "fund:004674"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:080002：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:080002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005805：Remote end closed connection without response；保留历史截至2026-12-04",
+          "affected": "fund:005805"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000001：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-04",
+          "affected": "fund:000001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:510180：The read operation timed out；保留历史截至2026-12-04",
+          "affected": "fund:510180"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-03",
+          "affected": "158042"
+        },
+        {
+          "code": "source_refresh_retained",
+          "severity": "warning",
+          "message": "portfolio_stress：Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history；保留已发布数据及原日期",
+          "affected": "portfolio_stress"
+        }
+      ],
+      "status": "warning"
+    },
+    {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "dateRange": [
-        "2026-12-03",
-        "2026-12-03"
+        "2026-12-04",
+        "2026-12-04"
       ],
       "records": 46,
       "issues": [
@@ -78,10 +184,10 @@
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "dateRange": [
-        "2026-12-04",
-        "2026-12-04"
+        "2026-12-07",
+        "2026-12-07"
       ],
       "records": 79,
       "issues": [
@@ -248,10 +354,22 @@
           "affected": "CVX"
         },
         {
+          "code": "overseas_financial_fields_missing",
+          "severity": "unverified",
+          "message": "NEE 2026-09-30财季来源缺营业收入",
+          "affected": "NEE"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "NEE经营复核仅覆盖2026-06-30，最新财报2026-09-30尚待经营复核",
           "affected": "NEE"
+        },
+        {
+          "code": "overseas_financial_fields_missing",
+          "severity": "unverified",
+          "message": "DUK 2026-09-30财季来源缺营业收入",
+          "affected": "DUK"
         },
         {
           "code": "overseas_business_review_pending",
@@ -386,6 +504,12 @@
           "affected": "NVDA"
         },
         {
+          "code": "overseas_financial_fields_missing",
+          "severity": "unverified",
+          "message": "TSM 2026-09-30财季来源缺营业收入",
+          "affected": "TSM"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "TSM经营复核仅覆盖2026-06-30，最新财报2026-09-30尚待经营复核",
@@ -511,10 +635,10 @@
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "dateRange": [
-        "2026-12-04",
-        "2026-12-04"
+        "2026-12-07",
+        "2026-12-07"
       ],
       "records": 41,
       "issues": [
@@ -568,10 +692,10 @@
     {
       "id": "stocks",
       "label": "股票观察清单",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-08",
       "dateRange": [
-        "2026-12-04",
-        "2026-12-04"
+        "2026-12-08",
+        "2026-12-08"
       ],
       "records": 71,
       "issues": [],
@@ -580,10 +704,10 @@
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "dateRange": [
-        "2026-12-02",
-        "2026-12-04"
+        "2026-12-03",
+        "2026-12-07"
       ],
       "records": 1577,
       "issues": [
@@ -3422,10 +3546,10 @@
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "dateRange": [
-        "2026-12-04",
-        "2026-12-04"
+        "2026-12-07",
+        "2026-12-07"
       ],
       "records": 13,
       "issues": [
@@ -3443,10 +3567,10 @@
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-07",
       "dateRange": [
-        "2026-12-02",
-        "2026-12-04"
+        "2026-12-03",
+        "2026-12-07"
       ],
       "records": 1878,
       "issues": [],
