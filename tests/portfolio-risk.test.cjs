@@ -55,7 +55,7 @@ test('the deepest episode equals the ledger maximum drawdown for every ordinary 
   const values = Array.from({ length: 900 }, (_, i) => 100 * Math.exp(i * .0004) * (1 + .2 * Math.sin(i / 37)));
   for (const initialMethod of ['lump_sum', 'tranche_12', 'drawdown_ladder', 'ma200_hold']) {
     const r = run([{ values }], { initialMethod, monthly: 300, contributionMethod: 'dca_drawdown', rebalance: 'quarter', transactionFee: .1,
-      tax: { cnStockCapitalGains: 20 } }), risk = P.riskAnalysis(r);
+      tax: { cnFundCapitalGains: 20 } }), risk = P.riskAnalysis(r);
     close(risk.maxDrawdown.depth, r.mdd);
     assert.ok(risk.drawdowns.length <= 5 && risk.drawdowns.length <= risk.episodes, initialMethod);
     assert.ok(risk.drawdowns.every((e, i, all) => !i || all[i - 1].depth <= e.depth), initialMethod);
@@ -105,14 +105,14 @@ test('market-value NAV equals the after-reserve NAV without gains tax and stays 
   assert.ok(untaxed.curve.every(p => p.grossNav === p.nav));
   assert.equal(P.riskAnalysis(untaxed).marketDrawdown, null);
 
-  const taxed = run([{ values: [100, 200, 100] }], { tax: { cnStockCapitalGains: 20 } }), risk = P.riskAnalysis(taxed);
+  const taxed = run([{ values: [100, 200, 100] }], { tax: { cnFundCapitalGains: 20 } }), risk = P.riskAnalysis(taxed);
   assert.deepEqual(taxed.curve.map(p => p.nav), [1, 1.8, 1]);
   assert.deepEqual(taxed.curve.map(p => p.grossNav), [1, 2, 1]);
   close(risk.maxDrawdown.depth, (1 / 1.8 - 1) * 100);
   assert.deepEqual(risk.marketDrawdown, { depth: -50, peakDay: day(1), troughDay: day(2) });
 
   const price = d => d < '2024-02-01' ? 100 : 200;
-  const funded = run([{ values: Array.from({ length: 65 }, (_, i) => price(day(i))) }], { monthly: 1000, tax: { cnStockCapitalGains: 20 } });
+  const funded = run([{ values: Array.from({ length: 65 }, (_, i) => price(day(i))) }], { monthly: 1000, tax: { cnFundCapitalGains: 20 } });
   const at = d => funded.curve.find(p => p.day === d);
   close(at('2024-02-29').grossNav, 2); close(at('2024-03-01').grossNav, 2);
   close(at('2024-02-29').nav, 1.8); close(at('2024-03-01').nav, 1.8);

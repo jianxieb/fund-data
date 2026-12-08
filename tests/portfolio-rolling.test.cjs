@@ -15,7 +15,7 @@ function fixture(config = {}) {
   return { catalog: { assets, fx: { id: 'fx:CNY', name: '美元兑人民币', currency: 'CNY', status: 'available' } },
     histories: { 'stock:A': history(assets[0], a), 'stock:B': history(assets[1], b) },
     config: { positions: [{ id: 'stock:A', weight: 50 }, { id: 'stock:B', weight: 30 }], initial: 10000, monthly: 200, years: 5, rebalance: 'quarter',
-      transactionFee: .1, feeBasis: 'net', benchmarkId: '', tax: { cnStockCapitalGains: 20 }, ...config } };
+      transactionFee: .1, feeBasis: 'net', benchmarkId: '', tax: { cnFundCapitalGains: 20 }, ...config } };
 }
 
 test('starts are each month’s first common trading day that leaves a full holding period', () => {
@@ -30,7 +30,7 @@ test('starts are each month’s first common trading day that leaves a full hold
   assert.deepEqual(P.rollingStarts(input, 3).starts, []);
   assert.equal(P.rollingStarts(input, 2).error, '持有期须为1、3、5或10年');
   // The calendar must not depend on the strategy's own warm-up, tax evidence or end-of-period sale.
-  const strict = fixture({ initialMethod: 'ma200_hold', tax: { cnStockCapitalGains: 20, liquidate: true } });
+  const strict = fixture({ initialMethod: 'ma200_hold', tax: { cnFundCapitalGains: 20, liquidate: true } });
   assert.deepEqual(P.rollingStarts(strict, 1).starts, calendar.starts);
   const broken = fixture(); delete broken.histories['stock:B'];
   assert.match(P.rollingStarts(broken, 1).error, /资产B/);

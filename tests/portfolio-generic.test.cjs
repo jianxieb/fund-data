@@ -43,7 +43,7 @@ test('band mode ignores the calendar and calendar modes ignore the band', () => 
 
 test('a triggered band leaves no drift, pays fees and sale tax once, and never fires on the first day', () => {
   const values = Array.from({ length: 300 }, (_, i) => 100 * (1 + .5 * Math.sin(i / 20)) + i * .2);
-  const r = run([{ values }, { values: values.map(() => 100) }], { rebalance: 'band', rebalanceBand: 5, transactionFee: .5, tax: { cnStockCapitalGains: 20 } });
+  const r = run([{ values }, { values: values.map(() => 100) }], { rebalance: 'band', rebalanceBand: 5, transactionFee: .5, tax: { cnFundCapitalGains: 20 } });
   const days = [...new Set(rebalances(r).map(t => t.day))];
   assert.ok(days.length >= 2 && !days.includes(r.start));
   assert.equal(r.rebalances, days.length);
@@ -106,7 +106,7 @@ test('on target, underweight equals the proportional purchase to the cent, with 
 });
 
 test('underweight contributions realise no gains tax where a calendar rebalance would', () => {
-  const specs = [{ values: month(100, 200) }, { values: month(100, 100) }], tax = { cnStockCapitalGains: 20 };
+  const specs = [{ values: month(100, 200) }, { values: month(100, 100) }], tax = { cnFundCapitalGains: 20 };
   const under = run(specs, { monthly: 1000, contributionAllocation: 'underweight', tax });
   const calendar = run(specs, { monthly: 1000, rebalance: 'month', tax });
   assert.equal(under.capitalTax, 0); assert.ok(calendar.capitalTax > 0);

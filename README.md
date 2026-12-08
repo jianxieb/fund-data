@@ -68,7 +68,7 @@ python3 refresh.py --datasets indices      # 按数据集刷新，最后自动�
 python3 refresh.py                         # 默认更新流程
 ```
 
-首次克隆已含可浏览快照。完整原始抓取缓存不入库，`refresh.py --offline` 缺缓存时会明确失败，不能视为已重算成功。全市场发现、基金资料核验、公司报告更新与日常行情刷新是不同任务；具体入口见[维护指南](docs/maintenance.md)、[自动更新方案](docs/automatic-update-plan.md)及[公司研究流程](company-report/SKILL.md)。
+首次克隆已含可浏览快照。完整原始抓取缓存不入库，`refresh.py --offline` 缺缓存时会明确失败，不能视为已重算成功。全市场发现、基金资料核验、美股公司研究更新与日常行情刷新是不同任务；具体入口见[维护指南](docs/maintenance.md)、[自动更新方案](docs/automatic-update-plan.md)及[美股研究](docs/overseas-stocks.md)。
 
 完成代码或数据修改后，更新资源摘要并运行相应检查：
 
@@ -91,7 +91,6 @@ python3 scripts/build_financial_events.py --check
 | `index.html`、`assets/` | 导航、页面、交互、图表及前端计算模型 |
 | `data/` | 展示快照、来源与核验证据、组合日度历史、质量及更新状态 |
 | `refresh.py`、`scripts/`、`screens/` | 数据更新、计算、研究筛选和校验 |
-| `company-report/` | 公司取数、计算与报告研究流程 |
 | `tests/` | 前端模型与Python数据流程的回归检查 |
 | `docs/` | 研究方法、维护流程、决策沿革和审查证据 |
 

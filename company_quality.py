@@ -3,13 +3,10 @@
 Historical dossiers keep their original dated policy. These tests do not rank
 countries or use price returns to select companies.
 """
-import json
 import math
 from decimal import Decimal
-from pathlib import Path
 
 POLICY_FROM = '2026-10-17'
-REVIEWS_PATH = Path(__file__).resolve().parent / 'data/company-screening-reviews.json'
 
 
 def finite(v):
@@ -43,18 +40,3 @@ def durable_financials(annual, cash_ttm, profit_ttm):
               'TTM经营现金 / 利润 %.2f%%，低于50%%' % (cash_ratio * 100) if cash_ratio is not None else '缺连续12个月正利润或经营现金金额'),
     ]
     return checks, average, cash_ratio
-
-
-def business_decision(code, group, period, asof, fallback=None):
-    """Specific source-bound reassessments take effect only on/after review day."""
-    fallback = fallback or {}
-    if asof < POLICY_FROM:
-        return fallback
-    reviews = json.loads(REVIEWS_PATH.read_text()) if REVIEWS_PATH.exists() else {}
-    row = reviews.get('companies', {}).get(code, {})
-    verdict = row.get(group)
-    if not verdict:
-        return fallback
-    if not (row.get('reportPeriod') == period and period <= row.get('reviewedAt', '') <= asof and row.get('sources')):
-        return {'decision': 'pending', 'rationale': '经营复核仅覆盖' + row.get('reportPeriod', '未注明报告期') + '，最新财报为' + str(period)}
-    return {**verdict, 'sources': row['sources'], 'reviewedAt': row['reviewedAt']}

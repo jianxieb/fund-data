@@ -7,6 +7,7 @@
   try { const saved = JSON.parse(localStorage.getItem(key)); if (saved && Array.isArray(saved.ids)) state = { ...state, ...saved, ids:[...new Set(saved.ids.filter(id => typeof id === 'string'))].slice(0, 8) }; } catch (_) {}
   // Do not inherit invisible filters from the old picker.
   state.kind='all'; state.market='all'; state.category='all';
+  if (!C.collections.some(([id]) => id === state.collection)) state.collection = 'all';
   const esc = M.escapeHtml, percent = v => M.finite(v) ? (v > 0 ? '+' : '') + v.toFixed(2) + '%' : '—';
   const button = (label, act, value = '', cls = '', extra = '') => `<button type="button" class="${cls}" data-rc="${act}" data-value="${esc(value)}" ${extra}>${label}</button>`;
   const asset = id => catalog?.assets.find(a => a.id === id);

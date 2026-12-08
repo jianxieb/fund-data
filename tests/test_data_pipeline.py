@@ -9,7 +9,6 @@ from unittest.mock import patch
 import data_quality
 import data_status
 import refresh
-import stock_screen
 import strategy_backtest as strategy
 import update
 
@@ -360,12 +359,6 @@ class FreshnessAndOffline(unittest.TestCase):
         self.assertEqual(issues['stale_manager_observation']['affected'], ['000001'])
         self.assertEqual(issues['manager_date_invalid']['affected'], ['000002', '000003'])
 
-    def test_stock_periods_use_actual_trading_dates_and_preserve_missing_history(self):
-        series = [('2025-09-19', 100), ('2026-09-21', 110)]
-        periods = stock_screen.return_periods(series, '2026-09-21')
-        self.assertEqual(periods[0], {'years': 1, 'start': '2025-09-19', 'end': '2026-09-21'})
-        self.assertIsNone(periods[-1]['start'])
-
     def test_exchange_funds_do_not_require_otc_fee_schedules(self):
         extra = [{'c': '512890', 't': '场内ETF', 'buy': None, 'rd': None},
                  {'c': '123456', 't': 'LOF', 'buy': None, 'rd': None}]
@@ -377,70 +370,22 @@ class FreshnessAndOffline(unittest.TestCase):
     def test_offline_replay_preserves_last_online_failure(self):
         from pathlib import Path
         with tempfile.TemporaryDirectory() as directory, patch.object(data_status, 'DATA', Path(directory)):
-            data_status.write_status('stocks', 'failed', mode='online', message='upstream unavailable')
-            result = data_status.write_status('stocks', 'cached', mode='offline')
-        self.assertEqual(result['datasets']['stocks']['status'], 'cached')
-        self.assertEqual(result['datasets']['stocks']['lastOnlineAttempt']['message'], 'upstream unavailable')
-
-    def test_repeated_stock_refresh_warnings_are_grouped_with_codes(self):
-        rows = [{'c': str(i), 'latest': '2026-09-21', 'dataStatus': 'refresh_failed'} for i in range(3)]
-        result = data_quality.audit({'STOCKS': rows}, date(2026, 9, 21))
-        issues = next(item for item in result['datasets'] if item['id'] == 'stocks')['issues']
-        failures = [item for item in issues if item['code'] == 'stock_refresh_failed']
-        self.assertEqual(len(failures), 1)
-        self.assertEqual(failures[0]['affected'], ['0', '1', '2'])
-
-    def test_yahoo_equity_fallback_preserves_identity_and_missing_fundamentals(self):
-        from datetime import datetime, timezone
-        start = datetime(2025, 1, 1, tzinfo=timezone.utc)
-        stamps = [int((start + timedelta(days=i)).timestamp()) for i in range(300)]
-        chart = {'chart': {'result': [{'meta': {'symbol': '600900.SS', 'currency': 'CNY',
-                                             'regularMarketPrice': 100, 'regularMarketTime': stamps[-1]},
-                                      'timestamp': stamps,
-                                      'indicators': {'adjclose': [{'adjclose': [100.0] * 300}]}}]}}
-
-        def source(url, **kwargs):
-            if 'push2.' in url:
-                raise OSError('upstream unavailable')
-            if 'query1.finance.yahoo.com' in url:
-                return chart
-            return {'result': {'data': []}}
-
-        with tempfile.TemporaryDirectory() as directory, patch('stock_fundamentals.CACHE', Path(directory)), patch.object(stock_screen, 'YAHOO_CACHE', directory), patch.object(stock_screen, 'fetch_json', side_effect=source):
-            row = stock_screen.fetch_stock({'code': '600900', 'name': '长江电力', 'business': '水力发电', 'note': 'test'})
-        self.assertEqual(row['n'], '长江电力')
-        self.assertEqual(row['returnBasis'], 'provider_adjusted_close')
-        self.assertIsNone(row['pe'])
-        self.assertIsNone(row['mcap'])
-        self.assertIsNone(row['mdd5'])
-        self.assertIn('600900.SS', row['sourceUrl'])
-
-    def test_declared_future_dividend_is_not_received_income(self):
-        base = {'SECURITY_CODE': 'test', 'ASSIGN_PROGRESS': '实施分配', 'NOTICE_DATE': '2026-05-20',
-                'BONUS_RATIO': None, 'IT_RATIO': None, 'BONUS_IT_RATIO': None}
-        payload = {'result': {'data': [
-            {**base, 'PRETAX_BONUS_RMB': 10, 'EX_DIVIDEND_DATE': '2026-06-01', 'REPORT_DATE': '2025-12-31'},
-            {**base, 'PRETAX_BONUS_RMB': 20, 'EX_DIVIDEND_DATE': '2027-01-01', 'REPORT_DATE': '2026-12-31'},
-            {**base, 'PRETAX_BONUS_RMB': 50, 'EX_DIVIDEND_DATE': '2020-06-01', 'REPORT_DATE': '2019-12-31'},
-        ]}}
-        with patch.object(stock_screen, 'fetch_json', return_value=payload):
-            yield_pct, years = stock_screen.dividend_stats('test', '2026-09-21', 100)
-        self.assertEqual((yield_pct, years), (1, 1))
+            data_status.write_status('funds', 'failed', mode='online', message='upstream unavailable')
+            result = data_status.write_status('funds', 'cached', mode='offline')
+        self.assertEqual(result['datasets']['funds']['status'], 'cached')
+        self.assertEqual(result['datasets']['funds']['lastOnlineAttempt']['message'], 'upstream unavailable')
 
     def test_offline_is_a_network_boundary_even_when_cache_missing(self):
         with patch('urllib.request.urlopen', side_effect=AssertionError('network accessed')):
             with patch.object(update, 'OFFLINE', True):
                 self.assertIsNone(update.http_get('https://invalid.example'))
-            with patch.object(stock_screen, 'OFFLINE', True):
-                with self.assertRaises(RuntimeError):
-                    stock_screen.fetch_json('https://invalid.example')
             with tempfile.TemporaryDirectory() as directory, patch.object(strategy, 'CACHE_DIR', directory):
                 with self.assertRaises(RuntimeError):
                     strategy.load_history('QQQ', offline=True, refresh=True)
 
     def test_offline_entrypoint_preserves_offline_for_every_network_job(self):
         commands = refresh.commands(True)
-        for name in ('funds', 'indices', 'stocks', 'portfolio'):
+        for name in ('funds', 'indices', 'overseas_stocks', 'portfolio'):
             self.assertIn('--offline', commands[name])
         self.assertNotIn('strategy', commands)
 

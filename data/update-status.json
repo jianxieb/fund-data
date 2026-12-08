@@ -45,32 +45,6 @@
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
-    "stocks": {
-      "status": "success",
-      "attemptedAt": "2026-12-08T03:52:46+00:00",
-      "records": 71,
-      "failures": [],
-      "metadataWarnings": [],
-      "asOf": "2026-12-08",
-      "mode": "online",
-      "execution": {
-        "exitCode": 0,
-        "seconds": 70.94
-      },
-      "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2026-12-08T03:52:46+00:00",
-        "records": 71,
-        "failures": [],
-        "metadataWarnings": [],
-        "asOf": "2026-12-08",
-        "mode": "online",
-        "execution": {
-          "exitCode": 0,
-          "seconds": 70.94
-        }
-      }
-    },
     "screening": {
       "status": "checked",
       "attemptedAt": "2026-12-08T03:55:20+00:00",

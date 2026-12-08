@@ -552,7 +552,6 @@
     const datasetStatus = d => statusNames[d.status] || [...new Set((d.issues || []).map(i => issueLabels[i.code] || i.message || i.code))].join(' / ') || '尚未记录核验结果';
     const coverage = d => {
       if (d.id === 'funds') return '收益已复算 ' + funds.filter(f => f.origin === 'overseas' && verifiedReturn(f)).length + ' / ' + d.records;
-      if (d.id === 'stocks') return '历史收益已重算 ' + (window.STOCKS || []).filter(s => s.dataStatus === 'computed').length + ' / ' + d.records;
       if (d.id === 'domestic_funds') {
         const pending = (d.issues || []).find(i => i.code === 'domestic_basis_unverified');
         return '历史收益已复算 ' + (d.records - (pending?.affected?.length || 0)) + ' / ' + d.records;
@@ -943,7 +942,7 @@
       return;
     }
     if (el.dataset.moneyField || el.dataset.moneySelect || el.dataset.moneyQuote || el.dataset.moneyEligible || el.dataset.moneyCheck) { window.ChanghengMoneyFlow.handleChange(el); return; }
-    if (el.id === 'portfolio-import' || el.id === 'portfolio-hide-boards' || el.dataset.portfolioWeight || el.dataset.portfolioAmount || el.dataset.portfolioField || el.dataset.portfolioTaxAsset) {
+    if (el.id === 'portfolio-import' || el.dataset.portfolioWeight || el.dataset.portfolioAmount || el.dataset.portfolioField || el.dataset.portfolioTaxAsset) {
       window.ChanghengPortfolio.handleChange(el); return;
     }
     if (el.dataset.annualFeeCode) {

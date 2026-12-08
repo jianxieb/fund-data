@@ -29,10 +29,6 @@ function page(frozenRows) {
 }
 
 const historicalPage = () => page(require('./fixtures/stock-view-20261020.json').us);
-const historicalCN = code => {
-  const fixture = require('./fixtures/company-selection-20261020.json');
-  return structuredClone({...fixture.cn[code],companySelection:fixture.companies['cn:'+code]});
-};
 
 test('US companies open on the rightmost all-companies tab, after the unselected tab', () => {
   const p=page(), html=p.view(), rows=p.ctx.OVERSEAS_STOCKS;
@@ -101,12 +97,11 @@ test('the unselected tab shows the whole remaining roster regardless of the prev
   }
 });
 
-test('both markets classify every company outside the four selected groups as unselected', () => {
-  const p=page(), ctx={}; vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync('data/snapshot.js','utf8'),ctx);
-  for (const s of [...ctx.STOCKS,...p.ctx.OVERSEAS_STOCKS]) {
+test('every company outside the four selected groups is classified as unselected', () => {
+  const p=page();
+  for (const s of p.ctx.OVERSEAS_STOCKS) {
     const selected=['quality','growth','breakout','dividend'].some(g=>s.companySelection.groups.includes(g));
-    assert.equal(M.stockMatches(s,'other'),!selected,s.c || s.symbol);
+    assert.equal(M.stockMatches(s,'other'),!selected,s.symbol);
   }
   // Empty pending decisions and stale 'other' tags cannot omit or duplicate a company.
   assert.equal(M.stockMatches({companySelection:{groups:[],status:'pending'}},'other'),true);
@@ -185,17 +180,10 @@ test('dividend view and detail distinguish REIT AFFO from GAAP earnings', () => 
   assert.doesNotMatch(p.modal(), /没有自动授予国内/);
 });
 
-test('each market exposes separate quality and growth reasons without treating working capital as insolvency', () => {
-  const fii=historicalCN('601138'), zijin=historicalCN('601899');
-  assert.match(M.stockSelectionReason(fii,'quality'),/23\.92%/);
-  assert.match(M.stockSelectionReason(fii,'quality'),/970\.45/);
-  assert.equal(M.stockMatches(fii,'quality'),true);
-  assert.match(M.stockSelectionReason(fii,'growth'),/230%/);
-  assert.match(M.stockSelectionReason(zijin,'quality'),/1\.53倍/);
-  assert.match(M.stockSelectionReason(zijin,'growth'),/销量增长29\.49%/);
+test('quality and growth reasons stay separate without treating working capital as insolvency', () => {
   const p=historicalPage(); p.view(); p.click('detail','AMZN');
   assert.match(p.modal(),/负76亿美元/);
-  const stale=structuredClone(fii); stale.companySelection.status='pending'; stale.companySelection.rationale='缺新报告业务评审';
+  const stale={companySelection:{groups:['growth'],status:'pending',rationale:'缺新报告业务评审',groupReasons:{growth:'旧评审增长理由'}}};
   assert.equal(M.stockSelectionReason(stale,'growth'),'缺新报告业务评审');
 });
 
@@ -221,12 +209,12 @@ test('US table third header click restores the original companies and keeps the 
   assert.match(p.view(), /全部相关公司/);
 });
 
-test('related-company scope never duplicates mature firms into breakout or Dongshan into quality/growth', () => {
+test('related-company scope never duplicates mature firms into breakout or a breakout-only company into quality/growth', () => {
   const p=historicalPage();p.view();p.click('scope','true');p.click('group','growth');p.view();
   assert.ok(p.symbols().includes('AAPL'));assert.ok(p.symbols().includes('MSFT'));
   p.click('group','breakout');p.view();
   assert.ok(!p.symbols().includes('AAPL'));assert.ok(!p.symbols().includes('MSFT'));
-  const ds={c:'002384',companySelection:{groups:['other'],researchGroups:['breakout'],
+  const ds={symbol:'TEST',companySelection:{groups:['other'],researchGroups:['breakout'],
     groupReasons:{breakout:'并表贡献尚未拆分，不据合并利润增速入选'}}};
   assert.equal(M.stockVisibleInGroup(ds,'breakout'),false);
   assert.equal(M.stockVisibleInGroup(ds,'breakout',true),true);
@@ -236,14 +224,14 @@ test('related-company scope never duplicates mature firms into breakout or Dongs
 });
 
 test('every currently published research track has a specific selection or exclusion reason', () => {
-  const p=page(), ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('data/snapshot.js','utf8'),ctx);
-  for(const s of [...ctx.STOCKS,...p.ctx.OVERSEAS_STOCKS]) {
+  const p=page();
+  for(const s of p.ctx.OVERSEAS_STOCKS) {
     const groups=M.stockResearchGroups(s);
     // Dividend eligibility can change with the daily close without creating
     // quality/growth/breakout research coverage for an income-only company.
     if(!groups.length&&(s.group==='dividend'||s.companySelection.previousGroups?.includes('dividend')))continue;
-    assert.ok(groups.length>0,s.c);
-    for(const g of groups)assert.ok(M.stockSelectionReason(s,g).length>20,s.c+':'+g);
+    assert.ok(groups.length>0,s.symbol);
+    for(const g of groups)assert.ok(M.stockSelectionReason(s,g).length>20,s.symbol+':'+g);
   }
 });
 

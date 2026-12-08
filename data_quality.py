@@ -66,8 +66,7 @@ def audit(snapshot, today=None):
 
     # Failed independent sources remain visible even though their last valid
     # observations can still be published alongside successful updates.
-    labels = {'fund_batch': '基金批量净值接口', 'funds': '海外基金', 'research_funds': '扩展基金', 'stocks': 'A股',
-              'overseas_stocks': '美股', 'indices': '国内指数', 'portfolio': '标的行情',
+    labels = {'fund_batch': '基金批量净值接口', 'funds': '海外基金', 'research_funds': '扩展基金', 'overseas_stocks': '美股', 'indices': '国内指数', 'portfolio': '标的行情',
               'crossborder': '跨境基金', 'bank_fx': '银行参考牌价',
               'fund_actions': '基金分红记录',
               'etf_distributions': 'ETF分配记录', 'return_indices': '指数比较',
@@ -180,25 +179,6 @@ def audit(snapshot, today=None):
         dates = sorted({day for row in benchmark_rows for day in row.get('riskCNY5', {}).get('missingFxDates', [])})
         issue(bd, 'fx_risk_incomplete', 'warning', '完整人民币日风险缺少实际汇率（%s）；未沿用美元风险或填补汇率' % '、'.join(dates[:5]), missing_fx)
 
-    stocks = snapshot.get('STOCKS', [])
-    sd = dataset('stocks', '股票观察清单', stocks, snapshot.get('STOCK_ASOF'))
-    if any(not r.get('historySource') for r in stocks):
-        issue(sd, 'legacy_stock_metrics', 'unverified', '旧股票快照没有逐项行情来源，后复权收益不等同于已核验分红再投资收益')
-    if any(not r.get('dividendWindow') for r in stocks):
-        issue(sd, 'legacy_dividend_window', 'unverified', '旧股息统计存在固定起始年和未来除息过滤问题，待重新抓取')
-    if any(not r.get('fundamentalsAsOf') for r in stocks):
-        issue(sd, 'fundamentals_period', 'unverified', '估值/ROE缺少报告期，不用于盈利质量打分')
-    failed_stocks = [row.get('c') for row in stocks if row.get('dataStatus') == 'refresh_failed']
-    if failed_stocks:
-        issue(sd, 'stock_refresh_failed', 'warning', '更新失败，保留旧数据及原日期；详情见最近在线尝试', failed_stocks)
-    for row in stocks:
-        if row.get('fundamentalsRefreshStatus') == 'retained_previous_report':
-            issue(sd, 'stock_financials_retained', 'warning', row['fundamentalsRefreshError'], row.get('c'))
-        if row.get('valuationRefreshStatus') == 'retained_previous_valuation':
-            issue(sd, 'stock_valuation_retained', 'warning', row['valuationRefreshError'], row.get('c'))
-        if age_days(row.get('latest'), today) not in range(0, 11):
-            issue(sd, 'stale_stock', 'warning', '股票历史日期缺失或超过10日', row.get('c'))
-
     extra = snapshot.get('EXTRA', [])
     ed = dataset('domestic_funds', '扩展基金研究池', extra)
     unknown = [r.get('c') for r in extra if not r.get('returnBasis') and not r.get('basis')]
@@ -276,7 +256,6 @@ def audit(snapshot, today=None):
         rows = portfolio.get('assets') or []
         pd = dataset('portfolio', '组合每日历史', rows)
         expected = ({'fund:' + row['c'] for row in [*funds, *extra, *(snapshot.get('XOTHERS') or [])]}
-                    | {'stock:' + row['c'] for row in snapshot.get('STOCKS') or []}
                     | {'stock:' + row['symbol'] for row in snapshot.get('OVERSEAS_STOCKS') or []}
                     | {'us:' + row['symbol'] for row in snapshot.get('BM') or [] if row.get('symbol') and row.get('feesEmbedded')})
         actual = [row.get('id') for row in rows]

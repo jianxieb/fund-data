@@ -131,7 +131,7 @@ test('100% allocated accounts without cash remain identical to lump sum, includi
   const days = ['2025-01-29', '2025-01-30', '2025-01-31', '2025-02-03', '2025-02-04'];
   for (const weights of [[35, 65], [10, 20, 70]]) for (const transactionFee of [0, .1, 5]) {
     const paths = [[100, 50, 90, 110, 80], [100, 110, 80, 50, 70], [100, 95, 60, 90, 120]].slice(0, weights.length);
-    const input = fixture(days, paths, weights, { transactionFee, monthly: 20, rebalance: 'month', tax: { cnStockCapitalGains: 20, cnStockDividend: 15 } });
+    const input = fixture(days, paths, weights, { transactionFee, monthly: 20, rebalance: 'month', tax: { cnFundCapitalGains: 20, cnFundDividend: 15 } });
     input.histories['stock:0'].dividendEvidence.fractions[days[2]] = .01;
     const r = simulate(input), baseline = lump(input);
     assert.equal(r.topupTimes, 0); close(r.topupAmount, 0);
@@ -204,7 +204,7 @@ test('mixed currencies and three assets reconcile tax, dividends, additions, reb
   for (const currency of ['CNY', 'USD']) for (const rebalance of ['none', 'month']) for (const liquidate of [false, true]) {
     const input = fixture(days, [[100, 45, 55, 130, 160, 80, 150], [100, 100, 70, 100, 90, 70, 110], [100, 80, 60, 130, 100, 50, 80]], [15, 25, 35], {
       currency, initial: 10000, monthly: 500, transactionFee: .3, rebalance,
-      tax: { cnStockCapitalGains: 20, cnStockDividend: 15, usCapitalGains: 30, usDividend: 25, liquidate }
+      tax: { cnFundCapitalGains: 20, cnFundDividend: 15, usCapitalGains: 30, usDividend: 25, liquidate }
     });
     input.catalog.assets[0].market = 'us'; input.catalog.assets[0].currency = 'USD'; input.histories['stock:0'].currency = 'USD';
     input.histories['stock:0'].dividendEvidence.fractions[days[3]] = .02;
@@ -221,7 +221,7 @@ test('mixed currencies and three assets reconcile tax, dividends, additions, reb
 
 test('future price changes and appended history cannot change earlier decisions or account values', () => {
   const days = ['2025-01-02', '2025-01-03', '2025-01-06', '2025-01-07', '2025-01-08', '2025-01-09'];
-  const input = fixture(days, [[100, 50, 50, 130, 60, 70], [100, 100, 90, 100, 80, 90]], [35, 25], { transactionFee: .2, tax: { cnStockCapitalGains: 20 } });
+  const input = fixture(days, [[100, 50, 50, 130, 60, 70], [100, 100, 90, 100, 80, 90]], [35, 25], { transactionFee: .2, tax: { cnFundCapitalGains: 20 } });
   const before = simulate(input), cutoff = days[3];
   for (const [i, h] of Object.values(input.histories).entries()) {
     h.series.filter(([day]) => day > cutoff).forEach(r => { r[1] *= 3 + i; });

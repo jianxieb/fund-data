@@ -164,7 +164,7 @@
     '未卖出时按max(0，市值－预计卖出费－剩余成本)×税率预留，不代表浮盈已实际纳税；真正卖出时解除相应预留，不重复扣税。': 'While unsold, a reserve of max(0, value − estimated selling fee − remaining cost) × tax rate is set aside; it does not mean tax on unrealized gains has actually been paid, and the reserve is released when the position is really sold, so tax is not deducted twice.',
     '买入费计入成本；仅自动再投的净分红增加成本。': 'Buying fees are added to cost; only net dividends that are automatically reinvested add to cost.',
     '分红只计一次。': 'Dividends are counted only once.',
-    '未模拟跨笔亏损抵扣、申报延期、抵免结转或A股差别化持有期补税；ADR、REIT及特殊分配的实际税率需单项设置。': 'Loss offsets across trades, filing deferrals, credit carry-forwards and the A-share holding-period tax differences are not simulated; the actual tax rates of ADRs, REITs and special distributions need individual settings.',
+    '未模拟跨笔亏损抵扣、申报延期或抵免结转；ADR、REIT及特殊分配的实际税率需单项设置。': 'Loss offsets across trades, filing deferrals and credit carry-forwards are not simulated; the actual tax rates of ADRs, REITs and special distributions need individual settings.',
     '本金投入与持续投入独立选择。': 'The initial investment and the ongoing contributions are chosen independently.',
     '分批按6/12/24个月等分；回撤阶梯先买25%，前收盘从窗口起点峰值跌10%/20%/30%时各买25%，36个月后释放剩余本金。': 'Tranches split evenly over 6/12/24 months; the drawdown ladder buys 25% first, then 25% more each time the previous close falls 10%/20%/30% from the peak since the window start, and releases the remaining principal after 36 months.',
     '待投入本金计入零息现金，不参加再平衡。': 'Principal waiting to be invested counts as zero-interest cash and does not take part in rebalancing.',

@@ -11,12 +11,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from data_status import DATA, ROOT, atomic_text, now_iso, write_status, file_transaction, replace_snapshot_blocks
 
-DATASETS = ('funds', 'research_funds', 'indices', 'stocks', 'overseas_stocks', 'screening', 'portfolio', 'quality')
+DATASETS = ('funds', 'research_funds', 'indices', 'overseas_stocks', 'screening', 'portfolio', 'quality')
 PUBLISHED_OUTPUTS = {
     'funds': ('snapshot.js',),
     'research_funds': ('snapshot.js', 'screening-validation.json'),
     'indices': ('indices.js', 'index-history.json'),
-    'stocks': ('snapshot.js',),
     'overseas_stocks': ('overseas-stocks.js', 'us-financial-history.json'),
     'screening': ('screening.js',),
     'portfolio': ('portfolio/catalog.js', 'snapshot.js', 'screening.js'),
@@ -24,7 +23,7 @@ PUBLISHED_OUTPUTS = {
     'portfolio_sync': ('snapshot.js',),
 }
 SNAPSHOT_BLOCKS = {'funds': ('FUNDS', 'META', 'BM', 'CHG'), 'research_funds': ('EXTRA',),
-                   'stocks': ('STOCKS',), 'portfolio': ('FUNDS', 'EXTRA'),
+                   'portfolio': ('FUNDS', 'EXTRA'),
                    'benchmark_sync': ('BM', 'META'), 'portfolio_sync': ('FUNDS', 'EXTRA')}
 
 
@@ -62,7 +61,6 @@ def commands(offline=False):
         'funds': [sys.executable, str(ROOT / 'update.py'), *flag],
         'research_funds': [sys.executable, str(ROOT / 'screens' / 'fund_screen.py'), 'refresh-performance', *flag],
         'indices': [sys.executable, str(ROOT / 'indices.py'), *flag],
-        'stocks': [sys.executable, str(ROOT / 'stock_screen.py'), *flag],
         'overseas_stocks': [sys.executable, str(ROOT / 'overseas_stocks.py'), *flag],
         # Daily policy regeneration is offline. A whole-market screen is a separate
         # expensive research job, not a daily download of all 1,268 legacy candidates.
@@ -95,7 +93,7 @@ def execute(dataset, command, timeout, offline=False, allow_partial=False):
     restored = []
     # These collectors validate their output and preserve failed individual rows
     # themselves. Exit 3 reports the source failures without discarding good rows.
-    source_partial = allow_partial and code == 3 and dataset in ('funds', 'stocks')
+    source_partial = allow_partial and code == 3 and dataset == 'funds'
     checkpoint = (validated_portfolio_checkpoint(published_before.get(DATA / 'portfolio/catalog.js'))
                   if allow_partial and code != 0 and dataset == 'portfolio' else None)
     if checkpoint:
@@ -200,7 +198,6 @@ def main():
                 if set(selected) & {'funds', 'research_funds', 'portfolio'} else 0)
             run['batchFundSeconds'] = round(time.monotonic() - batch_start, 2)
             print('批量净值：%d条，%.2fs' % (run['batchFundRecords'], run['batchFundSeconds']), flush=True)
-            available['stocks'].extend(['--workers', '12'])
             available['portfolio'].extend(['--workers', '24'])
             available['research_funds'] = [sys.executable, str(ROOT / 'scripts/build_portfolio_data.py'), '--sync-verified']
         results = {}
@@ -217,7 +214,7 @@ def main():
             print('  %s（exit=%d，%.1fs）' % (step['status'], step['exitCode'], step['seconds']), flush=True)
             return step
         if args.daily and not args.offline:
-            for phase in (('funds', 'indices', 'stocks', 'overseas_stocks'),
+            for phase in (('funds', 'indices', 'overseas_stocks'),
                           ('portfolio',), ('research_funds', 'screening'), ('quality',)):
                 names = [name for name in phase if name in selected]
                 with ThreadPoolExecutor(max_workers=max(1, len(names))) as pool:

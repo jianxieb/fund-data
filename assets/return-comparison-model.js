@@ -23,7 +23,7 @@
     const points = series.map(([d, v]) => { peak = Math.max(peak, v); const dd = (v / peak - 1) * 100; worst = Math.min(worst, dd); return [d, dd]; });
     return { value: worst, points };
   }
-  const collections = [['all','全部标的'],['index','指数'],['us-etf','海外ETF'],['cn-etf','境内ETF'],['fund','场外基金'],['us-stock','美股'],['cn-stock','A股']];
+  const collections = [['all','全部标的'],['index','指数'],['us-etf','海外ETF'],['cn-etf','境内ETF'],['fund','场外基金'],['us-stock','美股']];
   function describeAsset(a) {
     const text = [a.name, a.category, a.style].join(' '), stock = a.kind === 'stock';
     const product = ['etf','stock'].includes(a.kind) ? a.market + '-' + a.kind : a.kind;

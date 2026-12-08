@@ -6,7 +6,7 @@
   const defaults = { positions: [], currency: 'CNY', initial: 100000, monthly: 0, initialMethod: 'lump_sum', contributionMethod: 'dca_month', contributionAllocation: 'target', rebalance: 'none', rebalanceBand: 5, transactionFee: 0, cashRate: 0,
     years: 5, start: '', end: '', benchmarkId: 'us:SPY', dividendPolicy: 'reinvest', feeOverrides: {},
     tax: { ...P.taxConfig(), usCapitalGains: 20, usDividend: 20 } };
-  let draft = { ...defaults }, query = '', kind = 'all', market = 'all', hideBoards = false;
+  let draft = { ...defaults }, query = '', kind = 'all', market = 'all';
   const workspaceTabs = [['settings', '模拟设置'], ['holdings', '我的组合'], ['results', '模拟结果'], ['strategies', '多策略对比'], ['scenarios', '方案对比'], ['rolling', '起点检验'], ['search', '策略寻优']];
   let workspaceTab = 'settings', calculationOpen = false, benchmarkRequest = null;
   let resultTab = 'chart';
@@ -573,7 +573,7 @@
   const selectedTaxMode = () => manualTaxChoice ? 'custom' : taxScenario();
   function taxSummary() {
     if (taxScenario() === 'zero') return '全部标的 0%';
-    return '美股卖出 ' + inputValue(draft.tax.usCapitalGains) + '% · 股息总税负 ' + inputValue(draft.tax.usDividend) + '%' + (['cnStockCapitalGains', 'cnStockDividend', 'cnFundCapitalGains', 'cnFundDividend'].some(key => draft.tax[key] !== 0) ? ' · 境内自定义' : '') + (Object.keys(draft.tax.overrides).length ? ' · 含单项税率' : '');
+    return '美股卖出 ' + inputValue(draft.tax.usCapitalGains) + '% · 股息总税负 ' + inputValue(draft.tax.usDividend) + '%' + (['cnFundCapitalGains', 'cnFundDividend'].some(key => draft.tax[key] !== 0) ? ' · 境内自定义' : '') + (Object.keys(draft.tax.overrides).length ? ' · 含单项税率' : '');
   }
   function taxScenario() {
     if (Object.keys(draft.tax.overrides).length) return 'custom';
@@ -582,14 +582,8 @@
     return rates.every(key => draft.tax[key] === (key.startsWith('us') ? 20 : 0)) ? 'mainland' : 'custom';
   }
   function displayTaxRates(a) {
-    const group = a.market === 'us' || a.currency === 'USD' ? 'us' : a.kind === 'stock' ? 'cnStock' : 'cnFund';
+    const group = a.market === 'us' || a.currency === 'USD' ? 'us' : 'cnFund';
     return { gain: draft.tax.overrides[a.id]?.gain ?? draft.tax[group + 'CapitalGains'], dividend: draft.tax.overrides[a.id]?.dividend ?? draft.tax[group + 'Dividend'] };
-  }
-  function hasLongHoldTaxAssumption() {
-    return taxScenario() !== 'zero' && draft.positions.some(p => {
-      const a = asset(p.id);
-      return p.weight > 0 && a?.kind === 'stock' && a.market !== 'us' && a.currency !== 'USD' && displayTaxRates(a).dividend === 0;
-    });
   }
   function settlementHint() {
     const taxableHoldings = draft.positions.filter(p => p.weight > 0).map(p => asset(p.id)).filter(Boolean).some(a => displayTaxRates(a).gain > 0);
@@ -597,14 +591,12 @@
     return taxableHoldings ? '末日不卖出。估值扣除浮盈预留税，持股和现金不变。' : '末日不卖出，保留持仓，不收取清仓手续费。';
   }
   function manualTaxFields() {
-    const domestic = [['cnStock', 'A股'], ['cnFund', '境内基金 / ETF']].map(([key, label]) =>
-      number(label + '卖出盈利税率', 'tax-' + key + 'CapitalGains', draft.tax[key + 'CapitalGains'], 100, 'any', '%') +
-      number(label + '股息税率', 'tax-' + key + 'Dividend', draft.tax[key + 'Dividend'], 100, 'any', '%')).join('');
-    const overrides = draft.positions.map(p => asset(p.id)).filter(a => a && (a.market === 'us' || a.currency === 'USD' || a.kind === 'stock' || Object.keys(draft.tax.overrides[a.id] || {}).length)).map(a => {
+    const domestic = number('境内基金 / ETF卖出盈利税率', 'tax-cnFundCapitalGains', draft.tax.cnFundCapitalGains, 100, 'any', '%') +
+      number('境内基金 / ETF股息税率', 'tax-cnFundDividend', draft.tax.cnFundDividend, 100, 'any', '%');
+    const overrides = draft.positions.map(p => asset(p.id)).filter(a => a && (a.market === 'us' || a.currency === 'USD' || Object.keys(draft.tax.overrides[a.id] || {}).length)).map(a => {
       const rates = displayTaxRates(a), own = draft.tax.overrides[a.id] || {};
       const input = (field, label) => '<label><span>' + label + '</span><span class="portfolio-number"><input type="number" min="0" max="100" step="any" value="' + inputValue(own[field]) + '" placeholder="' + inputValue(rates[field]) + '" data-portfolio-tax-asset="' + H.esc(a.id) + '" data-tax-field="' + field + '" aria-label="' + H.esc(a.name + '的' + label) + '"><span>%</span></span></label>';
-      const domesticStock = a.market !== 'us' && a.currency !== 'USD' && a.kind === 'stock' && own.gain === undefined;
-      return '<div class="portfolio-tax-asset' + (domesticStock ? ' portfolio-tax-asset-single' : '') + '"><strong>' + H.esc(a.name) + '</strong>' + (domesticStock ? '' : input('gain', '卖出盈利税率')) + input('dividend', domesticStock ? '短期持股股息税率' : '股息总税负') + '</div>';
+      return '<div class="portfolio-tax-asset"><strong>' + H.esc(a.name) + '</strong>' + input('gain', '卖出盈利税率') + input('dividend', '股息总税负') + '</div>';
     }).join('');
     return '<div class="portfolio-tax-body"><div class="portfolio-tax-grid">' +
       number('美股卖出盈利税率', 'tax-usCapitalGains', draft.tax.usCapitalGains, 100, 'any', '%') + number('美股股息总税负', 'tax-usDividend', draft.tax.usDividend, 100, 'any', '%') +
@@ -620,7 +612,6 @@
     return '<section class="portfolio-settings-section portfolio-tax-settings" aria-labelledby="portfolio-tax-title"><h2 id="portfolio-tax-title">税费与期末处理</h2><div class="portfolio-tax-controls">' +
       '<div class="portfolio-tax-group"><h3>模拟税率</h3><div class="portfolio-tax-options"><div class="portfolio-field portfolio-tax-mode">' + tax +
       (mode === 'zero' ? '' : '<small id="portfolio-tax-summary">' + H.esc(taxSummary()) + '</small>') +
-      (mode !== 'zero' ? '<p id="portfolio-tax-assumption" class="portfolio-tax-assumption"' + (hasLongHoldTaxAssumption() ? '' : ' hidden') + '>A股股息按长期持有0%估算，未自动计入短期卖出补税。</p>' : '') +
       btn('税费口径', 'tax-method', 'text-link portfolio-tax-method', 'aria-haspopup="dialog"') + '</div>' +
       (mode === 'custom' ? manualTaxFields() : '') + '</div></div><div class="portfolio-fee-settlement">' +
       number('买卖交易费率', 'transactionFee', draft.transactionFee, 5, 'any', '%') +
@@ -776,7 +767,6 @@
   function filterAssets(assets, filters) {
     const q = filters.query.trim().toLowerCase();
     return assets.filter(a => (filters.kind === 'all' || a.kind === filters.kind) && (filters.market === 'all' || a.market === filters.market) &&
-      (!filters.hideBoards || !/^stock:(68[89]|30[01])/.test(a.id)) &&
       (!q || [a.name, a.code, a.category, a.style, a.id].filter(Boolean).join(' ').toLowerCase().includes(q)));
   }
   function pickerMetrics(row, showRiskYears = false) {
@@ -789,20 +779,18 @@
   }
   function pickerRow(row) {
     const selected = draft.positions.some(p => p.id === row.id);
-    const stock = row.kind === 'stock' ? (window.STOCKS || []).find(s => s.c === row.code) : null;
-    const status = stock ? M.stockResearchStatus(stock) : null;
     const performance = pickerMetrics(row);
     return '<div class="portfolio-library-row"><div class="portfolio-library-main"><strong>' + H.esc(row.name) + ((row.leverage || 1) > 1 ? tag(row.leverage + '倍', 'warn') : '') + '</strong><span>' + H.esc(row.code) + ' · ' + H.esc(typeName[row.kind]) + ' · ' + (row.market === 'us' ? '海外 · 美元' : '境内 · 人民币') + ' · ' + H.esc(row.category || '') + '</span><small>' + H.esc(row.status === 'available' ? row.first + ' — ' + row.asOf : row.missing) + '</small>' +
-      (status ? '<div class="portfolio-stock-status"><span>' + H.esc(status.label) + '</span>' + H.action('研究详情', 'stock-detail', 'text-link small', 'data-code="' + H.esc(stock.c) + '" aria-label="' + H.esc(stock.n + '研究详情') + '"') + '</div>' : '') + '</div>' + performance +
+      '</div>' + performance +
       btn(selected ? '已选' : '+', 'add', 'portfolio-add' + (selected ? ' selected' : ''), 'data-value="' + H.esc(row.id) + '" aria-haspopup="dialog" aria-label="' + H.esc((selected ? '已选择' : '添加') + row.name) + '"' + (selected ? ' disabled' : '')) + '</div>';
   }
   function library() {
-    const rows = filterAssets(catalog?.assets || [], { query, kind, market, hideBoards });
+    const rows = filterAssets(catalog?.assets || [], { query, kind, market });
     return H.card('添加标的', '已收录 ' + (catalog?.summary.total || 0) + '只 · 当前匹配 ' + rows.length + '只',
       '<div class="portfolio-library-controls"><input id="portfolio-search" type="search" placeholder="搜索名称、代码或行业" aria-label="搜索组合标的" value="' + H.esc(query) + '"><div class="portfolio-filters">' +
       '<div class="filter-chips">' + [['all', '全部'], ['etf', 'ETF'], ['stock', '个股'], ['fund', '基金']].map(([k, label]) => btn(label, 'kind', 'filter-chip' + (kind === k ? ' active' : ''), 'data-value="' + k + '" aria-pressed="' + (kind === k) + '"')).join('') + '</div>' +
       '<div class="segmented">' + [['all', '全部市场'], ['cn', '境内'], ['us', '海外']].map(([k, label]) => btn(label, 'market', k === market ? 'active' : '', 'data-value="' + k + '"')).join('') + '</div></div>' +
-      '<div class="portfolio-library-tools"><label class="check-label"><input type="checkbox" id="portfolio-hide-boards"' + (hideBoards ? ' checked' : '') + '>隐藏科创板 / 创业板个股</label>' + (query || kind !== 'all' || market !== 'all' ? btn('重置筛选', 'reset-filter', 'text-link small') : '') + '</div></div>' +
+      '<div class="portfolio-library-tools">' + (query || kind !== 'all' || market !== 'all' ? btn('重置筛选', 'reset-filter', 'text-link small') : '') + '</div></div>' +
       '<div class="portfolio-library-scroll"><div data-list-body="portfolio-library">' + H.lazyRows('portfolio-library', rows, pickerRow, 29) + '</div>' + H.loadFooter('portfolio-library') + (!rows.length ? '<div class="portfolio-no-match">没有匹配的已收录标的</div>' : '') + '</div>');
   }
   const benchmarkFilters = { query: '', market: 'all', kind: 'all' };
@@ -1590,7 +1578,7 @@
     H.openModal(H.modalTitle('组合回测口径', currency().name + ' · 每日历史 · 按所设税率') + '<div class="rule-list"><p><strong>价格与分红：</strong>境内基金及ETF使用净值与已发布每日收益，默认不计场内溢价；个股和海外ETF使用含分红复权股价。在“我的组合”选择分红自动再投或计入现金；现金模式按除息日记账，不模拟到账延迟。支持碎股，不模拟申购暂停、涨跌停或整手限制。</p><p><strong>汇率与交易日：</strong>本金、持续投入、成本与结果统一使用所选币种；切换币种保留输入数值，不自动兑换本金。资产币种不同时按当日或此前有效的美元兑人民币历史汇率换算；同币种直接使用原始价格。休市日沿用最近已发布价格；新增投入和再平衡推迟到所选资产都有真实报价的共同日期，不使用未来价格。</p><p><strong>投入与权重：</strong>本金与持续投入方式可分别选择。分批、回撤阶梯的待投入本金留作现金，再平衡不提前使用；现金默认零息，可在回测条件设置现金年利率。季投、年投在周期首个共同交易日一次入金该周期预算，末期按窗口内月份数计；倍数定投改变实际入金金额。再平衡只调整已释放资金。</p><p><strong>回撤阶梯与原200日均线：</strong>使用独立目标组合按所选币种计价的收益路径，现金为零息，按目标权重每日复位；不受实际入金、择时仓位或投资者费用税款影响。前一个共同交易日收盘确定回撤和200日均线信号，下一共同交易日执行。回撤从模拟起点峰值计算；均线可使用窗口前真实历史。不足200次时按常规投入，原200日均线择时作用于整个已释放组合。</p><p><strong>现金补仓：</strong>前一共同收盘按实际持仓缺口确定每只标的的买入金额，下一共同收盘先执行已知金额，再处理当天入金和周期再平衡。只用已有现金，不按成交日价格重算金额；成交后比例可偏离目标。</p><p><strong>QQQ深熊确认：</strong>使用QQQ自身美元复权价，仅控制TQQQ对应资金。QQQ低于200日均线且距252日高点跌至少20%连续20日才退出，高于均线连续3日才恢复；按前一共同收盘时可知的QQQ状态执行。下一共同日计划与账户已执行仓位分别展示；若有更晚的QQQ收盘观察，单独列出。</p><p><strong>三种系统调仓：</strong>VIX恐慌恢复使用Cboe的VIX/VIX3M隐含波动指数控制TQQQ；三批相对强弱轮动在USD ETF与TQQQ之间分批调整股票资金；双重风险门合并VIX与QQQ状态。卖出比例对应的数量与买入金额在前一共同收盘确定，卖出回款到账后才用于后续买单；下一日计划与最近执行目标分别展示。</p><p><strong>费用与税：</strong>实际净值与复权股价已经反映产品持续年费，不再重复扣费，也不加回年费。买卖费率是统一自定义假设，未含最低佣金、换汇价差和申赎阶梯费率。投资者税使用所设综合税率；每日从持仓估值减去浮盈预留税，盈利下降时预留随之减少，不逐日重复扣款。期末清仓开启时扣实际清仓交易税费，并解除对应预留。跨境卖出和股息税后的渠道比较见“投资渠道”。</p><p><strong>收益：</strong>组合净值消除外部追加本金影响；税后盈亏为扣除浮盈预留税的期末资产减累计投入。首年年化按至少一年计算；不满一年不显示资金年化。对照线为同币种、同区间持有回报，使用同样税率和期末清仓设置，不计用户自定义交易费。</p><p><strong>持仓策略收益：</strong>逐笔使用实际买卖金额和费用。累计投入收益为（期末税后持仓估值＋累计卖出净回款＋实际派入现金的税后分红－累计买入含费金额）除以累计买入含费金额；反复买入的资金也计入分母。满一年按实际日期计算资金年化XIRR，不足一年显示累计投入收益、不外推；资金流找不到唯一年化解时留空。回撤和波动使用实际持仓的现金流中性净值，计入交易费、已发生税费及浮盈预留，追加和调仓转账本身不计收益。它们衡量持仓过程的风险，不是累计投入收益率的波动。</p></div><div class="actions"><a class="source-link" href="docs/portfolio-method.md" target="_blank" rel="noopener">完整公式与边界 ↗</a></div>');
   }
   function taxMethod() {
-    H.openModal(H.modalTitle('组合税费口径', '中国大陆税收居民 · 2026-10-22更新') + '<div class="rule-list"><p><strong>美股普通股息的20%：</strong>是股息总税负。符合中美协定并向券商提交有效W-8BEN时，美国通常预扣10%；中国按20%计税，凭境外纳税凭证抵免10%后补税10%，合计20%。未享协定、ADR、REIT及特殊ETF分配需按实际性质与税单核定，不能一律套用20%，可在“单只标的税率”中覆盖。</p><p><strong>卖出盈利税：</strong>大陆居民情景默认对美股正收益按20%估算。未卖出也按假设卖出计算：预留税＝max(0，持仓市值－预计卖出费－剩余成本)×税率，税后估值＝持仓市值＋现金－预留税。例如投入1,000美元、涨至1,200美元且无交易费，预留40美元，税后估值1,160美元。该预留只是估值扣减，不代表浮盈已产生实际纳税义务，不减少持股或可投资现金；实际卖出时解除对应预留并扣卖出税，避免重复。成本按所选币种移动平均计算，买入费用及税后分红再投入计入成本，逐笔亏损不抵减其他盈利。美元模式按美元收益估税，未模拟人民币申报折算差异。A股普通流通股卖出所得按现行暂免个税处理。</p><p><strong>境内分红：</strong>A股持股超过一年股息暂免，持股一个月以内为20%，超过一个月至一年为10%。默认只采用长期持有0%的简化情景，未自动重建逐笔持有期及卖出时的股息补税；短期买卖可单独设置股息税率。境内公募基金及ETF不在投资者层面追加个税，产品资产中已承担的税费仍保留在净值里。</p><p><strong>分红处理：</strong>复权行情已含分红再投。自动再投时扣分红税、净额计入成本；选择留现金时，将分配从复权持仓中拆出，税后净额在除息日计入现金，不增加持仓成本。分配明细覆盖不足时，留现金或需计分红相关税的模拟会提示具体缺项。</p><p><strong>不计税与期末清仓：</strong>“不计税”把模拟投资者税率设为0%，不会加回净值内已承担的税费。持仓估值已减浮盈预留税，但没有扣假设卖出的交易费本身；开启“期末清仓”会在末日卖出持仓并扣实际清仓交易费与正收益税；末日必须是所有持仓都有实际报价的共同交易日。休市日只能用于持仓估值，不能按沿用报价清仓；对照线同样要求当日实际报价。</p><p>这是统一有效税率情景，实际买卖与分红税、当前浮盈预留分别列示；未模拟申报延期、跨笔或跨年抵扣、外税结转、ADR费用和每次分配的税务分类。</p></div><div class="actions"><a class="source-link" href="https://www.irs.gov/pub/irs-trty/china.pdf" target="_blank" rel="noopener">中美税收协定第9条 ↗</a><a class="source-link" href="https://12366.chinatax.gov.cn/bzds/081/081-5-9.html" target="_blank" rel="noopener">境外所得抵免 ↗</a><a class="source-link" href="https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201509/t418999.html" target="_blank" rel="noopener">A股股息持有期税率 ↗</a><a class="source-link" href="docs/portfolio-method.md" target="_blank" rel="noopener">完整依据与公式 ↗</a></div>');
+    H.openModal(H.modalTitle('组合税费口径', '中国大陆税收居民 · 2026-10-22更新') + '<div class="rule-list"><p><strong>美股普通股息的20%：</strong>是股息总税负。符合中美协定并向券商提交有效W-8BEN时，美国通常预扣10%；中国按20%计税，凭境外纳税凭证抵免10%后补税10%，合计20%。未享协定、ADR、REIT及特殊ETF分配需按实际性质与税单核定，不能一律套用20%，可在“单只标的税率”中覆盖。</p><p><strong>卖出盈利税：</strong>大陆居民情景默认对美股正收益按20%估算。未卖出也按假设卖出计算：预留税＝max(0，持仓市值－预计卖出费－剩余成本)×税率，税后估值＝持仓市值＋现金－预留税。例如投入1,000美元、涨至1,200美元且无交易费，预留40美元，税后估值1,160美元。该预留只是估值扣减，不代表浮盈已产生实际纳税义务，不减少持股或可投资现金；实际卖出时解除对应预留并扣卖出税，避免重复。成本按所选币种移动平均计算，买入费用及税后分红再投入计入成本，逐笔亏损不抵减其他盈利。美元模式按美元收益估税，未模拟人民币申报折算差异。</p><p><strong>境内分红：</strong>境内公募基金及ETF不在投资者层面追加个税，产品资产中已承担的税费仍保留在净值里。</p><p><strong>分红处理：</strong>复权行情已含分红再投。自动再投时扣分红税、净额计入成本；选择留现金时，将分配从复权持仓中拆出，税后净额在除息日计入现金，不增加持仓成本。分配明细覆盖不足时，留现金或需计分红相关税的模拟会提示具体缺项。</p><p><strong>不计税与期末清仓：</strong>“不计税”把模拟投资者税率设为0%，不会加回净值内已承担的税费。持仓估值已减浮盈预留税，但没有扣假设卖出的交易费本身；开启“期末清仓”会在末日卖出持仓并扣实际清仓交易费与正收益税；末日必须是所有持仓都有实际报价的共同交易日。休市日只能用于持仓估值，不能按沿用报价清仓；对照线同样要求当日实际报价。</p><p>这是统一有效税率情景，实际买卖与分红税、当前浮盈预留分别列示；未模拟申报延期、跨笔或跨年抵扣、外税结转、ADR费用和每次分配的税务分类。</p></div><div class="actions"><a class="source-link" href="https://www.irs.gov/pub/irs-trty/china.pdf" target="_blank" rel="noopener">中美税收协定第9条 ↗</a><a class="source-link" href="https://12366.chinatax.gov.cn/bzds/081/081-5-9.html" target="_blank" rel="noopener">境外所得抵免 ↗</a><a class="source-link" href="docs/portfolio-method.md" target="_blank" rel="noopener">完整依据与公式 ↗</a></div>');
   }
   function sources() {
     if (!result) return;
@@ -1793,7 +1781,7 @@
       }
       case 'kind': kind = val; H.resetList(); break;
       case 'market': market = val; H.resetList(); break;
-      case 'reset-filter': query = ''; kind = 'all'; market = 'all'; hideBoards = false; H.resetList(); break;
+      case 'reset-filter': query = ''; kind = 'all'; market = 'all'; H.resetList(); break;
       case 'benchmark': return openBenchmark(button);
       case 'select-benchmark': return changeBenchmark(val);
       case 'no-benchmark': return changeBenchmark('');
@@ -1907,8 +1895,6 @@
     if (summary) summary.textContent = taxSummary();
     const note = document.getElementById('portfolio-settlement-note');
     if (note) note.textContent = settlementHint();
-    const assumption = document.getElementById('portfolio-tax-assumption');
-    if (assumption) assumption.hidden = !hasLongHoldTaxAssumption();
     document.querySelectorAll('[data-portfolio-tax-asset]').forEach(input => {
       const a = asset(input.dataset.portfolioTaxAsset);
       if (a) input.placeholder = inputValue(displayTaxRates(a)[input.dataset.taxField]);
@@ -1973,7 +1959,6 @@
       } catch (e) { importError = '配置导入失败：' + e.message; }
       update(); return;
     }
-    if (el.id === 'portfolio-hide-boards') { hideBoards = el.checked; H.resetList(); update(); return; }
     if (el.dataset.portfolioWeight || el.dataset.portfolioAmount || el.dataset.portfolioField || el.dataset.portfolioTaxAsset) {
       handleInput(el);
       if ((chartField === 'start' || chartField === 'end') && M.validDate(draft[chartField])) el.value = draft[chartField];

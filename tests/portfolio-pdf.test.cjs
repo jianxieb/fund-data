@@ -365,7 +365,7 @@ test('result tabs keep the run and global tools visible while isolating each sec
 test('risk tab shows the model’s episodes, principal risk and correlation without recomputing them', async () => {
   const runs = [];
   const f = uiFixture(input => {
-    Object.assign(input.config, { monthly: 0, rebalance: 'none', transactionFee: 0, tax: { ...P.taxConfig(), cnStockCapitalGains: 20 } });
+    Object.assign(input.config, { monthly: 0, rebalance: 'none', transactionFee: 0, tax: { ...P.taxConfig(), cnFundCapitalGains: 20 } });
     for (const h of Object.values(input.histories)) h.dividendEvidence = { status: 'recorded', first: h.first, through: h.asOf, fractions: {} };
   }, { ...P, simulate(input) { const result = P.simulate(input); runs.push(result); return result; } });
   await f.action('run');
@@ -832,7 +832,7 @@ function nextPlanFixture(endIndex, mixedCalendar = false) {
     input.catalog.assets.push({ id: 'us:QQQ', code: 'QQQ', kind: 'etf', currency: 'USD', status: 'available', historyUrl: 'data/portfolio/etf/QQQ.json' });
     input.histories['us:QQQ'] = { schemaVersion: 1, id: 'us:QQQ', currency: 'USD', basis: 'provider_adjusted_close', dividends: 'reinvested',
       first: days[0], asOf: days.at(-1), series: days.map((day, i) => [day, i < 300 || i >= 320 ? 100 : 60]) };
-    Object.assign(input.config, { initialMethod: 'qqq_bear_confirm', years: 'custom', start: days[280], end: days[endIndex], benchmarkId: '', tax: { usCapitalGains: 0, usDividend: 0, cnStockDividend: 0 } });
+    Object.assign(input.config, { initialMethod: 'qqq_bear_confirm', years: 'custom', start: days[280], end: days[endIndex], benchmarkId: '', tax: { usCapitalGains: 0, usDividend: 0, cnFundDividend: 0 } });
     if (mixedCalendar) input.histories[input.config.positions[1].id].series = input.histories[input.config.positions[1].id].series.filter(([day]) => day !== days[endIndex]);
   });
 }
@@ -865,7 +865,7 @@ test('cash-topup panel exposes predeclared per-asset order amounts and fees', as
   const f = accountUiFixture(input => {
     const days = input.histories[input.config.positions[0].id].series.map(row => row[0]);
     for (const p of input.config.positions.filter(p => p.weight)) input.histories[p.id].series.forEach((row, i) => { row[1] = i ? 80 : 100; });
-    Object.assign(input.config, { initialMethod: 'cash_topup', years: 'custom', start: days[0], end: days[1], benchmarkId: '', transactionFee: .1, tax: { usCapitalGains: 0, usDividend: 0, cnStockDividend: 0 } });
+    Object.assign(input.config, { initialMethod: 'cash_topup', years: 'custom', start: days[0], end: days[1], benchmarkId: '', transactionFee: .1, tax: { usCapitalGains: 0, usDividend: 0, cnFundDividend: 0 } });
   });
   await f.action('run'); await f.action('export-pdf');
   const html = await f.resultTab('comparison');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08T03:55:35+00:00",
+  "checkedAt": "2026-12-08T11:36:43+00:00",
   "asOf": "2026-12-08",
   "status": "unverified",
   "summary": {
@@ -688,18 +688,6 @@
         }
       ],
       "status": "warning"
-    },
-    {
-      "id": "stocks",
-      "label": "股票观察清单",
-      "asOf": "2026-12-08",
-      "dateRange": [
-        "2026-12-08",
-        "2026-12-08"
-      ],
-      "records": 71,
-      "issues": [],
-      "status": "checked"
     },
     {
       "id": "domestic_funds",
@@ -3572,7 +3560,7 @@
         "2026-12-03",
         "2026-12-07"
       ],
-      "records": 1878,
+      "records": 1807,
       "issues": [],
       "status": "checked"
     }

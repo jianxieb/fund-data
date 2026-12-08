@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [switch]$Offline,
-    [string]$Datasets = 'funds,research_funds,indices,stocks,screening,quality',
+    [string]$Datasets = 'funds,research_funds,indices,screening,quality',
     [int]$Timeout = 180,
     [switch]$NoPush
 )

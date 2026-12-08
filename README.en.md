@@ -10,7 +10,7 @@ Changheng is built for US stock investors, wherever they live. It connects macro
 
 The product is Chinese by default. English is opt-in: use the **中文 / EN** switch at the bottom of the sidebar (top right on a phone), or add `?lang=en` to the address. The choice is saved in the browser; `?lang=zh` returns to Chinese.
 
-The English interface translates what the pages render. Names of Chinese funds, fund managers and A-share companies, the long research prose of company and screening reports, and the method documents under `docs/` stay in Chinese. [docs/i18n.md](docs/i18n.md) explains how the translation layer works and how to add or check an entry. The method documents linked below are Chinese.
+The English interface translates what the pages render. Names of Chinese funds and fund managers, the long research prose of company and screening reports, and the method documents under `docs/` stay in Chinese. [docs/i18n.md](docs/i18n.md) explains how the translation layer works and how to add or check an entry. The method documents linked below are Chinese.
 
 ## Start from an investing question
 
@@ -86,6 +86,5 @@ python3 data_quality.py --strict
 | `assets/i18n/` | English dictionaries; see [docs/i18n.md](docs/i18n.md) |
 | `data/` | display snapshots, sources and verification evidence, daily portfolio history, quality and update status |
 | `refresh.py`, `scripts/`, `screens/` | data refresh, calculation, research screening and checks |
-| `company-report/` | company data, calculation and report workflow |
 | `tests/` | regression checks for the front-end models and the Python data pipeline |
 | `docs/` | research methods, maintenance, decisions and review evidence (Chinese) |

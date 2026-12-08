@@ -20,34 +20,14 @@
     return ({ latestRoe:'最新报告ROE', roe:'资本回报', 'growth:revenue':'营收同比', 'growth:netProfit':'归母利润同比', 'growth:deductedProfit':'扣非利润同比', revenueGrowth:'营收增长', profitGrowth:'利润增长', operatingGrowth:'单季营业利润同比', cashConversion:'现金回收', pe:'PE / TTM', peDynamic:'动态PE', peStatic:'静态PE', peForward:'预测PE', epsTTM:'每股收益', pb:'PB / MRQ', mcap:'市值', price:'收盘价', yield12:'近12月股息率', sinceListing:'上市以来累计', mdd5:'最大回撤', vol5:'波动率' })[key] || '默认顺序';
   }
   function stockCashQuality(stock) {
-    if (stock.symbol) {
-      if (['bank', 'financial', 'holding', 'reits'].includes(stock.accountingModel)) return { applicable:false, ratio:null, reason:'金融、控股及REIT不套用工业企业现金门槛' };
-      const ratio = stock.analysis?.cashConversion;
-      return { applicable:true, ratio:finite(ratio)?ratio:null, pass:finite(ratio) && ratio >= .5 && stock.financials?.ttmProfit > 0, period:stock.financials?.reportDate,
-        reason:finite(ratio)?'TTM经营现金 / 净利润 '+(ratio*100).toFixed(0)+'%':'缺TTM正利润或经营现金证据' };
-    }
-    if (/银行|保险|证券|金融|租赁/.test(stock.valuationIndustry || stock.ind || '')) return { applicable:false, ratio:null, reason:'金融企业不套用工业企业现金门槛' };
-    const latest = stock.latestFinancials, day = latest?.reportDate, reports = stock.financialReports || [];
-    const ttm = field => {
-      if (!day || !finite(latest[field])) return null;
-      if (day.endsWith('12-31')) return latest[field];
-      const previous = String(Number(day.slice(0,4))-1);
-      const annual = reports.find(r=>r.reportDate===previous+'-12-31');
-      const comparable = reports.find(r=>r.reportDate===previous+day.slice(4));
-      return finite(annual?.[field]) && finite(comparable?.[field]) ? latest[field]+annual[field]-comparable[field] : null;
-    };
-    const cash=ttm('operatingCashFlow'),profit=ttm('netProfit'),ratio=finite(cash)&&finite(profit)&&profit>0?cash/profit:null;
-    return { applicable:true, ratio, cash, profit, pass:finite(ratio)&&ratio>=.5, period:day,
-      reason:finite(ratio)?'TTM经营现金 / 归母净利润 '+(ratio*100).toFixed(0)+'%':'缺TTM正利润或经营现金证据' };
+    if (['bank', 'financial', 'holding', 'reits'].includes(stock.accountingModel)) return { applicable:false, ratio:null, reason:'金融、控股及REIT不套用工业企业现金门槛' };
+    const ratio = stock.analysis?.cashConversion;
+    return { applicable:true, ratio:finite(ratio)?ratio:null, pass:finite(ratio) && ratio >= .5 && stock.financials?.ttmProfit > 0, period:stock.financials?.reportDate,
+      reason:finite(ratio)?'TTM经营现金 / 净利润 '+(ratio*100).toFixed(0)+'%':'缺TTM正利润或经营现金证据' };
   }
   function stockMatches(stock, group) {
     if (group === 'other') return !['quality', 'growth', 'breakout', 'dividend'].some(id => stockMatches(stock, id));
-    if (stock.companySelection) return stock.companySelection.groups.includes(group);
-    if (group === 'dividend') return stock.group === 'dividend';
-    if (!['quality', 'growth', 'breakout'].includes(group) || !['quality', 'growth'].includes(stock.group)) return false;
-    if (group === 'breakout' && (stockMatches(stock, 'quality') || stockMatches(stock, 'growth'))) return false;
-    const review = group === 'quality' ? stock.longTermReview : group === 'growth' ? stock.growthReview : stock.breakoutReview;
-    return review?.qualified === true && stock.qualityResearch?.status === 'reviewed' && stock.qualityResearch?.code === stock.c;
+    return (stock.companySelection?.groups || []).includes(group);
   }
   function stockSelectionReason(stock, group, compact = false) {
     const selection = stock.companySelection, review = selection?.reviews?.[group];
@@ -64,31 +44,6 @@
   }
   function stockVisibleInGroup(stock, group, includeExcluded = false) {
     return stockMatches(stock, group) || (group !== 'dividend' && includeExcluded && stockResearchGroups(stock).includes(group));
-  }
-  function stockResearchStatus(stock) {
-    const stages = [['quality', '长期优质企业', 'longTermReview'], ['growth', '盈利成长企业', 'growthReview'],
-      ['breakout', '业绩爆发股', 'breakoutReview'], ['dividend', '红利价值', 'incomeReview']];
-    const groups = stages.filter(([group]) => stockMatches(stock, group)).map(([id, label]) => ({ id, label }));
-    const annual = [...(stock.financialHistory5 || stock.financialHistory || [])].sort((a, b) => String(b.reportDate || b.year || '').localeCompare(String(a.reportDate || a.year || '')));
-    const percent = v => finite(v) ? (v >= 0 ? '+' : '') + v.toFixed(2) + '%' : '缺可比同比';
-    const annualText = r => r.year + '年归母' + percent(r.netProfitGrowth) + '、扣非' + percent(r.deductedProfitGrowth);
-    const exclusions = stages.filter(([id, , key]) => key && !stockMatches(stock, id) && (stock.companySelection ? stockResearchGroups(stock).includes(id) || (id === 'dividend' && stock.group === 'dividend') : stock[key] || stock.group !== 'dividend')).map(([id, label, key]) => {
-      const checks = (stock[key]?.checks || []).filter(c => c.pass === false).map(c => {
-        let reason = c.reason || c.label;
-        if (id === 'quality' && c.label.startsWith('最新完整年度归母及扣非利润增长') && annual.length) reason = annualText(annual[0]) + '；两项均需≥10%';
-        if (id === 'quality' && c.label.startsWith('最近3年归母及扣非利润逐年增长')) {
-          const declines = annual.slice(0, 3).filter(r => r.netProfitGrowth < 0 || r.deductedProfitGrowth < 0);
-          if (declines.length) reason = declines.map(annualText).join('；');
-        }
-        return { label: c.label, reason };
-      });
-      if (!checks.length) checks.push({ label: '研究证据', reason: stock.qualityResearch?.code !== stock.c ? '缺本公司具名业务研究' : '缺本期逐项入选核对记录' });
-      return { id, label, checks };
-    });
-    return { groups, label: groups.length ? groups.map(g => g.label).join(' · ') : '未入选当前名单', exclusions };
-  }
-  function stockBoard(code) {
-    return /^68[89]\d{3}$/.test(code) ? 'star' : /^30[01]\d{3}$/.test(code) ? 'chinext' : 'main';
   }
   function loadWindow(total, shown, batch) {
     const end = Math.min(total, Math.max(0, shown) + batch);
@@ -544,5 +499,5 @@
     });
     return { start, end, purchaseDays, rows, exchangeBasis, annualFeeBasis };
   }
-  return { finite, sum, copy, escapeHtml, cycleSort, validDate, annualized, yearsBetween, hasWindow, dedupeFunds, visiblePeriods, compareNullable, equityQualifies, stockMatches, stockCashQuality, stockSortLabel, stockSelectionReason, stockResearchGroups, stockVisibleInGroup, stockResearchStatus, stockBoard, loadWindow, fundScopeMatches, fundFacetMatches, indexFundKind, indexSectors, indexSectorMatches, csv, buyLocationXirr, buyLocationResult, ordinaryDividendTax, crossborderPerformance, crossborderMatches, isCrossborderIndex, crossborderRegion, annualFeeInfo, annualFeeFactor, returnWithAnnualFees, overseasStockReferences, overseasEtfMatches, etfPeriodIncludesPriorIndex };
+  return { finite, sum, copy, escapeHtml, cycleSort, validDate, annualized, yearsBetween, hasWindow, dedupeFunds, visiblePeriods, compareNullable, equityQualifies, stockMatches, stockCashQuality, stockSortLabel, stockSelectionReason, stockResearchGroups, stockVisibleInGroup, loadWindow, fundScopeMatches, fundFacetMatches, indexFundKind, indexSectors, indexSectorMatches, csv, buyLocationXirr, buyLocationResult, ordinaryDividendTax, crossborderPerformance, crossborderMatches, isCrossborderIndex, crossborderRegion, annualFeeInfo, annualFeeFactor, returnWithAnnualFees, overseasStockReferences, overseasEtfMatches, etfPeriodIncludesPriorIndex };
 }));

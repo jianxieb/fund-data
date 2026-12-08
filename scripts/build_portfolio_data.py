@@ -40,10 +40,6 @@ const funds=M.dedupeFunds(s.FUNDS,s.EXTRA).map(f=>({
  sourceUrl:f.returnSourceUrl||'https://fundf10.eastmoney.com/jjjz_'+f.c+'.html',
  knownThrough:[f.returnAsOf||'',f.navdate||''].sort().pop(),
  inception:f.d||null,subscriptionStatus:f.st||null}));
-const stocks=(s.STOCKS||[]).map(f=>({id:'stock:'+f.c,code:f.c,name:f.n,kind:'stock',
- market:'cn',currency:'CNY',category:f.businessLabel||f.ind||'个股',sector:f.researchCategory||f.ind,board:M.stockBoard(f.c),
- knownThrough:[f.returnAsOf||'',f.priceAsOf||''].sort().pop(),
- sourceUrl:f.sourceUrl||'https://finance.yahoo.com/quote/'+f.c+( /^[5689]/.test(f.c)?'.SS':'.SZ')+'/history/'}));
 const us=(s.BM||[]).filter(f=>f.symbol&&f.feesEmbedded).map(f=>({
  id:'us:'+f.symbol,code:f.symbol,name:f.symbol+' · '+(f.label||f.category||f.n),kind:'etf',
  market:'us',currency:'USD',category:f.category,style:f.style,leverage:f.leverage,
@@ -58,7 +54,7 @@ const alternatives=(s.XOTHERS||[]).filter(f=>!fundIds.has('fund:'+f.c)).map(f=>(
  category:(funds.find(x=>x.code===f.dup)||{}).category||'指数基金',exchange:f.b==='x4',
  feesEmbedded:true,sourceUrl:'https://fundf10.eastmoney.com/jjjz_'+f.c+'.html',
  coverage:'同方向其他产品',referenceCode:f.dup}));
-process.stdout.write(JSON.stringify([...us,...foreignStocks,...stocks,...funds,...alternatives]));
+process.stdout.write(JSON.stringify([...us,...foreignStocks,...funds,...alternatives]));
 """
     result = subprocess.run(['node', '-e', script], cwd=ROOT, capture_output=True, text=True, check=True)
     rows = json.loads(result.stdout)
@@ -183,30 +179,6 @@ def fund_history(asset, offline=False, refresh=False):
         series = update.total_return_series(ordered[max(resets):])
         warning = '早期净值、每日收益或连续历史不完整，仅使用自 ' + series[0][0] + ' 起的已核对历史'
     return series, 'provider_daily_return_or_explicit_actions', asset['sourceUrl'], warning
-
-
-def stock_history(asset, offline=False, refresh=False):
-    path = ROOT / '.tmp-snap' / 'stocks' / (asset['code'] + '.json')
-    suffix = '.SS' if asset['code'][0] in '5689' else '.SZ'
-    symbol = asset['code'] + suffix
-    try:
-        cached = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        cached = None
-    target = min(END, asset.get('knownThrough') or END)
-    cached_end = max((row[0] for row in (cached or {}).get('series', [])), default='')
-    if not cached or refresh and not offline and cached_end < target:
-        if offline:
-            raise ValueError('缺含分红复权股价；离线缓存未收录')
-        import stock_screen
-        observation = stock_screen.yahoo_stock(asset['code'])
-        if not observation.get('series'):
-            raise ValueError('含分红复权股价接口未返回记录')
-        cached = json.loads(path.read_text(encoding='utf-8'))
-    meta = cached.get('meta') or {}
-    if meta.get('symbol') != symbol or meta.get('currency') != 'CNY' or cached.get('basis') != 'yahoo_adjusted_close':
-        raise ValueError('个股缓存的身份、币种或复权口径未通过核对')
-    return cached.get('series') or [], 'provider_adjusted_close', cached.get('sourceUrl') or asset['sourceUrl'], None
 
 
 def overseas_history(symbol, offline=False, refresh=False):
@@ -397,12 +369,9 @@ def build_asset(asset, offline=False, refresh=False, previous=None):
                     return incremental
             values = fund_history(asset, offline, refresh)
         elif asset['id'].startswith('stock:'):
-            if asset.get('market') == 'us':
-                from overseas_stocks import stock_history as foreign_stock_history
-                history = foreign_stock_history(asset['code'], offline=True, end=END)
-                values = ([(r['date'], r['adjustedClose']) for r in history['data']], 'provider_adjusted_close', history['source'], None)
-            else:
-                values = stock_history(asset, offline, refresh)
+            from overseas_stocks import stock_history as foreign_stock_history
+            history = foreign_stock_history(asset['code'], offline=True, end=END)
+            values = ([(r['date'], r['adjustedClose']) for r in history['data']], 'provider_adjusted_close', history['source'], None)
         else:
             values = overseas_history(asset['code'], offline, refresh)
         evidence = None

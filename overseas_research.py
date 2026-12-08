@@ -83,6 +83,29 @@ def profit_bridge(row, asof):
                       else '缺本期营业利润及其与税后净利润的逐项金额核对'}
 
 
+def markdown(report):
+    lines = ['# ' + report['name'] + '（' + report['code'] + '）深入分析', '',
+             report['business'] + ' · ' + (' / '.join(report['groups']) or '专题研究'), '',
+             '研究日：' + report['asOf'] + '；行情：' + report['marketAsOf'] + '；财报期：' + report['reportPeriod'], '']
+    for section in report['sections']:
+        lines += ['## ' + section['title'], '']
+        for p in section.get('paragraphs', []):
+            lines += [p, '']
+        for p in section.get('bullets', []):
+            lines.append('- ' + p)
+        if section.get('bullets'):
+            lines.append('')
+        if section.get('table'):
+            t = section['table']
+            lines += ['| ' + ' | '.join(t['headers']) + ' |', '| ' + ' | '.join(['---'] * len(t['headers'])) + ' |']
+            lines += ['| ' + ' | '.join(map(str, row)) + ' |' for row in t['rows']]
+            lines.append('')
+        for link in section.get('links', []):
+            lines.append('- [' + link['label'] + '](' + link['url'] + ')')
+        lines.append('')
+    return '\n'.join(lines).rstrip() + '\n'
+
+
 def report_for(s):
     from us_stock_groups import LABELS
     f, a, r = s['financials'], s['analysis'], s['research']
@@ -185,6 +208,5 @@ def report_for(s):
             {'label': '美元行情、拆分与分红', 'url': s['returnSourceUrl']}, {'label': '分析师盈利预期', 'url': 'https://finance.yahoo.com/quote/' + s['symbol'] + '/analysis/'}] + ([{'label': '证券身份与历史延续边界', 'url': s['identitySourceUrl']}] if s.get('identitySourceUrl') else []))
     report = {'code': s['symbol'], 'name': s['name'], 'business': s['business'], 'category': s['category'], 'groups': [LABELS[g] for g in screening['groups']],
         'asOf': r['reviewedAt'], 'marketAsOf': s['priceAsOf'], 'reportPeriod': f['reportDate'], 'summary': r['summary'], 'sections': sections}
-    from scripts.build_stock_reports import markdown
     report['markdown'] = markdown(report)
     return report

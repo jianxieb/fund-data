@@ -1,12 +1,12 @@
 import json
+import tempfile
 import unittest
 from copy import deepcopy
 from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
 
-from company_selection import assess, cn_selection
-from stock_screen import load_old_rows, refresh_quality_review
+from company_selection import assess
 from us_stock_groups import classify
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,10 +21,7 @@ class CompanySelectionTests(unittest.TestCase):
         selection = patch('company_selection.PATH', fixture)
         selection.start()
         self.addCleanup(selection.stop)
-        self.cn = inputs['cn']
         self.us = inputs['us']
-        for row in self.cn.values():
-            row['companySelection'] = cn_selection(row, inputs['asOf'])
         for row in self.us.values():
             classify(row, inputs['asOf'])
 
@@ -34,29 +31,16 @@ class CompanySelectionTests(unittest.TestCase):
         self.assertEqual(result['groups'], ['other'])
         self.assertEqual(result['status'], 'pending')
 
-    def test_reviewed_a_share_withdrawals_and_growth_restorations(self):
-        for code in ['688188','688278','300661','002558','603444','300972','688808']:
-            self.assertEqual(self.cn[code]['companySelection']['groups'], ['other'])
-            self.assertGreater(len(self.cn[code]['companySelection']['rationale']), 30)
-        for code in ['601138','300308']:
-            self.assertIn('growth', self.cn[code]['companySelection']['groups'])
-        self.assertIn('424.25', self.cn['601138']['companySelection']['risk'])
-
-    def test_new_cn_and_us_filings_withdraw_historical_approvals(self):
-        cn = self.cn['601138']
+    def test_new_filings_withdraw_historical_approvals(self):
         us = self.us['MSCI']
-        self.assertIn('growth', cn['companySelection']['groups'])
         self.assertIn('quality', us['screening']['groups'])
-        cn['latestFinancials']['reportDate'] = '2026-09-30'
         us['financials'].update(reportDate='2026-09-30', publishedAt='2026-10-20')
-        results = [cn_selection(cn, '2026-10-21'),
-                   classify(us, '2026-10-21')['companySelection']]
-        for result in results:
-            self.assertEqual(result['groups'], ['other'])
-            self.assertEqual(result['status'], 'pending')
-            self.assertIn('2026-06-30', result['rationale'])
-            self.assertIn('2026-09-30', result['rationale'])
-            self.assertTrue(all(not r['qualified'] for r in result['reviews'].values()))
+        result = classify(us, '2026-10-21')['companySelection']
+        self.assertEqual(result['groups'], ['other'])
+        self.assertEqual(result['status'], 'pending')
+        self.assertIn('2026-06-30', result['rationale'])
+        self.assertIn('2026-09-30', result['rationale'])
+        self.assertTrue(all(not r['qualified'] for r in result['reviews'].values()))
 
     def test_historical_added_companies_keep_their_reviewed_conclusions(self):
         self.assertIn('growth', self.us['FTNT']['screening']['groups'])
@@ -64,37 +48,9 @@ class CompanySelectionTests(unittest.TestCase):
         self.assertIn('1.62', self.us['NOW']['companySelection']['rationale'])
 
     def test_a_new_report_or_missed_disclosure_expires_the_decision(self):
-        row = deepcopy(self.cn['601138'])
-        row['latestFinancials']['reportDate'] = '2026-09-30'
-        self.assertEqual(cn_selection(row, '2026-10-30')['groups'], ['other'])
-        self.assertEqual(cn_selection(self.cn['601138'], '2026-11-01')['status'], 'pending')
         row = deepcopy(self.us['MSFT'])
         row['financials']['reportDate'] = '2026-09-30'
         self.assertEqual(classify(row, '2026-10-30')['screening']['groups'], ['other'])
-
-    def test_zijin_selection_uses_operating_evidence_not_a_previous_label(self):
-        row = self.cn['601899']
-        verdict = cn_selection(row, '2026-10-18')
-        self.assertEqual(verdict['groups'], ['quality', 'growth'])
-        evidence = {e['label']: e for e in verdict['evidence']}
-        self.assertEqual(evidence['矿产金锭销量']['value'], 27424)
-        self.assertEqual(evidence['上年同期矿产金锭销量']['value'], 21178)
-        self.assertEqual(evidence['矿产铜精矿销量']['value'], 353831)
-        self.assertTrue(evidence['矿产金锭销量']['sourceUrl'].endswith('1225550244.PDF'))
-        self.assertIn('售价上升', verdict['reviews']['growth']['rationale'])
-        self.assertNotIn('旧报告', verdict['rationale'])
-        self.assertIn('1.53', verdict['reviews']['quality']['rationale'])
-
-    def test_fii_quality_review_uses_liquidity_and_industry_in_addition_to_cash_conversion(self):
-        verdict = cn_selection(self.cn['601138'], '2026-10-18')
-        self.assertEqual(verdict['groups'], ['quality','growth'])
-        self.assertTrue(verdict['reviews']['quality']['qualified'])
-        liquidity = verdict['liquidityReview']
-        self.assertEqual(liquidity['cashEquivalents'], 97044724000)
-        self.assertEqual(liquidity['shortTermDebt'], 102325205000)
-        self.assertFalse(liquidity['cashConversionIsSolvencyTest'])
-        self.assertIn('23.92%',verdict['groupReasons']['quality'])
-        self.assertIn('不足以单独',verdict['groupReasons']['quality'])
 
     def test_cash_and_earnings_deterioration_still_vetoes_manual_approval(self):
         row = deepcopy(self.us['ANET'])
@@ -108,10 +64,14 @@ class CompanySelectionTests(unittest.TestCase):
         self.assertNotIn('growth', classify(row, '2026-10-18')['screening']['groups'])
 
     def test_missing_primary_source_cannot_be_replaced_by_a_retain_label(self):
-        record = deepcopy(self.cn['601138']['companySelection'])
+        fixture = json.loads((ROOT / 'tests/fixtures/company-selection-20261020.json').read_text())
+        record = fixture['companies']['us:ANET']
         record['sources'] = []
-        with patch('company_selection.json.loads', return_value={'companies': {'cn:601138': record}}):
-            result = cn_selection(self.cn['601138'], '2026-10-18')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'company-selection.json'
+            path.write_text(json.dumps({'companies': {'us:ANET': record}}))
+            with patch('company_selection.PATH', path):
+                result = classify(deepcopy(self.us['ANET']), '2026-10-18')['companySelection']
         self.assertEqual(result['groups'], ['other'])
         self.assertEqual(result['status'], 'pending')
 
@@ -152,40 +112,17 @@ class CompanySelectionTests(unittest.TestCase):
         self.assertAlmostEqual(f['operatingGrowth']['value'],20.22650056625)
 
     def test_review_does_not_backdate_endorsements(self):
-        self.assertIsNone(cn_selection(self.cn['601138'], '2026-10-16'))
         self.assertIsNone(assess('ANET','us','2026-06-30','2026-10-16',100,200,[],50))
 
     def test_positive_cumulative_income_cannot_hide_a_falling_single_quarter(self):
-        row = deepcopy(self.cn['601138'])
-        amounts = {'2025-03-31':100, '2025-06-30':200, '2026-03-31':300, '2026-06-30':350}
-        for r in row['financialReports']:
-            if r['reportDate'] in amounts:
-                r['deductedProfit'] = amounts[r['reportDate']]
-        row['latestFinancials']['deductedProfitGrowth'] = 75
-        verdict = cn_selection(row, '2026-10-18')
-        self.assertEqual(verdict['coreGrowth']['value'], -50)
-        self.assertNotIn('growth', verdict['groups'])
         us = deepcopy(self.us['FTNT'])
         us['financials']['operatingGrowth']['value'] = -50
         self.assertNotIn('growth', classify(us, '2026-10-18')['screening']['groups'])
-
-    def test_identical_normalized_evidence_has_identical_rules_in_both_markets(self):
-        record = deepcopy(self.cn['601138']['companySelection'])
-        record['groups'] = ['quality','growth','breakout']
-        annual = [dict(period=str(y)+'-12', profit=100, cash=150) for y in range(2021,2026)]
-        records = {'companies': {'cn:SAME':record,'us:SAME':record}}
-        for cash,growth,published,eligible in [(150,10,'2026-08-20',True),(-1,10,'2026-08-20',True),(150,-1,'2026-08-20',True),(150,10,'2026-11-01',True),(150,10,'2026-08-20',False)]:
-            with self.subTest(cash=cash,growth=growth,published=published,eligible=eligible), patch('company_selection.json.loads', return_value=records):
-                results = [assess('SAME', market, '2026-06-30','2026-10-18',100,cash,annual,growth,
-                                  core_period='2026-06-30',core_basis='test',published_at=published,eligible=eligible)
-                           for market in ('cn','us')]
-                self.assertEqual(results[0],results[1])
 
 
 class PublishedCompanySelectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.cn = load_old_rows((ROOT / 'data/snapshot.js').read_text())
         cls.us = {r['symbol']: r for r in json.loads(next(l.split('=', 1)[1].rstrip(';')
             for l in (ROOT / 'data/overseas-stocks.js').read_text().splitlines() if l.startswith('var OVERSEAS_STOCKS=')))}
 
@@ -208,11 +145,6 @@ class PublishedCompanySelectionTests(unittest.TestCase):
             self.assertTrue(all(v is not None for v in row['r']))
 
     def test_selection_refresh_preserves_prices_returns_and_financials(self):
-        for row in self.cn.values():
-            copy = deepcopy(row)
-            refresh_quality_review(copy, '2026-10-18')
-            for key in ['r','price','latestFinancials','financialReports','financialHistory5']:
-                self.assertEqual(copy.get(key), row.get(key))
         for row in self.us.values():
             copy = classify(deepcopy(row), '2026-10-18')
             for key in ['price', 'priceAsOf', 'r', 'returnAsOf', 'riskAsOf', 'financials', 'financialHistory', 'analysis']:
@@ -265,10 +197,10 @@ class PublishedCompanySelectionTests(unittest.TestCase):
         self.assertLessEqual(row['research']['reportPeriod'], latest)
 
     def test_published_membership_follows_current_evidence_without_fixed_roster_counts(self):
-        for row in [*self.cn.values(), *self.us.values()]:
-            code = row.get('c') or row['symbol']
+        for row in self.us.values():
+            code = row['symbol']
             selection = row['companySelection']
-            latest = (row.get('latestFinancials') or row.get('financials'))['reportDate']
+            latest = row['financials']['reportDate']
             groups = selection['groups']
             with self.subTest(code=code):
                 expected = [g for g, review in selection['reviews'].items() if review['qualified']] or ['other']

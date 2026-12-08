@@ -19,6 +19,14 @@ function fixture(specs, options = {}) {
 }
 const close = (actual, expected, tolerance = 1e-7) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} != ${expected}`);
 
+test('plans saved with the retired A-share stock tax rates still load', () => {
+  const tax = P.taxConfig({ usDividend: 10, cnStockCapitalGains: 20, cnStockDividend: 15 });
+  assert.equal(tax.usDividend, 10);
+  assert.ok(!('cnStockCapitalGains' in tax) && !('cnStockDividend' in tax));
+  assert.deepEqual(P.taxRates({ id: 'stock:X', kind: 'stock', currency: 'CNY' }, { cnFundCapitalGains: 5 }), { gain: 5, dividend: 0 });
+  assert.throws(() => P.taxConfig({ unknownRate: 1 }), /模拟税费配置无效/);
+});
+
 test('investment amounts translate to weights and the same initial funding in the simulation', () => {
   const input = fixture([{ values: [1, 1, 1] }], { initial: 100000 });
   input.config.positions[0].weight = P.weightFromAmount(100000, 30000);
@@ -410,10 +418,10 @@ test('shipped catalog covers the exact research universe and a real mixed combin
   vm.createContext(context);
   for (const name of ['data/snapshot.js', 'data/overseas-stocks.js', 'data/portfolio/catalog.js']) vm.runInContext(fs.readFileSync(path.join(root, name), 'utf8'), context);
   const catalog = context.PORTFOLIO_CATALOG;
-  const expected = [...new Set([...M.dedupeFunds(context.FUNDS, context.EXTRA).map(f => 'fund:' + f.c), ...context.XOTHERS.map(f => 'fund:' + f.c), ...context.STOCKS.map(s => 'stock:' + s.c), ...context.OVERSEAS_STOCKS.map(s => 'stock:' + s.symbol),
+  const expected = [...new Set([...M.dedupeFunds(context.FUNDS, context.EXTRA).map(f => 'fund:' + f.c), ...context.XOTHERS.map(f => 'fund:' + f.c), ...context.OVERSEAS_STOCKS.map(s => 'stock:' + s.symbol),
     ...context.BM.filter(b => b.symbol && b.feesEmbedded).map(b => 'us:' + b.symbol)])];
   assert.deepEqual([...catalog.assets.map(a => a.id)].sort(), expected.sort());
-  const ids = ['us:SPY', 'stock:601138', 'fund:050025'];
+  const ids = ['us:SPY', 'stock:AAPL', 'fund:050025'];
   const histories = Object.fromEntries(ids.map(id => [id, JSON.parse(fs.readFileSync(path.join(root, catalog.assets.find(a => a.id === id).historyUrl)))]));
   const result = P.simulate({ catalog, histories, fxHistory: JSON.parse(fs.readFileSync(path.join(root, catalog.fx.historyUrl))),
     config: { positions: ids.map(id => ({ id, weight: 100 / 3 })), initial: 100000, monthly: 3000, transactionFee: .025,

@@ -674,7 +674,6 @@ html[data-input-mode=keyboard] .sidebar a:focus-visible{outline:2px solid var(--
 
 
 
-.portfolio-tax-assumption{font-size:11px;color:#937043;line-height:1.7;margin:0}
 .portfolio-tax-body{display:grid;align-items:start;gap:18px 30px;padding:18px;border:1px solid var(--line);border-radius:9px;background:#fafbf6}
 .portfolio-tax-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:620px}
 
@@ -685,11 +684,10 @@ html[data-input-mode=keyboard] .sidebar a:focus-visible{outline:2px solid var(--
 .portfolio-tax-overrides>.portfolio-tax-grid{margin-top:12px}
 .portfolio-tax-asset{display:grid;grid-template-columns:minmax(0,1fr) 135px 135px;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .portfolio-tax-asset strong{font-size:13px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
-.portfolio-tax-asset-single{grid-template-columns:minmax(0,1fr) 135px}
 .portfolio-tax-asset label{display:flex;flex-direction:column;gap:6px;font-size:11px}
 .portfolio-tax-asset input{min-width:0;width:100%;margin:0;font-size:13px}
 @container tax-details (max-width:440px){
-  .portfolio-tax-asset,.portfolio-tax-asset-single{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .portfolio-tax-asset{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
   .portfolio-tax-asset strong{grid-column:1/-1}
 }
 @media(max-width:650px){.portfolio-tax-grid{gap:12px}}
@@ -977,8 +975,6 @@ html[data-input-mode=keyboard] .sidebar a:focus-visible{outline:2px solid var(--
 .stock-selection-audit th,.stock-selection-audit td{text-align:left;vertical-align:top;white-space:normal;line-height:1.7}
 .stock-selection-audit th:first-child,.stock-selection-audit td:first-child{min-width:105px}
 .stock-selection-audit th:nth-child(2),.stock-selection-audit td:nth-child(2){min-width:86px;white-space:nowrap}
-.portfolio-stock-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-.portfolio-library-row .portfolio-stock-status span{color:#937043;margin-top:0}
 
 /* US stock research table and company detail. */
 .overseas-stock-table{min-width:1180px}.overseas-stock-table th,.overseas-stock-table td{padding:21px 17px}.overseas-stock-table th{white-space:nowrap}.overseas-financial-table{min-width:1380px}.overseas-stock-table .stock-annual{display:block;margin-top:9px;font-size:11px;color:var(--muted);line-height:1.7}

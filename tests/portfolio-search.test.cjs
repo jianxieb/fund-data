@@ -15,7 +15,7 @@ function fixture(config = {}) {
   return { catalog: { assets, fx: { id: 'fx:CNY', name: '美元兑人民币', currency: 'CNY', status: 'available' } },
     histories: { 'stock:A': history(assets[0], a), 'stock:B': history(assets[1], b) },
     config: { positions: [{ id: 'stock:A', weight: 50 }, { id: 'stock:B', weight: 30 }], initial: 10000, monthly: 0, years: 5, rebalance: 'none',
-      transactionFee: .1, feeBasis: 'net', benchmarkId: '', tax: { cnStockCapitalGains: 20 }, ...config } };
+      transactionFee: .1, feeBasis: 'net', benchmarkId: '', tax: { cnFundCapitalGains: 20 }, ...config } };
 }
 const mddOf = navs => { let peak = -Infinity, worst = 0; for (const n of navs) { peak = Math.max(peak, n); worst = Math.min(worst, (n / peak - 1) * 100); } return worst; };
 

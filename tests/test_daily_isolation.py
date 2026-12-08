@@ -119,7 +119,7 @@ class DailyIsolationTests(unittest.TestCase):
     def test_parallel_processes_cannot_lose_other_collectors_or_status_writes(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / 'snapshot.js'
-            names = ('FUNDS', 'EXTRA', 'STOCKS', 'STRATEGY')
+            names = ('FUNDS', 'EXTRA', 'BM', 'STRATEGY')
             path.write_text('\n'.join(block(name, 0) for name in names))
             context = multiprocessing.get_context('spawn')
             jobs = [context.Process(target=increment, args=(str(path), name)) for name in names for _ in range(2)]
@@ -130,42 +130,43 @@ class DailyIsolationTests(unittest.TestCase):
                 self.assertEqual(job.exitcode, 0)
             self.assertEqual(path.read_text(), '\n'.join(block(name, 40) for name in names))
 
-    def test_failed_stock_stage_restores_only_stocks_preserving_new_fund_data(self):
+    def test_failed_research_fund_stage_restores_only_its_block_preserving_new_fund_data(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             path = directory / 'snapshot.js'
-            path.write_text(block('FUNDS', 'old fund') + block('STOCKS', 'old stock'))
+            path.write_text(block('FUNDS', 'old fund') + block('EXTRA', 'old research fund'))
+            (directory / 'screening-validation.json').write_text('{}')
 
             def fail(*args, **kwargs):
-                path.write_text(block('FUNDS', 'new fund') + block('STOCKS', 'invalid stock'))
+                path.write_text(block('FUNDS', 'new fund') + block('EXTRA', 'invalid research fund'))
                 return subprocess.CompletedProcess(args[0], 1, 'upstream timeout', '')
 
             with patch.object(refresh, 'DATA', directory), patch.object(refresh, 'ROOT', directory), \
                     patch.object(refresh.subprocess, 'run', side_effect=fail), patch.object(refresh, 'write_status'):
-                step = refresh.execute('stocks', ['collector'], 1, allow_partial=True)
-            self.assertEqual(path.read_text(), block('FUNDS', 'new fund') + block('STOCKS', 'old stock'))
+                step = refresh.execute('research_funds', ['collector'], 1, allow_partial=True)
+            self.assertEqual(path.read_text(), block('FUNDS', 'new fund') + block('EXTRA', 'old research fund'))
             self.assertEqual(step['exitCode'], 1)
             self.assertTrue(step['retainedPrevious'])
             self.assertTrue(step['publishedRollback'])
 
-    def test_native_per_stock_failure_does_not_discard_other_valid_stock_updates(self):
+    def test_native_per_fund_failure_does_not_discard_other_valid_fund_updates(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             path = directory / 'snapshot.js'
-            path.write_text(block('STOCKS', 'old rows'))
+            path.write_text(block('FUNDS', 'old rows'))
             def partial(*args, **kwargs):
-                path.write_text(block('STOCKS', 'fresh valid row; failed row retains original date'))
-                return subprocess.CompletedProcess(args[0], 3, 'one stock failed', '')
+                path.write_text(block('FUNDS', 'fresh valid row; failed row retains original date'))
+                return subprocess.CompletedProcess(args[0], 3, 'one fund failed', '')
             with patch.object(refresh, 'DATA', directory), patch.object(refresh, 'ROOT', directory), \
                     patch.object(refresh.subprocess, 'run', side_effect=partial), patch.object(refresh, 'write_status'):
-                step = refresh.execute('stocks', ['collector'], 1, allow_partial=True)
+                step = refresh.execute('funds', ['collector'], 1, allow_partial=True)
             self.assertIn('fresh valid row', path.read_text())
             self.assertTrue(step['sourcePartial'])
             self.assertEqual(step['exitCode'], 3)
             self.assertFalse(step['publishedRollback'])
 
     def test_missing_prior_data_and_failed_quality_cannot_be_blessed_as_retained(self):
-        for name in ('stocks', 'quality'):
+        for name in ('funds', 'quality'):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
                 directory = Path(temporary)
                 with patch.object(refresh, 'DATA', directory), patch.object(refresh, 'ROOT', directory), \
@@ -184,16 +185,16 @@ class DailyIsolationTests(unittest.TestCase):
         self.assertTrue(check_refresh.check_results(report, {'summary': {'errors': 1}}))
         steps[-1].update(status='failed', exitCode=1, retainedPrevious=True)
         self.assertTrue(check_refresh.check_results(report, {'summary': {'errors': 0}}))
-        previous = {'STOCKS': [{'c': '1', 'valuationAsOf': '2026-10-23'}]}
-        current = {'STOCKS': [{'c': '1', 'valuationAsOf': None}]}
+        previous = {'OVERSEAS_STOCKS': [{'symbol': 'A', 'valuationAsOf': '2026-10-23'}]}
+        current = {'OVERSEAS_STOCKS': [{'symbol': 'A', 'valuationAsOf': None}]}
         self.assertTrue(check_refresh.check_snapshots(previous, current))
 
     def test_daily_phases_run_independent_sources_together_and_quality_last(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
-            barrier = threading.Barrier(4)
+            barrier = threading.Barrier(3)
             done, guard = set(), threading.Lock()
-            first = {'funds', 'indices', 'stocks', 'overseas_stocks'}
+            first = {'funds', 'indices', 'overseas_stocks'}
 
             def execute(name, command, timeout, offline, allow_partial=False):
                 self.assertTrue(allow_partial)
@@ -216,8 +217,8 @@ class DailyIsolationTests(unittest.TestCase):
             self.assertEqual(tuple(s['dataset'] for s in report['steps']), refresh.DATASETS)
 
     def test_missing_snapshot_marker_cannot_overwrite_another_data_block(self):
-        with self.assertRaisesRegex(ValueError, 'STOCKS'):
-            replace_snapshot_blocks(block('FUNDS', 'new'), block('STOCKS', 'old'), ('STOCKS',))
+        with self.assertRaisesRegex(ValueError, 'EXTRA'):
+            replace_snapshot_blocks(block('FUNDS', 'new'), block('EXTRA', 'old'), ('EXTRA',))
 
     def test_index_timeout_restores_catalog_and_pruned_old_history_files(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -53,7 +53,6 @@ test('complete library separates products, exposure and strategy without hiding 
   for(const path of ['data/snapshot.js','data/overseas-stocks.js','data/portfolio/catalog.js'])vm.runInContext(fs.readFileSync(path,'utf8'),s);
   const rows=s.PORTFOLIO_CATALOG.assets.map(C.describeAsset),ids=new Set(rows.map(a=>a.id));
   for(const f of [...M.dedupeFunds(s.FUNDS,s.EXTRA),...s.XOTHERS])assert.ok(ids.has('fund:'+f.c),f.n);
-  for(const f of s.STOCKS)assert.ok(ids.has('stock:'+f.c));
   for(const f of s.OVERSEAS_STOCKS)assert.ok(ids.has('stock:'+f.symbol));
   for(const [id] of C.collections.slice(2))assert.ok(C.filterAssets(rows,{collection:id}).length>0,id);
   const treasury=C.filterAssets(rows,{collection:'us-etf',assetClass:'债券'});

@@ -100,9 +100,11 @@
     const strategy = strategyConfig(config);
     return { initial: initialMethods.find(([key]) => key === strategy.initialMethod)[1], contribution: contributionMethods.find(([key]) => key === strategy.contributionMethod)[1] };
   }
-  const taxDefaults = { usCapitalGains: 0, usDividend: 0, cnStockCapitalGains: 0, cnStockDividend: 0,
-    cnFundCapitalGains: 0, cnFundDividend: 0, liquidate: false, overrides: {} };
+  const taxDefaults = { usCapitalGains: 0, usDividend: 0, cnFundCapitalGains: 0, cnFundDividend: 0, liquidate: false, overrides: {} };
+  // Plans saved while A-share stocks were in the library may still carry these rates.
+  const retiredTaxKeys = ['cnStockCapitalGains', 'cnStockDividend'];
   function taxConfig(value) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) value = Object.fromEntries(Object.entries(value).filter(([key]) => !retiredTaxKeys.includes(key)));
     if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(k => !Object.hasOwn(taxDefaults, k)))) fail('模拟税费配置无效');
     if (value?.overrides !== undefined && (!value.overrides || typeof value.overrides !== 'object' || Array.isArray(value.overrides))) fail('单项税率配置无效');
     const tax = { ...taxDefaults, ...value, overrides: { ...(value?.overrides || {}) } };
@@ -117,7 +119,7 @@
     return tax;
   }
   function taxRates(asset, value) {
-    const tax = taxConfig(value), group = asset.market === 'us' || asset.currency === 'USD' ? 'us' : asset.kind === 'stock' ? 'cnStock' : 'cnFund';
+    const tax = taxConfig(value), group = asset.market === 'us' || asset.currency === 'USD' ? 'us' : 'cnFund';
     return { gain: tax.overrides[asset.id]?.gain ?? tax[group + 'CapitalGains'], dividend: tax.overrides[asset.id]?.dividend ?? tax[group + 'Dividend'] };
   }
   const dividendPolicies = [['reinvest', '自动再投资'], ['cash', '计入账户现金']];

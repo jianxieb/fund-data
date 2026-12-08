@@ -1,14 +1,10 @@
-"""The same dividend admission checks for A shares and US listings.
+"""Dividend admission checks for US listings.
 
 Financial institutions and REITs need a dated capital/AFFO review; deposit
 movements are never treated as industrial operating cash generation.
 """
 from datetime import date
 import math
-import json
-from pathlib import Path
-
-REVIEWS = Path(__file__).resolve().parent / 'data/stock-income-reviews.json'
 
 
 def finite(x):
@@ -59,46 +55,6 @@ def income_review(*, asof, period, published, report_source, yield12, paid_years
             'dividendYears5': len(expected & years) if paid_years is not None else None, 'missing': missing, 'rationale': rationale,
             'businessReview': review,
             'payoutBasis': review.get('payoutBasis') or '近12月现金分红 / TTM盈利'}
-
-
-def cn_income_review(row, asof):
-    from company_report import ttm_amount
-    from stock_fundamentals import latest_report_review
-    latest = row.get('latestFinancials') or {}
-    period = latest.get('reportDate')
-    shares = row.get('incomeShareEvidence') or {}
-    reports = row.get('financialReports') or []
-    profit = ttm_amount(reports, 'netProfit', asof)
-    cash = ttm_amount(reports, 'operatingCashFlow', asof)
-    current_shares = shares.get('currentShares')
-    start = str(int(period[:4]) - 1) + period[4:] if period else ''
-    history = [r for r in shares.get('reports', []) if start <= r['reportDate'] <= (period or '')]
-    stable = (shares.get('reportPeriod') == period and len(history) >= 5
-              and finite(current_shares) and current_shares > 0
-              and all(finite(r.get('shares')) and math.isclose(r['shares'], current_shares, rel_tol=1e-8) for r in history))
-    cash12 = row.get('cashDividend12')
-    payout = cash12 * current_shares / profit if stable and finite(cash12) and finite(profit) and profit > 0 else None
-    sector = 'financial' if any(k in (row.get('valuationIndustry') or row.get('ind') or '') for k in ('银行', '保险', '证券', '金融', '租赁')) else 'corporate'
-    review = json.loads(REVIEWS.read_text()).get('companies', {}).get(row['c'], {})
-    result = income_review(asof=asof, period=period, published=latest.get('announcedAt'), report_source=row.get('fundamentalsSourceUrl'),
-                           yield12=row.get('yield12'), paid_years=row.get('dividendPaidCalendarYears'), dividend_asof=row.get('dividendAsOf'),
-                           dividend_source=row.get('dividendSourceUrl'), payout=payout, cash=cash, sector=sector, review=review)
-    result['payoutInputs'] = {'cashDividend12': cash12, 'currentShares': current_shares,
-                             'ttmProfit': profit, 'stableShareBasis': stable}
-    freshness = latest_report_review(latest, asof)[0]
-    result['checks'].append(freshness)
-    if not freshness['pass']:
-        result['qualified'] = False
-        result['missing'].append(freshness['reason'])
-        result['rationale'] = freshness['reason']
-    if 'ST' in row.get('n', '').upper():
-        result['checks'].append({'label': '非风险警示证券', 'pass': False, 'reason': '当前证券为风险警示状态'})
-        result['qualified'] = False
-        result['rationale'] += '；当前证券为风险警示状态'
-    if not stable and sector == 'corporate':
-        result['shareBasisMissing'] = '缺连续四季不变股本证据；不把跨股本EPS直接相加'
-        result['rationale'] += '；' + result['shareBasisMissing']
-    return result
 
 
 def us_income_review(row, asof):

@@ -64,7 +64,7 @@ test('periodic rebalance excludes reserved principal and keeps tax and fee charg
   const r = simulate(input);
   close(r.initialReserve, 400); close(r.cash, 400); close(r.value, 650);
   r.holdings.forEach(h => close(h.value, 125)); close(r.profit, 50);
-  Object.assign(input.config, { monthly: 100, transactionFee: 1, tax: { cnStockCapitalGains: 20 } });
+  Object.assign(input.config, { monthly: 100, transactionFee: 1, tax: { cnFundCapitalGains: 20 } });
   const taxed = simulate(input);
   close(taxed.initialReserve, 400); assert.ok(taxed.cash >= 400 - 1e-7);
   close(taxed.holdings[0].grossValue, taxed.holdings[1].grossValue);
@@ -121,7 +121,7 @@ test('drawdown multiples change actual cash flows and use the previous close at 
 test('MA200 warms up before the window, executes the next close and pays tax on actual sales', () => {
   const days = calendar('2024-01-01', '2024-07-26'), start = days[200];
   const prices = days.map((_, i) => i <= 200 ? 100 : [120, 150, 180, 90, 200, 210, 210][i - 201]);
-  const r = simulate(fixture(days, prices, { initial: 1000, initialMethod: 'ma200_hold', years: 'custom', start, end: days.at(-1), tax: { cnStockCapitalGains: 20 } }));
+  const r = simulate(fixture(days, prices, { initial: 1000, initialMethod: 'ma200_hold', years: 'custom', start, end: days.at(-1), tax: { cnFundCapitalGains: 20 } }));
   assert.equal(r.strategy.warmupDays, 200); assert.equal(r.strategy.insufficientMaDays, 0);
   assert.deepEqual(r.transactions.map(t => [t.day, t.side]), [[days[202], 'buy'], [days[205], 'sell'], [days[206], 'buy']]);
   close(r.capitalTax, (1000 * 200 / 150 - 1000) * .2); close(r.value, 1000 * 200 / 150 - r.capitalTax);
@@ -146,7 +146,7 @@ test('MA income plans distinguish above, below and missing history without inven
 
 test('future prices cannot change earlier trading decisions, signals, taxes or account values', () => {
   const days = calendar('2024-01-01', '2024-12-31'), start = days[200], cutoff = days[275];
-  const input = fixture(days, days.map((_, i) => 100 + 20 * Math.sin(i / 7)), { initial: 1000, monthly: 100, initialMethod: 'ma200_hold', contributionMethod: 'dca_ma_contrarian', rebalance: 'quarter', years: 'custom', start, end: days.at(-1), tax: { cnStockCapitalGains: 20 } });
+  const input = fixture(days, days.map((_, i) => 100 + 20 * Math.sin(i / 7)), { initial: 1000, monthly: 100, initialMethod: 'ma200_hold', contributionMethod: 'dca_ma_contrarian', rebalance: 'quarter', years: 'custom', start, end: days.at(-1), tax: { cnFundCapitalGains: 20 } });
   const before = simulate(input);
   input.histories['stock:0'].series.filter(([day]) => day > cutoff).forEach(row => row[1] *= 5);
   const after = simulate(input);

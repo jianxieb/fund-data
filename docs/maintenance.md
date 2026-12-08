@@ -46,7 +46,7 @@ Windows入口调用相同流程：
 | `funds` / `update.py` | 基础基金集的净值、收益、风险、经理、费用/交易资料，以及海外指数和ETF参照 |
 | `research_funds` / `screens/fund_screen.py refresh-performance` | 已核验扩展基金（按已核验名单）的每日净值、完整窗口收益和风险，保留独立费率及经理日期 |
 | `indices` / `indices.py` | 国内指数自身日线、完整窗口回报和风险 |
-| `stocks` / `stock_screen.py` | 观察样本行情、复权回报、风险和已实施分红 |
+| `overseas_stocks` / `overseas_stocks.py` | 美股研究池的行情、复权回报、风险、财报与选股评审复核 |
 | `screening` / `screens/fund_screen.py policy` | 对已有扩展快照重新应用权益研究规则，不代表重新下载全部扩展基金净值 |
 | `quality` / `data_quality.py --strict` | 检查格式、日期、缺失与核验状态，生成质量报告 |
 
@@ -152,7 +152,7 @@ python3 data_quality.py --strict
 | 权益资格、分类、排序与名额约束 | `screens/fund_screen.py`，修改后生成`policy`，并核对前端筛选一致性 |
 | 复权、公司行为、基础基金和海外参照 | `update.py` |
 | 国内指数身份和原始日线 | `indices.py` |
-| 股票计算与Yahoo复权行情读取 | `stock_screen.py`、`strategy_backtest.py` |
+| 美股计算与Yahoo复权行情读取 | `overseas_stocks.py`、`strategy_backtest.py` |
 | 质量检查、执行状态、统一调度 | `data_quality.py`、`data_status.py`、`refresh.py` |
 
 收益、风险、净值、经理、规模和费用日期必须独立维护。价格指数不能冒充含分红回报，ETF不能冒充指数全收益，缺少完整窗口时保留空值。新增字段同步检查详情、对比、CSV和方法说明；新增来源记录身份、币种、复权定义及原始观察日期。

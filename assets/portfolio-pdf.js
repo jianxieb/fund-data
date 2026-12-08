@@ -266,7 +266,6 @@
     const tax = P.taxConfig(cfg.tax);
     table(['类别', '卖出盈利税率', '分红综合税率'], [
       ['美股', settingPct(tax.usCapitalGains), settingPct(tax.usDividend)],
-      ['A股', settingPct(tax.cnStockCapitalGains), settingPct(tax.cnStockDividend)],
       ['境内基金 / ETF', settingPct(tax.cnFundCapitalGains), settingPct(tax.cnFundDividend)],
       ...Object.keys(tax.overrides).map(id => { const a = assets.get(id), rates = a && P.taxRates(a, tax); return [(a?.name || id) + ' · 单项设置', settingPct(rates?.gain), settingPct(rates?.dividend)]; })
     ], [2, 1, 1]);
@@ -415,7 +414,7 @@
     table(['标的', '收益依据', '可用历史', '来源'], sourceRows, [2, 2, 1.4, 3]);
     paragraph('价格或净值已经包含产品持续年费；净收益模拟不重复扣费。境内 ETF 默认使用净值，不计场内溢价；资产币种与模拟币种不同时使用历史汇率。' + (cashPayout ? '分红按除息日计入现金，不模拟实际到账延迟。' : '分红按净额自动再投资。'));
     paragraph('自定义交易费从账户扣除；未含最低佣金、换汇价差及阶梯申赎费。' + (cfg.tax?.liquidate ? '期末卖出所有持仓，扣除实际卖出费及适用税款。' : gainTax ? '期末税后估值已减浮盈预留税；未扣假设卖出的交易费本身。' : '期末保留证券，不生成清仓交易。') + '现金为零息，允许碎股和任意基金份额。');
-    if (taxed) paragraph('盈利税按所选币种的移动平均成本计算；美元模式未模拟人民币申报折算差异。未卖出时按max(0，市值－预计卖出费－剩余成本)×税率预留，不代表浮盈已实际纳税；真正卖出时解除相应预留，不重复扣税。买入费计入成本；仅自动再投的净分红增加成本。分红只计一次。未模拟跨笔亏损抵扣、申报延期、抵免结转或A股差别化持有期补税；ADR、REIT及特殊分配的实际税率需单项设置。');
+    if (taxed) paragraph('盈利税按所选币种的移动平均成本计算；美元模式未模拟人民币申报折算差异。未卖出时按max(0，市值－预计卖出费－剩余成本)×税率预留，不代表浮盈已实际纳税；真正卖出时解除相应预留，不重复扣税。买入费计入成本；仅自动再投的净分红增加成本。分红只计一次。未模拟跨笔亏损抵扣、申报延期或抵免结转；ADR、REIT及特殊分配的实际税率需单项设置。');
     paragraph('本金投入与持续投入独立选择。分批按6/12/24个月等分；回撤阶梯先买25%，前收盘从窗口起点峰值跌10%/20%/30%时各买25%，36个月后释放剩余本金。待投入本金计入零息现金，不参加再平衡。');
     paragraph('持续投入以月预算为基数。季投、年投在周期首个共同交易日入金该周期预算，末期仅计窗口内月份；回撤倍数为1/1.5/2/3，顺势不高于均线买0.5份、逆势买2份。入金倍数改变实际本金。200日均线择时作用于整个已释放组合。');
     // The basis is spliced into the first sentence, so each sentence is looked up on its own.

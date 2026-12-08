@@ -13,44 +13,13 @@ function fund(patch = {}) {
     r: [10, 20, 30, 50, 100], mdd5: -20, vol5: 15, mdd3: -15, v3: 12, fee: [0.15, 0.05, 0], ...patch };
 }
 
-test('historical snapshots retain their original groups without a current company selection', () => {
-  const growth = {c:'123456', group:'quality', qualityReview:{qualified:true}, longTermReview:{qualified:true}, growthReview:{qualified:true}, qualityResearch:{code:'123456', status:'reviewed'}};
-  const failed = {group:'quality', qualityReview:{qualified:false}};
-  const dividend = {group:'dividend', qualityReview:{qualified:true}};
-  const dividendWithStaleFailure = {group:'dividend', qualityReview:{qualified:false}};
-  const noResearch = {...growth, qualityResearch:null};
-  const wrongResearch = {...growth, qualityResearch:{code:'654321', status:'reviewed'}};
-  const rows = [growth, failed, noResearch, wrongResearch, dividend, dividendWithStaleFailure];
-  assert.deepEqual(rows.filter(s => M.stockMatches(s, 'quality')), [growth]);
-  assert.deepEqual(rows.filter(s => M.stockMatches(s, 'growth')), [growth]);
-  const growthOnly = {...growth, group:'growth', longTermReview:{qualified:false}};
-  assert.equal(M.stockMatches(growthOnly, 'growth'), true);
-  assert.equal(M.stockMatches(growthOnly, 'quality'), false);
-  assert.equal(M.stockMatches({...dividend, growthReview:{qualified:true}, qualityResearch:growth.qualityResearch}, 'growth'), false);
-  assert.deepEqual(rows.filter(s => M.stockMatches(s, 'quality', true)), [growth]);
-  assert.deepEqual(rows.filter(s => M.stockMatches(s, 'dividend')), [dividend, dividendWithStaleFailure]);
-  assert.deepEqual(rows.filter(s => M.stockMatches(s, 'all', true)), []);
-  assert.equal(M.stockMatches({qualityReview:{qualified:true}}, 'quality', true), false);
-});
-
 test('current company decisions override legacy catalog labels in every group', () => {
   const income = {group:'dividend',companySelection:{groups:['other']},incomeReview:{qualified:false,checks:[{label:'现金派息覆盖',pass:false,reason:'缺同股本证据'}]}};
   assert.equal(M.stockMatches(income,'dividend'),false);
   assert.equal(M.stockMatches(income,'other'),true);
-  assert.match(M.stockResearchStatus(income).exclusions.find(e=>e.id==='dividend').checks[0].reason,/同股本/);
   const company={...income,companySelection:{groups:['quality','growth']}};
   assert.equal(M.stockMatches(company,'quality'),true);
   assert.equal(M.stockMatches(company,'growth'),true);
-});
-
-test('earnings breakouts require reviewed evidence and remain separate from quality stages', () => {
-  const stock = {c:'002648', group:'quality', qualityResearch:{code:'002648',status:'reviewed'},
-    longTermReview:{qualified:false}, growthReview:{qualified:false}, breakoutReview:{qualified:true}};
-  assert.equal(M.stockMatches(stock, 'breakout'), true);
-  assert.equal(M.stockMatches(stock, 'quality'), false);
-  assert.equal(M.stockMatches({...stock, growthReview:{qualified:true}}, 'breakout'), false);
-  assert.equal(M.stockMatches({...stock, group:'dividend'}, 'breakout'), false);
-  assert.equal(M.stockMatches({...stock, qualityResearch:{code:'601138',status:'reviewed'}}, 'breakout'), false);
 });
 
 test('calendar coverage rejects impossible dates and handles leap anniversaries', () => {
@@ -67,39 +36,26 @@ test('calendar coverage rejects impossible dates and handles leap anniversaries'
   assert.equal(M.hasWindow('2010-01-01', '2026-01-01', 1e12), false);
 });
 
-test('unselected research exposes only its relevant business track and exact exclusion evidence', () => {
-  const s = {c:'TEST',group:'growth',companySelection:{groups:['other'],researchGroups:['breakout']},
-    breakoutReview:{qualified:false,checks:[{label:'本期盈利来源',pass:false,reason:'价差扩张受周期影响'}]}};
-  const status = M.stockResearchStatus(s);
-  assert.equal(status.groups.length, 0); assert.equal(status.label, '未入选当前名单');
-  assert.deepEqual(status.exclusions.map(e => e.id), ['breakout']);
-  assert.match(status.exclusions[0].checks[0].reason, /价差.*周期/);
+test('unselected research keeps its business track visible only when excluded companies are shown', () => {
+  const s = {symbol:'TEST',companySelection:{groups:['other'],researchGroups:['breakout']}};
   assert.equal(M.stockMatches(s, 'other'), true);
-  const fixture = require('./fixtures/company-selection-20261020.json');
-  const historical = code => ({...fixture.cn[code],companySelection:fixture.companies['cn:'+code]});
-  const zijin=historical('601899');
-  assert.equal(M.stockMatches(zijin, 'other'), false);
-  assert.equal(M.stockMatches(zijin, 'quality'), true);
-  assert.equal(M.stockMatches(zijin, 'growth'), true);
-  const industrial = historical('601138');
-  assert.equal(M.stockMatches(industrial, 'growth'), true);
-  assert.equal(M.stockMatches({group:'dividend',companySelection:{groups:['dividend']}}, 'other'), false);
-  assert.ok(M.stockCashQuality(industrial).ratio < .5);
-  assert.match(industrial.companySelection.risk, /周转和减值.*不能仅据现金\/利润比例断言偿债压力/);
-  assert.equal(M.stockMatches(industrial,'quality'),true);
-  assert.equal(M.stockResearchStatus({ c:'123456', group:'dividend' }).exclusions.length, 0);
+  assert.equal(M.stockMatches(s, 'breakout'), false);
+  assert.equal(M.stockVisibleInGroup(s, 'breakout'), false);
+  assert.equal(M.stockVisibleInGroup(s, 'breakout', true), true);
+  assert.equal(M.stockVisibleInGroup(s, 'quality', true), false);
+  assert.equal(M.stockMatches({companySelection:{groups:['dividend']}}, 'other'), false);
+  assert.equal(M.stockMatches({}, 'quality'), false);
 });
 
 test('current stock filters follow published decisions as companies enter and leave groups', () => {
   const vm = require('node:vm'), context = {};
-  vm.createContext(context); vm.runInContext(fs.readFileSync('data/snapshot.js', 'utf8'), context);
-  for (const stock of context.STOCKS) {
+  vm.createContext(context); vm.runInContext(fs.readFileSync('data/overseas-stocks.js', 'utf8'), context);
+  for (const stock of context.OVERSEAS_STOCKS) {
     const groups = stock.companySelection.groups.filter(g => g !== 'other');
     for (const group of ['quality', 'growth', 'breakout', 'dividend']) {
-      assert.equal(M.stockMatches(stock, group), groups.includes(group), stock.c+' '+group);
+      assert.equal(M.stockMatches(stock, group), groups.includes(group), stock.symbol+' '+group);
     }
-    assert.deepEqual(M.stockResearchStatus(stock).groups.map(g => g.id), Array.from(groups), stock.c);
-    assert.equal(M.stockMatches(stock, 'other'), groups.length === 0, stock.c);
+    assert.equal(M.stockMatches(stock, 'other'), groups.length === 0, stock.symbol);
   }
 });
 
@@ -620,15 +576,6 @@ test('reviewed coverage products keep identity, real NAV dates and complete-wind
   }
   const young = funds.get('512450');
   for (let i = 0; i < 5; i++) if (!M.hasWindow(young.returnFirst, young.returnAsOf, [1,2,3,5,10][i])) assert.equal(young.r[i], null);
-});
-
-test('growth board exclusion uses security code rather than company labels', () => {
-  assert.equal(M.stockBoard('688700'), 'star');
-  assert.equal(M.stockBoard('689009'), 'star');
-  assert.equal(M.stockBoard('300308'), 'chinext');
-  assert.equal(M.stockBoard('301269'), 'chinext');
-  assert.equal(M.stockBoard('601138'), 'main');
-  assert.equal(M.stockBoard('002384'), 'main');
 });
 
 test('scroll batches cover all results once, including a partial final batch', () => {

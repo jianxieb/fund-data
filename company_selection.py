@@ -30,7 +30,7 @@ def assess(code, market, period, asof, profit, cash, annual, core_growth=None, *
                    and period <= s.get('publishedAt', '') <= record.get('reviewedAt', '')}
     evidence = record.get('evidence') or []
     current = bool(record) and record.get('reportPeriod') == period and period <= record.get('reviewedAt', '') <= asof
-    current = current and 0 <= (date.fromisoformat(asof) - date.fromisoformat(period)).days <= (155 if market == 'us' else 200)
+    current = current and 0 <= (date.fromisoformat(asof) - date.fromisoformat(period)).days <= 155
     evidenced = bool(source_urls) and len(evidence) >= 2 and all(
         e.get('sourceUrl') in source_urls and e.get('label') and e.get('unit')
         and e.get('location') and finite(e.get('value')) for e in evidence)
@@ -83,88 +83,6 @@ def assess(code, market, period, asof, profit, cash, annual, core_growth=None, *
             'groups': groups or ['other'], 'reviews': reviews, 'checkedAt': asof,
             'coreGrowth': {'value': core_growth, 'period': core_period, 'basis': core_basis, 'window': 'single_quarter_yoy'},
             'rationale': rationale}
-
-
-def cn_selection(row, asof):
-    from company_report import ttm_amount, quarter_history
-    from stock_fundamentals import latest_report_review
-    latest = row.get('latestFinancials') or {}
-    period = latest.get('reportDate')
-    if not period or asof < FROM:
-        return None
-    annual = [{'period': str(r['year']) + '-12', 'profit': r.get('netProfit'), 'cash': r.get('operatingCashFlow')}
-              for r in reversed(row.get('financialHistory5') or row.get('financialHistory') or [])]
-    reports = [r for r in row.get('financialReports') or [] if r.get('announcedAt', '') and r['announcedAt'] <= asof]
-    quarter = next((q for q in quarter_history(reports) if q['reportDate'] == period), {})
-    from quality_guard import FROM as QUALITY_FROM, operating_trend
-    trend = operating_trend([
-        {'period': q['reportDate'], 'profit': q.get('deductedProfit'), 'revenue': q.get('revenue'),
-         'profitPrevious': q.get('deductedProfitPrevious'), 'revenuePrevious': q.get('revenuePrevious')}
-        for q in quarter_history(reports)], period, '扣非归母净利润（税后）') if asof >= QUALITY_FROM else None
-    eligible = 'ST' not in row.get('n', '').upper() and not any(k in (row.get('valuationIndustry') or row.get('ind') or '') for k in ('银行', '保险', '证券', '金融', '租赁'))
-    result = assess(row['c'], 'cn', period, asof, ttm_amount(reports, 'netProfit'),
-                    ttm_amount(reports, 'operatingCashFlow'), annual, quarter.get('deductedProfitGrowth'),
-                    core_period=quarter.get('reportDate'), core_basis='扣除非经常性损益后归母净利润（税后）',
-                    published_at=latest.get('announcedAt'), eligible=eligible, quality_trend=trend)
-    freshness = latest_report_review(latest, asof)[0]
-    eligible = 'ST' not in row.get('n', '').upper()
-    for verdict in result['reviews'].values():
-        verdict['checks'] += [freshness, {'label': '非风险警示证券', 'pass': eligible, 'reason': None if eligible else '当前证券为风险警示状态'}]
-        verdict['qualified'] = verdict['qualified'] and freshness['pass'] and eligible
-    result['groups'] = [g for g in GROUPS if result['reviews'][g]['qualified']] or ['other']
-    if not freshness['pass'] or not eligible:
-        result['status'] = 'pending'
-        result['rationale'] = freshness.get('reason') or '当前证券为风险警示状态'
-    return result
-
-
-def reviewed_group(group):
-    """Keep the public group functions reproducible for both dates and snapshots."""
-    from functools import wraps
-    def decorate(function):
-        @wraps(function)
-        def reviewed(row, asof):
-            old = function(row, asof)
-            selection = cn_selection(row, asof)
-            if selection is None:
-                return old
-            return {**(old or {}), **selection['reviews'][group], 'checkedAt': asof,
-                    'basis': 'company_selection_v1', 'businessReview': {'rationale': selection['reviews'][group]['rationale']}}
-        return reviewed
-    return decorate
-
-
-def apply_cn(row, asof):
-    selection = cn_selection(row, asof)
-    if selection is None:
-        return row
-    from stock_income import cn_income_review
-    income = cn_income_review(row, asof)
-    if not selection.get('name'):
-        reviewed = income.get('businessReview') or {}
-        selection.update(name=row.get('n'), previousGroups=['dividend'] if row.get('group') == 'dividend' else [],
-                         reportPeriod=reviewed.get('reportPeriod'), reviewedAt=reviewed.get('reviewedAt'),
-                         risk=reviewed.get('risk') or '分红会随盈利、投资支出和资本约束变化；历史派息不保证未来金额。',
-                         invalidation='股息率、实际派付记录、盈利覆盖或本期资本条件不再满足。')
-    selection['reviews']['dividend'] = income
-    selection['groups'] = [g for g in selection['groups'] if g not in ('other', 'dividend')]
-    if income['qualified']:
-        selection['groups'].append('dividend')
-        selection['status'] = 'selected'
-        if not selection.get('rationale') or selection['rationale'].startswith('缺对应'):
-            selection['rationale'] = income['rationale']
-    if not selection['groups']:
-        selection['groups'] = ['other']
-        if row.get('group') == 'dividend':
-            selection['status'] = 'pending' if income['missing'] else 'excluded'
-            selection['rationale'] = income['rationale']
-    row['companySelection'] = selection
-    row['incomeReview'] = income
-    for group, key in [('quality', 'longTermReview'), ('growth', 'growthReview'), ('breakout', 'breakoutReview')]:
-        old = row.get(key) or {}
-        row[key] = {**old, **selection['reviews'][group], 'checkedAt': asof, 'basis': 'company_selection_v1',
-                    'businessReview': {'rationale': selection['reviews'][group]['rationale']}}
-    return row
 
 
 def apply_us(row, asof):

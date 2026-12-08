@@ -2,25 +2,15 @@ import json
 import unittest
 from copy import deepcopy
 from pathlib import Path
-from unittest.mock import patch
 
-from stock_income import income_review, cn_income_review, us_income_review
-from stock_screen import load_old_rows
-from company_selection import apply_cn
+from stock_income import income_review, us_income_review
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class SharedIncomeTests(unittest.TestCase):
     def setUp(self):
-        fixture = ROOT / 'tests/fixtures/stock-income-20261020.json'
-        inputs = json.loads(fixture.read_text())
-        for target in ('stock_income.REVIEWS', 'company_selection.PATH'):
-            replacement = patch(target, fixture)
-            replacement.start()
-            self.addCleanup(replacement.stop)
-        self.cn, self.us = inputs['cn'], inputs['us']
-        for row in self.cn.values():
-            apply_cn(row, inputs['asOf'])
+        inputs = json.loads((ROOT / 'tests/fixtures/stock-income-20261020.json').read_text())
+        self.us = inputs['us']
 
     def inputs(self):
         return dict(asof='2026-10-17', period='2026-06-30', published='2026-08-20', report_source='https://example.com/report',
@@ -57,72 +47,27 @@ class SharedIncomeTests(unittest.TestCase):
         result=income_review(**args)
         self.assertTrue(result['qualified']);self.assertEqual(result['payoutRatio'],.745)
 
-    def test_new_reports_expire_income_reviews_on_both_sides(self):
-        cn=deepcopy(self.cn['600900']);us=deepcopy(self.us['O'])
-        cn['latestFinancials']['reportDate']='2026-09-30';us['financials']['reportDate']='2026-09-30'
-        self.assertFalse(cn_income_review(cn,'2026-10-17')['qualified'])
+    def test_new_reports_expire_income_reviews(self):
+        us=deepcopy(self.us['O'])
+        us['financials']['reportDate']='2026-09-30'
         self.assertFalse(us_income_review(us,'2026-10-17')['qualified'])
         pep=us_income_review(self.us['PEP'],'2026-10-17')
         self.assertFalse(pep['qualified'])
         self.assertIn('2026-06-13',pep['rationale'])
-        apply_cn(cn,'2026-10-30')
-        self.assertEqual(cn['companySelection']['reviewedAt'],'2026-10-17')
-        self.assertEqual(cn['companySelection']['reportPeriod'],'2026-06-30')
-        self.assertNotIn('dividend',cn['companySelection']['groups'])
-
-    def test_catalog_label_and_high_yield_do_not_bypass_missing_evidence(self):
-        for code in ('000333','601006','600519','600690'):
-            row=deepcopy(self.cn[code])
-            # Recreate missing evidence; a later refresh may legitimately fill it.
-            row.pop('incomeShareEvidence', None)
-            row['yield12']=9
-            apply_cn(row,'2026-10-17')
-            self.assertEqual(row['group'],'dividend')
-            self.assertNotIn('dividend',row['companySelection']['groups'])
-            self.assertIn('同股本',row['incomeReview']['rationale'])
-        for code in ('600941','600938','601728'):
-            row=deepcopy(self.cn[code])
-            row['dividendPaidCalendarYears']=[2022,2023,2024,2025]
-            apply_cn(row,'2026-10-17')
-            self.assertNotIn('dividend',row['companySelection']['groups'])
-            self.assertIn('2021',row['incomeReview']['rationale'])
-        self.assertNotIn('dividend',self.cn['002558']['companySelection']['groups'])
-        self.assertNotIn('dividend',self.cn['603444']['companySelection']['groups'])
-
-    def test_banks_are_not_rejected_for_industrial_cash_rules(self):
-        for code in ('600901','601398','601939','601288','601988','600036'):
-            row=deepcopy(self.cn[code])
-            row['dividendAsOf']='2026-10-14'
-            row['yield12']=9
-            review=cn_income_review(row,'2026-10-17')
-            self.assertTrue(review['qualified'],(code,review['rationale']))
-            self.assertTrue(review['businessReview']['capitalReview'])
-            self.assertFalse(any(c['label']=='最近12个月经营现金流为正' for c in review['checks']))
-
-    def test_share_basis_changes_cannot_be_summed_as_unchanged_eps(self):
-        row=deepcopy(self.cn['600900'])
-        row['dividendAsOf']='2026-10-14'
-        row['yield12']=9
-        self.assertTrue(cn_income_review(row,'2026-10-17')['qualified'])
-        row['incomeShareEvidence']['reports'][0]['shares'] *= 1.1
-        review=cn_income_review(row,'2026-10-17')
-        self.assertIsNone(review['payoutRatio']);self.assertFalse(review['qualified'])
 
 
 class PublishedIncomeTests(unittest.TestCase):
     def test_published_income_reviews_follow_current_financials_and_dates(self):
-        cn = load_old_rows((ROOT / 'data/snapshot.js').read_text()).values()
         us = json.loads(next(l.split('=', 1)[1].rstrip(';')
             for l in (ROOT / 'data/overseas-stocks.js').read_text().splitlines()
             if l.startswith('var OVERSEAS_STOCKS=')))
-        for rows, calculate in [(cn, cn_income_review), (us, us_income_review)]:
-            for row in rows:
-                with self.subTest(company=row.get('c') or row['symbol']):
-                    selection = row['companySelection']
-                    review = selection['reviews']['dividend']
-                    self.assertEqual(calculate(row, selection['checkedAt']), review)
-                    self.assertEqual('dividend' in selection['groups'], review['qualified'])
-                    self.assertEqual(review['qualified'], all(c['pass'] for c in review['checks']))
+        for row in us:
+            with self.subTest(company=row['symbol']):
+                selection = row['companySelection']
+                review = selection['reviews']['dividend']
+                self.assertEqual(us_income_review(row, selection['checkedAt']), review)
+                self.assertEqual('dividend' in selection['groups'], review['qualified'])
+                self.assertEqual(review['qualified'], all(c['pass'] for c in review['checks']))
 
 
 if __name__=='__main__':unittest.main()
