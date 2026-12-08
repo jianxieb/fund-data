@@ -1039,13 +1039,18 @@ const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.
   groupHtml(s, '持续跟踪', followText(s.track), s.tracked, unfollowedText(s.track, vixKnown(s)) + '。') + groupHtml(s, '少见情形', '历史上不到 1% 的交易日才有', s.events, '没有碰上历史上少见的情形。');
 // The situations the card lists, in its order.
 const listed = s => [...s.tracked, ...s.events];
-// A situation's buttons: use it in place of the page's conditions and, while the page has other conditions, add it to them;
-// `add` is 'add', 'within' (the conditions already meet it) or the reason the two cannot hold together.
-const useTag = (key, used, titled) => '<button type="button" class="btn cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '"' +
-  (titled ? ' title="以这一情形替换现有条件"' : '') + '>' + (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-const addTag = (key, add) => add === 'within' ? '<button type="button" class="btn cs-ev-add" disabled>✓ 已在条件中</button>' :
-  '<button type="button" class="btn cs-ev-add" data-cs-add="' + key + '"' + (add === 'add' ? ' title="保留现有条件，再加上这一情形"' : ' aria-disabled="true" title="' + add + '"') + '>＋ 叠加条件</button>';
-const useButton = (key, used, add = null) => '<span class="cs-ev-actions">' + useTag(key, used, !!add) + (add ? addTag(key, add) : '') + '</span>';
+// A situation's two buttons, both always there with both labels: use it in place of the page's conditions, and add it to
+// them. `add` is 'add', 'within' (the conditions already meet it) or why it cannot be added; with none given the page has
+// no condition, or is the situation itself when it is in use. Pressed, either takes the situation out again.
+const OFF = '再点一次，从条件中去掉这一情形';
+const useTag = (key, used, title) => '<button type="button" class="btn cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '"' +
+  (title ? ' title="' + title + '"' : '') + '><span class="cs-ev-on">✓ 已用作条件</span><span class="cs-ev-off">用作条件</span></button>';
+const addTag = (key, add) => '<button type="button" class="btn cs-ev-add" data-cs-add="' + key + '"' + (['add', 'within'].includes(add) ? '' : ' aria-disabled="true"') +
+  ' aria-pressed="' + (add === 'within') + '" title="' + (add === 'within' ? OFF : add === 'add' ? '保留现有条件，再加上这一情形' : add) + '">' +
+  '<span class="cs-ev-on">✓ 已在条件中</span><span class="cs-ev-off">＋ 叠加条件</span></button>';
+const useButton = (key, used, add = null) => '<span class="cs-ev-actions">' +
+  (used ? useTag(key, true, OFF) + addTag(key, '当前条件就是这一情形') : add ? useTag(key, false, '以这一情形替换现有条件') + addTag(key, add) :
+    useTag(key, false, '') + addTag(key, '当前没有条件可叠加')) + '</span>';
 const subtitle = date => '<p>' + date + ' 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现</p>';
 // Horizons in a row read as one stretch.
 function stretch(list, all) {
@@ -1134,7 +1139,8 @@ test('a reference date lists the situations of that close followed every day and
   html = await f.settle();
   assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(e.params) + typed(e.conditions));
   assert.ok(cardOf(html).includes(useButton(e.key, true)), 'the card stays and knows which situation is in use');
-  assert.ok(listed(s).filter(x => x.key !== e.key).every(x => cardOf(html).includes('<span class="cs-ev-actions">' + useTag(x.key, false, true) + '<button type="button" class="btn cs-ev-add"')));
+  assert.ok(listed(s).filter(x => x.key !== e.key).every(x => cardOf(html).includes('<span class="cs-ev-actions">' + useTag(x.key, false, '以这一情形替换现有条件') +
+    '<button type="button" class="btn cs-ev-add" data-cs-add="' + x.key + '"')));
   for (const id of Object.keys(e.conditions)) assert.ok(checked(html, id) && rowOf(html, id).includes('>手动填写<'), id);
   for (const id of Object.keys(e.conditions).filter(id => C.byId[id].param))
     assert.ok(rowOf(html, id).includes('data-cs-param="' + C.byId[id].param + '" value="' + e.params[C.byId[id].param] + '"'), id + ' at its lookback');
@@ -1152,7 +1158,7 @@ test('a reference date lists the situations of that close followed every day and
   assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 个交易日') && cardOf(html).includes(useButton(zone.key, true)));
 });
 
-test('adding a situation keeps the conditions on the page, narrows a row both name to the overlap, and says why when the two cannot hold together', async () => {
+test('adding a situation keeps the conditions on the page, narrows a row both name to the overlap, says why when the two cannot hold together, and either button pressed again takes it out', async () => {
   const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
   let html = await f.done();
   const s = C.events(f.view, { ref:f.data.last }), en = t => I18n.translate(t, { lang:'en' });
@@ -1162,13 +1168,17 @@ test('adding a situation keeps the conditions on the page, narrows a row both na
   const add = key => f.listeners.click({ target:{ closest:sel => sel === '[data-cs-add]' ? { dataset:{ csAdd:key } } : null } });
   const go = hash => { f.location.hash = hash; return f.done(); };
   const count = html => html.match(/匹配 <b>([\d,]+)<\/b> 个交易日/)?.[1];
-  // With no condition on the page there is nothing to add to.
-  assert.ok(listed(s).every(e => cardOf(html).includes(useButton(e.key, false))) && !html.includes('cs-ev-add'));
-  // Used, the zone under the 200-day line is the page's conditions, and the big drop adds to it: the page counts the days
-  // both hold on, each at its lookback, and both are then in the conditions.
+  // With no condition on the page there is nothing to add to: the button stays, greyed out, and says so when pressed.
+  assert.ok(listed(s).every(e => cardOf(html).includes(useButton(e.key, false))));
+  add(zone.key);
+  await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual');
+  // Used, the zone under the 200-day line is the page's conditions, so it cannot be added to itself, and the big drop adds
+  // to it: the page counts the days both hold on, each at its lookback, and both are then in the conditions.
   use(zone.key);
   html = await f.settle();
   assert.ok(cardOf(html).includes(useButton(zone.key, true)) && cardOf(html).includes(useButton(open.key, false, 'add')));
+  add(zone.key);
   add(open.key);
   html = await f.settle();
   const both = { ...zone.conditions, ...open.conditions }, params = { ...zone.params, ...open.params };
@@ -1178,6 +1188,16 @@ test('adding a situation keeps the conditions on the page, narrows a row both na
   assert.ok(matched < C.study(f.frameFor({ params }), { conditions:zone.conditions }).episodes.length, 'adding narrows the match');
   for (const e of [zone, open]) assert.ok(cardOf(html).includes(useButton(e.key, false, 'within')), e.key);
   assert.ok(cardOf(html).includes(useButton(dd.key, false, 'add')));
+  // Pressed again, a situation is taken out and the rest stays; the zone alone is then in use, and pressed again leaves no
+  // condition. The lookbacks stay as typed.
+  add(open.key);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(params) + typed(zone.conditions));
+  assert.ok(cardOf(html).includes(useButton(zone.key, true)) && cardOf(html).includes(useButton(open.key, false, 'add')));
+  use(zone.key);
+  html = await f.settle();
+  assert.equal(f.location.hash, '#condition-study?date=latest&' + lookbacks(params) + 'mode=manual');
+  assert.ok(listed(s).every(e => cardOf(html).includes(useButton(e.key, false))));
   // A row both name keeps only the overlap, typed; a row that follows the reference date keeps following it.
   const { lo, hi } = dd.conditions.dd252;
   await go('#condition-study?date=latest&r21=ref&dd252=' + (lo - 3) + '~' + (lo + 2));
@@ -1208,11 +1228,12 @@ test('adding a situation keeps the conditions on the page, narrows a row both na
   add(dd.key);
   await f.settle();
   assert.equal(f.location.hash, below);
-  assert.deepEqual(f.toasts, [clash, apart]);
-  assert.deepEqual([clash, apart, '＋ 叠加条件', '✓ 已在条件中', '以这一情形替换现有条件', '保留现有条件，再加上这一情形'].map(en), [
+  assert.deepEqual(f.toasts, ['当前没有条件可叠加', '当前条件就是这一情形', clash, apart]);
+  assert.deepEqual([clash, apart, '＋ 叠加条件', '✓ 已在条件中', '以这一情形替换现有条件', '保留现有条件，再加上这一情形', OFF, ...f.toasts.slice(0, 2)].map(en), [
     'The current conditions use “Close versus the 50-day average” and this situation uses “Close versus the 200-day average”, so it cannot be added',
     'The range for “Below the 252-day high close” does not overlap the current conditions, so it cannot be added',
-    '+ Add to conditions', '✓ Already in the conditions', 'Replace the current conditions with this situation', 'Keep the current conditions and add this situation']);
+    '+ Add to conditions', '✓ Already in the conditions', 'Replace the current conditions with this situation', 'Keep the current conditions and add this situation',
+    'Click again to take this situation out of the conditions', 'There are no conditions to add to yet', 'The conditions are already exactly this situation']);
 });
 
 test('the line under the reference match reads in English whether every condition was kept or some were left out', async () => {

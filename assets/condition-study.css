@@ -61,14 +61,18 @@
 .cs-ev-group small{margin-left:10px;color:var(--ds-muted);font-size:11.5px;font-weight:400}
 .cs-ev-group+.cs-ev-first>th,.cs-ev-group+.cs-ev-first>td{border-top:0;padding-top:4px}
 .cs-ev-table .cs-ev-none>td{padding:2px 0 8px;color:var(--ds-muted);font-size:12.5px}
-/* Under each situation: use it in place of the page's conditions, or add it to them. */
+/* Under each situation, always in the same place: use it in place of the page's conditions, or add it to them. Both
+   labels of a button share one grid cell, so its width stays the same in either state. */
 .cs-ev-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.cs-ev-actions .btn{min-height:29px;padding:4px 13px;border:1px solid #b5cba6;border-radius:7px;background:#fff;color:#2d4c37;font-size:12.5px;font-weight:600}
+.cs-ev-actions .btn{display:inline-grid;place-items:center;min-height:29px;padding:4px 13px;border:1px solid #b5cba6;border-radius:7px;background:#fff;color:#2d4c37;font-size:12.5px;font-weight:600}
+.cs-ev-actions .btn>span{grid-area:1/1}
+.cs-ev-actions .btn[aria-pressed=true]>.cs-ev-off,.cs-ev-actions .btn[aria-pressed=false]>.cs-ev-on{visibility:hidden}
 .cs-ev-actions .cs-ev-use{background:#e4eed8}
 .cs-ev-actions .btn:hover{border-color:#7c9870;background:#eef5e5}
-.cs-ev-actions .cs-ev-use[aria-pressed=true]{border-color:#31543c;background:#31543c;color:#fff;cursor:default}
-.cs-ev-actions .btn:disabled{padding-inline:4px;border-color:transparent;background:none;color:#47664f;font-weight:500;opacity:1;cursor:default}
-.cs-ev-actions .btn[aria-disabled=true]{border-color:#e0e5dc;background:#f8f9f6;color:#9aa59d;cursor:not-allowed}
+.cs-ev-actions .cs-ev-use:hover{background:#d9e8c9}
+.cs-ev-actions .btn[aria-pressed=true]{border-color:#31543c;background:#31543c;color:#fff}
+.cs-ev-actions .btn[aria-pressed=true]:hover{border-color:#223e2c;background:#223e2c}
+.cs-ev-actions .btn[aria-disabled=true]{border-color:#e0e5dc;background:#f6f7f4;color:#a5aea7;cursor:not-allowed}
 .cs-ev-what{color:var(--ds-muted);font-size:12px}
 .cs-ev-table .cs-ev-num{padding-right:8px;color:#1f3d2a;font-variant-numeric:tabular-nums;text-align:right}
 .cs-ev-table td.cs-ev-num,.cs-ev-table td.cs-ev-mark,.cs-ev-table td.cs-ev-what{vertical-align:top}

@@ -640,11 +640,12 @@
       Object.entries(e.params).every(([k, v]) => st.params[k] === v);
   };
   // Adding a situation keeps every condition on the page and narrows it: a row both name keeps only the overlap, typed, and
-  // the situation's other rows join as typed ones. A lookback has one length on the page and ranges with no overlap match
-  // no day, so either leaves the page as it is and says why. Null when there is nothing to add to or the page already is
-  // the situation; `within` when the page's conditions already meet it; otherwise the selection to write.
+  // the situation's other rows join as typed ones. Returns the selection to write, `within` when the page's conditions
+  // already meet it, or why it cannot be added: nothing to add to, the page already is the situation, a lookback has one
+  // length on the page, or ranges with no overlap match no day.
   function stackOf(e) {
-    if (!Object.keys(result.conditions).length || inUse(e)) return null;
+    if (!Object.keys(result.conditions).length) return { issue:'当前没有条件可叠加' };
+    if (inUse(e)) return { issue:'当前条件就是这一情形' };
     const base = picked();
     for (const [k, v] of Object.entries(e.params)) {
       const m = st.params[k] === v ? null : C.metrics.find(x => x.param === k && (base.conditions[x.id] || base.follow.includes(x.id)));
@@ -663,15 +664,17 @@
     }
     return changed ? { next:{ conditions, follow, params:{ ...st.params, ...e.params } } } : { within:true };
   }
-  // Use replaces the page's conditions with the situation's; add keeps them and adds the situation's, when they can hold
-  // together.
+  // Both buttons stay in place under every situation: use replaces the page's conditions with it, add keeps them and adds
+  // it. Pressed, either takes the situation out again; add is greyed out with the reason when it cannot act. Each button
+  // holds both of its labels in one cell, so it keeps its width whichever it shows.
   function situationActions(e) {
-    const used = inUse(e), stack = stackOf(e), key = esc(e.key);
-    const use = '<button type="button" class="btn cs-ev-use" data-cs-situation="' + key + '" aria-pressed="' + used + '"' + (stack ? ' title="以这一情形替换现有条件"' : '') + '>' +
-      (used ? '✓ 已用作条件' : '用作条件') + '</button>';
-    const add = !stack ? '' : stack.within ? '<button type="button" class="btn cs-ev-add" disabled>✓ 已在条件中</button>' :
-      '<button type="button" class="btn cs-ev-add" data-cs-add="' + key + '"' + (stack.issue ? ' aria-disabled="true" title="' + esc(stack.issue) + '"' :
-        ' title="保留现有条件，再加上这一情形"') + '>＋ 叠加条件</button>';
+    const used = inUse(e), stack = stackOf(e), key = esc(e.key), off = '再点一次，从条件中去掉这一情形';
+    const button = (kind, data, pressed, title, on, idle) => '<button type="button" class="btn cs-ev-' + kind + '" ' + data + ' aria-pressed="' + pressed + '"' +
+      (title ? ' title="' + esc(title) + '"' : '') + '><span class="cs-ev-on">' + on + '</span><span class="cs-ev-off">' + idle + '</span></button>';
+    const use = button('use', 'data-cs-situation="' + key + '"', used, used ? off : Object.keys(result.conditions).length ? '以这一情形替换现有条件' : '',
+      '✓ 已用作条件', '用作条件');
+    const add = button('add', 'data-cs-add="' + key + '"' + (stack.issue ? ' aria-disabled="true"' : ''), !!stack.within,
+      stack.within ? off : stack.issue || '保留现有条件，再加上这一情形', '✓ 已在条件中', '＋ 叠加条件');
     return '<span class="cs-ev-actions">' + use + add + '</span>';
   }
   // Horizons in a row read as one stretch: 1周至3个月; others are listed.
@@ -1083,22 +1086,31 @@
   }
   // The listed situation a button names.
   const situation = key => card?.main && [...card.main.tracked, ...card.main.events].find(x => x.key === key);
-  // A situation's ranges replace the page's conditions as typed ones, with the lookbacks it needs.
+  // A situation's ranges replace the page's conditions as typed ones, with the lookbacks it needs; pressed again, it is
+  // taken out.
   function applySituation(key) {
     const e = situation(key);
     if (!e) return;
+    if (inUse(e)) { removeSituation(e); return; }
     drafts.clear();
     const state = readState(), conditions = Object.fromEntries(Object.entries(e.conditions).map(([id, range]) => [id, { ...range }]));
     write({ ...state, manual:true, conditions, follow:[], params:{ ...state.params, ...e.params } });
   }
-  // Adding keeps the other conditions and any row still waiting for a typed number; a reason shows when they cannot hold
-  // together.
+  // Adding keeps the other conditions and any row still waiting for a typed number; pressed again, the situation is taken
+  // out; a reason shows when it cannot be added.
   function addSituation(key) {
     const e = situation(key), stack = e && stackOf(e);
-    if (!stack || stack.within) return;
+    if (!stack) return;
+    if (stack.within) { removeSituation(e); return; }
     if (stack.issue) { H.toast(stack.issue); return; }
     for (const id of Object.keys(e.conditions)) drafts.delete(id);
     write({ ...readState(), manual:true, ...stack.next });
+  }
+  // Taking a situation out unticks every row it names; the other rows and the lookbacks stay as they are.
+  function removeSituation(e) {
+    const next = picked();
+    for (const id of Object.keys(e.conditions)) without(next, id);
+    write({ ...readState(), manual:true, ...next });
   }
   function askWait() {
     H.openModal(H.modalTitle('自定义观察期', '信号日之后观察的交易日数；后续收益从观察期末收盘起算。') +
