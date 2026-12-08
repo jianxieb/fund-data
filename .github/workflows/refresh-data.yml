@@ -2,9 +2,12 @@ name: Refresh research data and publish
 
 on:
   schedule:
-    # 06:17 Beijing, once every day (22:17 UTC on the previous day).
-    # Scheduled runs may be delayed; source observation dates stay unchanged.
-    - cron: '17 22 * * *'
+    # 16:00 New York, the US market close, once every day. Cron runs in UTC:
+    # 20:00 UTC during EDT and 21:00 UTC during EST; the gate job keeps only
+    # the one matching New York's current offset. Scheduled runs may be
+    # delayed; source observation dates stay unchanged.
+    - cron: '0 20 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch:
     inputs:
       cold_start:
@@ -28,7 +31,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Keep the schedule that matches 16:00 New York
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          run=true
+          if [ "$EVENT" = schedule ]; then
+            offset=$(TZ=America/New_York date +%z)
+            case "$offset|$CRON" in
+              "-0400|0 20 * * *"|"-0500|0 21 * * *") ;;
+              *) run=false ;;
+            esac
+            echo "New York offset $offset, schedule '$CRON', run=$run"
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     # Daily data checks are separate from full code regression on source pushes.
     timeout-minutes: 10
