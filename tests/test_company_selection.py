@@ -120,6 +120,42 @@ class CompanySelectionTests(unittest.TestCase):
         self.assertNotIn('growth', classify(us, '2026-10-18')['screening']['groups'])
 
 
+class CoreProfitBasisTests(unittest.TestCase):
+    """Issuers without an operating subtotal use filed pre-tax income, named as such."""
+
+    def row(self, symbol):
+        rows = json.loads(next(l.split('=', 1)[1].rstrip(';') for l in (ROOT / 'data/overseas-stocks.js').read_text().splitlines()
+                               if l.startswith('var OVERSEAS_STOCKS=')))
+        return deepcopy(next(r for r in rows if r['symbol'] == symbol))
+
+    def test_named_issuers_use_labelled_pretax_income_and_others_do_not_fall_back(self):
+        catalog = {r['symbol']: r for r in json.loads((ROOT / 'data/overseas-stock-catalog.json').read_text())['stocks']}
+        self.assertEqual({s for s, r in catalog.items() if r.get('coreProfitMetric')},
+                         {'ADP', 'LLY', 'JNJ', 'ETN', 'KLAC', 'XOM', 'CVX', 'DE', 'GE', 'COHR'})
+        row = classify(self.row('KLAC'), '2026-12-09')
+        quarters = row['financialHistory']['quarterly']
+        self.assertIsNone(row['financials'].get('TotalOperatingIncomeAsReported'))
+        self.assertEqual(row['coreProfit']['label'], '税前利润')
+        self.assertAlmostEqual(row['coreProfit']['growth']['value'],
+                               (quarters['2026-09']['PretaxIncome'] / quarters['2025-09']['PretaxIncome'] - 1) * 100)
+        selection = row['companySelection']
+        self.assertEqual(selection['coreGrowth']['basis'], 'GAAP税前利润（报表未列营业利润）')
+        self.assertEqual(selection['qualityOperatingTrend']['basis'], '税前利润')
+        # Without the catalog flag a missing operating line stays a named gap.
+        plain = self.row('KLAC')
+        del plain['coreProfitMetric']
+        plain = classify(plain, '2026-12-09')
+        self.assertNotIn('coreProfit', plain)
+        self.assertEqual(plain['companySelection']['qualityOperatingTrend']['status'], 'missing')
+        self.assertIn('缺营业利润（税前）', plain['companySelection']['qualityOperatingTrend']['reason'])
+
+    def test_a_measured_decline_is_not_reported_as_missing_growth(self):
+        reasons = [c['reason'] for c in classify(self.row('JNJ'), '2026-12-09')['companySelection']['reviews']['growth']['checks']
+                   if c['label'].startswith('最新单季核心盈利')]
+        self.assertEqual(len(reasons), 1)
+        self.assertRegex(reasons[0], r'^GAAP税前利润（报表未列营业利润）最新单季同比-99\.5%，未增长$')
+
+
 class PublishedCompanySelectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

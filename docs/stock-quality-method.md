@@ -2,6 +2,10 @@
 
 研究范围只含美股。2026-12-08起删除全部A股个股研究：A股的三类财务条件、发现流程、PE分位、盈利贡献核查和公司报告管线随代码一并删除，原文见[删除前版本](https://github.com/jianxieb/fund-data/blob/c49c9672ee6e436390ed011122b6581efadb97ce/docs/stock-quality-method.md)。美股的数据来源、财报口径和估值方法见[美股研究](overseas-stocks.md)。
 
+## 2026-12-09 报表未列营业利润的公司
+
+利润表没有营业利润小计的公司（ADP、LLY、JNJ、ETN、KLAC、XOM、CVX、DE、GE、COHR）改用报表税前利润作为核心盈利，逐家在目录标明并在页面写明口径；未标明的公司缺营业利润仍列为缺口。补齐后ADP、LLY、JNJ、ETN、KLAC、DE入选，KLAC新入选盈利成长；详见[补充记录](research/company-selection-2026-12-08.md#补充--2026-12-09报表未列营业利润的公司)。
+
 ## 2026-12-08 最新财报复核
 
 [美股最新财报复核](research/company-selection-2026-12-08.md)按9–10月季度财报重写68家公司的入选决定：撤回META、ABT的长期优质，GEV、AMD新入选业绩爆发，HD、MCD因股息率低于3%退出红利。NEE、DUK、TSM、NVDA、AMAT的复核已写好，等每日刷新补齐本季金额；ADP、LLY、JNJ、ETN、KLAC因数据缺GAAP营业利润行未入选，状态逐项列出缺失季度。数据缺口导致的待补状态只显示缺失的证据，不再附带复核已对应本季的“仅覆盖”说明。

@@ -53,7 +53,7 @@ def retain_published_periods(facts, published):
             if period > latest:
                 rows[period] = dict(record)
     return facts
-METRICS = ['TotalRevenue', 'NetIncome', 'TotalOperatingIncomeAsReported', 'GrossProfit',
+METRICS = ['TotalRevenue', 'NetIncome', 'TotalOperatingIncomeAsReported', 'PretaxIncome', 'GrossProfit',
            'StockholdersEquity', 'OperatingCashFlow', 'DilutedEPS']
 UA = {'User-Agent': 'Mozilla/5.0'}
 

@@ -276,3 +276,15 @@ test('profit labels distinguish tax basis and company details reconcile or name 
   p.click('detail','MISSING');
   assert.match(p.modal(),/缺本期利息、投资及其他损益、所得税与归属调整的逐项金额核对/);
 });
+
+test('issuers without an operating subtotal show labelled pre-tax profit instead of a blank operating line', () => {
+  const p=page(), html=p.view(), row=html.slice(html.indexOf('data-stock-row="KLAC"'));
+  assert.match(row.slice(0,row.indexOf('</tr>')),/税前利润 · 报表未列营业利润/);
+  assert.match(row.slice(0,row.indexOf('</tr>')),/税前利润率 /);
+  p.click('detail','KLAC');
+  assert.match(p.modal(),/<th>税前利润<\/th><th>税前利润率<\/th>/);
+  assert.match(p.modal(),/税前利润与净利润的差异/);
+  assert.doesNotMatch(p.modal(),/营业利润（税前）|NaN|undefined/);
+  p.click('detail','AAPL');
+  assert.match(p.modal(),/<th>营业利润（税前）<\/th><th>营业利润率<\/th>/);
+});

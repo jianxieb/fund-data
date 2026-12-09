@@ -231,7 +231,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "V",
@@ -485,7 +486,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "JNJ",
@@ -504,7 +506,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "ABBV",
@@ -602,7 +605,8 @@
       "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
       "predecessorCik": 34088,
       "identitySourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000119312526291990/d71068d8k12b.htm",
-      "predecessorThrough": "2026-06-30"
+      "predecessorThrough": "2026-06-30",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "CVX",
@@ -622,7 +626,8 @@
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
       "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
-      "revenueLabel": "收入及其他收益"
+      "revenueLabel": "收入及其他收益",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "NEE",
@@ -755,7 +760,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "GE",
@@ -774,7 +780,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "ETN",
@@ -793,7 +800,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断"
+      "coverageBasis": "重要蓝筹，保留独立研究；分类仍按当期财务与经营证据判断",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "GEV",
@@ -1157,7 +1165,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "行业代表或成长候选；已核对本期财报并保留后续研究"
+      "coverageBasis": "行业代表或成长候选；已核对本期财报并保留后续研究",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "RDDT",
@@ -1233,7 +1242,8 @@
       "financialCurrency": "USD",
       "accountingStandard": "us-gaap",
       "accountingModel": "corporate",
-      "coverageBasis": "2026-10-17重新选公司时新增；依据业务竞争力、原始财报与独立行情研究"
+      "coverageBasis": "2026-10-17重新选公司时新增；依据业务竞争力、原始财报与独立行情研究",
+      "coreProfitMetric": "PretaxIncome"
     },
     {
       "symbol": "FTNT",

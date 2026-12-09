@@ -49,6 +49,16 @@ class UsFilingsTests(unittest.TestCase):
         self.assertEqual(out['quarterly']['2025-12']['TotalRevenue'], 20)
         self.assertEqual(out['quarterly']['2025-12']['provenance']['TotalRevenue']['tag'], 'Revenues')
 
+    def test_pretax_income_is_its_own_metric_and_never_fills_operating_income(self):
+        p = self.payload()
+        g = p['facts']['us-gaap']
+        g['IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest'] = {'units': {'USD': [
+            dict(r, val=r['val'] * .6) for r in g['Revenues']['units']['USD']]}}
+        out = normalize(p, 1, '2026-10-06')
+        self.assertEqual(out['quarterly']['2026-06']['PretaxIncome'], 9)
+        self.assertEqual(out['quarterly']['2025-12']['PretaxIncome'], 12)
+        self.assertNotIn('TotalOperatingIncomeAsReported', out['quarterly']['2026-06'])
+
     def test_bank_revenue_uses_reported_total_net_of_interest_expense(self):
         p = self.payload()
         g = p['facts']['us-gaap']

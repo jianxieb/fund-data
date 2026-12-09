@@ -9,6 +9,10 @@ TAGS = {
                      'SalesRevenueNet'),
     'NetIncome': ('NetIncomeLoss', 'NetIncomeLossAvailableToCommonStockholdersBasic', 'ProfitLoss'),
     'TotalOperatingIncomeAsReported': ('OperatingIncomeLoss',),
+    # Some issuers present no operating subtotal; their filed pre-tax income is
+    # kept as a separate metric and never written into operating income.
+    'PretaxIncome': ('IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest',
+                     'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments'),
     'GrossProfit': ('GrossProfit',),
     'StockholdersEquity': ('StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'),
     'OperatingCashFlow': ('NetCashProvidedByUsedInOperatingActivities',
@@ -19,6 +23,7 @@ TAGS = {
 IFRS_TAGS = {
     'TotalRevenue': ('Revenue',), 'NetIncome': ('ProfitLossAttributableToOwnersOfParent',),
     'TotalOperatingIncomeAsReported': ('ProfitLossFromOperatingActivities',),
+    'PretaxIncome': ('ProfitLossBeforeTax',),
     'GrossProfit': ('GrossProfit',), 'StockholdersEquity': ('EquityAttributableToOwnersOfParent',),
     'OperatingCashFlow': ('CashFlowsFromUsedInOperatingActivities',),
     'DilutedEPS': ('DilutedEarningsLossPerShare',),

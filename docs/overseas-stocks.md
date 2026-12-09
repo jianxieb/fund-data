@@ -45,6 +45,8 @@
 - Yahoo有时把52/53周制财报归一到月末。已核对的真实财报截至日和官方补充数据放在 `data/overseas-stock-evidence.json`。未核对的历史日期只展示月份加“季”。MU FY2026实际截至2026-09-03，归一化财季键为2026-08，避免与接口后续补齐形成重复季度。
 - 官方补充只适用于明确财季。较新接口报告会自然成为最新；相同字段与官方差异超过0.5%则拒绝，不静默覆盖。
 - 营业利润只使用接口的 `TotalOperatingIncomeAsReported` 或公司正式报表，拒绝以已调整重组费用的标准化 `OperatingIncome` 冒充报表营业利润。
+- 税前利润单独保存为 `PretaxIncome`：SEC标签依次取 `IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest`、`IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments`（IFRS为 `ProfitLossBeforeTax`），接口字段为 `quarterlyPretaxIncome`、`annualPretaxIncome`；单位、单季差分和官方优先规则与其他利润相同。它从不写入营业利润字段。
+- 利润表没有营业利润小计的公司，在 `data/overseas-stock-catalog.json` 以 `coreProfitMetric: "PretaxIncome"` 逐家标明，核心盈利同比、两季利润趋势、利润率和利润衔接改用报表税前利润，页面与状态写明“税前利润（报表未列营业利润）”。2026-12-09核对SEC最新10-Q后标明ADP、LLY、JNJ、ETN、KLAC、XOM、CVX、DE、GE、COHR：其利润表由收入与成本费用直接得到税前利润，`OperatingIncomeLoss` 已停报或从未报。未标明的公司缺营业利润时仍列为具体缺口，不自动改用税前利润。
 - LITE FY2026债转股的一次性非现金损失保留在GAAP净利润中，Non-GAAP只在说明中并列；不人为调成正PE。
 - PE = 已完成交易日的普通收盘价 / 接口该美元证券的TTM EPS。负EPS标注亏损。TSM不以美元价格除以新台币EPS。
 - 预测PE = 收盘价 / 接口分析师年度EPS预期，预测采集日单列。该接口没有足够保证将其命名为某个确定财年或NTM，所以不冒充国内“本期利润年化”的动态PE。缺逐时点历史EPS，不生成5/10年PE分位。

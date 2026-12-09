@@ -11,11 +11,37 @@ from pathlib import Path
 FROM = '2026-10-17'
 PATH = Path(__file__).resolve().parent / 'data/company-selection.json'
 GROUPS = ('quality', 'growth', 'breakout', 'dividend')
+DEFAULT_CORE = 'TotalOperatingIncomeAsReported'
+CORE_PROFIT = {
+    DEFAULT_CORE: {'label': '营业利润（税前）', 'short': '营业利润', 'basis': 'GAAP营业利润（税前）'},
+    # Only for issuers whose statements present no operating subtotal, named in
+    # the catalog. Their filed pre-tax income keeps its own label.
+    'PretaxIncome': {'label': '税前利润', 'short': '税前利润', 'basis': 'GAAP税前利润（报表未列营业利润）'},
+}
 
 
 def finite(value):
     import math
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def core_profit(row):
+    metric = row.get('coreProfitMetric', DEFAULT_CORE)
+    return metric, CORE_PROFIT[metric]
+
+
+def quarter_growth(quarters, period, metric, label):
+    """Single-quarter YoY with the same labels as the collector's growth()."""
+    current = quarters.get(period, {}).get(metric)
+    base = quarters.get(str(int(period[:4]) - 1) + period[4:], {}).get(metric)
+    if not finite(current):
+        return {'value': None, 'status': 'missing', 'label': '缺本季' + label}
+    if not finite(base):
+        return {'value': None, 'status': 'missing', 'label': '缺上年同期数据'}
+    if base <= 0:
+        sign = '扭亏' if current > 0 else '亏损扩大' if current < base else '亏损收窄' if current > base else '持平'
+        return {'value': None, 'status': 'nonpositive_base', 'label': sign}
+    return {'value': (current / base - 1) * 100, 'status': 'available', 'label': '转亏' if current < 0 else ''}
 
 
 def assess(code, market, period, asof, profit, cash, annual, core_growth=None, *, core_period=None, core_basis=None, published_at=None, eligible=True, quality_trend=None):
@@ -63,9 +89,11 @@ def assess(code, market, period, asof, profit, cash, annual, core_growth=None, *
             if asof >= QUALITY_FROM:
                 checks.extend(quality_checks(record, quality_trend, asof, source_urls))
         if group in ('growth', 'breakout'):
-            ok = core_period == period and finite(core_growth) and core_growth > 0
+            measured = core_period == period and finite(core_growth)
+            ok = measured and core_growth > 0
             checks.append({'label': '最新单季核心盈利同比增长，且上年同期为正', 'pass': ok,
-                           'reason': None if ok else '缺最新单季可比核心盈利增长：' + str(core_basis or '扣非/营业利润')})
+                           'reason': None if ok else str(core_basis) + '最新单季同比%.1f%%，未增长' % core_growth if measured
+                           else '缺最新单季可比核心盈利增长：' + str(core_basis or '扣非/营业利润')})
         reviews[group] = {'qualified': all(c['pass'] for c in checks), 'checks': checks, 'rationale': reason}
     groups = [g for g in GROUPS if reviews[g]['qualified']]
     if 'breakout' in groups and any(g in groups for g in ('quality', 'growth')):
@@ -93,16 +121,24 @@ def apply_us(row, asof):
               for r in row['analysis']['annual']]
     from quality_guard import FROM as QUALITY_FROM, operating_trend
     quarters = row['financialHistory']['quarterly']
+    metric, core = core_profit(row)
     normalized = []
     for key, q in sorted(quarters.items()):
         prior = quarters.get(str(int(key[:4]) - 1) + key[4:], {})
-        normalized.append({'period': q['reportDate'], 'profit': q.get('TotalOperatingIncomeAsReported'),
-                           'revenue': q.get('TotalRevenue'), 'profitPrevious': prior.get('TotalOperatingIncomeAsReported'),
+        normalized.append({'period': q['reportDate'], 'profit': q.get(metric),
+                           'revenue': q.get('TotalRevenue'), 'profitPrevious': prior.get(metric),
                            'revenuePrevious': prior.get('TotalRevenue')})
-    trend = operating_trend(normalized, f['reportDate'], '营业利润（税前）') if asof >= QUALITY_FROM else None
+    trend = operating_trend(normalized, f['reportDate'], core['label']) if asof >= QUALITY_FROM else None
+    core_growth = f.get('operatingGrowth', {})
+    row.pop('coreProfit', None)
+    if metric != DEFAULT_CORE:
+        core_growth = quarter_growth(quarters, f['period'], metric, core['label'])
+        value, revenue = quarters.get(f['period'], {}).get(metric), f.get('TotalRevenue')
+        row['coreProfit'] = {'metric': metric, **core, 'growth': core_growth,
+                             'margin': value / revenue * 100 if finite(value) and finite(revenue) and revenue > 0 else None}
     selection = assess(row.get('symbol', ''), 'us', f['reportDate'], asof, f.get('ttmProfit'), f.get('ttmCash'), annual,
-                       f.get('operatingGrowth', {}).get('value'), core_period=f['reportDate'],
-                       core_basis='IFRS营业利润（税前）' if row.get('symbol') == 'TSM' else 'GAAP营业利润（税前）',
+                       core_growth.get('value'), core_period=f['reportDate'],
+                       core_basis='IFRS营业利润（税前）' if row.get('symbol') == 'TSM' else core['basis'],
                        published_at=f.get('publishedAt'), eligible=row.get('accountingModel', 'corporate') == 'corporate',
                        quality_trend=trend)
     from stock_income import us_income_review
