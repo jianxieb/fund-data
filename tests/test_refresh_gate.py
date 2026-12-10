@@ -28,6 +28,19 @@ class RefreshGateTests(unittest.TestCase):
                 'META': {'navdate': '2026-09-22'}}
         self.assertEqual(check_refresh.check_snapshots(before, good), [])
 
+    def test_issuer_quarter_end_may_refine_a_provider_month_end_of_the_same_quarter(self):
+        def row(period, day, basis):
+            return {'symbol': 'AMAT', 'fundamentalsAsOf': day,
+                    'financials': {'period': period, 'reportDate': day, 'dateBasis': basis}}
+        before = {'OVERSEAS_STOCKS': [row('2026-10', '2026-10-31', 'provider_month_end')]}
+        refined = {'OVERSEAS_STOCKS': [row('2026-10', '2026-10-25', 'issuer_report_end')]}
+        self.assertEqual(check_refresh.check_snapshots(before, refined), [])
+        older_quarter = {'OVERSEAS_STOCKS': [row('2026-07', '2026-07-26', 'issuer_report_end')]}
+        self.assertTrue(check_refresh.check_snapshots(before, older_quarter))
+        exact = {'OVERSEAS_STOCKS': [row('2026-10', '2026-10-25', 'issuer_report_end')]}
+        earlier = {'OVERSEAS_STOCKS': [row('2026-10', '2026-10-20', 'issuer_report_end')]}
+        self.assertTrue(check_refresh.check_snapshots(exact, earlier))
+
 
 if __name__ == '__main__':
     unittest.main()
