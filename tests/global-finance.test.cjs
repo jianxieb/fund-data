@@ -71,6 +71,9 @@ test('policy review freshness uses the review date and never silently refreshes 
   assert.equal(M.freshness('2026-10-15','2026-10-30').stale,true);
   assert.equal(M.freshness('2026-10-15','2026-10-14').future,true);
   assert.equal(M.freshness('invalid','2026-10-15').stale,true);
+  // A review finished today in the reader's time zone is not "in the future", even before UTC reaches that day.
+  const d=new Date(),localToday=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  assert.deepEqual(M.freshness(localToday),{days:0,stale:false,future:false});
 });
 test('knowledge search combines category, Chinese terms, Latin abbreviations and full width text',()=>{
   assert.ok(M.searchTopics(D.topics,'ＰＥ').some(t=>t.id==='valuation'));
@@ -100,8 +103,22 @@ test('scenarios maintain conditional impact explanations and all diagram nodes o
   }
 });
 test('policy snapshot distinguishes instrument, observation date and source with no future observations',()=>{
-  for(const p of D.policies){assert.ok(p.label&&p.date&&p.value);assert.ok(p.date<=D.checkedAt);for(const id of p.refs)assert.ok(D.sources[id]);}
-  assert.equal(D.policies.find(p=>p.id==='cn').label,'政策立场');
+  for(const p of D.policies){
+    assert.ok(p.label&&p.date&&p.value);assert.ok(p.date<=D.checkedAt);
+    if(p.effective)assert.ok(p.date<=p.effective&&p.effective<=D.checkedAt,`${p.id} effective date`);
+    for(const id of p.refs){assert.ok(D.sources[id]);assert.ok(!D.sources[id][2]||D.sources[id][2]<=D.checkedAt);}
+  }
+  // China's row names the operation the central bank announced, not a generic stance or a stand-in rate.
+  const cn=D.policies.find(p=>p.id==='cn');
+  assert.equal(cn.label,'隔夜逆回购操作利率');assert.ok(cn.refs.includes('cnOmo'));
   assert.notEqual(D.policies.find(p=>p.id==='hk').label,D.policies.find(p=>p.id==='us').label);
   for(const [id,source] of Object.entries(D.sources)){assert.ok(source[0]);assert.equal(new URL(source[1]).protocol,'https:',id);if(source[2])assert.ok(source[2]<=D.checkedAt);}
+});
+test('Hong Kong Base Rate never sits below the Fed lower bound plus 50 basis points',()=>{
+  const pct=v=>Number(String(v).replace(/[^0-9.]/g,''));
+  const fedLower=pct(D.policies.find(p=>p.id==='us').value.split('–')[0]),hk=D.policies.find(p=>p.id==='hk');
+  assert.ok(pct(hk.value)>=fedLower+0.5-1e-9,`${hk.value} vs Fed lower bound ${fedLower}%`);
+  assert.equal(D.marketRates.hk.base,hk.value);
+  assert.ok(D.marketRates.hk.date<=D.checkedAt);
+  for(const id of D.marketRates.hk.refs)assert.ok(D.sources[id]);
 });

@@ -66,7 +66,9 @@
     const q=normalize(query);
     return topics.filter(t=>(category==='all'||t.category===category)&&(!q||normalize([t.name,t.en,t.definition,t.pitfall,...t.chain,...t.watch].join(' ')).includes(q)));
   }
-  function freshness(checkedAt,today=new Date().toISOString().slice(0,10),limit=14) {
+  // The review date is a calendar day where the reader is, so compare it with the device's local date, not UTC.
+  const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  function freshness(checkedAt,today=localDate(),limit=14) {
     const days=Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(checkedAt+'T00:00:00Z'))/86400000);
     return {days:Number.isFinite(days)?days:null,stale:!Number.isFinite(days)||days>limit,future:days<0};
   }
