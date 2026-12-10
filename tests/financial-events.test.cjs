@@ -51,7 +51,7 @@ test('drawdown retains a market peak even when another market has no observation
   assert.ok(out.rows[0].points.some(p=>p[0]==='2026-03-03'));
 });
 test('all published chapters have consistent primary-source references and independently reproducible returns', () => {
-  assert.equal(definitions.events.length,15);
+  assert.equal(definitions.events.length,16);
   for (const e of definitions.events) {
     assert.ok(e.timeline.length>=2 && e.channels.length>=3 && e.watch.length>=2);
     e.timeline.forEach(t=>t.sources.forEach(s=>assert.match(definitions.sources[s].url,/^https:\/\//)));
@@ -65,6 +65,27 @@ test('all published chapters have consistent primary-source references and indep
         assert.ok(Math.abs(v.value-(raw[end][1]/raw[start][1]-1)*100)<1e-10);
       }
     }
+  }
+});
+test('2026 AI and rate-hike chapter uses published library series and leaves unreached horizons empty', () => {
+  const e=definitions.events.find(e=>e.id==='ai2026');
+  assert.equal(e.ongoing,true);
+  assert.equal(e.windowEnd,null);
+  assert.deepEqual(e.assetCodes,['SMH','QQQ','SPY','TLT']);
+  const rows=saved.events.ai2026;
+  assert.ok(rows.every(r=>r.basis==='provider_adjusted_close'&&r.currency==='USD'&&r.sourceFile));
+  const result=F.study(e,rows,'year');
+  assert.ok(result.outcomes.every(r=>r.baseDate==='2026-09-15'));
+  for (const r of rows) if (r.series.filter(p=>p[0]>=e.marketDate).length<252)
+    assert.equal(result.outcomes.find(o=>o.code===r.code).results[4].value,null);
+});
+test('the refreshed 2026 chapters cite official institutions and carry their own review date', () => {
+  for (const id of ['iran2026','ai2026']) {
+    const e=definitions.events.find(e=>e.id===id);
+    assert.ok(e.reviewedAt>=definitions.reviewedAt);
+    const dates=e.timeline.map(t=>t.date);
+    assert.deepEqual(dates,[...dates].sort());
+    e.timeline.forEach(t=>t.sources.forEach(s=>assert.match(definitions.sources[s].url,/^https:\/\/www\.(federalreserve\.gov|bis\.org|iea\.org)\//)));
   }
 });
 test('2026 unfinished outcomes and genuine index labels are preserved in the published snapshot', () => {

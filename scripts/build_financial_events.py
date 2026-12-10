@@ -41,6 +41,7 @@ def read_definitions():
         assert not e['windowEnd'] or e['windowEnd'] >= e['marketDate']
         assert all(t['sources'] and all(s in data['sources'] for s in t['sources']) for t in e['timeline'])
         assert e['channels'] and e['watch'] and e['lesson'] and e['china']
+        assert data['reviewedAt'] <= e.get('reviewedAt', data['reviewedAt']) <= date.today().isoformat()
     return data
 
 
@@ -50,7 +51,7 @@ def source_histories(offline):
     indices = json.loads((ROOT / 'data/return-comparison/catalog.json').read_text())
     sources = {}
     for row in portfolio['assets'] + indices['assets']:
-        if row['code'] not in {'SPY', 'QQQ', 'TLT', '^GSPC', '^IXIC'}:
+        if row['code'] not in {'SPY', 'QQQ', 'TLT', 'SMH', '^GSPC', '^IXIC'}:
             continue
         path = ROOT / row['historyUrl']
         assert sha(path) == row['sha256'], '日线文件哈希不一致'
