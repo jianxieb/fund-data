@@ -349,6 +349,7 @@ test('Berkshire index reference retains stock identity, currencies, dates and no
   assert.equal(reference.cny, original.indexComparison.cny);
   assert.equal(reference.riskUSD5, original.risk5);
   assert.equal(reference.riskCNY5, original.indexComparison.riskCNY5);
+  assert.equal(reference.riskUSD10, original.indexComparison.riskUSD10);
   assert.equal(reference.sourceUrl, original.returnSourceUrl);
   assert.equal(reference.asOf, original.returnAsOf);
   assert.equal(reference.periods.length, 5);
@@ -357,6 +358,79 @@ test('Berkshire index reference retains stock identity, currencies, dates and no
   const [noFx] = M.overseasStockReferences([{ ...original, indexComparison: undefined }]);
   assert.equal(noFx.usd, original.r);
   assert.deepEqual(noFx.cny, []);
+});
+
+test('the 10-year index score weighs return 30, return per drawdown 35 and return per volatility 35', () => {
+  const start = '2016-12-09', end = '2026-12-09', years = M.yearsBetween(start, end);
+  const record = (annual, mdd, vol, extra = {}) => ({
+    usd: [null, null, null, null, (Math.pow(1 + annual / 100, years) - 1) * 100],
+    periods: [10].map(y => ({ years: y, start, end })),
+    riskUSD10: { status: 'available', mdd, vol, start, end, years: 10 }, basis: 'provider_adjusted_close', ...extra
+  });
+  const spy = M.indexScore(record(14, -34, 18));
+  assert.equal(spy.status, 'scored');
+  assert.ok(Math.abs(spy.annual - 14) < 1e-9);
+  assert.ok(Math.abs(spy.parts.return - 30 * 14 / 20) < 1e-9);
+  assert.ok(Math.abs(spy.parts.drawdown - 35 * 14 / 34) < 1e-9);
+  assert.ok(Math.abs(spy.parts.volatility - 35 * 14 / 18) < 1e-9);
+  assert.ok(Math.abs(spy.score - (spy.parts.return + spy.parts.drawdown + spy.parts.volatility)) < 1e-9);
+  assert.equal(spy.priceIndex, false);
+  // Each part is capped at its full points; a fall in value scores nothing.
+  assert.ok(Math.abs(M.indexScore(record(25, -20, 20)).score - 100) < 1e-9);
+  assert.equal(M.indexScore(record(-2, -40, 20)).score, 0);
+  // Doubling return and risk keeps both ratios, so it gains only return points below 20% a year;
+  // real leverage loses return to daily resets and scores lower than its index fund.
+  assert.ok(Math.abs(M.indexScore(record(30, -68, 36)).score - M.indexScore(record(15, -34, 18)).score - 30 * 5 / 20) < 1e-9);
+  assert.ok(Math.abs(M.indexScore(record(40, -70, 46)).score - M.indexScore(record(20, -35, 23)).score) < 1e-9);
+  assert.ok(M.indexScore(record(34, -82, 68)).score < M.indexScore(record(19, -35, 23)).score);
+  assert.equal(M.indexScore(record(12, -34, 18, { basis: 'price_index' })).priceIndex, true);
+  // Never-falling paths have unbounded ratios: full drawdown and volatility points when they grew.
+  assert.ok(Math.abs(M.indexScore(record(10, 0, 0)).score - (15 + 35 + 35)) < 1e-9);
+});
+
+test('the index score names what is missing and leaves treasuries and cash management unscored', () => {
+  const start = '2016-12-09', end = '2026-12-09';
+  const base = { usd: [1, 2, 3, 4, 150], periods: [{ years: 10, start, end }], first: '2010-01-04',
+    riskUSD10: { status: 'available', mdd: -30, vol: 20 } };
+  assert.equal(M.indexScore(base).status, 'scored');
+  const young = M.indexScore({ ...base, usd: [1, 2, 3, 4, null], periods: [{ years: 10, start: null, end }], first: '2022-05-04' });
+  assert.deepEqual([young.status, young.reason, young.first], ['unscored', '缺完整10年行情', '2022-05-04']);
+  const noRisk = M.indexScore({ ...base, riskUSD10: { status: 'incomplete_history', mdd: null, vol: null, reason: '窗口起点前21日内缺有效观测' } });
+  assert.deepEqual([noRisk.status, noRisk.reason, noRisk.detail], ['unscored', '缺10年回撤与波动率', '窗口起点前21日内缺有效观测']);
+  assert.equal(M.indexScore({ ...base, riskUSD10: undefined }).reason, '缺10年回撤与波动率');
+  assert.deepEqual(M.indexScore({ ...base, section: 'treasury' }), { status: 'excluded', reason: '美债不评分' });
+  assert.deepEqual(M.indexScore({ ...base, category: '短期现金管理' }), { status: 'excluded', reason: '现金管理不评分' });
+  assert.equal(M.roundedIndexScore(M.indexScore({ ...base, section: 'treasury' })), null);
+});
+
+test('whole-point parts add up to the rounded index score', () => {
+  const cases = [{ return: 28.4, drawdown: 12.4, volatility: 23.4 }, { return: 30, drawdown: 22.2, volatility: 30.5 }, { return: 0, drawdown: 0, volatility: 0 }, { return: 19.5, drawdown: 14.5, volatility: 26.5 }];
+  for (const parts of cases) {
+    const score = parts.return + parts.drawdown + parts.volatility;
+    const shown = M.roundedIndexScore({ status: 'scored', score, parts });
+    assert.equal(shown.score, Math.round(score));
+    assert.equal(shown.parts.return + shown.parts.drawdown + shown.parts.volatility, shown.score);
+    for (const key of Object.keys(parts)) assert.ok(Math.abs(shown.parts[key] - parts[key]) < 1);
+  }
+});
+
+test('published index rows carry a full 10-year USD risk window for every score', () => {
+  const block = fs.readFileSync('data/snapshot.js', 'utf8').split('/*__DATA_BM_BEGIN__*/')[1].split('/*__DATA_BM_END__*/')[0];
+  const rows = block.split('\n').filter(line => line.startsWith('{')).map(line => JSON.parse(line.replace(/,$/, '')));
+  const stocks = JSON.parse(fs.readFileSync('data/overseas-stocks.js', 'utf8').split('\n')[1].slice('var OVERSEAS_STOCKS='.length, -1));
+  const all = [...rows, ...M.overseasStockReferences(stocks)];
+  for (const row of all) {
+    const score = M.indexScore(row), risk = row.riskUSD10;
+    assert.equal(risk?.currency, 'USD', row.n);
+    assert.equal(risk.years, 10, row.n);
+    if (score.status === 'scored') {
+      assert.equal(risk.status, 'available', row.n);
+      assert.equal(risk.end, score.end, row.n);
+      assert.ok(score.score > 0 && score.score <= 100, row.n);
+    }
+    if (risk.status === 'available' && row.section !== 'treasury' && row.category !== '短期现金管理') assert.equal(score.status, 'scored', row.n);
+  }
+  assert.ok(all.filter(row => M.indexScore(row).status === 'scored').length >= 20);
 });
 
 test('overseas ETF filters combine categories by union and product strategies by intersection', () => {

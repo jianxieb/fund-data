@@ -1063,7 +1063,9 @@ def bench_compute(anchor, fx_old=None, history_loader=None):
         usd_risk = risk_window(cl, risk_anchor, 5)
         usd_risk['currency'] = 'USD'
         cny_risk = currency_risk_window(cl, fxk, risk_anchor, 5)
-        row.update(riskUSD5=usd_risk, riskCNY5=cny_risk,
+        # The index-watch score uses the full 10-year USD window; shorter histories stay unscored.
+        usd_risk10 = {**risk_window(cl, risk_anchor, 10), 'currency': 'USD'}
+        row.update(riskUSD5=usd_risk, riskCNY5=cny_risk, riskUSD10=usd_risk10,
                    vol5USD=usd_risk['vol'], mdd5USD=usd_risk['mdd'],
                    vol5CNY=cny_risk['vol'], mdd5CNY=cny_risk['mdd'],
                    fxSourceUrl='https://finance.yahoo.com/quote/CNY%3DX/history/',

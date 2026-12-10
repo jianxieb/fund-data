@@ -265,7 +265,7 @@
       business: s.business, feesEmbedded: false,
       usd: s.r, cny: s.indexComparison?.cny || [],
       periods: s.indexComparison?.periods || s.periods,
-      riskUSD5: s.risk5, riskCNY5: s.indexComparison?.riskCNY5,
+      riskUSD5: s.risk5, riskCNY5: s.indexComparison?.riskCNY5, riskUSD10: s.indexComparison?.riskUSD10,
       first: s.first, asOf: s.returnAsOf, basis: s.returnBasis,
       sourceUrl: s.returnSourceUrl, fxSourceUrl: s.indexComparison?.fxSourceUrl,
       fxMissingReason: s.indexComparison?.fxMissingReason
@@ -281,6 +281,46 @@
     const period = product?.periods?.find(p => p.years === years);
     return !!(validDate(product?.currentIndexSince) && validDate(period?.start) && validDate(period?.end) &&
       period.start < product.currentIndexSince && period.start < period.end);
+  }
+  // Index-watch score (docs/index-score.md): full 10-year USD window, net of fund fees.
+  // Return earns points up to 20% a year; drawdown and volatility points come from
+  // return per unit of risk, so leverage does not buy points by return alone.
+  const INDEX_SCORE_RULE = { years: 10, returnFull: 20, points: { return: 30, drawdown: 35, volatility: 35 } };
+  function indexScore(record) {
+    const rule = INDEX_SCORE_RULE;
+    if (!record) return { status: 'unscored', reason: '缺记录' };
+    if (record.section === 'treasury') return { status: 'excluded', reason: '美债不评分' };
+    if (record.category === '短期现金管理') return { status: 'excluded', reason: '现金管理不评分' };
+    const period = (record.periods || []).find(p => p.years === rule.years);
+    const total = (record.usd || [])[[1, 2, 3, 5, 10].indexOf(rule.years)];
+    const years = period ? yearsBetween(period.start, period.end) : null;
+    if (!finite(total) || !years) return { status: 'unscored', reason: '缺完整10年行情', first: record.first || null };
+    const risk = record.riskUSD10;
+    if (!risk || risk.status !== 'available' || !finite(risk.mdd) || !finite(risk.vol))
+      return { status: 'unscored', reason: '缺10年回撤与波动率', detail: risk?.missingReason || risk?.reason || null };
+    const annual = annualized(total, years);
+    if (!finite(annual)) return { status: 'unscored', reason: '缺完整10年行情', first: record.first || null };
+    const share = value => Math.max(0, Math.min(1, value));
+    // A path that never fell (or never moved) has an unbounded ratio: full points if it grew.
+    const ratio = (value, size) => size > 0 ? value / size : value > 0 ? Infinity : 0;
+    const drawdownRatio = ratio(annual, -risk.mdd), volatilityRatio = ratio(annual, risk.vol);
+    const parts = {
+      return: rule.points.return * share(annual / rule.returnFull),
+      drawdown: rule.points.drawdown * share(drawdownRatio),
+      volatility: rule.points.volatility * share(volatilityRatio)
+    };
+    return { status: 'scored', score: parts.return + parts.drawdown + parts.volatility, parts, annual,
+      mdd: risk.mdd, vol: risk.vol, drawdownRatio, volatilityRatio, start: period.start, end: period.end,
+      riskStart: risk.start, riskEnd: risk.end, priceIndex: record.basis === 'price_index', rule };
+  }
+  // Whole points that add up to the rounded total (largest remainder).
+  function roundedIndexScore(result) {
+    if (result?.status !== 'scored') return null;
+    const keys = ['return', 'drawdown', 'volatility'], total = Math.round(result.score);
+    const parts = Object.fromEntries(keys.map(k => [k, Math.floor(result.parts[k])]));
+    let left = total - keys.reduce((s, k) => s + parts[k], 0);
+    [...keys].sort((a, b) => (result.parts[b] % 1) - (result.parts[a] % 1)).forEach(k => { if (left > 0) { parts[k] += 1; left -= 1; } });
+    return { score: total, parts };
   }
   function isCrossborderIndex(fund) {
     const text = (fund.ix || '') + ' ' + (fund.n || '');
@@ -499,5 +539,5 @@
     });
     return { start, end, purchaseDays, rows, exchangeBasis, annualFeeBasis };
   }
-  return { finite, sum, copy, escapeHtml, cycleSort, validDate, annualized, yearsBetween, hasWindow, dedupeFunds, visiblePeriods, compareNullable, equityQualifies, stockMatches, stockCashQuality, stockSortLabel, stockSelectionReason, stockResearchGroups, stockVisibleInGroup, loadWindow, fundScopeMatches, fundFacetMatches, indexFundKind, indexSectors, indexSectorMatches, csv, buyLocationXirr, buyLocationResult, ordinaryDividendTax, crossborderPerformance, crossborderMatches, isCrossborderIndex, crossborderRegion, annualFeeInfo, annualFeeFactor, returnWithAnnualFees, overseasStockReferences, overseasEtfMatches, etfPeriodIncludesPriorIndex };
+  return { finite, sum, copy, escapeHtml, cycleSort, validDate, annualized, yearsBetween, hasWindow, dedupeFunds, visiblePeriods, compareNullable, equityQualifies, stockMatches, stockCashQuality, stockSortLabel, stockSelectionReason, stockResearchGroups, stockVisibleInGroup, loadWindow, fundScopeMatches, fundFacetMatches, indexFundKind, indexSectors, indexSectorMatches, csv, buyLocationXirr, buyLocationResult, ordinaryDividendTax, crossborderPerformance, crossborderMatches, isCrossborderIndex, crossborderRegion, annualFeeInfo, annualFeeFactor, returnWithAnnualFees, overseasStockReferences, overseasEtfMatches, etfPeriodIncludesPriorIndex, indexScore, roundedIndexScore };
 }));

@@ -224,6 +224,7 @@
       if (key === 'mdd') return risk.mdd;
       if (key === 'vol') return risk.vol;
       if (key === 'date') return Date.parse(r.asof || r.asOf || '') || null;
+      if (key === 'score') return M.indexScore(r).score ?? null;
       return r.n || '';
     };
     const sorted = input => {
@@ -235,7 +236,8 @@
       });
       return rows;
     };
-    const sortHead = (label, key) => '<th aria-sort="' + (state.indexSort === key ? state.indexDescending ? 'descending' : 'ascending' : 'none') + '">' + action(label + (state.indexSort === key ? state.indexDescending ? ' ↓' : ' ↑' : ''), 'index-sort', '', 'data-value="' + key + '"') + '</th>';
+    const sortHead = (label, key, sub = '', cls = '') => '<th' + (cls ? ' class="' + cls + '"' : '') + ' aria-sort="' + (state.indexSort === key ? state.indexDescending ? 'descending' : 'ascending' : 'none') + '">' + action(label + (state.indexSort === key ? state.indexDescending ? ' ↓' : ' ↑' : ''), 'index-sort', '', 'data-value="' + key + '"') + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</th>';
+    const scored = state.indexTab !== 'treasury';
     const indexTable = (input, label, description) => {
       const products = input.some(r => r.feesEmbedded === true);
       const rowsHtml = sorted(input).map(({ r, i }) => {
@@ -245,11 +247,11 @@
       const availableYears = years.filter(y => M.finite(returns?.[years.indexOf(y)]));
       const shortHistory = r.symbol && availableYears.length && state.periods.every(y => !availableYears.includes(y))
         ? '<span class="sub">' + esc((r.inception || r.first || '').slice(0, 7)) + (r.kind === 'stock' ? '起有行情' : '成立') + ' · 可用' + availableYears.join(' / ') + '年收益</span>' : '';
-      return '<tr><td>' + action(esc(r.symbol ? (r.displaySymbol || r.symbol) + ' · ' + r.label : r.n), 'index-detail', 'text-link', 'data-value="' + i + '"') + (r.status === 'unavailable' ? badge('缺原始日线', 'warn') : '') + '<span class="sub">' + esc(r.symbol ? r.style + (r.leverage > 1 ? ' · 目标按日重设' : '') : '海外价格指数') + '</span>' + shortHistory + (displayCurrency === 'cny' && r.fxMissingReason ? '<span class="sub">缺美元兑人民币历史</span>' : '') + '</td>' +
+      return '<tr><td>' + action(esc(r.symbol ? (r.displaySymbol || r.symbol) + ' · ' + r.label : r.n), 'index-detail', 'text-link', 'data-value="' + i + '"') + (r.status === 'unavailable' ? badge('缺原始日线', 'warn') : '') + '<span class="sub">' + esc(r.symbol ? r.style + (r.leverage > 1 ? ' · 目标按日重设' : '') : '海外价格指数') + '</span>' + shortHistory + (displayCurrency === 'cny' && r.fxMissingReason ? '<span class="sub">缺美元兑人民币历史</span>' : '') + '</td>' + (scored ? indexScoreCell(r) : '') +
         state.periods.map(y => '<td>' + pc(ret(returns && returns[years.indexOf(y)], y, r)) + ((r.backfilledPeriods || []).includes(y) ? '<span class="sub">含发布前回溯</span>' : '') + etfHistoryLabel(r, y) + '</td>').join('') +
         (products ? window.ChanghengEtfDistributions.indexCell(r, window.ETF_DISTRIBUTIONS) : '') + '<td>' + pc(risk.mdd, r.section === 'treasury' ? 2 : 1) + (risk.missingFxDates?.length ? '<span class="sub" title="' + esc(risk.reason + '：' + risk.missingFxDates.join('、')) + '">缺' + esc(risk.missingFxDates.length === 1 ? risk.missingFxDates[0] : risk.missingFxDates.length + '日') + '汇率</span>' : '') + '</td><td>' + pct(risk.vol, 1, false) + '</td><td>' + esc(r.asof || r.asOf || (r.status === 'unavailable' ? '—' : '待核验')) + '</td></tr>';
       }).join('');
-      return '<section class="card index-section"><div class="index-section-head"><div><h2>' + label + '</h2><p>' + description + '</p></div><span>' + input.length + '条</span></div><div class="table-wrap"><table class="research-table overseas-table"><thead><tr>' + sortHead('指数 / 产品', 'name') + state.periods.map(y => sortHead(periodHead(y), 'return:' + y)).join('') + (products ? '<th class="etf-fee-cell">持续年费</th><th class="etf-yield-cell">近12月现金分配率<span class="sub">美元 · 税前</span></th>' : '') + sortHead('5年最大回撤', 'mdd') + sortHead('5年波动率', 'vol') + sortHead('截至日', 'date') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + (products ? '<div class="panel-foot"><span>' + (state.indexTab === 'treasury' ? '含利息分配再投资' : '含分红再投资') + ' · ' + feeBasisLabel() + '</span>' + '</div>' : '') + '</section>';
+      return '<section class="card index-section"><div class="index-section-head"><div><h2>' + label + '</h2><p>' + description + '</p></div><span>' + input.length + '条</span></div><div class="table-wrap"><table class="research-table overseas-table"><thead><tr>' + sortHead('指数 / 产品', 'name') + (scored ? sortHead('10年评分', 'score', '美元 · 满分100', 'index-score-cell') : '') + state.periods.map(y => sortHead(periodHead(y), 'return:' + y)).join('') + (products ? '<th class="etf-fee-cell">持续年费</th><th class="etf-yield-cell">近12月现金分配率<span class="sub">美元 · 税前</span></th>' : '') + sortHead('5年最大回撤', 'mdd') + sortHead('5年波动率', 'vol') + sortHead('截至日', 'date') + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + (products ? '<div class="panel-foot"><span>' + (state.indexTab === 'treasury' ? '含利息分配再投资' : '含分红再投资') + ' · ' + feeBasisLabel() + '</span>' + '</div>' : '') + '</section>';
     };
     const categories = [...new Set(baseRows.map(r => r.category).filter(Boolean))], styles = [...new Set(baseRows.map(r => r.style).filter(Boolean))];
     const filterRow = (label, options, selected, act, field) => '<div class="fund-filter-row"><span>' + label + '<small>可多选</small></span><div class="filter-chips">' + action('全部', act, 'filter-chip' + (!selected.size ? ' active' : ''), 'data-value="all" aria-pressed="' + !selected.size + '"') + options.map(value => action(esc(value) + '<small>' + baseRows.filter(r => r[field] === value).length + '</small>', act, 'filter-chip' + (selected.has(value) ? ' active' : ''), 'data-value="' + esc(value) + '" aria-pressed="' + selected.has(value) + '"')).join('') + '</div></div>';
@@ -591,6 +593,26 @@
     if (period && !period.start) return '<span class="sub" title="实际行情始于' + esc(record.first) + '">缺完整' + years + '年行情</span>';
     return M.etfPeriodIncludesPriorIndex(record, years) ? '<span class="sub" title="' + esc(record.historyNote || '') + '">含旧基准期</span>' : '';
   }
+  function indexScoreCell(r) {
+    const s = M.indexScore(r), shown = M.roundedIndexScore(s);
+    if (!shown) return '<td class="index-score-cell"><span class="muted">—</span><span class="sub"' + (s.first ? ' title="实际行情始于' + esc(s.first) + '"' : s.detail ? ' title="' + esc(s.detail) + '"' : '') + '>' + esc(s.reason) + '</span></td>';
+    const p = shown.parts;
+    return '<td class="index-score-cell"><strong class="num index-score">' + shown.score + '</strong><span class="sub" title="' + esc('10年年化 ' + pct(s.annual, 2, false) + ' · 最大回撤 ' + pct(s.mdd, 2, false) + ' · 波动率 ' + pct(s.vol, 2, false)) + '">收益' + p.return + ' + 回撤' + p.drawdown + ' + 波动' + p.volatility + '</span>' +
+      (s.priceIndex ? '<span class="sub" data-en="Dividends excluded">不含分红</span>' : '') + ((r.backfilledPeriods || []).includes(10) ? '<span class="sub">含发布前回溯</span>' : '') + etfHistoryLabel(r, 10) + '</td>';
+  }
+  function indexScoreDetail(x) {
+    const s = M.indexScore(x), shown = M.roundedIndexScore(s);
+    if (x.section === 'treasury') return '';
+    const heading = '<div class="detail-return-heading"><h3>10年评分' + (shown ? ' · ' + shown.score + ' / 100' : '') + '</h3><span>' + (shown ? esc(s.start) + ' → ' + esc(s.end) + ' · 美元 · ' + (s.priceIndex ? '价格指数，不含分红' : '含分红再投资') : '美元') + '</span></div>';
+    if (!shown) return heading + '<p class="notice">' + esc(s.status === 'excluded' ? '现金管理产品与美债一样不参与评分。' : s.reason + (s.first ? '：实际行情始于 ' + s.first : s.detail ? '：' + s.detail : '')) + '</p>';
+    const ratio = v => Number.isFinite(v) ? v.toFixed(2) : '—', points = s.rule.points;
+    const row = (name, data, full, got, max) => '<tr><td>' + name + '</td><td>' + data + '</td><td>' + full + '</td><td class="num">' + got + ' / ' + max + '</td></tr>';
+    return heading + '<div class="table-wrap"><table class="index-score-table"><thead><tr><th>项目</th><th>10年数据</th><th>满分条件</th><th>得分</th></tr></thead><tbody>' +
+      row('收益', '年化 ' + pct(s.annual, 2, false), '年化 ≥ ' + s.rule.returnFull + '%', shown.parts.return, points.return) +
+      row('回撤', '最大回撤 ' + pct(s.mdd, 2, false) + ' · 收益回撤比 ' + ratio(s.drawdownRatio), '收益回撤比 ≥ 1', shown.parts.drawdown, points.drawdown) +
+      row('波动', '年化波动率 ' + pct(s.vol, 2, false) + ' · 收益波动比 ' + ratio(s.volatilityRatio), '收益波动比 ≥ 1', shown.parts.volatility, points.volatility) +
+      '</tbody></table></div><p class="note">未达满分条件按比例给分。收益回撤比 = 年化 ÷ 最大回撤幅度，收益波动比 = 年化 ÷ 波动率。</p>';
+  }
   function returnTable(r, record) {
     return '<div class="table-wrap"><table><thead><tr>' + years.map(y => '<th>' + periodHead(y) + '</th>').join('') + '</tr></thead><tbody><tr>' + years.map((y, i) => '<td>' + pc(ret(r && r[i], y, record)) + etfHistoryLabel(record, y) + '</td>').join('') + '</tr></tbody></table></div>';
   }
@@ -632,7 +654,7 @@
     const displayCurrency = state.currency;
     const r = x[displayCurrency];
     const risk = x[displayCurrency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
-    openModal(modalTitle(esc(x.n), esc(x.c || x.symbol || x.tp || '')) + '<div class="notice">' + esc(basisText(x.basis)) + '。' + esc(x.note || '') + '</div>' + returnTable(r, x) +
+    openModal(modalTitle(esc(x.n), esc(x.c || x.symbol || x.tp || '')) + '<div class="notice">' + esc(basisText(x.basis)) + '。' + esc(x.note || '') + '</div>' + returnTable(r, x) + indexScoreDetail(x) +
       detailGrid([['数据截至', esc(x.asof || x.asOf || '未核验')], ['实际序列起点', esc(x.first || (x.periods && x.periods.length && x.periods[x.periods.length - 1].start) || '查看原始来源')], ['指数发布日', esc(x.launchDate || '见编制机构')], ['近5年回撤 / 年化波动', pct(risk.mdd, 2, false) + ' / ' + pct(risk.vol, 2, false) + '<span class="sub">' + (displayCurrency === 'usd' ? '美元' : '人民币') + '</span>'], ['数据源', esc(x.source || '见供应商日线')], ['周年窗口基准日', esc((x.baseDates || []).map((d, j) => years[j] + '年：' + (d || '不足')).join('；') || (x.periods || []).map(p => p.years + '年：' + p.start + ' → ' + p.end).join('；') || '各期间实际日期见原始数据')]]) +
       (risk.reason ? '<div class="notice warn">' + esc(risk.reason) + (risk.missingFxDates ? '。缺失日期：' + esc(risk.missingFxDates.join('、')) : '') + '</div>' : '') +
       (x.backfilledPeriods && x.backfilledPeriods.length ? '<div class="notice warn">近' + x.backfilledPeriods.join(' / ') + '年包含发布前回溯；这部分不是当时可投资的指数实绩。</div>' : '') +
@@ -641,7 +663,7 @@
   function openIndexStock(x) {
     const cny = state.currency === 'cny', risk = x[cny ? 'riskCNY5' : 'riskUSD5'] || {};
     openModal(modalTitle(esc(x.displaySymbol) + ' · ' + esc(x.label), esc(x.style)) +
-      '<p class="notice">' + esc(x.business) + '</p><div class="detail-return-heading"><h3>复权股价回报</h3><span>' + (cny ? '人民币，含汇率变化' : '美元') + '</span></div>' + returnTable(x[state.currency], x) +
+      '<p class="notice">' + esc(x.business) + '</p><div class="detail-return-heading"><h3>复权股价回报</h3><span>' + (cny ? '人民币，含汇率变化' : '美元') + '</span></div>' + returnTable(x[state.currency], x) + indexScoreDetail(x) +
       detailGrid([['收益截至 / 实际行情起点', esc(x.asOf) + ' / ' + esc(x.first)], ['5年最大回撤 / 年化波动率', pct(risk.mdd, 2, false) + ' / ' + pct(risk.vol, 2, false)]]) +
       (cny && x.fxMissingReason ? '<p class="notice warn">' + esc(x.fxMissingReason) + '</p>' : '') +
       (risk.reason ? '<p class="notice warn">' + esc(risk.reason) + (risk.missingFxDates?.length ? '。缺失日期：' + esc(risk.missingFxDates.join('、')) : '') + '</p>' : '') +
@@ -658,7 +680,7 @@
     }
     const risk = x[state.currency === 'usd' ? 'riskUSD5' : 'riskCNY5'] || {};
     openModal(heading + panel +
-      '<p class="notice">' + esc(x.description) + '</p>' + (x.historyNote ? '<p class="notice warn">' + esc(x.historyNote) + '</p>' : '') + '<div class="detail-return-heading"><h3>' + (x.section === 'treasury' ? '含利息分配再投资' : '含分红再投资') + ' · ' + feeBasisLabel() + '</h3><span>' + (state.currency === 'usd' ? '美元' : '人民币，含汇率变化') + '</span></div>' + returnTable(x[state.currency], x) +
+      '<p class="notice">' + esc(x.description) + '</p>' + (x.historyNote ? '<p class="notice warn">' + esc(x.historyNote) + '</p>' : '') + '<div class="detail-return-heading"><h3>' + (x.section === 'treasury' ? '含利息分配再投资' : '含分红再投资') + ' · ' + feeBasisLabel() + '</h3><span>' + (state.currency === 'usd' ? '美元' : '人民币，含汇率变化') + '</span></div>' + returnTable(x[state.currency], x) + indexScoreDetail(x) +
       detailGrid([['标的指数 / 策略', esc(x.underlying)], ['收益截至 / 实际行情起点', esc(x.asOf) + ' / ' + esc(x.first || '缺首日')], ['成立日期', esc(x.inception)], ['持续运营年费', pct(x.expenseRatio, x.expenseRatio < 0.1 || Number(x.expenseRatio.toFixed(2)) !== x.expenseRatio ? 4 : 2, false) + '<span class="sub">来源核对 ' + esc(x.feeCheckedAt) + '</span>'], ['估算还原费率', pct(x.feeAddbackRate ?? x.expenseRatio, 4, false) + '<span class="sub">现行费率固定情景，历史费率未逐日还原</span>'], ['现金分配频率', esc(x.distribution) + '<span class="sub">分配率不是总收益率</span>'], ['每日目标', x.leverage > 1 ? x.leverage + '倍标的每日收益；长期收益不等于该倍数' : '不设杠杆倍数'], ['5年实际回撤 / 波动率', pct(risk.mdd, 2, false) + ' / ' + pct(risk.vol, 2, false) + '<span class="sub">真实扣费后日线；不足5年留空</span>']]) +
       (x.category === '期权收益' ? '<p class="notice warn">分配可能包含期权收益、资本利得或资本返还。这里比较分红再投资总回报，不把月分配率乘12作为投资收益率。</p>' : '') +
       (risk.reason ? '<p class="notice warn">' + esc(risk.reason) + (risk.missingFxDates?.length ? '。缺失日期：' + esc(risk.missingFxDates.join('、')) : '') + '</p>' : '') +

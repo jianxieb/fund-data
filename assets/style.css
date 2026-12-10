@@ -220,6 +220,10 @@ html{scrollbar-gutter:stable}
 .overseas-search-row input{width:340px;min-width:0;font-size:12px}
 .overseas-table td:first-child{min-width:235px;max-width:340px;white-space:normal}
 .overseas-table td:first-child .text-link{line-height:1.65;text-align:left}
+.overseas-table .index-score-cell{min-width:150px;white-space:nowrap}
+.overseas-table th.index-score-cell .sub{display:block;font-size:10px;font-weight:400;margin-top:2px}
+.index-score{font-size:16px;font-weight:600;color:#355839}
+.index-score-table th:nth-child(2),.index-score-table td:nth-child(2),.index-score-table th:nth-child(3),.index-score-table td:nth-child(3){text-align:left}
 .buy-annual-fees{grid-column:1/-1;border-top:1px solid var(--line);padding-top:13px}
 .stock-controls .filters{min-width:230px}
 .stock-controls .filters input[type=search]{min-width:230px}

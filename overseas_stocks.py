@@ -349,6 +349,8 @@ def comparison_performance(series, usd, fx_series):
         periods.append({**period, 'fxStart': start[0] if start else None, 'fxEnd': end[0] if end else None})
     return {'cny': values, 'periods': periods,
             'riskCNY5': currency_risk_window(series, fx, usd['returnAsOf'], 5),
+            # Same full 10-year USD window as the index-watch score uses for ETFs.
+            'riskUSD10': {**risk_window(series, usd['returnAsOf'], 10), 'currency': 'USD'},
             'fxDateConvention': 'exchange_local_date'}
 
 
