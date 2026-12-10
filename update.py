@@ -1080,14 +1080,43 @@ def bench_compute(anchor, fx_old=None, history_loader=None):
 
 
 # ---------------------------------------------------------------- 写回
+FUND_DATED_FIELDS = ('navdate', 'returnAsOf', 'riskAsOf', 'szdate', 'retdate')
+
+
+def fund_date_regression(line, patch):
+    """Name the first dated field this patch would move backwards, if any."""
+    for name in FUND_DATED_FIELDS:
+        new = re.fullmatch(r"'(\d{4}-\d{2}-\d{2})'", patch.get(name) or '')
+        old = re.search(r'\b' + name + r"\s*:\s*'(\d{4}-\d{2}-\d{2})'", line)
+        if new and old and new.group(1) < old.group(1):
+            return '%s 来源返回 %s，早于已发布的 %s；保留上一版' % (name, new.group(1), old.group(1))
+    return None
+
+
+def regressed_fund_patches(src, fund_patches):
+    fund_block = re.search(r'/\*__DATA_FUNDS_BEGIN__\*/(.*?)/\*__DATA_FUNDS_END__\*/', src, re.S)
+    found = {}
+    for line in (fund_block.group(1) if fund_block else '').splitlines():
+        cm = re.search(r"c:'(\d{6})'", line)
+        if cm and cm.group(1) in fund_patches:
+            reason = fund_date_regression(line, fund_patches[cm.group(1)])
+            if reason:
+                found[cm.group(1)] = reason
+    return found
+
+
 def apply_fund_patches(src, fund_patches):
-    """Change only FUNDS; preserve all other concurrently maintained data blocks."""
+    """Change only FUNDS; preserve all other concurrently maintained data blocks.
+
+    A fund whose source moved a date backwards keeps its whole previous row,
+    so one stale source cannot block or corrupt the rest of the refresh.
+    """
     fund_block = re.search(r'(/\*__DATA_FUNDS_BEGIN__\*/)(.*?)(/\*__DATA_FUNDS_END__\*/)', src, re.S)
     lines = fund_block.group(2).splitlines(keepends=True)
     changed = 0
     for idx, l in enumerate(lines):
         cm = re.search(r"c:'(\d{6})'", l)
-        if not cm or cm.group(1) not in fund_patches:
+        if not cm or cm.group(1) not in fund_patches or fund_date_regression(l, fund_patches[cm.group(1)]):
             continue
         line = l
         for name, literal in fund_patches[cm.group(1)].items():
@@ -1320,6 +1349,17 @@ def main():
         write_status('funds', 'unavailable', mode='offline' if args.offline else 'online',
                      message='没有可重算的历史缓存或有效新数据；保留原始观测日期。', failures=failures)
         return 3
+    with open(HTML, encoding='utf-8') as f:
+        regressed = regressed_fund_patches(f.read(), patches)
+    for code, reason in regressed.items():
+        log('  !! %s %s' % (code, reason))
+        metadata_warnings.append(code + ':date_regression')
+    if regressed:
+        # META.navdate is recomputed without the funds that keep their old rows.
+        kept = [c for c in patches if c not in regressed]
+        dates = [p['navdate'].strip("'") for c, p in patches.items() if c in kept and p.get('navdate')]
+        navdate = max(set(dates), key=dates.count) if dates else old_meta.get('navdate', '')
+        meta['navdate'] = navdate
     if not write_patches(patches, bench, meta, args.quick):
         write_status('funds', 'failed', message='写回前校验失败，旧数据未替换', failures=failures)
         return 2

@@ -18,6 +18,7 @@ import overseas_research
 import us_filings
 from us_stock_groups import classify, LABELS
 from data_status import ROOT, DATA, atomic_text, now_iso, write_status
+from stock_dates import date_regressions
 from update import add_years, risk_window, currency_risk_window, observation_at, convert_usd_return
 
 CACHE = ROOT / '.tmp-snap' / 'overseas-stocks'
@@ -28,15 +29,22 @@ HISTORY_PATH = DATA / 'us-financial-history.json'
 SEC_HISTORY = json.loads(HISTORY_PATH.read_text()).get('companies', {}) if HISTORY_PATH.exists() else {}
 
 
-def published_history(path=DATA / 'overseas-stocks.js'):
+def published_rows(path=DATA / 'overseas-stocks.js'):
     try:
         line = next(l for l in path.read_text().splitlines() if l.startswith('var OVERSEAS_STOCKS='))
-        return {r['symbol']: r.get('financialHistory', {}) for r in json.loads(line.split('=', 1)[1].rstrip(';'))}
+        return {r['symbol']: r for r in json.loads(line.split('=', 1)[1].rstrip(';'))}
     except (OSError, StopIteration, ValueError, KeyError, TypeError):
         return {}
 
 
-PUBLISHED_HISTORY = published_history()
+def published_history(path=DATA / 'overseas-stocks.js'):
+    return {symbol: row.get('financialHistory', {}) for symbol, row in published_rows(path).items()}
+
+
+PUBLISHED_ROWS = published_rows()
+
+
+PUBLISHED_HISTORY = {symbol: row.get('financialHistory', {}) for symbol, row in PUBLISHED_ROWS.items()}
 
 
 def retain_published_periods(facts, published):
@@ -418,6 +426,25 @@ def build_stock(company, end, offline=False):
     return classify(overseas_research.enrich(result), reviewed_asof)
 
 
+def keep_regressed_rows(rows, previous=None, saved=None):
+    """A company whose new row moves any date backwards keeps its published row.
+
+    The rest of the list still refreshes; the kept row names what was stale.
+    """
+    previous = PUBLISHED_ROWS if previous is None else previous
+    saved = SEC_HISTORY if saved is None else saved
+    kept = {}
+    for index, row in enumerate(rows):
+        old = previous.get(row['symbol'])
+        found = date_regressions(old, row) if old else []
+        if found:
+            reason = '；'.join(f'{field} 来源返回 {new}，早于已发布的 {before}' for field, before, new in found) + '；保留上一版'
+            rows[index] = {**old, 'retainedPrevious': reason,
+                           '_officialHistory': saved.get(row['symbol'], row['_officialHistory'])}
+            kept[row['symbol']] = reason
+    return kept
+
+
 def validate_rows(rows):
     if {r['symbol'] for r in rows} != {r['symbol'] for r in CATALOG} or len(rows) != len(CATALOG):
         raise ValueError('海外个股名单缺失或重复')
@@ -443,6 +470,7 @@ def main():
             fetch_quotes()
         with ThreadPoolExecutor(max_workers=3) as executor:
             rows = list(executor.map(lambda c: build_stock(c, args.end, args.offline), CATALOG))
+        kept = keep_regressed_rows(rows, published_rows(DATA / 'overseas-stocks.js'))
         validate_rows(rows)
         meta = {'schemaVersion': 2, 'updatedAt': now_iso(), 'asOf': max(r['returnAsOf'] for r in rows),
                 'currency': 'USD', 'selection': 'reviewed_us_companies', 'companies': len(rows),
@@ -464,12 +492,13 @@ def main():
         missing = [{'symbol': row['symbol'], 'period': row['financials']['period'],
                     'missingFields': row['financials']['missingFields'], 'message': row['financials']['missingEvidence']}
                    for row in rows if row['financials'].get('missingFields')]
+        missing += [{'symbol': symbol, 'message': reason} for symbol, reason in kept.items()]
         write_status('overseas_stocks', 'partial' if missing else 'cached' if args.offline else 'success', mode='offline' if args.offline else 'online',
                      asOf=meta['asOf'], records=len(rows), metadataWarnings=missing,
                      message='发行人、股票类型、币种及上市历史已核对；财报与估值分别标注日期。' +
                      ('待补财报：' + '；'.join(item['symbol'] + ' ' + item['message'] for item in missing) if missing else ''))
         for item in missing:
-            print(item['symbol'] + '：' + item['message'] + '；行情保留，暂停当前财季入选。')
+            print(item['symbol'] + '：' + item['message'] + ('' if item['symbol'] in kept else '；行情保留，暂停当前财季入选。'))
         print(json.dumps({'companies': len(rows), 'asOf': meta['asOf'], 'financials': {r['symbol']: r['fundamentalsAsOf'] for r in rows}}, ensure_ascii=False))
         return 0
     except Exception as exc:

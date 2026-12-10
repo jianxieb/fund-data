@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import data_quality
+from stock_dates import date_regressions
 from data_status import DATA, ROOT
 
 
@@ -69,18 +70,6 @@ def check_results(report, quality):
     return problems
 
 
-def refined_report_end(previous, row):
-    """Same fiscal quarter, provider month-end replaced by the issuer's exact end.
-
-    A provider lists an early quarter at month end (2026-10-31); the filing
-    then gives the real fiscal end (2026-10-25). That is not a regression.
-    """
-    old, new = previous.get('financials') or {}, row.get('financials') or {}
-    return (bool(old.get('period')) and old.get('period') == new.get('period')
-            and old.get('dateBasis') == 'provider_month_end'
-            and str(new.get('reportDate', ''))[:7] == str(old.get('reportDate', ''))[:7])
-
-
 def check_snapshots(before, after):
     problems = []
     for section, key in IDENTITIES.items():
@@ -95,12 +84,8 @@ def check_snapshots(before, after):
         for row in new_rows:
             identity = row.get(key)
             previous = old_by_id.get(identity, {})
-            for field in DATED_FIELDS.get(section, ()):
-                old_day, new_day = previous.get(field), row.get(field)
-                if field == 'fundamentalsAsOf' and refined_report_end(previous, row):
-                    continue
-                if old_day and (not new_day or str(new_day)[:10] < str(old_day)[:10]):
-                    problems.append(f'{section} {identity} {field} 日期倒退：{old_day} → {new_day}')
+            for field, old_day, new_day in date_regressions(previous, row, DATED_FIELDS.get(section, ())):
+                problems.append(f'{section} {identity} {field} 日期倒退：{old_day} → {new_day}')
     for section, field in TOP_LEVEL_DATES:
         old_day = (before.get(section) or {}).get(field)
         new_day = (after.get(section) or {}).get(field)

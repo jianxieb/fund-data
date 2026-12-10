@@ -124,6 +124,8 @@ def audit(snapshot, today=None):
                 issue(od, 'ticker_reuse', 'error', 'SPCX混入旧ETF上市历史', symbol)
             if len(row.get('r') or []) != 5 or any(v is not None and (not finite(v) or v <= -100) for v in row.get('r') or []):
                 issue(od, 'overseas_return', 'error', '海外个股收益窗口无效', symbol)
+            if row.get('retainedPrevious'):
+                issue(od, 'overseas_source_regression', 'warning', str(symbol) + '：' + str(row['retainedPrevious']), symbol)
             age = age_days(row.get('returnAsOf'), today)
             if age is None or age > 7:
                 issue(od, 'overseas_stale', 'warning', '海外个股行情超过7日未更新', symbol)
