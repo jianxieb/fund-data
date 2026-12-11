@@ -2,12 +2,17 @@ name: Refresh research data and publish
 
 on:
   schedule:
-    # 16:00 New York, the US market close, once every day. Cron runs in UTC:
-    # 20:00 UTC during EDT and 21:00 UTC during EST; the gate job keeps only
-    # the one matching New York's current offset. Scheduled runs may be
-    # delayed; source observation dates stay unchanged.
-    - cron: '0 20 * * *'
-    - cron: '0 21 * * *'
+    # GitHub delivers cron events hours late (3-23 h measured here), so the
+    # on-time trigger is an external workflow_dispatch with if_due=true at
+    # 16:05 New York (docs/automatic-update-plan.md). These cron slots are only
+    # fallbacks. The gate job lets the first due trigger after each 16:00 New
+    # York close refresh and skips every later one. Off-minute slots avoid the
+    # busiest top-of-hour queue.
+    - cron: '17 20 * * *'
+    - cron: '17 21 * * *'
+    - cron: '47 23 * * *'
+    - cron: '47 2 * * *'
+    - cron: '47 6 * * *'
   workflow_dispatch:
     inputs:
       cold_start:
@@ -22,6 +27,10 @@ on:
         description: Repair asset histories and dependent fund returns only
         type: boolean
         default: false
+      if_due:
+        description: Skip when data was already published after the latest New York close (external trigger)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,26 +42,25 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
-      - name: Keep the schedule that matches 16:00 New York
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: scripts/refresh_gate.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Refresh once per New York close
         id: check
-        env:
-          EVENT: ${{ github.event_name }}
-          CRON: ${{ github.event.schedule }}
-        run: |
-          run=true
-          if [ "$EVENT" = schedule ]; then
-            offset=$(TZ=America/New_York date +%z)
-            case "$offset|$CRON" in
-              "-0400|0 20 * * *"|"-0500|0 21 * * *") ;;
-              *) run=false ;;
-            esac
-            echo "New York offset $offset, schedule '$CRON', run=$run"
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const gate = require('./scripts/refresh_gate.cjs');
+            return await gate({ github, context, core });
 
   refresh:
     needs: gate

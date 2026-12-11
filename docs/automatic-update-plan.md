@@ -12,7 +12,7 @@
 
 ## 触发方式
 
-- [数据刷新工作流](../.github/workflows/refresh-data.yml) 每天美东时间 16:00 美股收盘时定时运行一次（夏令时 UTC 20:00、冬令时 UTC 21:00，即北京时间 04:00 / 05:00；两条 cron 由 gate 作业按纽约当前时差只保留一条），集中更新已公布的行情和基金净值，也可到仓库 Actions 页面手动运行。调度可能延迟，实际观察日始终取自来源。`cold_start=true` 忽略 Actions 历史源缓存；`publish=false` 仅验证，不提交或部署。只从 `main` 发布。
+- [数据刷新工作流](../.github/workflows/refresh-data.yml) 每个美东时间 16:00 美股收盘后刷新一次，集中更新已公布的行情和基金净值。准点触发来自外部定时服务在纽约时间 16:05 调用 `workflow_dispatch`（`if_due=true`）；GitHub 自带的 5 条 cron 只作兜底。`gate` 作业让最近一次纽约 16:00 收盘之后第一个到达的触发执行刷新，其余触发在约 10 秒内跳过，见下方「2026-12-11 调度延迟根治」。手动运行默认 `if_due=false`，总是执行。实际观察日始终取自来源。`cold_start=true` 忽略 Actions 历史源缓存；`publish=false` 仅验证，不提交或部署。只从 `main` 发布。
 - [普通站点发布工作流](../.github/workflows/pages.yml) 在 `main` 的代码或文档推送后检查已提交的站点并部署。数据工作流用 `GITHUB_TOKEN` 提交时不会再次触发普通 `push` 工作流，所以它自己上传并部署刚通过验证的文件。
 - GitHub Pages 发布源须为 **GitHub Actions**。两个部署作业共用 `pages-deployment` 并发组；网页只包含 `index.html`、`assets/`、`data/` 和 `docs/`，不上传原始缓存或本机日志。
 
@@ -197,4 +197,30 @@ Yahoo日线按交易所时区和来源给出的交易时段结束时间过滤；
 
 ## 2026-12-08 调度改到美股收盘
 
+（已被下方「2026-12-11 调度延迟根治」取代。）
+
 按用户要求，定时触发从北京时间06:17改到美东时间16:00美股收盘时刻。GitHub cron只按UTC计时，因此同时设 `0 20 * * *`（夏令时）和 `0 21 * * *`（冬令时），由 `gate` 作业比较纽约当前UTC时差只放行匹配的一条，另一条显示为跳过。调度延迟（实测5–23小时）来自GitHub调度器，改时间不能消除；夏冬令时切换当日若触发严重延迟，可能多跑或少跑一次。手动触发不经过gate。
+
+## 2026-12-11 调度延迟根治
+
+**根因不在工作流内部。** 近 40 次定时运行的 `created_at` 与 `run_started_at` 完全相同，作业没有排队等 runner；延迟全部发生在 GitHub 调度器把 cron 事件投递出来之前。实测：`17 22 * * *`（北京时间06:17）实际在 UTC 01:08–06:01 到达，即晚 3–8 小时，12月1–3日分别晚 12.6、19.2、23.3 小时；改为 `0 20`/`0 21` 后，12月9–11日晚 8–14 小时（例如 [48759334390](https://github.com/jianxieb/fund-data/actions/runs/48759334390) 对应 12月10日 20:00 UTC 的触发，在 12月11日 09:59 UTC 才开始）。[GitHub 文档](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)明确说明高负载时定时事件会延迟甚至丢弃，整点最严重。因此再怎么调整 cron 时间都无法保证准点。
+
+**修复：**
+
+1. **外部准点触发（主路径）。** 外部定时服务在纽约时间每天 16:05 调用 GitHub API 的 `workflow_dispatch`，带 `if_due=true`。dispatch 事件立即创建运行，不经过 GitHub 的 cron 队列。
+2. **GitHub cron 兜底。** 保留 5 个错开整点的时段（UTC 20:17、21:17、23:47、02:47、06:47）。外部服务失效、令牌过期或某次刷新失败时，后续兜底时段仍会补跑。
+3. **按收盘幂等。** `gate` 作业（[`scripts/refresh_gate.cjs`](../scripts/refresh_gate.cjs)）计算最近一次纽约 16:00 收盘的 UTC 时刻（自动处理夏冬令时，不再需要两条 cron 互斥），查询这之后本工作流的运行；只要有一次 `refresh` 作业成功且「Publish validated data against latest main」步骤成功，就跳过。部署作业后来失败不影响判断，因为数据提交已经完成。刷新失败、仅验证、被跳过的运行都不算完成，下一触发会重试。收盘 3 小时后仍未完成时，gate 写出 Actions 警告，提示检查外部触发。并发组仍为 `research-data-refresh`，同时到达的触发会排队，后者开始时会看到前者已完成而跳过。
+4. 手动运行默认 `if_due=false`，不受 gate 限制。
+
+**外部触发的设置（需维护者一次性完成）：**
+
+- 在 GitHub 创建 fine-grained personal access token：仅授权 `jianxieb/fund-data`，Repository permissions 中 **Actions: Read and write**，其他保持无权限；过期时间按需要设置并记下续期日期。
+- 在 [cron-job.org](https://cron-job.org)（或其他能设定时区、自定义请求头的定时服务）新建任务：
+  - URL：`https://api.github.com/repos/jianxieb/fund-data/actions/workflows/refresh-data.yml/dispatches`
+  - 方法 `POST`；时区 `America/New_York`；每天 16:05。
+  - 请求头：`Authorization: Bearer <token>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2022-11-28`、`Content-Type: application/json`
+  - 请求体：`{"ref":"main","inputs":{"if_due":"true"}}`
+  - 成功响应为 HTTP 204；开启失败通知。
+- 令牌只存放在定时服务中，不提交到仓库。
+
+外部触发缺失时站点仍会由兜底 cron 更新，只是回到 GitHub 调度的延迟水平。验证方法：在 Actions 页查看运行的事件类型应为 `workflow_dispatch` 且开始时间接近纽约 16:05，之后的 `schedule` 运行只有 gate 作业、refresh 显示跳过。
