@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T14:49:54+00:00",
-  "asOf": "2026-12-10",
+  "checkedAt": "2026-12-11T10:55:08+00:00",
+  "asOf": "2026-12-11",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 6,
+    "warnings": 13,
     "unverified": 4
   },
   "datasets": [
@@ -23,6 +23,48 @@ var DATA_QUALITY={
           "affected": "indices"
         },
         {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:004206：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:004206"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020009：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:020009"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:240011：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:240011"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:162102：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:162102"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519918：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:519918"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006336：The read operation timed out；保留历史截至2026-12-07",
+          "affected": "fund:006336"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-12-09",
+          "affected": "fx:CNY"
+        },
+        {
           "code": "source_refresh_retained",
           "severity": "warning",
           "message": "portfolio_stress：Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history；保留已发布数据及原日期",
@@ -37,7 +79,7 @@ var DATA_QUALITY={
       "asOf": "2026-12-09",
       "dateRange": [
         "2026-12-09",
-        "2026-12-09"
+        "2026-12-10"
       ],
       "records": 46,
       "issues": [
@@ -100,10 +142,10 @@ var DATA_QUALITY={
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "dateRange": [
-        "2026-12-09",
-        "2026-12-09"
+        "2026-12-10",
+        "2026-12-10"
       ],
       "records": 79,
       "issues": [
@@ -119,17 +161,17 @@ var DATA_QUALITY={
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "dateRange": [
-        "2026-12-09",
-        "2026-12-09"
+        "2026-12-10",
+        "2026-12-10"
       ],
       "records": 41,
       "issues": [
         {
           "code": "fx_risk_incomplete",
           "severity": "warning",
-          "message": "完整人民币日风险缺少实际汇率（2025-04-21）；未沿用美元风险或填补汇率",
+          "message": "完整人民币日风险缺少实际汇率（2025-04-21、2026-12-10）；未沿用美元风险或填补汇率",
           "affected": [
             "标普500指数",
             "SPY",
@@ -176,10 +218,10 @@ var DATA_QUALITY={
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "dateRange": [
         "2026-12-04",
-        "2026-12-09"
+        "2026-12-10"
       ],
       "records": 1577,
       "issues": [
@@ -3039,10 +3081,10 @@ var DATA_QUALITY={
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "dateRange": [
         "2026-12-04",
-        "2026-12-09"
+        "2026-12-10"
       ],
       "records": 1807,
       "issues": [],
