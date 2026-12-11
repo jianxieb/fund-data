@@ -1,6 +1,6 @@
 var REFRESH_REPORT={
   "schemaVersion": 1,
-  "startedAt": "2026-12-11T10:51:01+00:00",
+  "startedAt": "2026-12-11T21:05:47+00:00",
   "mode": "online",
   "dailyMode": true,
   "scope": "all",
@@ -18,7 +18,7 @@ var REFRESH_REPORT={
       "dataset": "funds",
       "status": "completed",
       "exitCode": 0,
-      "seconds": 58.59,
+      "seconds": 37.33,
       "log": ".tmp-snap/refresh-funds.log",
       "publishedRollback": false,
       "retainedPrevious": false,
@@ -29,7 +29,7 @@ var REFRESH_REPORT={
       "dataset": "research_funds",
       "status": "completed",
       "exitCode": 0,
-      "seconds": 1.79,
+      "seconds": 1.25,
       "log": ".tmp-snap/refresh-research_funds.log",
       "publishedRollback": false,
       "retainedPrevious": false,
@@ -38,12 +38,12 @@ var REFRESH_REPORT={
     },
     {
       "dataset": "indices",
-      "status": "timeout",
-      "exitCode": 124,
-      "seconds": 90.08,
+      "status": "completed",
+      "exitCode": 0,
+      "seconds": 15.87,
       "log": ".tmp-snap/refresh-indices.log",
       "publishedRollback": false,
-      "retainedPrevious": true,
+      "retainedPrevious": false,
       "sourcePartial": false,
       "checkpointValidated": false
     },
@@ -51,7 +51,7 @@ var REFRESH_REPORT={
       "dataset": "overseas_stocks",
       "status": "completed",
       "exitCode": 0,
-      "seconds": 36.0,
+      "seconds": 30.4,
       "log": ".tmp-snap/refresh-overseas_stocks.log",
       "publishedRollback": false,
       "retainedPrevious": false,
@@ -62,7 +62,7 @@ var REFRESH_REPORT={
       "dataset": "screening",
       "status": "completed",
       "exitCode": 0,
-      "seconds": 1.85,
+      "seconds": 1.29,
       "log": ".tmp-snap/refresh-screening.log",
       "publishedRollback": false,
       "retainedPrevious": false,
@@ -71,20 +71,20 @@ var REFRESH_REPORT={
     },
     {
       "dataset": "portfolio",
-      "status": "partial",
-      "exitCode": 124,
-      "seconds": 101.01,
+      "status": "completed",
+      "exitCode": 0,
+      "seconds": 56.93,
       "log": ".tmp-snap/refresh-portfolio.log",
       "publishedRollback": false,
       "retainedPrevious": false,
-      "sourcePartial": true,
-      "checkpointValidated": true
+      "sourcePartial": false,
+      "checkpointValidated": false
     },
     {
       "dataset": "quality",
       "status": "completed",
       "exitCode": 0,
-      "seconds": 0.66,
+      "seconds": 0.5,
       "log": ".tmp-snap/refresh-quality.log",
       "publishedRollback": false,
       "retainedPrevious": false,
@@ -92,30 +92,19 @@ var REFRESH_REPORT={
       "checkpointValidated": false
     }
   ],
-  "batchFundRecords": 1684,
-  "batchFundSeconds": 4.69,
-  "portfolioSync": {
-    "dataset": "portfolio_sync",
-    "status": "completed",
-    "exitCode": 0,
-    "seconds": 35.88,
-    "log": ".tmp-snap/refresh-portfolio_sync.log",
-    "publishedRollback": false,
-    "retainedPrevious": false,
-    "sourcePartial": false,
-    "checkpointValidated": false
-  },
+  "batchFundRecords": 1683,
+  "batchFundSeconds": 4.12,
   "benchmarkSync": {
     "dataset": "benchmark_sync",
     "status": "completed",
     "exitCode": 0,
-    "seconds": 1.84,
+    "seconds": 1.35,
     "log": ".tmp-snap/refresh-benchmark_sync.log",
     "publishedRollback": false,
     "retainedPrevious": false,
     "sourcePartial": false,
     "checkpointValidated": false
   },
-  "completedAt": "2026-12-11T10:54:57+00:00",
-  "status": "partial"
+  "completedAt": "2026-12-11T21:07:30+00:00",
+  "status": "completed"
 };
