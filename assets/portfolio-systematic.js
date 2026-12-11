@@ -150,7 +150,7 @@
     }
     return series;
   }
-  function create({ method, weights, rawHistories = {}, vixContext } = {}) {
+  function create({ method, weights, rawHistories = {}, vixContext, lean = false } = {}) {
     if (!METHODS.includes(method)) throw new Error('系统投入方法无效');
     if (!Array.isArray(weights) || weights.length !== 2 || weights.some(w => !Number.isFinite(w) || w < 0) || sum(weights) > 1 + EPS || sum(weights) <= 0) {
       throw new Error('USD/TQQQ目标权重须为0至1且总和大于0、不超过1');
@@ -160,7 +160,9 @@
     const opportunity = Opportunity?.definitions[method] || null;
     const needsVix = !rotation && (!opportunity || weights[1] > 0 || opportunity.family !== 'discount');
     const vix = needsVix ? remembered(vixStates, validatedVix(vixContext)) : [];
-    const opportunityFeatures = opportunity ? Opportunity.createFeatures({ rawHistories, vixContext }) : null;
+    const opportunityFeatures = opportunity ? Opportunity.createFeatures({ rawHistories, vixContext, lean }) : null;
+    // Lean runs keep no decision audit, so answers can share the published metadata instead of copying it each day.
+    const metaCopy = lean ? value => value : copy;
     const qqq = method === 'dual_risk_guard' ? remembered(qqqStates, rows(rawHistories['us:QQQ'], 'QQQ')) : [];
     const relative = rotation ? remembered(relativeStates, rows(rawHistories['us:USD'], 'USD'), rows(rawHistories['us:TQQQ'], 'TQQQ')) : [];
     let lastDay = null, strategyStart = null, lastReview = null, lastReviewDay = null, lastReviewAttemptDay = null;
@@ -187,13 +189,13 @@
     }
     function answer(sellFractions, buyAmounts, metadata = {}) {
       return { sellFractions, buyAmounts, desiredTargets: current.desiredTargets.slice(), parkedWeights: current.parkedWeights.slice(),
-        metadata: { ...copy(current.metadata), ...metadata }, missing: null, warmingUp: current.warmingUp };
+        metadata: { ...metaCopy(current.metadata), ...metadata }, missing: null, warmingUp: current.warmingUp };
     }
     function unavailable(day, reason, metadata = {}, warmingUp = false) {
       publish(day, metadata, warmingUp ? null : reason, warmingUp);
       if (warmingUp) current.metadata.reason = reason;
       return { sellFractions: [0, 0], buyAmounts: [0, 0], desiredTargets: current.desiredTargets.slice(), parkedWeights: current.parkedWeights.slice(),
-        metadata: { ...copy(current.metadata), allocationStateChange: false, reason }, missing: warmingUp ? null : reason, warmingUp };
+        metadata: { ...metaCopy(current.metadata), allocationStateChange: false, reason }, missing: warmingUp ? null : reason, warmingUp };
     }
     function step(ctx) {
       if (!validDay(ctx?.day)) throw new Error('策略决策日期无效');

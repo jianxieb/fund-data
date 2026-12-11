@@ -123,7 +123,7 @@
     }
     return rows[left - 1] || null;
   }
-  function createFeatures({ rawHistories = {}, vixContext } = {}) {
+  function createFeatures({ rawHistories = {}, vixContext, lean = false } = {}) {
     const proxies = ['us:SOXX', 'us:QQQ'], ids = ['us:USD', 'us:TQQQ'];
     const prices = proxies.map(id => priceFeatures(rawHistories[id]));
     const fears = fearFeatures(vixContext?.series);
@@ -162,7 +162,7 @@
     }
     function at(day) {
       if (!cache.has(day)) cache.set(day, compute(day));
-      return clone(cache.get(day));
+      return lean ? cache.get(day) : clone(cache.get(day));
     }
     // Chart references need only the scores, not thousands of cached audit snapshots.
     function scoresAt(day) { return compute(day).legs.map(leg => leg.scores); }
