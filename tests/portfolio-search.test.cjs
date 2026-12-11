@@ -99,3 +99,27 @@ test('the pick is the candidate whose weaker half ranks best, with every candida
   assert.deepEqual(pick.ranks.top, { all: 1, early: 3, late: 3 });
   assert.equal(P.searchPick([], 'median').robust, null);
 });
+
+test('search paths run lean but give the same account curve, return, drawdown and errors as a full simulation', () => {
+  const input = fixture({ monthly: 300 }), starts = P.rollingStarts(input, 1).starts;
+  for (const start of [starts[0], starts[3], starts.at(-1)]) {
+    for (const [id] of P.initialMethods) {
+      const config = { ...input.config, initialMethod: id, benchmarkId: '', years: 'custom', start, end: P.addYears(start, 1) };
+      const full = P.simulate({ ...input, requireFullWindow: true, config }), path = P.rollingPath(input, start, 1, id);
+      if (full.error) { assert.equal(path.error, full.error, id); continue; }
+      assert.equal(path.annualReturn, full.annualReturn, id); assert.equal(path.mdd, full.mdd, id);
+      assert.deepEqual(path.days, full.curve.map(p => p.day), id);
+      assert.deepEqual([...path.value], full.curve.map(p => p.value), id); assert.deepEqual([...path.nav], full.curve.map(p => p.nav), id);
+    }
+  }
+});
+
+test('cached trading calendars follow a history changed in place', () => {
+  const input = fixture(), config = { ...input.config, years: 'common' };
+  P.simulate({ ...input, config });
+  const rows = input.histories['stock:B'].series;
+  rows.splice(100, 1); // a missing day leaves the common calendar
+  const changed = P.simulate({ ...input, config }), fresh = P.simulate({ ...JSON.parse(JSON.stringify(input)), config });
+  assert.deepEqual(changed.curve.map(p => p.day), fresh.curve.map(p => p.day));
+  assert.equal(changed.value, fresh.value);
+});

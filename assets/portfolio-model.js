@@ -152,22 +152,24 @@
     if (d.getUTCMonth() !== month) d.setUTCDate(0);
     return d.toISOString().slice(0, 10);
   }
-  const checkedSeries = Systematic?.seriesMemo ? Systematic.seriesMemo(2) : null;
+  const checkedSeries = Systematic?.seriesMemo ? Systematic.seriesMemo(2) : null, seriesVersions = new WeakMap();
+  const versionOf = rows => seriesVersions.get(rows) || {};
   function validateHistory(asset, history) {
     if (!history || history.schemaVersion !== 1 || history.id !== asset.id || history.currency !== asset.currency) fail(asset.name + '：历史身份或币种不一致');
     if (!['provider_adjusted_close', 'provider_daily_return_or_explicit_actions'].includes(history.basis) || history.dividends !== 'reinvested') fail(asset.name + '：缺含分红再投资的历史口径');
     if (!Array.isArray(history.series) || history.series.length < 2) fail(asset.name + '：每日历史不足两条');
     const series = history.series;
     // An unchanged series is checked row by row once; repeated windows over it skip to the metadata check.
+    // The returned version object stays the same while the rows are unchanged, so values built from them can be reused.
     const check = () => {
       let previous = '';
       for (const row of series) {
         if (!Array.isArray(row) || !M.validDate(row[0]) || row[0] <= previous || !finite(row[1]) || row[1] <= 0) fail(asset.name + '：历史日期或数值无效');
         previous = row[0];
       }
-      return true;
+      return {};
     };
-    if (checkedSeries) checkedSeries(series, check); else check();
+    seriesVersions.set(series, checkedSeries ? checkedSeries(series, check) : check());
     if (history.first !== series[0][0] || history.asOf !== series[series.length - 1][0]) fail(asset.name + '：历史日期与元数据不一致');
     return series;
   }
@@ -180,12 +182,22 @@
     if (index < 0 || gap(series[index][0], day) > maxGap) return null;
     return { day: series[index][0], value: series[index][1], carried: series[index][0] !== day };
   }
+  // The QQQ states depend only on the rows, so every window over an unchanged history reads one pass.
+  // A price gap still fails only the windows that end on or after it.
+  const bearMemo = new WeakMap();
   function qqqBearStates(rows, end) {
+    const version = versionOf(rows);
+    let hit = bearMemo.get(version);
+    if (!hit) { hit = qqqBearStatesFull(rows); bearMemo.set(version, hit); }
+    if (hit.gapAt !== null && rows[hit.gapAt][0] <= end) fail('QQQ在 ' + rows[hit.gapAt - 1][0] + ' — ' + rows[hit.gapAt][0] + ' 缺连续行情，无法确认退出与回归');
+    return hit.states;
+  }
+  function qqqBearStatesFull(rows) {
     const states = new Map();
-    let on = true, exitRun = 0, entryRun = 0;
-    for (let i = 0; i < rows.length && rows[i][0] <= end; i++) {
+    let on = true, exitRun = 0, entryRun = 0, gapAt = null;
+    for (let i = 0; i < rows.length; i++) {
       const [day, price] = rows[i];
-      if (i && gap(rows[i - 1][0], day) > 7) fail('QQQ在 ' + rows[i - 1][0] + ' — ' + day + ' 缺连续行情，无法确认退出与回归');
+      if (i && gap(rows[i - 1][0], day) > 7) { gapAt = i; break; }
       if (i < 251) { states.set(day, { ready: false }); continue; }
       const ma = sum(rows.slice(i - 199, i + 1).map(r => r[1])) / 200;
       const high = Math.max(...rows.slice(i - 251, i + 1).map(r => r[1]));
@@ -199,7 +211,7 @@
       }
       states.set(day, { ready: true, on, ma, drawdown, exitRun, entryRun });
     }
-    return states;
+    return { states, gapAt };
   }
   function annualReturn(ratio, start, end) {
     const years = gap(start, end) / YEAR;
@@ -442,7 +454,7 @@
     return out;
   }
   function rollingPath(input, start, years, id) {
-    const result = simulate({ ...input, requireFullWindow: true, config: { ...input.config, initialMethod: id, benchmarkId: '', years: 'custom', start, end: addYears(start, years) } });
+    const result = simulate({ ...input, requireFullWindow: true, lean: true, config: { ...input.config, initialMethod: id, benchmarkId: '', years: 'custom', start, end: addYears(start, years) } });
     if (result.error) return { id, error: result.error };
     return { id, start: result.start, end: result.end, days: result.curve.map(p => p.day), annualReturn: result.annualReturn, mdd: result.mdd,
       value: Float64Array.from(result.curve, p => p.value), nav: Float64Array.from(result.curve, p => p.nav) };
@@ -575,7 +587,20 @@
       return { benchmark, benchmarkError: null };
     } catch (error) { return { benchmark: null, benchmarkError: error.message }; }
   }
-  function run({ catalog, histories, config, fxHistory, marketContext, requireFullWindow = false }) {
+  // Trading days of an unchanged set of histories are built once; each window then reads its own span.
+  const dateSets = new WeakMap(), calendarMemo = new WeakMap(), NO_FX = {}, LEAF = {};
+  const dateSet = rows => { const v = versionOf(rows); let d = dateSets.get(v); if (!d) dateSets.set(v, d = new Set(rows.map(r => r[0]))); return d; };
+  function calendarFor(rowsList, build) {
+    let level = calendarMemo;
+    for (const key of rowsList.map(rows => rows === NO_FX ? NO_FX : versionOf(rows)).concat(LEAF)) {
+      if (!level.has(key)) level.set(key, key === LEAF ? build() : new WeakMap());
+      level = level.get(key);
+    }
+    return level;
+  }
+  // lean: only the daily account curve and its summary are needed (策略寻优). Every check that can fail still runs;
+  // the per-day systematic audit, per-holding XIRR and account XIRR are skipped.
+  function run({ catalog, histories, config, fxHistory, marketContext, requireFullWindow = false, lean = false }) {
     const assets = new Map((catalog?.assets || []).map(a => [a.id, a]));
     const { positions, total, cashWeight, dividendPolicy } = validateConfig(config, new Set(assets.keys()));
     const tax = taxConfig(config.tax);
@@ -588,7 +613,7 @@
       const rows = validateHistory(asset, history);
       const info = M.annualFeeInfo({ ...asset, n: asset.name }, config.feeOverrides?.[asset.code]);
       if (config.feeBasis === 'gross_estimate' && info.applicable && info.rate === null) fail(asset.name + '：' + info.missing + '，请填写有效年费率或选择扣除年费');
-      return { asset, rows, dividendEvidence: history.dividendEvidence, tax: taxRates(asset, config.tax), dates: new Set(rows.map(r => r[0])), weight: position.weight / 100,
+      return { asset, rows, dividendEvidence: history.dividendEvidence, tax: taxRates(asset, config.tax), dates: dateSet(rows), weight: position.weight / 100,
         feeRate: config.feeBasis === 'gross_estimate' && info.applicable ? info.rate : 0 };
     });
     const needsFx = series.some(s => s.asset.currency !== currency);
@@ -601,7 +626,10 @@
     const last = [ ...series.map(s => s.rows.at(-1)[0]), ...(fx ? [fx.at(-1)[0]] : []) ].sort()[0];
     if (first >= last) fail('所选标的没有可回测的共同历史');
     const shortest = series.reduce((a, b) => a.rows.length < b.rows.length ? a : b);
-    const common = shortest.rows.map(r => r[0]).filter(day => day >= first && day <= last && series.every(s => s.dates.has(day)) && (!fx || at(fx, day, 7)));
+    const memo = calendarFor([fx || NO_FX, ...series.map(s => s.rows)], () => ({
+      common: shortest.rows.map(r => r[0]).filter(day => day >= first && day <= last && series.every(s => s.dates.has(day)) && (!fx || at(fx, day, 7))),
+      union: [...new Set([...series.flatMap(s => s.rows.map(r => r[0])), ...(fx ? fx.map(r => r[0]) : [])])].sort() }));
+    const common = memo.common;
     if (common.length < 2) fail('所选标的缺两次共同实际交易日，无法建仓与回测');
     const commonSet = new Set(common);
     const requestedEnd = config.years === 'custom' ? config.end : last;
@@ -614,7 +642,7 @@
     }
     const start = startAtInception ? common[0] : common.filter(day => day <= requestedStart).at(-1);
     if (!start || (!startAtInception && gap(start, requestedStart) > 14)) fail('开始日前14日内缺共同实际交易日；可选择“共同历史”或调整日期');
-    const days = [...new Set([...series.flatMap(s => s.rows.map(r => r[0])), ...(fx ? fx.map(r => r[0]) : [])])].filter(day => day >= start && day <= requestedEnd).sort();
+    const days = memo.union.filter(day => day >= start && day <= requestedEnd);
     const end = days.at(-1);
     if (startAtInception && (!end || end <= start)) fail('最早共同建仓日为 ' + start + '；所选区间内还没有之后的估值日，请延后结束日');
     if (!end || end <= start || gap(end, requestedEnd) > 14) fail('结束日前14日内缺有效估值，无法回测');
@@ -667,7 +695,7 @@
         rawHistories[id] = validateHistory(asset, history);
         if (history.basis !== 'provider_adjusted_close') fail(code + '需要实际美元含分红复权收盘价');
       }
-      systematicController = Systematic.create({ method: strategy.initialMethod, weights: pairWeights, rawHistories, vixContext: marketContext });
+      systematicController = Systematic.create({ method: strategy.initialMethod, weights: pairWeights, rawHistories, vixContext: marketContext, lean });
     }
     const qqqTiming = strategy.initialMethod === 'qqq_bear_confirm';
     const tqqqIndex = series.findIndex(s => s.asset.id === 'us:TQQQ');
@@ -1150,7 +1178,7 @@
         if (reserveCash < -tolerance || reserveCash > cash + tolerance) fail('策略归属现金未与组合实际现金勾稽');
         if (commonSet.has(day)) {
           pendingSystematic = planSystematic(day, prices);
-          snapshotSystematic(day);
+          if (!lean) snapshotSystematic(day);
         }
       }
       const traded = new Set(transactions.slice(tradesBefore).map(t => t.id));
@@ -1179,7 +1207,7 @@
       capitalTax: capitalTaxes[i], dividendTax: dividendTaxes[i], taxCost: capitalTaxes[i] + dividendTaxes[i] + reserve(i, prices[i]), costBasis: basis[i], taxRates: s.tax,
       basis: histories[s.asset.id].basis, currency: s.asset.currency, feeRate: s.feeRate,
       leveraged: (s.asset.leverage || 1) > 1,
-      performance: holdingPerformance(holdingPaths[i], transactions.filter(t => t.id === s.asset.id), netHolding(i, prices[i]), currency, dividendFlows[i], dividendPolicy) }));
+      performance: lean ? null : holdingPerformance(holdingPaths[i], transactions.filter(t => t.id === s.asset.id), netHolding(i, prices[i]), currency, dividendFlows[i], dividendPolicy) }));
     if (Math.abs(sum(holdings.map(h => h.profit)) + cashInterest - final.profit) > Math.max(1e-4, contributed * 1e-10)) fail('组合持仓盈亏未与账户勾稽');
     const annual = [];
     let base = 1, year = curve[0].day.slice(0, 4), from = start;
@@ -1193,7 +1221,7 @@
     }
     const { benchmark, benchmarkError } = compareBenchmark({ catalog, histories, fxHistory }, { start, end, curve, config });
     const fullYear = end >= addYears(start, 1);
-    const xirr = fullYear ? M.buyLocationXirr(flows) : null;
+    const xirr = fullYear && !lean ? M.buyLocationXirr(flows) : null;
     const xirrMissing = xirr !== null ? null : !fullYear ? '模拟不足一年，不外推资金年化' : '实际资金流缺可用年化解';
     const result = { start, end, requestedStart, requestedEnd, commonFirst: common[0], commonLast: common.at(-1), currency, usesFx: needsFx,
       totalReturn: final.totalReturn, annualReturn: annualReturn(final.nav, start, end), value: final.value,
