@@ -1,6 +1,6 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T19:39:35+00:00",
+  "checkedAt": "2026-12-12T21:07:19+00:00",
   "asOf": "2026-12-13",
   "status": "unverified",
   "summary": {

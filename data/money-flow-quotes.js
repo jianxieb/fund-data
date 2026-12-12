@@ -6,27 +6,27 @@ window.MONEY_FLOW_QUOTES = {
         "HKD": {
           "buy": 0.85179,
           "sell": 0.85521,
-          "asOf": "2026-12-13 03:39:29"
+          "asOf": "2026-12-13 05:07:13"
         },
         "USD": {
           "buy": 6.66425,
           "sell": 6.70669,
-          "asOf": "2026-12-13 03:39:29"
+          "asOf": "2026-12-13 05:07:13"
         },
         "EUR": {
           "buy": 7.17907,
           "sell": 7.23673,
-          "asOf": "2026-12-13 03:39:29"
+          "asOf": "2026-12-13 05:07:13"
         },
         "GBP": {
           "buy": 8.59767,
           "sell": 8.66673,
-          "asOf": "2026-12-13 03:39:29"
+          "asOf": "2026-12-13 05:07:13"
         },
         "JPY": {
           "buy": 0.0412473,
           "sell": 0.0415787,
-          "asOf": "2026-12-13 03:39:29"
+          "asOf": "2026-12-13 05:07:13"
         }
       },
       "source": "https://fx.cmbchina.com/hq/"
@@ -111,7 +111,7 @@ window.MONEY_FLOW_QUOTES = {
         "JPY": {
           "buy": 0.041346,
           "sell": 0.041661,
-          "asOf": "2026-12-13 00:00:03"
+          "asOf": "2026-12-13 04:21:47"
         },
         "HKD": {
           "buy": 0.8526,
@@ -221,31 +221,31 @@ window.MONEY_FLOW_QUOTES = {
         "EUR": {
           "buy": 7.1819,
           "sell": 7.2395,
-          "asOf": "2026-12-13 03:39:29",
+          "asOf": "2026-12-13 05:07:14",
           "timeBasis": "observed"
         },
         "GBP": {
           "buy": 8.6064,
           "sell": 8.6755,
-          "asOf": "2026-12-13 03:39:29",
+          "asOf": "2026-12-13 05:07:14",
           "timeBasis": "observed"
         },
         "HKD": {
           "buy": 0.8521,
           "sell": 0.8554,
-          "asOf": "2026-12-13 03:39:29",
+          "asOf": "2026-12-13 05:07:14",
           "timeBasis": "observed"
         },
         "USD": {
           "buy": 6.6724,
           "sell": 6.6978,
-          "asOf": "2026-12-13 03:39:29",
+          "asOf": "2026-12-13 05:07:14",
           "timeBasis": "observed"
         },
         "JPY": {
           "buy": 0.0413,
           "sell": 0.0416,
-          "asOf": "2026-12-13 03:39:29",
+          "asOf": "2026-12-13 05:07:14",
           "timeBasis": "observed"
         }
       },
@@ -283,19 +283,19 @@ window.MONEY_FLOW_QUOTES = {
     }
   },
   "unit": "CNY per 1 foreign currency",
-  "capturedAt": "2026-12-12T19:39:28+00:00",
+  "capturedAt": "2026-12-12T21:07:12+00:00",
   "offshoreUsd": {
     "bochk": {
       "quotes": {
         "CNH": {
           "bidPerUsd": 6.64829,
           "askPerUsd": 6.72411,
-          "asOf": "2026-12-13 03:37:59"
+          "asOf": "2026-12-13 04:42:59"
         },
         "HKD": {
           "bidPerUsd": 7.8057,
           "askPerUsd": 7.8559,
-          "asOf": "2026-12-13 03:37:59"
+          "asOf": "2026-12-13 04:42:59"
         }
       },
       "source": "https://www.bochk.com/whk/rates/exchangeRatesUSD/exchangeRatesUSD-input.action?lang=cn",
@@ -388,7 +388,7 @@ window.MONEY_FLOW_QUOTES = {
         "CNH": {
           "bidPerUsd": 6.68426,
           "askPerUsd": 6.68657,
-          "asOf": "2026-12-13 03:35:53.627",
+          "asOf": "2026-12-13 05:06:14.256",
           "timeBasis": "snapshot",
           "marketDataAvailability": "ZB",
           "quoteStatus": "frozen",
@@ -403,23 +403,23 @@ window.MONEY_FLOW_QUOTES = {
   "refreshFailures": {
     "icbc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-12T19:39:28+00:00"
+      "attemptedAt": "2026-12-12T21:07:12+00:00"
     },
     "abc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-12T19:39:28+00:00"
+      "attemptedAt": "2026-12-12T21:07:12+00:00"
     },
     "comm": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-12T19:39:28+00:00"
+      "attemptedAt": "2026-12-12T21:07:12+00:00"
     },
     "icbc-asia": {
       "error": "CalledProcessError: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '8.0', 'https://papi.icbc.com.cn/rest/currencies/asia/foreign']' returned non-zero exit status 3",
-      "attemptedAt": "2026-12-12T19:39:28+00:00"
+      "attemptedAt": "2026-12-12T21:07:12+00:00"
     },
     "hang": {
       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
-      "attemptedAt": "2026-12-12T19:39:28+00:00"
+      "attemptedAt": "2026-12-12T21:07:12+00:00"
     }
   }
 };
