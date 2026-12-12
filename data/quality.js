@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T21:07:40+00:00",
-  "asOf": "2026-12-12",
+  "checkedAt": "2026-12-12T19:39:35+00:00",
+  "asOf": "2026-12-13",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 5,
+    "warnings": 6,
     "unverified": 4
   },
   "datasets": [
@@ -16,6 +16,12 @@ var DATA_QUALITY={
       "dateRange": null,
       "records": 0,
       "issues": [
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-10",
+          "affected": "158042"
+        },
         {
           "code": "source_refresh_retained",
           "severity": "warning",
