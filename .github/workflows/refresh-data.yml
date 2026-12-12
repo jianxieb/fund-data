@@ -6,8 +6,10 @@ on:
     # on-time trigger is an external workflow_dispatch with if_due=true at
     # 16:05 New York (docs/automatic-update-plan.md). These cron slots are only
     # fallbacks. The gate job lets the first due trigger after each 16:00 New
-    # York close refresh and skips every later one. Off-minute slots avoid the
-    # busiest top-of-hour queue.
+    # York close refresh and skips every later one, except catch-up refreshes
+    # while the published VIX is still behind the index close (VIX settles
+    # after the 16:05 run; late-close-followup.yml triggers the catch-up).
+    # Off-minute slots avoid the busiest top-of-hour queue.
     - cron: '17 20 * * *'
     - cron: '17 21 * * *'
     - cron: '47 23 * * *'
@@ -51,7 +53,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          sparse-checkout: scripts/refresh_gate.cjs
+          # Latest main, not the trigger's commit: a queued run must see data published while it waited.
+          ref: main
+          sparse-checkout: |
+            scripts/refresh_gate.cjs
+            data/return-comparison/catalog.json
+            data/condition-study/catalog.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Refresh once per New York close
@@ -72,6 +79,7 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      late_vix_date: ${{ steps.late.outputs.date }}
     env:
       TZ: Asia/Shanghai
       PYTHONUTF8: '1'
@@ -139,6 +147,10 @@ jobs:
         id: commit
         if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.publish) }}
         run: python3 scripts/publish_refresh.py
+      - name: Find an index close still waiting for its VIX
+        id: late
+        if: ${{ steps.commit.outcome == 'success' }}
+        run: echo "date=$(node scripts/refresh_gate.cjs --late-vix-date)" >> "$GITHUB_OUTPUT"
       - name: Stage the validated site
         if: ${{ steps.commit.outputs.changed == 'true' }}
         run: |
@@ -174,6 +186,22 @@ jobs:
           if-no-files-found: ignore
           include-hidden-files: true
           retention-days: 7
+
+  follow_up:
+    # VIX settles after the on-time refresh; wait for Cboe in a separate run so
+    # this workflow's concurrency group stays free for other triggers.
+    needs: refresh
+    if: ${{ needs.refresh.outputs.late_vix_date != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Start waiting for the VIX close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOSE_DATE: ${{ needs.refresh.outputs.late_vix_date }}
+        run: gh workflow run late-close-followup.yml --repo "$GITHUB_REPOSITORY" --ref main -f date="$CLOSE_DATE"
 
   deploy:
     if: ${{ needs.refresh.outputs.changed == 'true' }}

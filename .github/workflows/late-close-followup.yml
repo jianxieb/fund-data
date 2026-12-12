@@ -1,0 +1,79 @@
+name: Catch up the VIX close after Cboe publishes it
+
+# The on-time refresh at 16:05 New York publishes the index close before VIX
+# has settled; Cboe adds the row to its official history file hours later. The
+# refresh workflow dispatches this run with the index date still missing its
+# VIX. It polls Cboe, then sends one due trigger so the refresh gate lets a
+# catch-up refresh publish the VIX (docs/automatic-update-plan.md). Two chained
+# waits cover about eleven hours, beyond one hosted job's six-hour limit.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Index close date still missing its VIX (YYYY-MM-DD)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: late-close-followup
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      ready: ${{ steps.poll.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            data_status.py
+            scripts/build_condition_vix.py
+            scripts/late_close.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Wait for the VIX close in Cboe's history file
+        id: poll
+        env:
+          CLOSE_DATE: ${{ inputs.date }}
+        run: python3 scripts/late_close.py "$CLOSE_DATE"
+
+  wait_more:
+    needs: wait
+    if: ${{ needs.wait.outputs.ready != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      ready: ${{ steps.poll.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            data_status.py
+            scripts/build_condition_vix.py
+            scripts/late_close.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Keep waiting for the VIX close
+        id: poll
+        env:
+          CLOSE_DATE: ${{ inputs.date }}
+        run: python3 scripts/late_close.py "$CLOSE_DATE"
+
+  trigger:
+    needs: [wait, wait_more]
+    if: ${{ always() && (needs.wait.outputs.ready == 'true' || needs.wait_more.outputs.ready == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Send a due trigger to the refresh workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh-data.yml --repo "$GITHUB_REPOSITORY" --ref main -f if_due=true

@@ -12,7 +12,7 @@
 
 ## 触发方式
 
-- [数据刷新工作流](../.github/workflows/refresh-data.yml) 每个美东时间 16:00 美股收盘后刷新一次，集中更新已公布的行情和基金净值。准点触发来自外部定时服务在纽约时间 16:05 调用 `workflow_dispatch`（`if_due=true`）；GitHub 自带的 5 条 cron 只作兜底。`gate` 作业让最近一次纽约 16:00 收盘之后第一个到达的触发执行刷新，其余触发在约 10 秒内跳过，见下方「2026-12-11 调度延迟根治」。手动运行默认 `if_due=false`，总是执行。实际观察日始终取自来源。`cold_start=true` 忽略 Actions 历史源缓存；`publish=false` 仅验证，不提交或部署。只从 `main` 发布。
+- [数据刷新工作流](../.github/workflows/refresh-data.yml) 每个美东时间 16:00 美股收盘后刷新一次，集中更新已公布的行情和基金净值。准点触发来自外部定时服务在纽约时间 16:05 调用 `workflow_dispatch`（`if_due=true`）；GitHub 自带的 5 条 cron 只作兜底。`gate` 作业让最近一次纽约 16:00 收盘之后第一个到达的触发执行刷新，其余触发在约 10 秒内跳过，见下方「2026-12-11 调度延迟根治」；已发布的 VIX 仍落后于指数收盘时，Cboe 发布当日 VIX 后再补跑一次，见「2026-12-12 VIX 晚于指数收盘」。手动运行默认 `if_due=false`，总是执行。实际观察日始终取自来源。`cold_start=true` 忽略 Actions 历史源缓存；`publish=false` 仅验证，不提交或部署。只从 `main` 发布。
 - [普通站点发布工作流](../.github/workflows/pages.yml) 在 `main` 的代码或文档推送后检查已提交的站点并部署。数据工作流用 `GITHUB_TOKEN` 提交时不会再次触发普通 `push` 工作流，所以它自己上传并部署刚通过验证的文件。
 - GitHub Pages 发布源须为 **GitHub Actions**。两个部署作业共用 `pages-deployment` 并发组；网页只包含 `index.html`、`assets/`、`data/` 和 `docs/`，不上传原始缓存或本机日志。
 
@@ -224,3 +224,19 @@ Yahoo日线按交易所时区和来源给出的交易时段结束时间过滤；
 - 令牌只存放在定时服务中，不提交到仓库。
 
 外部触发缺失时站点仍会由兜底 cron 更新，只是回到 GitHub 调度的延迟水平。验证方法：在 Actions 页查看运行的事件类型应为 `workflow_dispatch` 且开始时间接近纽约 16:05，之后的 `schedule` 运行只有 gate 作业、refresh 显示跳过。
+
+## 2026-12-12 VIX 晚于指数收盘
+
+**现象。** 行情条件页以 2026-12-11 为参照日时显示「缺 2026-12-11 VIX，VIX 相关的 7 项未判断」。12 月 11 日的数据提交 `e5f50a88` 在纽约时间 16:07 完成：纳斯达克 100 和标普 500 已有 11 日收盘，VIX 目录仍截至 10 日（`fetchedAt` 仍是 11 日 05:54 纽约时间的那次抓取）。
+
+**根因。** 准点刷新在纽约时间 16:05 运行，这时当天的 VIX 还不存在：VIX 在 16:15 之后才结算，`build_condition_vix.py` 也规定纽约时间 17:00 前不收当天的行。Cboe 官方 `VIX_History.csv` 更晚才加入当天的行：已存档响应的 `Last-Modified` 在 11 月 27 日至 12 月 4 日都落在次日 02:10–02:31 UTC，即纽约时间约 21:10–21:30（VIX3M 文件约 17:30）。而 `gate` 只要这次收盘之后已有一次发布，就跳过之后所有触发，所以每个交易日的 VIX 都要等到下一个交易日 16:05 的刷新才进来，最新参照日总缺 VIX。这不是来源故障，也不是日期对齐错误。
+
+**修复。**
+
+1. **收盘只在 VIX 跟上后才算完成。** `gate` 读取已发布的[收益研究行情目录](../data/return-comparison/catalog.json)（`index:^NDX`、`index:^GSPC` 的最新收盘）和 [VIX 目录](../data/condition-study/catalog.json)。VIX 已追上指数收盘时，规则与原来一样；落后时，纽约时间当天 17:00 之前的触发仍跳过，17:00 之后的到期触发可以再刷新，每次收盘最多补 3 次（按刷新作业在 17:00 之后开始的次数计）。目录读不到时只写警告，按原规则处理。
+2. **Cboe 一发布就补跑。** 刷新作业发布后若 VIX 仍落后，`follow_up` 作业启动 [late-close-followup.yml](../.github/workflows/late-close-followup.yml)，自身几秒结束，不占用刷新工作流的并发组。新工作流用 [`scripts/late_close.py`](../scripts/late_close.py) 等到纽约时间 17:00，然后每 10 分钟读取一次与采集器相同的 Cboe 文件，用同一解析规则确认当天已有结算后的收盘，再以 `if_due=true` 触发刷新工作流（`GITHUB_TOKEN` 发起的 `workflow_dispatch` 会创建新运行，见 [GitHub 说明](https://docs.github.com/en/actions/concepts/security/github_token)）；`gate` 按第 1 条放行。两段等待各约 5 小时 40 分钟，合计覆盖到纽约时间次日约 03:30；仍未出现时写 Actions 警告并结束，GitHub cron 兜底时段和下一次收盘的刷新继续补。新的等待会取消旧的。公开仓库的托管 runner 不计费。
+3. 补跑是一次完整的普通刷新，使用原有的全部校验、发布和失败保留规则，不另写 VIX，也不用其他序列或前一日读数代替。不需要改外部定时服务。
+
+预计效果：交易日纽约时间 16:05 先发布指数收盘，Cboe 发布 VIX 后约 10–20 分钟内补齐（按 12 月的存档时间，约北京时间次日 10:30 前后）。在此之前页面照常写明缺哪一天的 VIX。
+
+测试：`tests/refresh-gate.test.cjs` 覆盖 VIX 已追上时跳过、17:00 前不补跑、17:00 后补跑、3 次后停止并警告、目录不可读时保持原规则、两个指数取较新收盘以及夏冬令时；`tests/test_late_close.py` 用模拟时钟覆盖 17:00 前不读取、按 10 分钟轮询到 Cboe 加入当天的行、来源错误重试、预算用完结束、过旧日期不等待和工作流输出。
