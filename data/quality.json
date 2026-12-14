@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-13T21:07:25+00:00",
-  "asOf": "2026-12-14",
+  "checkedAt": "2026-12-14T21:08:51+00:00",
+  "asOf": "2026-12-15",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 6,
+    "warnings": 15,
     "unverified": 4
   },
   "datasets": [
@@ -16,6 +16,54 @@
       "dateRange": null,
       "records": 0,
       "issues": [
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:720001：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:720001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000418：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:000418"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110012：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:110012"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002125：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-11",
+          "affected": "fund:002125"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002420：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:002420"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000601：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:000601"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:202002：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:202002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:161217：The read operation timed out；保留历史截至2026-12-11",
+          "affected": "fund:161217"
+        },
         {
           "code": "source_history_retained",
           "severity": "warning",
@@ -34,10 +82,10 @@
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "dateRange": [
-        "2026-12-10",
-        "2026-12-10"
+        "2026-12-11",
+        "2026-12-11"
       ],
       "records": 46,
       "issues": [
@@ -100,10 +148,10 @@
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "dateRange": [
-        "2026-12-11",
-        "2026-12-11"
+        "2026-12-14",
+        "2026-12-14"
       ],
       "records": 79,
       "issues": [
@@ -119,17 +167,17 @@
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "dateRange": [
-        "2026-12-11",
-        "2026-12-11"
+        "2026-12-14",
+        "2026-12-14"
       ],
       "records": 41,
       "issues": [
         {
           "code": "fx_risk_incomplete",
           "severity": "warning",
-          "message": "完整人民币日风险缺少实际汇率（2025-04-21）；未沿用美元风险或填补汇率",
+          "message": "完整人民币日风险缺少实际汇率（2025-04-21、2026-12-14）；未沿用美元风险或填补汇率",
           "affected": [
             "标普500指数",
             "SPY",
@@ -176,10 +224,10 @@
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "dateRange": [
         "2026-12-04",
-        "2026-12-11"
+        "2026-12-14"
       ],
       "records": 1577,
       "issues": [
@@ -196,6 +244,14 @@
             "022005",
             "022525",
             "024237"
+          ]
+        },
+        {
+          "code": "stale_research_nav",
+          "severity": "warning",
+          "message": "1只扩展基金的净值缺日期或超过10日；规则重生成不代表净值已更新",
+          "affected": [
+            "006150"
           ]
         },
         {
@@ -3018,10 +3074,10 @@
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "dateRange": [
-        "2026-12-11",
-        "2026-12-11"
+        "2026-12-14",
+        "2026-12-14"
       ],
       "records": 13,
       "issues": [
@@ -3039,10 +3095,10 @@
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "dateRange": [
         "2026-12-04",
-        "2026-12-11"
+        "2026-12-14"
       ],
       "records": 1807,
       "issues": [],
