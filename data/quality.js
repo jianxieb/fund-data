@@ -1,12 +1,12 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-15T21:10:03+00:00",
+  "checkedAt": "2026-12-15T22:14:03+00:00",
   "asOf": "2026-12-16",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 8,
-    "unverified": 4
+    "warnings": 7,
+    "unverified": 5
   },
   "datasets": [
     {
@@ -17,16 +17,10 @@ var DATA_QUALITY={
       "records": 0,
       "issues": [
         {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009108：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-11",
-          "affected": "fund:009108"
-        },
-        {
           "code": "source_refresh_retained",
           "severity": "warning",
-          "message": "benchmark_valuations：Benchmark valuations unchanged: USD: HTTP Error 500: Internal Server Error；保留已发布数据及原日期",
-          "affected": "benchmark_valuations"
+          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
+          "affected": "indices"
         },
         {
           "code": "source_refresh_retained",
@@ -113,6 +107,12 @@ var DATA_QUALITY={
       ],
       "records": 79,
       "issues": [
+        {
+          "code": "overseas_business_review_pending",
+          "severity": "unverified",
+          "message": "ORCL经营复核仅覆盖2026-08-31，最新财报2026-11-30尚待经营复核",
+          "affected": "ORCL"
+        },
         {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
