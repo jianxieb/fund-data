@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-14T21:08:51+00:00",
+  "checkedAt": "2026-12-15T02:32:41+00:00",
   "asOf": "2026-12-15",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 15,
+    "warnings": 202,
     "unverified": 4
   },
   "datasets": [
@@ -19,56 +19,704 @@
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:720001：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:720001"
+          "message": "us:SPY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SPY"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000418：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:000418"
+          "message": "us:VOO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:VOO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:110012：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:110012"
+          "message": "us:IVV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:IVV"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:002125：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-11",
-          "affected": "fund:002125"
+          "message": "us:SSO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SSO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:002420：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:002420"
+          "message": "us:UPRO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:UPRO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000601：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:000601"
+          "message": "us:QQQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QQQ"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:202002：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:202002"
+          "message": "us:QQQM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QQQM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161217：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:161217"
+          "message": "us:QLD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QLD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-10",
-          "affected": "158042"
+          "message": "us:TQQQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:TQQQ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VTI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:VTI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VXUS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:VXUS"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SCHG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SCHG"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QUAL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QUAL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SCHD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SCHD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VGT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:VGT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:XLK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:XLK"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SOXX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SOXX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SMH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SMH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:USD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:USD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SOXL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SOXL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QQQI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QQQI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SPYI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SPYI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QYLD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:QYLD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:JEPI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:JEPI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:JEPQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:JEPQ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SPMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SPMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:MTUM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:MTUM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:XMMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:XMMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:FDMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:FDMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:BOXX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:BOXX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SGOV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SGOV"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SHY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:SHY"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:IEI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:IEI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:IEF：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:IEF"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TLH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:TLH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TLT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:TLT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:GOVT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:GOVT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TIP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "us:TIP"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:AAPL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:AAPL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MSFT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MSFT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:GOOGL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:GOOGL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:AMZN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:AMZN"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:META：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:META"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:AVGO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:AVGO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:NFLX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:NFLX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ORCL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ORCL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CRM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CRM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ADBE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ADBE"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:INTU：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:INTU"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ADP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ADP"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:V：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:V"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MA"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:SPGI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:SPGI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:COST：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:COST"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:WMT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:WMT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:PG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:PG"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:KO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:KO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:PEP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:PEP"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MCD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MCD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:HD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:HD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:JPM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:JPM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:BRK-B：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:BRK-B"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:LLY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:LLY"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:JNJ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:JNJ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ABBV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ABBV"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:UNH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:UNH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ISRG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ISRG"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ABT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ABT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:XOM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:XOM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CVX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CVX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:NEE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:NEE"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:DUK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:DUK"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:PM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:PM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:O：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:O"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:VZ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:VZ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CAT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CAT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:DE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:DE"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:GE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:GE"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ETN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ETN"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:GEV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:GEV"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:AMD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:AMD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ANET：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ANET"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:PLTR：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:PLTR"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CRWD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CRWD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:APP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:APP"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:HOOD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:HOOD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ALAB：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ALAB"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:TXN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:TXN"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:QCOM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:QCOM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:AMAT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:AMAT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:LRCX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:LRCX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:NVDA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:NVDA"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:TSM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:TSM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MU：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MU"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:LITE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:LITE"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:TSLA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:TSLA"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:SPCX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:SPCX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:COHR：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:COHR"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:RDDT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:RDDT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:VRT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:VRT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CDNS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CDNS"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:KLAC：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:KLAC"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:FTNT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:FTNT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:NOW：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:NOW"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MCO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MCO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:MSCI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:MSCI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CTAS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CTAS"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ROP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ROP"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:PH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:PH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:FAST：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:FAST"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:CPRT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:CPRT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ADSK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ADSK"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:JBL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:JBL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:LIN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:LIN"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:WM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:WM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:APH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:APH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "stock:ODFL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-14",
+          "affected": "stock:ODFL"
         },
         {
           "code": "source_refresh_retained",
@@ -156,10 +804,484 @@
       "records": 79,
       "issues": [
         {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AAPL：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "AAPL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MSFT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MSFT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GOOGL：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "GOOGL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMZN：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "AMZN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "META：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "META"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AVGO：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "AVGO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NFLX：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "NFLX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ORCL：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ORCL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CRM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CRM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADBE：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ADBE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "INTU：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "INTU"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADP：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ADP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "V：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "V"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MA：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "SPGI：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "SPGI"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "COST：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "COST"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "WMT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "WMT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PG：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "PG"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "KO：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "KO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PEP：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "PEP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MCD：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MCD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "HD：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "HD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JPM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "JPM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "BRK-B：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "BRK-B"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LLY：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "LLY"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JNJ：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "JNJ"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ABBV：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ABBV"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "UNH：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "UNH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ISRG：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ISRG"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ABT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ABT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "XOM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "XOM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CVX：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CVX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NEE：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "NEE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "DUK：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "DUK"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "PM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "O：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "O"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "VZ：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "VZ"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CAT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CAT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "DE：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "DE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GE：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "GE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ETN：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ETN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GEV：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "GEV"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMD：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "AMD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ANET：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ANET"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PLTR：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "PLTR"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CRWD：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CRWD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "APP：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "APP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "HOOD：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "HOOD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ALAB：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ALAB"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TXN：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "TXN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "QCOM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "QCOM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMAT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "AMAT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LRCX：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "LRCX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NVDA：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "NVDA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TSM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "TSM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MU：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MU"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LITE：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "LITE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TSLA：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "TSLA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "SPCX：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "SPCX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "COHR：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "COHR"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "RDDT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "RDDT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "VRT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "VRT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CDNS：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CDNS"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "KLAC：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "KLAC"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "FTNT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "FTNT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NOW：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "NOW"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MCO：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MCO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MSCI：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "MSCI"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CTAS：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CTAS"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ROP：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ROP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PH：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "PH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "FAST：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "FAST"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CPRT：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "CPRT"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "CPRT经营复核仅覆盖2026-07-31，最新财报2026-10-31尚待经营复核",
           "affected": "CPRT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADSK：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ADSK"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JBL：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "JBL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LIN：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "LIN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "WM：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "WM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "APH：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "APH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ODFL：priceAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；returnAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；riskAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；valuationAsOf 来源返回 2026-12-11，早于已发布的 2026-12-14；保留上一版",
+          "affected": "ODFL"
         }
       ],
       "status": "unverified"
@@ -177,7 +1299,7 @@
         {
           "code": "fx_risk_incomplete",
           "severity": "warning",
-          "message": "完整人民币日风险缺少实际汇率（2025-04-21、2026-12-14）；未沿用美元风险或填补汇率",
+          "message": "完整人民币日风险缺少实际汇率（2025-04-21）；未沿用美元风险或填补汇率",
           "affected": [
             "标普500指数",
             "SPY",
