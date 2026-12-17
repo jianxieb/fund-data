@@ -1,12 +1,12 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-17T02:24:58+00:00",
-  "asOf": "2026-12-17",
+  "checkedAt": "2026-12-17T21:08:08+00:00",
+  "asOf": "2026-12-18",
   "status": "unverified",
   "summary": {
     "errors": 0,
     "warnings": 7,
-    "unverified": 6
+    "unverified": 7
   },
   "datasets": [
     {
@@ -19,8 +19,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004848：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-11",
-          "affected": "fund:004848"
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-15",
+          "affected": "158042"
         },
         {
           "code": "source_refresh_retained",
@@ -34,10 +34,10 @@ var DATA_QUALITY={
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "dateRange": [
-        "2026-12-15",
-        "2026-12-15"
+        "2026-12-16",
+        "2026-12-16"
       ],
       "records": 46,
       "issues": [
@@ -100,10 +100,10 @@ var DATA_QUALITY={
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "dateRange": [
-        "2026-12-16",
-        "2026-12-16"
+        "2026-12-17",
+        "2026-12-17"
       ],
       "records": 79,
       "issues": [
@@ -122,6 +122,12 @@ var DATA_QUALITY={
         {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
+          "message": "DE经营复核仅覆盖2026-08-02，最新财报2026-11-01尚待经营复核",
+          "affected": "DE"
+        },
+        {
+          "code": "overseas_business_review_pending",
+          "severity": "unverified",
           "message": "CPRT经营复核仅覆盖2026-07-31，最新财报2026-10-31尚待经营复核",
           "affected": "CPRT"
         }
@@ -131,10 +137,10 @@ var DATA_QUALITY={
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "dateRange": [
-        "2026-12-16",
-        "2026-12-16"
+        "2026-12-17",
+        "2026-12-17"
       ],
       "records": 41,
       "issues": [
@@ -188,10 +194,10 @@ var DATA_QUALITY={
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "dateRange": [
         "2026-12-04",
-        "2026-12-16"
+        "2026-12-17"
       ],
       "records": 1577,
       "issues": [
@@ -3038,10 +3044,10 @@ var DATA_QUALITY={
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "dateRange": [
-        "2026-12-16",
-        "2026-12-16"
+        "2026-12-17",
+        "2026-12-17"
       ],
       "records": 13,
       "issues": [
@@ -3059,10 +3065,10 @@ var DATA_QUALITY={
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "dateRange": [
         "2026-12-04",
-        "2026-12-16"
+        "2026-12-17"
       ],
       "records": 1807,
       "issues": [],
