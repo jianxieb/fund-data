@@ -34,7 +34,7 @@
     return '<div class="event-menu-field"><span>' + esc(label) + '</span>' +
       selectMenu(id, label, choices, value, 'event-study-menu', 'event-study-choice') + '</div>';
   }
-  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
+  const years = [1, 2, 3, 5, 10], titles = { overview: '研究总览', indices: '指数观察', 'holding-period': '持有期研究', 'condition-study': '行情条件后表现', 'midterm-study': '中期选举后表现', 'ma-study': '均线穿越后表现', 'ma-story': '均线剧情', 'global-finance': '金融传导', 'financial-events': '历史事件', funds: '基金研究', stocks: '个股深入', reports: '深入报告', 'buy-location': '投资渠道', 'money-flow': '跨境资金', portfolio: '组合模拟', 'return-comparison':'收益对比', quality: '数据与方法' };
   const funds = M.dedupeFunds(window.FUNDS, window.EXTRA);
   const policy = window.SCREEN_POLICY || { shortlist: [], byCode: {}, rules: [], counts: {} };
   const VIEW = 'changheng.research-view.v2';
@@ -169,7 +169,7 @@
       ['holding-period', '', '持有期与买入时点', '换个月份买入，持有同样久，看看历史结果差多少。', '04', '时间与回报', '1 / 2 / 3 / 5 / 10年', '回报分布 / 亏损月份']
     ];
     const followups = [
-      ['condition-study', 'MARKET EVENT STUDIES', '事件后表现', '按近期涨跌、回撤、均线、VIX 与大跌后的收复情况匹配历史行情，并比较美国中期选举和均线穿越之后的收益与回撤。', ['行情条件', '大跌与收复', '美国中期选举', '均线穿越']],
+      ['condition-study', 'MARKET EVENT STUDIES', '事件后表现', '按近期涨跌、回撤、均线、VIX 与大跌后的收复情况匹配历史行情，并比较美国中期选举和均线穿越之后的收益与回撤。', ['行情条件', '大跌与收复', '美国中期选举', '均线穿越', '均线剧情']],
       ['financial-events', 'HISTORICAL EVENTS', '历史事件', '沿时间线观察重大事件的市场结果，分析政策、信用与能源冲击的传导。', ['16个历史阶段', '实际收益叠图', '事件后回报']],
       ['global-finance', 'GLOBAL FINANCE', '金融传导', '从美元、通胀与利率出发，理解政策怎样影响黄金、债券、股票与生活。', ['传导关系', '政策现场', '计算实验']],
       ['funds', 'FUND RESEARCH', '基金研究', '中国内地公募基金的多年回报、经理任期、费用与回撤。', ['主动权益', '红利与债券', '指数基金']],
@@ -189,13 +189,14 @@
       annual: state.annual, setAnnual: value => { state.annual = value; savePrefs(); render(); } });
   }
   function eventStudyHead(...args) {
-    const links = [['condition-study','行情条件'],['midterm-study','美国中期选举'],['ma-study','均线穿越']].map(([route,label]) =>
+    const links = [['condition-study','行情条件'],['midterm-study','美国中期选举'],['ma-study','均线穿越'],['ma-story','均线剧情']].map(([route,label]) =>
       '<a href="#' + route + '"' + (state.route === route ? ' aria-current="page"' : '') + '>' + label + '</a>').join('');
     return head(...args) + '<nav class="event-study-nav" aria-label="事件类型">' + links + '</nav>';
   }
   function conditionStudy() { return window.ChanghengConditionStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download, toast }); }
   function midtermStudy() { return window.ChanghengMidtermStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download }); }
   function maStudy() { return window.ChanghengMAStudy.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle, download }); }
+  function maStory() { return window.ChanghengMAStory.view({ head:eventStudyHead, menu:eventStudyMenu, render, openModal, modalTitle }); }
   function financialEvents() { return window.ChanghengFinancialEvents.view({ head, render }); }
   function returnComparison() { return window.ChanghengReturnComparison.view({ head, render, download, annual:state.annual, annualControl }); }
   function portfolio() {
@@ -762,10 +763,10 @@
     }
   }
   function render() {
-    const renderers = { overview: home, indices, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
+    const renderers = { overview: home, indices, 'holding-period': holdingPeriod, 'condition-study': conditionStudy, 'midterm-study': midtermStudy, 'ma-study': maStudy, 'ma-story': maStory, 'global-finance': globalFinance, 'financial-events': financialEvents, funds: fundView, stocks, reports: reportsView, 'buy-location': buyLocation, 'money-flow': moneyFlow, portfolio, 'return-comparison':returnComparison, quality };
     const focus = captureFocus(document.activeElement);
     document.title = '长衡 · ' + (state.route === 'overview' ? '全球投资研究工作台' : titles[state.route]);
-    $$('[data-route]').forEach(a => { const active = a.dataset.route === (state.route === 'reports' ? 'stocks' : ['midterm-study','ma-study'].includes(state.route) ? 'condition-study' : state.route); a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('[data-route]').forEach(a => { const active = a.dataset.route === (state.route === 'reports' ? 'stocks' : ['midterm-study','ma-study','ma-story'].includes(state.route) ? 'condition-study' : state.route); a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('#main').className = 'page-' + state.route;
     lazyLists.clear();
     $('#main').innerHTML = renderers[state.route]();
@@ -813,7 +814,7 @@
       const menu = button.closest('.event-study-menu'), trigger = menu.querySelector('summary');
       menu.open = false;
       trigger.focus({preventScroll:true});
-      const study = { 'condition-study':window.ChanghengConditionStudy, 'midterm-study':window.ChanghengMidtermStudy, 'ma-study':window.ChanghengMAStudy }[state.route];
+      const study = { 'condition-study':window.ChanghengConditionStudy, 'midterm-study':window.ChanghengMidtermStudy, 'ma-study':window.ChanghengMAStudy, 'ma-story':window.ChanghengMAStory }[state.route];
       if (study) study.choose(trigger.id.slice(3), val);
       return;
     }
