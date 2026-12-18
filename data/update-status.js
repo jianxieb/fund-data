@@ -3,7 +3,7 @@ var UPDATE_STATUS={
   "datasets": {
     "funds": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:41:29+00:00",
+      "attemptedAt": "2026-12-18T00:35:00+00:00",
       "asOf": "2026-12-16",
       "records": 46,
       "requested": 46,
@@ -12,11 +12,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 35.76
+        "seconds": 27.94
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:41:29+00:00",
+        "attemptedAt": "2026-12-18T00:35:00+00:00",
         "asOf": "2026-12-16",
         "records": 46,
         "requested": 46,
@@ -25,61 +25,61 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 35.76
+          "seconds": 27.94
         }
       }
     },
     "indices": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:41:50+00:00",
+      "attemptedAt": "2026-12-18T00:35:01+00:00",
       "exitCode": 0,
-      "seconds": 56.61,
+      "seconds": 28.59,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:41:50+00:00",
+        "attemptedAt": "2026-12-18T00:35:01+00:00",
         "exitCode": 0,
-        "seconds": 56.61,
+        "seconds": 28.59,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "screening": {
       "status": "checked",
-      "attemptedAt": "2026-12-17T23:42:35+00:00",
+      "attemptedAt": "2026-12-18T00:35:50+00:00",
       "exitCode": 0,
-      "seconds": 1.46,
+      "seconds": 1.56,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2026-12-17T23:42:35+00:00",
+        "attemptedAt": "2026-12-18T00:35:50+00:00",
         "exitCode": 0,
-        "seconds": 1.46,
+        "seconds": 1.56,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "quality": {
       "status": "checked",
-      "attemptedAt": "2026-12-17T23:42:46+00:00",
+      "attemptedAt": "2026-12-18T00:36:03+00:00",
       "exitCode": 0,
-      "seconds": 0.55,
+      "seconds": 0.59,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2026-12-17T23:42:46+00:00",
+        "attemptedAt": "2026-12-18T00:36:03+00:00",
         "exitCode": 0,
-        "seconds": 0.55,
+        "seconds": 0.59,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "research_funds": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:35+00:00",
+      "attemptedAt": "2026-12-18T00:35:50+00:00",
       "records": 395,
       "asOf": "2026-12-17",
       "failures": {},
@@ -88,11 +88,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 1.41
+        "seconds": 1.42
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:35+00:00",
+        "attemptedAt": "2026-12-18T00:35:50+00:00",
         "records": 395,
         "asOf": "2026-12-17",
         "failures": {},
@@ -101,13 +101,13 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 1.41
+          "seconds": 1.42
         }
       }
     },
     "portfolio": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:32+00:00",
+      "attemptedAt": "2026-12-18T00:35:47+00:00",
       "records": 1807,
       "total": 1807,
       "available": 1807,
@@ -121,11 +121,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 42.04
+        "seconds": 45.22
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:32+00:00",
+        "attemptedAt": "2026-12-18T00:35:47+00:00",
         "records": 1807,
         "total": 1807,
         "available": 1807,
@@ -139,38 +139,46 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 42.04
+          "seconds": 45.22
         }
       }
     },
     "overseas_stocks": {
-      "status": "failed",
-      "attemptedAt": "2026-12-17T23:40:56+00:00",
-      "exitCode": 1,
-      "seconds": 3.37,
-      "message": "Yahoo公开报价会话三次建立失败（HTTPError）\n",
-      "error": "Yahoo公开报价会话三次建立失败（HTTPError）",
+      "status": "success",
+      "attemptedAt": "2026-12-18T00:35:01+00:00",
+      "asOf": "2026-12-17",
+      "records": 79,
+      "metadataWarnings": [],
+      "message": "发行人、股票类型、币种及上市历史已核对；财报与估值分别标注日期。",
       "mode": "online",
+      "execution": {
+        "exitCode": 0,
+        "seconds": 28.93
+      },
       "lastOnlineAttempt": {
-        "status": "failed",
-        "attemptedAt": "2026-12-17T23:40:56+00:00",
-        "exitCode": 1,
-        "seconds": 3.37,
-        "message": "Yahoo公开报价会话三次建立失败（HTTPError）\n",
-        "error": "Yahoo公开报价会话三次建立失败（HTTPError）",
-        "mode": "online"
+        "status": "success",
+        "attemptedAt": "2026-12-18T00:35:01+00:00",
+        "asOf": "2026-12-17",
+        "records": 79,
+        "metadataWarnings": [],
+        "message": "发行人、股票类型、币种及上市历史已核对；财报与估值分别标注日期。",
+        "mode": "online",
+        "execution": {
+          "exitCode": 0,
+          "seconds": 28.93
+        }
       }
     },
     "fund_actions": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:36+00:00",
+      "attemptedAt": "2026-12-18T00:35:51+00:00",
       "exitCode": 0,
       "seconds": 0.1,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:36+00:00",
+        "attemptedAt": "2026-12-18T00:35:51+00:00",
         "exitCode": 0,
         "seconds": 0.1,
         "mode": "online",
@@ -179,95 +187,105 @@ var UPDATE_STATUS={
     },
     "etf_distributions": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:42+00:00",
+      "attemptedAt": "2026-12-18T00:35:52+00:00",
       "exitCode": 0,
-      "seconds": 6.39,
+      "seconds": 1.52,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:42+00:00",
+        "attemptedAt": "2026-12-18T00:35:52+00:00",
         "exitCode": 0,
-        "seconds": 6.39,
+        "seconds": 1.52,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "return_indices": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:37+00:00",
+      "attemptedAt": "2026-12-18T00:35:52+00:00",
       "exitCode": 0,
-      "seconds": 1.08,
+      "seconds": 1.02,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:37+00:00",
+        "attemptedAt": "2026-12-18T00:35:52+00:00",
         "exitCode": 0,
-        "seconds": 1.08,
+        "seconds": 1.02,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "financial_events": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:44+00:00",
+      "attemptedAt": "2026-12-18T00:36:02+00:00",
       "exitCode": 0,
-      "seconds": 2.35,
+      "seconds": 1.79,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:44+00:00",
+        "attemptedAt": "2026-12-18T00:36:02+00:00",
         "exitCode": 0,
-        "seconds": 2.35,
+        "seconds": 1.79,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "bank_fx": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:38+00:00",
+      "attemptedAt": "2026-12-18T00:36:00+00:00",
       "exitCode": 0,
-      "seconds": 2.51,
+      "seconds": 9.23,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:38+00:00",
+        "attemptedAt": "2026-12-18T00:36:00+00:00",
         "exitCode": 0,
-        "seconds": 2.51,
+        "seconds": 9.23,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "crossborder": {
-      "status": "success",
-      "attemptedAt": "2026-12-17T23:42:40+00:00",
+      "status": "partial",
+      "attemptedAt": "2026-12-18T00:35:55+00:00",
       "records": 305,
-      "historyFailures": {},
+      "historyFailures": {
+        "158042": {
+          "error": "成交价历史：行情观测不足：158042.SZ",
+          "asOf": "2026-12-16"
+        }
+      },
       "message": "净值复用已发布且哈希核对的曲线；成交价失败保留原同期比较及日期。",
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 4.76
+        "seconds": 4.14
       },
       "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2026-12-17T23:42:40+00:00",
+        "status": "partial",
+        "attemptedAt": "2026-12-18T00:35:55+00:00",
         "records": 305,
-        "historyFailures": {},
+        "historyFailures": {
+          "158042": {
+            "error": "成交价历史：行情观测不足：158042.SZ",
+            "asOf": "2026-12-16"
+          }
+        },
         "message": "净值复用已发布且哈希核对的曲线；成交价失败保留原同期比较及日期。",
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 4.76
+          "seconds": 4.14
         }
       }
     },
     "fund_batch": {
       "status": "partial",
-      "attemptedAt": "2026-12-17T23:40:53+00:00",
+      "attemptedAt": "2026-12-18T00:34:32+00:00",
       "mode": "online",
       "records": 1683,
       "requested": 1690,
@@ -283,7 +301,7 @@ var UPDATE_STATUS={
       "message": "批量取得最新净值及其原日期；缺项基金使用独立历史接口",
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2026-12-17T23:40:53+00:00",
+        "attemptedAt": "2026-12-18T00:34:32+00:00",
         "mode": "online",
         "records": 1683,
         "requested": 1690,
@@ -301,16 +319,16 @@ var UPDATE_STATUS={
     },
     "benchmark_sync": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:33+00:00",
+      "attemptedAt": "2026-12-18T00:35:48+00:00",
       "exitCode": 0,
-      "seconds": 1.51,
+      "seconds": 1.54,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:33+00:00",
+        "attemptedAt": "2026-12-18T00:35:48+00:00",
         "exitCode": 0,
-        "seconds": 1.51,
+        "seconds": 1.54,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
@@ -333,33 +351,33 @@ var UPDATE_STATUS={
     },
     "benchmark_valuations": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:36+00:00",
+      "attemptedAt": "2026-12-18T00:35:52+00:00",
       "exitCode": 0,
-      "seconds": 0.69,
+      "seconds": 0.95,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:36+00:00",
+        "attemptedAt": "2026-12-18T00:35:52+00:00",
         "exitCode": 0,
-        "seconds": 0.69,
+        "seconds": 0.95,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "portfolio_stress": {
       "status": "failed",
-      "attemptedAt": "2026-12-17T23:42:36+00:00",
+      "attemptedAt": "2026-12-18T00:35:51+00:00",
       "exitCode": 1,
-      "seconds": 0.39,
+      "seconds": 0.51,
       "message": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history\n",
       "error": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history",
       "mode": "online",
       "lastOnlineAttempt": {
         "status": "failed",
-        "attemptedAt": "2026-12-17T23:42:36+00:00",
+        "attemptedAt": "2026-12-18T00:35:51+00:00",
         "exitCode": 1,
-        "seconds": 0.39,
+        "seconds": 0.51,
         "message": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history\n",
         "error": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history",
         "mode": "online"
@@ -367,36 +385,36 @@ var UPDATE_STATUS={
     },
     "drop_highs": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:45+00:00",
+      "attemptedAt": "2026-12-18T00:36:02+00:00",
       "exitCode": 0,
-      "seconds": 0.94,
+      "seconds": 0.61,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:45+00:00",
+        "attemptedAt": "2026-12-18T00:36:02+00:00",
         "exitCode": 0,
-        "seconds": 0.94,
+        "seconds": 0.61,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "condition_vix": {
       "status": "success",
-      "attemptedAt": "2026-12-17T23:42:36+00:00",
+      "attemptedAt": "2026-12-18T00:35:51+00:00",
       "exitCode": 0,
-      "seconds": 0.31,
+      "seconds": 0.35,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-17T23:42:36+00:00",
+        "attemptedAt": "2026-12-18T00:35:51+00:00",
         "exitCode": 0,
-        "seconds": 0.31,
+        "seconds": 0.35,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     }
   },
-  "checkedAt": "2026-12-17T23:42:46+00:00"
+  "checkedAt": "2026-12-18T00:36:03+00:00"
 };
