@@ -53,6 +53,7 @@
     '进行中': 'In progress',
     '待触发': 'Not yet triggered',
     '停在这一步已 {0} 个交易日。接下来先发生哪个：': 'At this step for {0} trading {0?day:days}. Which comes first next:',
+    '今天刚进入这一步。接下来先发生哪个：': 'Reached this step today. Which comes first next:',
     '收盘距触发 {0}% · 历史 {1}%': 'close {0}% from the trigger · past {1}%',
     '还剩 {0} 个交易日 · 历史 {1}%': '{0} trading {0?day:days} left · past {1}%',
     '历史 {0}%': 'past {0}%',

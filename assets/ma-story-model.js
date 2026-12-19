@@ -305,10 +305,10 @@
     const latest = stories.at(-1) || null;
     const watch = line.watch(F);
     if (watch.eligible) watch.buckets = Object.fromEntries(features.map(feature => [feature.id, bucketOf(feature, watch.features[feature.id])]));
-    if (latest?.open?.node === root) latest.buckets = Object.fromEntries(line.features.map(feature => {
-      const summary = features.find(f => f.id === feature.id);
-      return [feature.id, bucketOf(summary, feature.value(F, latest.start))];
-    }));
+    if (latest?.open?.node === root) {
+      latest.readings = Object.fromEntries(line.features.map(feature => [feature.id, feature.value(F, latest.start)]));
+      latest.buckets = Object.fromEntries(features.map(feature => [feature.id, bucketOf(feature, latest.readings[feature.id])]));
+    }
     return { id:line.id, tab:line.tab, question:line.question, root, nodes, stories, latest, watch, features };
   }
 

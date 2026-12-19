@@ -141,19 +141,26 @@
       return '<li><span>'+esc(child.label)+'</span><small>'+(need == null ? '历史 '+share(p) : '收盘距触发 '+pct(need)+' · 历史 '+share(p))+'</small></li>';
     }).join('');
   }
+  // The first-branch shares among past starts whose reading fell in the same group.
+  function groupHint(L,value,bucket,prefix) {
+    const [first] = L.features, row = bucket == null || bucket < 0 ? null : first.rows[bucket];
+    if (!row || !row.n) return '';
+    const reading = first.unit === 'days' ? value+' 个交易日' : prefix+pct(value).replace('+','');
+    return '<p class="ms-hint"><span>'+esc(first.label)+'</span><b>'+reading+'</b></p><p class="ms-hint">历史上同一档（'+esc(row.label)+'）共 '+row.n+' 次，接下来：</p><ul class="ms-next">'+
+      L.root.children.filter(visible).map(b => '<li><span>'+esc(b.label)+'</span><small>'+share(row.shares[b.id])+'</small></li>').join('')+'</ul>';
+  }
   function lineStatus(L) {
     const latest = L.latest, watch = L.watch;
     if (latest?.open) {
-      const {node,at} = latest.open;
+      const {node,at} = latest.open, first = L.features[0];
       return {kind:'open',tag:'进行中',text:pathLine(latest)+
-        '<p class="ms-wait">停在这一步已 '+(F.n-1-at)+' 个交易日。接下来先发生哪个：</p><ul class="ms-next">'+nextItems(node,at)+'</ul>'};
+        '<p class="ms-wait">'+(F.n-1 === at ? '今天刚进入这一步。接下来先发生哪个：' : '停在这一步已 '+(F.n-1-at)+' 个交易日。接下来先发生哪个：')+'</p><ul class="ms-next">'+nextItems(node,at)+'</ul>'+
+        (node === L.root && latest.readings ? groupHint(L,latest.readings[first.id],latest.buckets[first.id],'') : '')};
     }
     if (watch.eligible) {
-      const [first] = L.features, bucket = watch.buckets[first.id], row = bucket == null || bucket < 0 ? null : first.rows[bucket];
-      const branches = L.root.children.filter(visible);
+      const [first] = L.features;
       return {kind:'watch',tag:'待触发',text:'<p class="ms-wait">收盘'+(watch.needPct > 0 ? '站上' : '跌破')+' MA'+watch.line+' 即进入，还差 '+pct(watch.needPct)+'。</p>'+
-        (row && row.n ? '<p class="ms-hint"><span>'+esc(first.label)+'</span><b>约 '+pct(watch.features[first.id]).replace('+','')+'</b></p><p class="ms-hint">历史上同一档（'+esc(row.label)+'）共 '+row.n+' 次，接下来：</p><ul class="ms-next">'+
-          branches.map(b => '<li><span>'+esc(b.label)+'</span><small>'+share(row.shares[b.id])+'</small></li>').join('')+'</ul>' : '')};
+        groupHint(L,watch.features[first.id],watch.buckets[first.id],'约 ')};
     }
     return {kind:'ended',tag:'最近一次',text:latest ? pathLine(latest)+'<p class="ms-wait">'+esc(watch.reason)+'</p>' : '<p class="ms-wait">没有历史事件</p>'};
   }
