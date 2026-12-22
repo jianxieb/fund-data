@@ -313,12 +313,14 @@
   // usable: the card shows how far it has got and fills in when the result is ready. The verdicts do not depend on the
   // lookbacks typed on the page, so one run serves all of them; a run covers the page's horizons, and the model keeps each
   // situation's horizons, so adding one judges only that one. The last few runs left part way for other settings keep
-  // their place, so coming back picks up where they stopped.
+  // their place, so coming back picks up where they stopped. When only the way nearby days count has changed, the card on
+  // screen stays, dimmed, until the new one is ready, so the page does not jump under the control just pressed.
   function cardFor(key) {
-    const id = [key, st.era, st.horizons.join(','), ref].join('|');
+    const base = [key, st.era, st.horizons.join(','), ref].join('|'), id = base + '|' + st.gap;
     let entry = cards.get(id);
-    if (!entry) cards.set(id, entry = { main:null, run:null, token:null, done:0, total:0 });
-    if (!entry.main && queued !== id) runCard(id, entry, data, { ref, era:st.era, horizons:st.horizons });
+    if (!entry) cards.set(id, entry = { base, main:null, held:null, run:null, token:null, done:0, total:0 });
+    if (!entry.main && card !== entry) entry.held = card?.base === base ? card.main || card.held : null;
+    if (!entry.main && queued !== id) runCard(id, entry, data, { ref, gap:st.gap, era:st.era, horizons:st.horizons });
     return entry;
   }
   function runCard(id, entry, view, options) {
@@ -346,7 +348,7 @@
         setTimeout(slice, 0);
         return;
       }
-      Object.assign(entry, { main:step.value, run:null, done:0, total:0 });
+      Object.assign(entry, { main:step.value, held:null, run:null, done:0, total:0 });
       queued = null;
       redraw();
     };
@@ -405,15 +407,16 @@
     if (slot?.refreshMissing) return '<p class="cs-basis-note" role="status">最高价最近一次更新失败，沿用截至 ' + slot.history.asOf + ' 的数据。</p>';
     return '';
   }
-  // Nearby matching days either count one by one or merge into one segment; merging returns to the last window used.
-  function spacing() {
+  // Nearby matching days either count one by one or merge into one segment; merging returns to the last window used. The
+  // same setting is offered on the card of the reference date and beside the match count: `id` tells the two apart.
+  function spacing(id = 'cs-gap') {
     const merge = st.gap > 1;
-    const option = (gap, text, on) => '<button type="button" class="' + (on ? 'active' : '') + '" data-cs-gap="' + gap + '" aria-pressed="' + on + '">' + text + '</button>';
-    return '<div class="cs-spacing"><span id="cs-gap-label">相近满足日</span><div class="segmented" role="group" aria-labelledby="cs-gap-label">' +
-      option(1, '每天单独计', !merge) + option(merge ? st.gap : lastMerge, '合并为一段', merge) + '</div>' +
+    const option = (key, gap, text, on) => '<button type="button" id="' + id + '-' + key + '" class="' + (on ? 'active' : '') + '" data-cs-gap="' + gap + '" aria-pressed="' + on + '">' + text + '</button>';
+    return '<div class="cs-spacing"><span id="' + id + '-label">相近满足日</span><div class="segmented" role="group" aria-labelledby="' + id + '-label">' +
+      option('each', 1, '每天单独计', !merge) + option('merge', merge ? st.gap : lastMerge, '合并为一段', merge) + '</div>' +
       // The window stays in place while each day counts on its own, greyed out; picking one merges again.
       '<span class="cs-gap-menu' + (merge ? '' : ' is-idle') + '"' + (merge ? '' : ' title="选择后改为合并为一段"') + '>' +
-      H.menu('cs-gap', '合并范围', C.gaps.filter(g => g > 1).map(g => [String(g), g + ' 个交易日内 · ' + waitTerms[g]]), String(merge ? st.gap : lastMerge)) + '</span></div>';
+      H.menu(id, '合并范围', C.gaps.filter(g => g > 1).map(g => [String(g), g + ' 个交易日内 · ' + waitTerms[g]]), String(merge ? st.gap : lastMerge)) + '</span></div>';
   }
   function fitNote() {
     const n = Object.keys(result.conditions).length;
@@ -601,8 +604,9 @@
         '例如大跌后第 20 个交易日与第 12 至 30 个交易日比较，VIX 30 与 26 至 35 比较；均线另分上升和下降。这些范围随这一天的读数而定，只跟踪，不再判断是否少见。',
       '少见情形只列这一天碰上的、历史上不到 ' + o.rare * 100 + '% 的交易日才有的情形。更常见的情形，例如回撤 5%–10%、总统任期第 2 年，占了历史的一大块，之后的表现本就接近全部交易日，不列出。',
       '情形和整数门槛事先定好，取这一天达到的最高一档，例如当日涨 6.9% 记为「当日涨 5% 以上」，在 200 日均线下方 9 个交易日后升破记为「下方 5 个交易日以上」；挑选不看之后的涨跌。',
-      '每项把历史上处在同样情形的每个交易日与全部交易日比较：之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
-      '互不重叠的时期不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
+      (st.gap > 1 ? '每项把历史上处在同样情形的交易日按「相近满足日」合并：' + st.gap + ' 个交易日内的并为一段，只从首日起算，再与全部交易日比较：' :
+        '每项把历史上处在同样情形的每个交易日与全部交易日比较：') + '之后涨跌的中位数，以及自' + anchorName() + '最大跌幅的中位数，期限与结果表相同。',
+      '互不重叠的时期（首日至少相隔一个期限）不到 ' + o.minPeriods + ' 段时不下结论，记为「看不清」，下方注明有几段。否则把这些交易日整体平移到历史上别处 ' + count(o.shifts) + ' 次（彼此间隔不变），差别这么大的不到 ' +
         Math.round(o.alpha * o.shifts) + ' 次才算明显不同；不明显时，差别在全部交易日四分位距的 ' + o.margin * 100 + '% 以内记为「差不多」，更大记为「看不清」。']);
   }
   // How far under the line a zone situation reaches, and how much of a drop it has won back: the ranges around the day's
@@ -750,18 +754,20 @@
   // A situation's two rows: the median result with its up share and verdict, then the median deepest close below the
   // start with its verdict. Each horizon has two columns: the number under the horizon's heading, with the up share below
   // it, and the verdict beside it, with the number of separate periods below it when there are too few to tell. A
-  // situation that follows a big drop names that drop under its name.
-  function eventRows(name, cells, horizons, use, note = '') {
-    const n = Math.max(...horizons.map(h => cells[h].n));
+  // situation that follows a big drop names that drop under its name. With nearby days merged (`merge`), the samples are
+  // segments, named beside the days they hold.
+  function eventRows(name, cells, horizons, use, note = '', merge = false) {
+    const most = horizons.map(h => cells[h]).reduce((a, b) => b.n > a.n ? b : a);
+    const size = (merge && most.n ? count(most.n) + ' 段 · ' + count(most.days) : count(most.n)) + ' 天';
     const cell = (h, kind) => {
       const c = cells[h], j = c[kind];
       if (!c.n) return '<td class="cs-ev-num">' + (kind === 'ret' ? '—' : '') + '</td><td class="cs-ev-mark">' + (kind === 'ret' ? '<small>无历史</small>' : '') + '</td>';
-      const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>' + c.periods + ' 段</small>' : '';
+      const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>不重叠 ' + c.periods + ' 段</small>' : '';
       const up = kind === 'ret' ? '<small>上涨 ' + Math.round(c.upPct) + '%</small>' : '';
       return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + (j ? tag(kind, j.verdict) : '') + few + '</td>';
     };
     const base = use ? '' : ' is-base';
-    return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + note + '<small>' + count(n) + ' 天</small>' + (use || '') + '</th>' +
+    return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + note + '<small>' + size + '</small>' + (use || '') + '</th>' +
       '<td class="cs-ev-what">涨跌中位数</td>' + horizons.map(h => cell(h, 'ret')).join('') + '</tr>' +
       '<tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchorName() + '最大跌幅</td>' + horizons.map(h => cell(h, 'dip')).join('') + '</tr>';
   }
@@ -776,16 +782,17 @@
     return notes.map(n => '<p class="cs-ev-note">' + n + '。</p>').join('');
   }
   // The situations of the reference close, each beside every counted day at the same horizons: those followed every day,
-  // then the rare ones, each group under its own heading. `entry` holds the run as it stands.
+  // then the rare ones, each group under its own heading. `entry` holds the run as it stands. The control for nearby days
+  // sits on the card: it sets how the card and the results count.
   function eventPanel(entry) {
-    const s = entry.main, date = data.dates[ref];
+    const s = entry.main || entry.held, date = data.dates[ref];
     let body;
     if (!s) body = '<p class="cs-ev-wait" role="status">正在查找 ' + date + ' 收盘的持续跟踪与少见情形…</p>' + meter(entry);
     else if (!s.tracked.length && !s.events.length) body = '<p class="cs-ev-wait" role="status">' + date + ' 收盘' + unfollowed(s) + '，也没有碰上历史上少见的情形。</p>' + eventGaps(s);
     else {
       const span = 2 + 2 * s.horizons.length;
       const rows = list => list.map(e => eventRows(esc(eventName(e)), e.cells, s.horizons, situationActions(e),
-        fallNote(e.fall) + stayNote(e.stay) + spellNote(e, s.track) + pairNote(e.pair))).join('');
+        fallNote(e.fall) + stayNote(e.stay) + spellNote(e, s.track) + pairNote(e.pair), s.gap > 1)).join('');
       const group = (title, note, list, none) => '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' +
         (list.length ? rows(list) : '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
       body = eventSummary(s) + eventGaps(s) + '<div class="ds-scroll"><table class="cs-ev-table"><thead><tr><th scope="col">情形</th><th scope="col"><span class="cs-ev-hidden">比较</span></th>' +
@@ -794,8 +801,9 @@
         group('持续跟踪', followNote(s.track), s.tracked, unfollowed(s) + '。') +
         group('少见情形', '历史上不到 ' + s.rare * 100 + '% 的交易日才有', s.events, '没有碰上历史上少见的情形。') + '</table></div>';
     }
-    return '<section class="cs-ev' + (s ? '' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !s + '"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>' +
-      eventInfo() + '<p>' + date + ' 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现</p></div>' + body + '</section>';
+    return '<section class="cs-ev' + (entry.main ? '' : s ? ' is-stale' : ' is-pending') + '" aria-labelledby="cs-ev-title" aria-busy="' + !entry.main + '"><div class="cs-ev-head"><div class="cs-ev-title">' +
+      '<h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>' + eventInfo() + '<p>' + date + ' 收盘需要持续跟踪的情形和少见情形，与全部交易日比较之后的表现</p></div>' +
+      spacing('cs-ev-gap') + '</div>' + body + '</section>';
   }
   function conditionPanel() {
     const date = ref === null ? null : data.dates[ref], n = Object.keys(result.conditions).length, merged = n ? result.matchingDays - result.episodes.length : 0;
@@ -1053,7 +1061,7 @@
       '<p>设了参照日时，「这一天的持续跟踪与少见情形」每天列出收盘所处的 200 日均线下方区域、距 252 日最高收盘 10% 以上的回撤、22 以上的 VIX、30 以下的 14 日 RSI、尚未收复的大跌（单日跌幅历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有）' +
         '和 21 个交易日内接连两次这样的大跌，与读数在这一天 0.6 至 1.5 倍以内的历史交易日比较；' +
         '另列这一天碰上的、历史上不到 ' + C.eventDefaults.rare * 100 + '% 的交易日才有的情形：门槛为事先定好的整数档，取达到的最高一档，不看之后的涨跌。' +
-        '每项与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 ' + C.eventDefaults.minPeriods + ' 段时不下结论，否则把同样这些交易日整体平移到历史上别处 ' +
+        '每项按「相近满足日」的选择计数，与全部交易日比较所选期限的涨跌中位数和最大跌幅；互不重叠的时期不到 ' + C.eventDefaults.minPeriods + ' 段时不下结论，否则把同样这些交易日整体平移到历史上别处 ' +
         count(C.eventDefaults.shifts) + ' 次，差别有这么大的不到 ' + Math.round(C.eventDefaults.alpha * C.eventDefaults.shifts) + ' 次才算明显不同。</p>' +
       '<p>结果描述历史样本，不代表下一次的概率；样本少时，范围稍变就可能明显改变结果。</p>' +
       '<p><a href="https://finance.yahoo.com/quote/' + encodeURIComponent(markets[st.market][1]) + '/history/" target="_blank" rel="noopener noreferrer">指数历史收盘 ↗</a> · ' +
@@ -1102,7 +1110,8 @@
   function choose(k, v) {
     const next = readState();
     if (k === 'market' && Object.hasOwn(markets, v)) next.market = v;
-    else if (k === 'gap' && C.validGap(Number(v))) next.gap = Number(v);
+    // The merge window is offered beside the match count and on the card.
+    else if ((k === 'gap' || k === 'ev-gap') && C.validGap(Number(v))) next.gap = Number(v);
     else if (k === 'era' && C.validEra(v)) next.era = v;
     else if (k === 'basis' && Object.hasOwn(basisNames, v)) next.basis = v;
     else if (k === 'wait' && v === 'custom') { askWait(); return; }
@@ -1111,7 +1120,10 @@
     write(next);
   }
   // The listed situation a button names.
-  const situation = key => card?.main && [...card.main.tracked, ...card.main.events].find(x => x.key === key);
+  const situation = key => {
+    const s = card?.main || card?.held;
+    return s && [...s.tracked, ...s.events].find(x => x.key === key);
+  };
   // A situation's ranges replace the page's conditions as typed ones, with the lookbacks it needs; pressed again, it is
   // taken out.
   function applySituation(key) {

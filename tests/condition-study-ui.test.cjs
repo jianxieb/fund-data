@@ -734,7 +734,7 @@ test('nearby matching days merge into one segment by default, shown in the count
   const e = r.episodes.slice(0, 15).find(x => x.merged.length);
   assert.ok(e, 'the first page needs a segment with merged days');
   assert.ok(html.includes('<span id="cs-gap-label">相近满足日</span><div class="segmented" role="group" aria-labelledby="cs-gap-label">' +
-    '<button type="button" class="" data-cs-gap="1" aria-pressed="false">每天单独计</button><button type="button" class="active" data-cs-gap="21" aria-pressed="true">合并为一段</button></div>' +
+    '<button type="button" id="cs-gap-each" class="" data-cs-gap="1" aria-pressed="false">每天单独计</button><button type="button" id="cs-gap-merge" class="active" data-cs-gap="21" aria-pressed="true">合并为一段</button></div>' +
     '<span class="cs-gap-menu"><div id="cs-gap">合并范围：21 个交易日内 · 约1个月</div></span>'));
   assert.ok(html.includes('匹配 <b>' + r.episodes.length.toLocaleString('zh-CN') + '</b> 段 · ' + r.matchingDays.toLocaleString('zh-CN') + ' 个交易日满足条件<small>其中 ' + merged.toLocaleString('zh-CN') + ' 天并入所在段</small>'));
   const last = e.merged.at(-1), until = last.slice(0, 4) === e.date.slice(0, 4) ? last.slice(5) : last;
@@ -757,7 +757,7 @@ test('nearby matching days merge into one segment by default, shown in the count
   assert.equal(f.location.hash, '#condition-study?gap=1&h=1,2,5,21&r1=~-2');
   const days = C.study(f.view, { conditions:{ r1:{ lo:null, hi:-2 } }, gap:1, horizons:[1, 2, 5, 21] });
   assert.equal(days.episodes.length, r.matchingDays, 'every merged day becomes a sample of its own');
-  assert.ok(html.includes('data-cs-gap="1" aria-pressed="true">每天单独计</button><button type="button" class="" data-cs-gap="21" aria-pressed="false">合并为一段</button></div>' +
+  assert.ok(html.includes('data-cs-gap="1" aria-pressed="true">每天单独计</button><button type="button" id="cs-gap-merge" class="" data-cs-gap="21" aria-pressed="false">合并为一段</button></div>' +
     '<span class="cs-gap-menu is-idle" title="选择后改为合并为一段"><div id="cs-gap">合并范围：21 个交易日内 · 约1个月</div></span>'));
   assert.ok(html.includes('匹配 <b>' + days.episodes.length.toLocaleString('zh-CN') + '</b> 个交易日'));
   assert.ok(html.includes('<h2>逐日记录</h2><p>每个满足条件的交易日都是信号日 · ' + days.episodes.length + ' 天</p>'));
@@ -1039,7 +1039,7 @@ const verdictTags = { ret:{ higher:['更高', 'is-good'], lower:['更低', 'is-b
 function cellHtml(c, kind) {
   const j = c[kind];
   if (!c.n) return '<td class="cs-ev-num">' + (kind === 'ret' ? '—' : '') + '</td><td class="cs-ev-mark">' + (kind === 'ret' ? '<small>无历史</small>' : '') + '</td>';
-  const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>' + c.periods + ' 段</small>' : '';
+  const few = j?.verdict === 'unclear' && (kind === 'ret' || c.ret.verdict !== 'unclear') ? '<small>不重叠 ' + c.periods + ' 段</small>' : '';
   const up = kind === 'ret' ? '<small>上涨 ' + Math.round(c.upPct) + '%</small>' : '';
   const tag = j ? '<span class="cs-ev-tag ' + verdictTags[kind][j.verdict][1] + '">' + verdictTags[kind][j.verdict][0] + '</span>' : '';
   return '<td class="cs-ev-num">' + pct1(kind === 'ret' ? c.median : c.low) + up + '</td><td class="cs-ev-mark">' + tag + few + '</td>';
@@ -1061,8 +1061,10 @@ const spellHtml = e => {
 // The two big drops a pair situation follows.
 const pairHtml = p => !p ? '' : '<small class="cs-ev-fall">' + p.first.date + ' 跌 ' + Math.abs(p.first.move).toFixed(2) + '%，' + p.second.date + ' 跌 ' +
   Math.abs(p.second.move).toFixed(2) + '%</small>';
-function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null, pair = null, spell = '') {
-  const n = Math.max(...hs.map(h => cells[h].n)).toLocaleString('zh-CN'), base = use ? '' : ' is-base';
+// Under the name: the days compared, or with nearby days merged the segments and the days they hold.
+function rowsHtml(name, cells, use, hs = H4, anchor = '信号日', fall = null, stay = null, pair = null, spell = '', gap = 21) {
+  const most = Math.max(...hs.map(h => cells[h].n)), held = cells[hs.find(h => cells[h].n === most)].days, base = use ? '' : ' is-base';
+  const n = use && gap > 1 && most ? most.toLocaleString('zh-CN') + ' 段 · ' + held.toLocaleString('zh-CN') : most.toLocaleString('zh-CN');
   return '<tr class="cs-ev-first' + base + '"><th scope="row" rowspan="2" class="cs-ev-name">' + name + fallHtml(fall) + stayHtml(stay) + spell + pairHtml(pair) + '<small>' + n + ' 天</small>' + (use || '') + '</th>' +
     '<td class="cs-ev-what">涨跌中位数</td>' + hs.map(h => cellHtml(cells[h], 'ret')).join('') + '</tr><tr class="cs-ev-second' + base + '"><td class="cs-ev-what">自' + anchor +
     '最大跌幅</td>' + hs.map(h => cellHtml(cells[h], 'dip')).join('') + '</tr>';
@@ -1080,7 +1082,7 @@ const vixKnown = s => !s.unknown.some(u => u.family === 'vixZone');
 function groupHtml(s, title, note, list, none) {
   const span = 2 + 2 * s.horizons.length;
   return '<tbody><tr class="cs-ev-group"><th scope="rowgroup" colspan="' + span + '">' + title + '<small>' + note + '</small></th></tr>' + (list.length ?
-    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay, e.pair, spellHtml(e))).join('') :
+    list.map(e => rowsHtml(situationName(e), e.cells, useButton(e.key, false), s.horizons, '信号日', e.fall, e.stay, e.pair, spellHtml(e), s.gap)).join('') :
     '<tr class="cs-ev-none"><td colspan="' + span + '">' + none + '</td></tr>') + '</tbody>';
 }
 const bodyHtml = s => '<tbody>' + rowsHtml('全部交易日', s.normal, null, s.horizons) + '</tbody>' +
@@ -1156,7 +1158,7 @@ test('a reference date lists the situations of that close followed every day and
   assert.ok(s.tracked.some(e => e.family === 'zone') && s.tracked.some(e => e.family === 'open'), 'under the 200-day line, after a big drop');
   assert.equal(f.location.hash, '#condition-study?date=latest&mode=manual', 'showing the card changes no condition');
   const card = cardOf(html);
-  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>'));
+  assert.ok(card.startsWith('<section class="cs-ev" aria-labelledby="cs-ev-title" aria-busy="false"><div class="cs-ev-head"><div class="cs-ev-title"><h2 id="cs-ev-title">这一天的持续跟踪与少见情形</h2>'));
   assert.ok(card.includes(subtitle(f.data.asOf)));
   assert.ok(card.includes(summaryHtml(s)), 'the summary names each clear difference and the rest');
   assert.ok(card.includes(headHtml(H4)), 'each horizon heads its number column, with the verdict beside it');
@@ -1204,6 +1206,56 @@ test('a reference date lists the situations of that close followed every day and
   for (const id of ['maN', 'runN', 'maSlope']) assert.ok(checked(html, id) && rowOf(html, id).includes('data-cs-param="maNDays" value="200"'), id);
   const inZone = C.study(f.frameFor({ params:{ maNDays:200 } }), { conditions:zone.conditions }).episodes.length;
   assert.ok(html.includes('匹配 <b>' + inZone.toLocaleString('zh-CN') + '</b> 段') && cardOf(html).includes(useButton(zone.key, true)));
+});
+
+test('the card counts nearby days the way the results do, and the choice sits on the card: what it shows is what using a situation gives', async () => {
+  const f = fixture({ hash:'#condition-study?date=latest&mode=manual' });
+  let html = await f.done();
+  const control = (id, gap, last = 21) => '<div class="cs-spacing"><span id="' + id + '-label">相近满足日</span><div class="segmented" role="group" aria-labelledby="' + id + '-label">' +
+    '<button type="button" id="' + id + '-each" class="' + (gap > 1 ? '' : 'active') + '" data-cs-gap="1" aria-pressed="' + (gap === 1) + '">每天单独计</button>' +
+    '<button type="button" id="' + id + '-merge" class="' + (gap > 1 ? 'active' : '') + '" data-cs-gap="' + (gap > 1 ? gap : last) + '" aria-pressed="' + (gap > 1) + '">合并为一段</button></div>';
+  // One setting, offered on the card and beside the match count.
+  const both = (html, gap, last) => cardOf(html).includes(control('cs-ev-gap', gap, last)) && html.slice(html.indexOf('<section class="cs-conditions')).includes(control('cs-gap', gap, last));
+  const at = gap => C.events(f.view, { ref:f.data.last, gap });
+  assert.ok(both(html, 21) && cardOf(html).includes(bodyHtml(at(21))) && cardOf(html).includes(summaryHtml(at(21))));
+  assert.ok(cardOf(html).includes('按「相近满足日」合并：21 个交易日内的并为一段，只从首日起算，再与全部交易日比较：'));
+  assert.deepEqual(untranslated(cardOf(html)), []);
+
+  // Changing it keeps the card on screen, marked busy, until the new count is ready; the setting itself changes at once.
+  f.ui.view(f.H);
+  f.spacing(1);
+  const held = cardOf(f.renders.at(-1));
+  assert.equal(f.location.hash, '#condition-study?date=latest&gap=1&mode=manual');
+  assert.ok(held.startsWith('<section class="cs-ev is-stale" aria-labelledby="cs-ev-title" aria-busy="true">') && held.includes(control('cs-ev-gap', 1)));
+  assert.ok(held.includes(bodyHtml(at(21))) && !held.includes('正在查找 '), 'the card before the change is still there');
+  html = await f.done();
+  assert.ok(both(html, 1) && cardOf(html).includes(bodyHtml(at(1))) && cardOf(html).includes(summaryHtml(at(1))) && !html.includes('is-stale'));
+  assert.ok(cardOf(html).includes('<p>每项把历史上处在同样情形的每个交易日与全部交易日比较：'));
+  assert.notEqual(bodyHtml(at(1)), bodyHtml(at(21)));
+  assert.deepEqual(untranslated(cardOf(html)), []);
+  // The merge window on the card sets the same one.
+  f.ui.choose('ev-gap', '63');
+  html = await f.done();
+  assert.equal(f.location.hash, '#condition-study?date=latest&gap=63&mode=manual');
+  assert.ok(both(html, 63) && cardOf(html).includes(bodyHtml(at(63))));
+
+  // Using a situation: at every horizon the results table shows the card's count, median, share up and deepest close.
+  const row = (html, h) => html.slice(html.indexOf('id="cs-summary-title"')).match(new RegExp('<th scope="row">' + terms[h] + '<small>.*?</tr>'))[0].replace(/<small>[^<]*<\/small>/g, '').replace(/<[^>]*>/g, ' ');
+  for (const gap of [21, 1]) {
+    f.ui.choose('gap', String(gap));
+    await f.done();
+    const s = at(gap), e = s.tracked.find(x => x.family === 'open');
+    f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:e.key } } : null } });
+    html = await f.done();
+    assert.ok(cardOf(html).includes(useButton(e.key, true)) && cardOf(html).includes(summaryHtml(s)));
+    for (const h of H4) {
+      const c = e.cells[h], cells = row(html, h);
+      for (const shown of [c.n.toLocaleString('zh-CN'), pct(c.median), c.upPct.toFixed(1) + '%', pct(c.low)]) assert.ok(cells.includes(' ' + shown + ' '), gap + ' ' + h + ': ' + shown + ' in ' + cells);
+    }
+    // Pressed again it is taken out, for the next round.
+    f.listeners.click({ target:{ closest:sel => sel === '[data-cs-situation]' ? { dataset:{ csSituation:e.key } } : null } });
+    await f.done();
+  }
 });
 
 test('adding a situation keeps the conditions on the page, narrows a row both name to the overlap, says why when the two cannot hold together, and either button pressed again takes it out', async () => {

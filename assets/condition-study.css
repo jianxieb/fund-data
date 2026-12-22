@@ -31,6 +31,7 @@
 .cs-info-fit{display:block;padding-top:7px;border-top:1px solid #e3e9df;color:#2d4c37}
 /* The situations of the reference date: what clearly differs, the rest by name, then each beside every trading day. */
 .cs-ev{margin:0 0 16px;padding:16px 20px 14px;border:1px solid var(--ds-border);border-radius:12px;background:#fff}
+.cs-ev-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
 .cs-ev-title h2{display:inline;font-size:17px;vertical-align:middle}
 .cs-ev-title .cs-info{margin-left:8px;vertical-align:middle}
 .cs-ev-title p{margin-top:2px;color:var(--ds-muted);font-size:12px}
@@ -46,6 +47,7 @@
 .cs-ev-progress span{display:block;height:100%;border-radius:2px;background:#4f8a5b;transition:width .2s linear}
 /* Each situation takes two rows; the verdict leads each cell so a column reads straight down. */
 .cs-ev .ds-scroll{margin-top:14px}
+.cs-ev.is-stale>:not(.cs-ev-head){opacity:.5}
 .cs-ev-table{width:auto;font-size:13px;white-space:nowrap}
 .cs-ev-table th,.cs-ev-table td{padding:5px 24px 5px 0;border-bottom:0;background:none;text-align:left;vertical-align:middle}
 .cs-ev-table thead th{padding-bottom:6px;border-bottom:1px solid #e3e9df;color:var(--ds-muted);font-size:12px;font-weight:500}
@@ -97,7 +99,7 @@
 .cs-match{margin:0;color:var(--ds-muted);font-size:12px;white-space:nowrap}
 .cs-match b{color:#294534;font-size:16px}
 .cs-match small{margin-left:10px;font-size:11px}
-.cs-spacing{display:flex;align-items:center;gap:8px;color:var(--ds-muted);font-size:12px}
+.cs-spacing{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--ds-muted);font-size:12px}
 .cs-spacing .segmented button{padding:5px 12px;font-size:12px}
 .cs-spacing .event-menu-field>span{display:none}
 .cs-spacing .event-study-menu{width:auto;font-size:12px}

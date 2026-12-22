@@ -94,10 +94,21 @@ function countedDays(frame, era, h) {
   }
   return days;
 }
-// Every rare situation of the plain walk, from closes three sessions apart, each once.
-function rareOnWalk(shifts) {
+// The samples of a situation, found one by one: a day less than `gap` sessions after a sample's first day belongs to it.
+function samplesOf(frame, era, gap, holds) {
+  const samples = [];
+  for (let i = 0; i < frame.n; i++) {
+    if (dotcom(frame.dates[i]) && era === 'exclude_dotcom') continue;
+    if ((frame.obs && frame.obs.status[i] !== 1) || holds(i) !== true) continue;
+    if (samples.length && i - samples.at(-1)[0] < gap) samples.at(-1).push(i); else samples.push([i]);
+  }
+  return samples;
+}
+// Every rare situation of the plain walk, from closes three sessions apart, each once; each day counts on its own unless
+// a gap is given.
+function rareOnWalk(shifts, gap = 1) {
   const seen = new Map();
-  for (let ref = 300; ref <= view.last; ref += 3) for (const e of C.events(view, { ref, shifts }).events) if (!seen.has(e.key)) seen.set(e.key, e);
+  for (let ref = 300; ref <= view.last; ref += 3) for (const e of C.events(view, { ref, shifts, gap }).events) if (!seen.has(e.key)) seen.set(e.key, e);
   return [...seen.values()];
 }
 
@@ -176,6 +187,9 @@ test('only situations that fewer than 1% of counted days share are judged; the m
         assert.equal(s.events.includes(e), !follows(e) && days / universe.length < .01, e.key + ' on ' + source.dates[ref] + ', ' + days + ' days');
         if (['open', 'pair'].includes(e.family)) assert.ok(drop !== null && e.tier >= drop, e.key + ' is of a followed size');
       }
+      // How rare a situation is does not depend on how nearby days are sampled.
+      const daily = C.events(source, { ref, era, shifts:20, gap:1 }), sizes = x => [...x.tracked, ...x.events, ...x.common].map(e => [e.key, e.days, e.share]);
+      assert.deepEqual([daily.gap, s.gap, sizes(daily)], [1, 21, sizes(s)]);
       assert.ok(s.common.every(e => e.cells === undefined), 'a common situation is not judged');
       assert.ok(s.tracked.every(e => Object.keys(e.cells).length === H.length), 'a followed situation is judged');
       rare += s.events.length;
@@ -190,24 +204,29 @@ test('only situations that fewer than 1% of counted days share are judged; the m
   const crash = sessions(closes), s = C.events(C.frame(C.compute(crash, { vix:vixOf(crash) }), { peer }), { ref:2599, shifts:20 });
   const first = s.events.find(e => e.family === 'down1');
   assert.deepEqual([first.key, first.days, first.share], ['down1:10', 0, 0]);
-  for (const h of H) assert.deepEqual(first.cells[h], { n:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } });
+  for (const h of H) assert.deepEqual(first.cells[h], { n:0, days:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } });
 });
 
-test('each situation counts the days the page counts once it is applied and each day counts on its own, for every history range, observation period and horizon', () => {
+test('each situation gives the numbers the page gives once it is applied, whether nearby days merge or each counts, for every history range, observation period and horizon', () => {
   // The card follows the page's horizons, the one- to four-day ones included.
   const HS = [1, 2, 3, 4, ...H];
-  for (const [source, era, wait] of [[view, 'all', 0], [earlyView, 'exclude_dotcom', 0], [frameAt(view, {}, 2), 'all', 2]]) {
-    const ref = Math.min(fall, source.last), s = C.events(source, { ref, era, shifts:20, horizons:HS });
-    assert.deepEqual(s.horizons, HS);
-    assert.ok(s.events.length, era + ' ' + wait);
-    for (const e of s.events) {
+  let merged = 0;
+  for (const [source, era, wait] of [[view, 'all', 0], [earlyView, 'exclude_dotcom', 0], [frameAt(view, {}, 2), 'all', 2]]) for (const gap of [1, 5, 21, 252]) {
+    const ref = Math.min(fall, source.last), s = C.events(source, { ref, gap, era, shifts:20, horizons:HS });
+    assert.deepEqual([s.horizons, s.gap], [HS, gap]);
+    assert.ok(s.events.length && s.tracked.length, era + ' ' + wait);
+    for (const e of [...s.tracked, ...s.events]) {
       const frame = frameAt(source, e.params, wait);
       assert.deepEqual(Object.keys(e.cells).map(Number), HS);
       for (const h of HS) {
-        const study = C.study(frame, { conditions:e.conditions, gap:1, era, horizons:[h], ref }), sum = study.summary[h], cell = e.cells[h];
-        assert.deepEqual([cell.n, close(cell.upPct, sum.upPct), close(cell.median, sum.median), close(cell.low, sum.low.median)], [sum.n, true, true, true], e.key + ' ' + h + ' ' + era + ' ' + wait);
+        const study = C.study(frame, { conditions:e.conditions, gap, era, horizons:[h], ref }), sum = study.summary[h], cell = e.cells[h];
+        assert.deepEqual([cell.n, close(cell.upPct, sum.upPct), close(cell.median, sum.median), close(cell.low, sum.low.median)], [sum.n, true, true, true],
+          [e.key, h, era, wait, gap].join(' '));
+        const done = study.episodes.filter(x => x.outcomes[h].status === 'complete');
+        assert.equal(cell.days, done.reduce((days, x) => days + 1 + x.merged.length, 0), e.key + ' ' + h + ' ' + gap);
+        if (gap === 1) assert.equal(cell.days, cell.n); else if (cell.days > cell.n) merged++;
         // Separate periods: each starts h sessions or more after the one before.
-        const starts = study.episodes.filter(x => x.outcomes[h].status === 'complete').map(x => x.index).sort((a, b) => a - b);
+        const starts = done.map(x => x.index).sort((a, b) => a - b);
         let periods = 0, next = -1;
         for (const i of starts) if (i >= next) { periods++; next = i + h; }
         assert.equal(cell.periods, periods, e.key + ' ' + h);
@@ -228,37 +247,40 @@ test('each situation counts the days the page counts once it is applied and each
       if (!wait && !extra) assert.deepEqual([base.n, close(base.median, s.normal[h].median), close(base.upPct, s.normal[h].upPct)], [days.length, true, true], h + ' ' + era);
     }
   }
+  assert.ok(merged >= 20, merged + ' cells with merged days');
 });
 
-test('a verdict comes from shifting the same days elsewhere in the history, as an independent count finds', () => {
+test('a verdict comes from shifting the samples elsewhere in the history, as an independent count finds', () => {
   const shifts = 200, o = { ...C.eventDefaults, shifts };
-  let judged = 0, few = 0;
-  for (const e of rareOnWalk(shifts)) for (const h of [5, 63]) {
-    const days = countedDays(view, 'all', h), list = [];
-    days.forEach((d, q) => { if (meets(view, e, d) === true) list.push(q); });
-    let periods = 0, next = -1;
-    for (const q of list) if (days[q] >= next) { periods++; next = days[q] + h; }
-    assert.deepEqual([e.cells[h].n, e.cells[h].periods], [list.length, periods], e.key + ' ' + h);
-    if (!list.length) continue;
-    for (const [kind, field] of [['ret', 'pct'], ['dip', 'low']]) {
-      const values = days.map(d => view.outcomes[h][field][d]), sorted = [...values].sort((a, b) => a - b);
-      const center = C.quantile(sorted, .5), spread = C.quantile(sorted, .75) - C.quantile(sorted, .25), L = values.length;
-      const d = median(list.map(q => values[q])) - center, got = e.cells[h][kind];
-      assert.ok(close(got.d, d), e.key + ' ' + h + ' ' + kind);
-      // Fewer than ten separate periods: no verdict, whatever the difference.
-      if (periods < o.minPeriods) { assert.deepEqual([got.p, got.verdict], [null, 'unclear'], e.key + ' ' + h + ' ' + kind); few++; continue; }
-      const gap = Math.min(504, Math.floor(L / 4)), far = [];
-      for (let j = 0; j < shifts; j++) {
-        const k = gap + Math.floor(j * (L - 2 * gap) / (shifts - 1));
-        far.push(Math.abs(median(list.map(q => values[(q + k) % L])) - center));
+  for (const gap of [1, 21]) {
+    let judged = 0, few = 0;
+    for (const e of rareOnWalk(shifts, gap)) for (const h of [5, 63]) {
+      const days = countedDays(view, 'all', h), list = [], starts = new Set(samplesOf(view, 'all', gap, i => meets(view, e, i)).map(x => x[0]));
+      days.forEach((d, q) => { if (starts.has(d)) list.push(q); });
+      let periods = 0, next = -1;
+      for (const q of list) if (days[q] >= next) { periods++; next = days[q] + h; }
+      assert.deepEqual([e.cells[h].n, e.cells[h].periods], [list.length, periods], e.key + ' ' + h);
+      if (!list.length) continue;
+      for (const [kind, field] of [['ret', 'pct'], ['dip', 'low']]) {
+        const values = days.map(d => view.outcomes[h][field][d]), sorted = [...values].sort((a, b) => a - b);
+        const center = C.quantile(sorted, .5), spread = C.quantile(sorted, .75) - C.quantile(sorted, .25), L = values.length;
+        const d = median(list.map(q => values[q])) - center, got = e.cells[h][kind];
+        assert.ok(close(got.d, d), e.key + ' ' + h + ' ' + kind);
+        // Fewer than ten separate periods: no verdict, whatever the difference.
+        if (periods < o.minPeriods) { assert.deepEqual([got.p, got.verdict], [null, 'unclear'], e.key + ' ' + h + ' ' + kind); few++; continue; }
+        const away = Math.min(504, Math.floor(L / 4)), far = [];
+        for (let j = 0; j < shifts; j++) {
+          const k = away + Math.floor(j * (L - 2 * away) / (shifts - 1));
+          far.push(Math.abs(median(list.map(q => values[(q + k) % L])) - center));
+        }
+        const p = (far.filter(x => x >= Math.abs(d) - 1e-9).length + 1) / (shifts + 1);
+        const verdict = p < o.alpha ? (d > 0 ? 'higher' : 'lower') : Math.abs(d) <= o.margin * spread ? 'same' : 'unclear';
+        assert.deepEqual([close(got.p, p), got.verdict], [true, verdict], e.key + ' ' + h + ' ' + kind);
+        judged++;
       }
-      const p = (far.filter(x => x >= Math.abs(d) - 1e-9).length + 1) / (shifts + 1);
-      const verdict = p < o.alpha ? (d > 0 ? 'higher' : 'lower') : Math.abs(d) <= o.margin * spread ? 'same' : 'unclear';
-      assert.deepEqual([close(got.p, p), got.verdict], [true, verdict], e.key + ' ' + h + ' ' + kind);
-      judged++;
     }
+    assert.ok(judged >= 8 && few >= 8, judged + ' judged, ' + few + ' with too few periods, gap ' + gap);
   }
-  assert.ok(judged >= 8 && few >= 8, judged + ' judged, ' + few + ' with too few periods');
   // The same call gives the same verdicts: nothing is random.
   assert.deepEqual(C.events(C.frame(data, { peer }), { ref:fall, shifts }), C.events(view, { ref:fall, shifts }));
 });
@@ -339,6 +361,7 @@ test('the run goes in steps that report how far it has got, and gives the same r
   assert.throws(() => C.events(view, { horizons:[7] }), /未知的后续期限/);
   assert.throws(() => C.events(view, { era:'1990s' }), /未知的历史范围/);
   assert.throws(() => C.events(view, { shifts:0 }), /平移次数/);
+  assert.throws(() => C.events(view, { gap:7 }), /未知的样本间隔/);
 });
 
 test('a close under its 200-day line is followed every day it stays there, beside days as far under a line moving the same way', () => {

@@ -845,11 +845,13 @@
   // Such ranges are rare or close to it by construction, so they are only followed, never listed as rare. Drawdown and RSI
   // at ordinary readings, VIX from 20 to 22, the fall from the all-time high, realized volatility and the gap above the
   // 200-day line are not followed: their days are common and read about the same as every day.
-  // Every past day in a situation is compared with every counted day at the page's horizons: the median result, and the
-  // median of the deepest close below the starting close (自信号日最大跌幅). With fewer than `minPeriods` separate
-  // periods there is no verdict. Otherwise a difference is clear when shifting the same days elsewhere in history,
-  // `shifts` times with their spacing kept, gives one as large less than `alpha` of the time: fewer than 5 of 1,000. If
-  // not, it is "about the same" when the difference stays within `margin` of the usual spread (the interquartile range
+  // The past days in a situation are sampled the way the page samples matching days: those less than `gap` sessions after
+  // a sample's first day belong to it and add no result of their own, and a gap of 1 counts each day. Applying a situation
+  // therefore gives the numbers the card showed. The samples are compared with every counted day at the page's horizons:
+  // the median result, and the median of the deepest close below the starting close (自信号日最大跌幅). With fewer than
+  // `minPeriods` separate periods there is no verdict. Otherwise a difference is clear when shifting the samples elsewhere
+  // in history, `shifts` times with their spacing kept, gives one as large less than `alpha` of the time: fewer than 5 of
+  // 1,000. If not, it is "about the same" when the difference stays within `margin` of the usual spread (the interquartile range
   // of every counted day), and "unclear" when it is larger. Neither the list nor how rare a situation is depends on what
   // followed.
   const eventDefaults = Object.freeze({ horizons:Object.freeze([5, 21, 63, 252]), rare:0.01, shifts:1000, alpha:0.005, margin:0.25, minPeriods:10 });
@@ -1133,22 +1135,32 @@
     const p = (hits + 1) / (K + 1);
     return { median, d, p, verdict:p < o.alpha ? (d > 0 ? 'higher' : 'lower') : Math.abs(d) <= o.margin * spread ? 'same' : 'unclear' };
   }
-  // One situation at one horizon: its days, separate periods, up share and the two verdicts. A period starts on a day at
-  // least one horizon after the previous period's first day.
-  function eventCell(view, era, h, inside, o) {
+  // The samples a situation gives, as the page counts matching days once it is applied: for each close, how many of the
+  // situation's days the sample starting there holds, itself included, and 0 where none starts.
+  function eventSamples(view, era, e, gap) {
+    const matches = new Uint8Array(view.n), held = new Uint16Array(view.n);
+    for (let i = 0; i < view.n; i++)
+      if (!excluded(era, view.dates[i]) && (!view.obs || view.obs.status[i] === COMPLETE) && inEvent(view, e, i)) matches[i] = 1;
+    for (const i of space(matches, gap)) for (let j = i; j < Math.min(view.n, i + gap); j++) held[i] += matches[j];
+    return held;
+  }
+  // One situation at one horizon: its samples, the days they hold, separate periods, up share and the two verdicts. A
+  // period starts on a sample at least one horizon after the previous period's first day.
+  function eventCell(view, era, h, held, o) {
     const b = eventBase(view, era, h), list = [];
-    let periods = 0, next = -1, up = 0;
+    let periods = 0, next = -1, up = 0, days = 0;
     for (let q = 0; q < b.L; q++) {
       const d = b.days[q];
-      if (!inside[d]) continue;
+      if (!held[d]) continue;
       list.push(q);
+      days += held[d];
       if (b.values.ret[q] > 0) up++;
       if (d >= next) { periods++; next = d + h; }
     }
-    if (!list.length) return { n:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } };
+    if (!list.length) return { n:0, days:0, periods:0, upPct:null, median:null, low:null, ret:{ verdict:'unclear' }, dip:{ verdict:'unclear' } };
     const enough = periods >= o.minPeriods;
     const ret = judge(b.values.ret, list, b.median.ret, b.spread.ret, o, enough), dip = judge(b.values.low, list, b.median.low, b.spread.low, o, enough);
-    return { n:list.length, periods, upPct:100 * up / list.length, median:ret.median, low:dip.median, ret, dip };
+    return { n:list.length, days, periods, upPct:100 * up / list.length, median:ret.median, low:dip.median, ret, dip };
   }
   // The counted days that decide how rare a situation is: every day with a result one session later.
   function eventUniverse(view, era) {
@@ -1173,11 +1185,11 @@
   const followedDrop = (view, era, rare) => dropTiers.find(t => eventShare(view, era, eventOf('down1', t)).share < rare) ?? null;
   // The situations of the reference close, each judged at every horizon: those followed every day (`tracked`), then the
   // rare ones (`events`); the common ones are named apart. Run step by step: each step yields `{ done, total }`, and the
-  // last returns the result. How rare a situation is and its verdicts do not depend on the reference date, so they are kept
-  // on the frame and reused.
-  function* eventsRun(data, { ref, era = 'all', horizons = eventDefaults.horizons, shifts = eventDefaults.shifts } = {}) {
+  // last returns the result. How rare a situation is counts days, whatever the gap. Neither that nor the verdicts depend on
+  // the reference date, so they are kept on the frame and reused.
+  function* eventsRun(data, { ref, gap = 21, era = 'all', horizons = eventDefaults.horizons, shifts = eventDefaults.shifts } = {}) {
     const view = framed(data), at = refOf(view, ref), list = checkHorizons(horizons), o = { ...eventDefaults, shifts };
-    checkEra(era);
+    checkStudy(gap, era);
     if (!Number.isInteger(shifts) || shifts < 1) throw new Error('平移次数须为正整数');
     // What is followed every day, however common: a close under the line, the three levels from their thresholds, and drops
     // of at least the followed size.
@@ -1186,13 +1198,8 @@
     const { found, unknown } = eventsOn(view, at, follows), progress = { done:0, total:found.length * list.length || 1 };
     const universe = eventUniverse(view, era), tracked = [], events = [], common = [];
     for (const e of found) {
-      const key = 'event:' + era + ':' + shifts + ':' + e.key, saved = view.cache.get(key) || {};
-      let inside = null;
-      const mark = () => {
-        if (inside) return;
-        inside = new Uint8Array(view.n);
-        for (let i = 0; i < view.n; i++) inside[i] = inEvent(view, e, i) ? 1 : 0;
-      };
+      const key = 'event:' + era + ':' + shifts + ':' + gap + ':' + e.key, saved = view.cache.get(key) || {};
+      let held = null;
       const { days, share } = eventShare(view, era, e), follow = !!familyByKey[e.family].track;
       const notes = { fall:fallOf(view, e, at), stay:stayOf(view, e, at), spell:spellOf(view, e, at), pair:pairOf(view, e, at), days, share };
       if (!follow && share >= o.rare) {
@@ -1202,7 +1209,7 @@
         continue;
       }
       for (const h of list) {
-        if (!saved[h]) { mark(); saved[h] = eventCell(view, era, h, inside, o); }
+        if (!saved[h]) saved[h] = eventCell(view, era, h, held ||= eventSamples(view, era, e, gap), o);
         progress.done++;
         yield progress;
       }
@@ -1211,7 +1218,7 @@
     }
     progress.done = progress.total;
     yield progress;
-    return { ref:at, date:view.dates[at], era, horizons:list, shifts, rare:o.rare, universe:universe.length,
+    return { ref:at, date:view.dates[at], gap, era, horizons:list, shifts, rare:o.rare, universe:universe.length,
       normal:Object.fromEntries(list.map(h => [h, eventBase(view, era, h).normal])), track, tracked, events, common, unknown };
   }
   // The same, run to the end.
