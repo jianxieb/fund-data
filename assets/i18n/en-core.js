@@ -39,6 +39,8 @@
     '精简': 'Main',
     '隐藏次要页面': 'Hide minor pages',
     '显示全部页面': 'Show all pages',
+    '收起菜单': 'Collapse menu',
+    '展开菜单': 'Expand menu',
     '行情条件后表现': 'Performance after market conditions',
     '中期选举后表现': 'Performance after US midterm elections',
     '均线穿越后表现': 'Performance after moving-average crossovers',

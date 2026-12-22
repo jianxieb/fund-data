@@ -1092,6 +1092,27 @@
     const selected = (id && document.getElementById(id)) || $$('[role="tab"]').find(t => t.dataset.value === key);
     selected?.focus({ preventScroll: true });
   });
+  // The collapsed menu is an icon rail (assets/sidebar.css). index.html restores the saved choice before the first paint.
+  function setSidebar(collapsed) {
+    const toggle = $('#sidebar-toggle'), label = collapsed ? '展开菜单' : '收起菜单';
+    if (collapsed) document.documentElement.dataset.sidebar = 'collapsed'; else delete document.documentElement.dataset.sidebar;
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    if (!collapsed) $$('.sidebar a[data-route]').forEach(a => a.removeAttribute('title'));
+  }
+  const sidebarCollapsed = () => document.documentElement.dataset.sidebar === 'collapsed';
+  $('#sidebar-toggle').addEventListener('click', () => {
+    const collapsed = !sidebarCollapsed();
+    setSidebar(collapsed);
+    try { localStorage.setItem('changheng.sidebar', collapsed ? 'collapsed' : 'expanded'); } catch (_) {}
+  });
+  // The rail shows short names; pointing at one gives the full page name in the current language.
+  $('.sidebar').addEventListener('pointerover', event => {
+    const link = sidebarCollapsed() && event.target.closest('a[data-route]');
+    if (link) link.title = link.querySelector('span').textContent;
+  });
+  setSidebar(sidebarCollapsed());
   window.addEventListener('hashchange', route);
   route();
 }());
