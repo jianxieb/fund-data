@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/investment-tax.css?v=ffdad2c97c8e">
   <link rel="stylesheet" href="assets/etf-distributions.css?v=c8831a2efcf8">
   <link rel="stylesheet" href="assets/global-finance.css?v=e3620aa758bc">
+  <link rel="stylesheet" href="assets/investing-styles.css?v=50792383e664">
   <link rel="stylesheet" href="assets/holding-period.css?v=e0939c6dbdbe">
   <link rel="stylesheet" href="assets/return-comparison.css?v=322381bd940f">
   <link rel="stylesheet" href="assets/midterm-study.css?v=5d95490e22fe">
@@ -44,6 +45,7 @@
   <script defer src="assets/i18n/en-financial-events.js?v=aef3a3a577ab"></script>
   <script defer src="assets/i18n/en-quality.js?v=31f58e7372b6"></script>
   <script defer src="assets/i18n/en-global-finance.js?v=b754a0e91e97"></script>
+  <script defer src="assets/i18n/en-investing-styles.js?v=8f774e64dce0"></script>
   <script defer src="assets/i18n/en-stock-report.js?v=9b31395c0c42"></script>
   <script defer src="assets/i18n/en-portfolio-compare.js?v=04e50898c75f"></script>
   <script defer src="assets/i18n/en-exports.js?v=9163cd815e44"></script>
@@ -73,13 +75,17 @@
   <script defer src="assets/portfolio-rolling.js?v=ad1577dd78d0"></script>
   <script defer src="assets/portfolio-search.js?v=f83b32d33004"></script>
   <script defer src="assets/portfolio.js?v=6e08213aa057"></script>
-  <script defer src="assets/overseas-stocks.js?v=02ae9f08e3d1"></script>
+  <script defer src="assets/overseas-stocks.js?v=d2f64b50eb4e"></script>
   <script defer src="assets/money-flow-model.js?v=78927ba154e1"></script>
   <script defer src="assets/money-flow.js?v=a848226abb58"></script>
   <script defer src="data/global-finance.js?v=43ff85343a4d"></script>
   <script defer src="data/global-finance-scenarios.js?v=44aec16eae9b"></script>
   <script defer src="assets/global-finance-model.js?v=48c4ae218725"></script>
   <script defer src="assets/global-finance.js?v=8752e41d7ed8"></script>
+  <script defer src="data/investing-styles.js?v=13ac678cfbc0"></script>
+  <script defer src="assets/investing-styles-model.js?v=216cf075025b"></script>
+  <script defer src="assets/investing-styles-art.js?v=da7a8da7a900"></script>
+  <script defer src="assets/investing-styles.js?v=ef84207aad5d"></script>
   <script defer src="assets/table-scroll.js?v=bee116948e67"></script>
   <script defer src="assets/holding-period-model.js?v=3457f3711d12"></script>
   <script defer src="assets/holding-period.js?v=4e51362d820e"></script>
@@ -101,7 +107,7 @@
   <script defer src="data/potential-screening.js?v=8fd852e511c2"></script>
   <script defer src="assets/potential-model.js?v=a085ceb5c458"></script>
   <script defer src="assets/potential-stocks.js?v=2fceaa112070"></script>
-  <script defer src="assets/app.js?v=222a3524189d"></script>
+  <script defer src="assets/app.js?v=766c45a409e9"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到主要内容</a>
@@ -121,6 +127,7 @@
       <a href="#global-finance" data-route="global-finance"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>金融传导</span></a>
       <a href="#financial-events" data-route="financial-events"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 6h14M5 12h10M5 18h14"/><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="18" r="2"/></svg><span>历史事件</span></a>
       <span class="nav-divider">研究方法</span>
+      <a href="#investing-styles" data-route="investing-styles" class="nav-featured"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></svg><span>投资流派</span><span class="nav-featured-mark" role="img" aria-label="精选页面" title="精选页面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.72 5.95 6.5.73-4.84 4.4 1.33 6.4L12 17.02l-5.71 3.26 1.33-6.4-4.84-4.4 6.5-.73Z"/></svg></span></a>
       <a href="#condition-study" data-route="condition-study" class="nav-featured"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h18M5 7l5 8 4-3 3 1 4-6"/></svg><span>事件后表现</span><span class="nav-featured-mark" role="img" aria-label="精选页面" title="精选页面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.72 5.95 6.5.73-4.84 4.4 1.33 6.4L12 17.02l-5.71 3.26 1.33-6.4-4.84-4.4 6.5-.73Z"/></svg></span></a>
       <a href="#money-flow" data-route="money-flow" class="nav-featured"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="7" height="7" rx="1.5"/><rect x="14.5" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h7.5V11m-3-3 3 3 3-3M14 17.5H6.5V13m-3 3 3-3 3 3"/></svg><span>跨境资金</span><span class="nav-featured-mark" role="img" aria-label="精选页面" title="精选页面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.72 5.95 6.5.73-4.84 4.4 1.33 6.4L12 17.02l-5.71 3.26 1.33-6.4-4.84-4.4 6.5-.73Z"/></svg></span></a>
       <a href="#holding-period" data-route="holding-period" class="nav-minor"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v15h16M6 16l4-6 4 3 6-8M7 3v4M17 3v4"/></svg><span>持有期研究</span></a>

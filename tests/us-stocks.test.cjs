@@ -288,3 +288,20 @@ test('issuers without an operating subtotal show labelled pre-tax profit instead
   p.click('detail','AAPL');
   assert.match(p.modal(),/<th>营业利润（税前）<\/th><th>营业利润率<\/th>/);
 });
+
+test('a link can open the table it names, showing every company in the default order', () => {
+  const p=page(), all=Array.from(p.ctx.OVERSEAS_STOCKS, s => s.symbol);
+  p.view();
+  for (const name of ['valuation','returns','financials']) {
+    p.click('group','quality');
+    p.app.handleInput({ value:'NVDA' });
+    p.app.show(name);
+    assert.match(p.view(), new RegExp(`data-action="os-stock-view" class="active" data-value="${name}" aria-pressed="true"`));
+    assert.deepEqual([...p.symbols()], all, name);
+  }
+  p.app.show('valuation'); p.view();
+  p.click('group','growth');
+  p.app.show('');
+  assert.match(p.view(), /data-value="valuation" aria-pressed="true"/, 'a link that names no table changes nothing');
+  assert.ok(p.symbols().length < all.length);
+});

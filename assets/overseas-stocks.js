@@ -134,5 +134,10 @@
     H.render();
   }
   function handleInput(el) { state.query = el.value; }
-  root.ChanghengOverseasStocks = { view, handleAction, handleInput };
+  // A link elsewhere on the site can name the table it means: financials, valuation or returns.
+  function show(name) {
+    if (!['financials', 'valuation', 'returns'].includes(name)) return;
+    Object.assign(state, { view: name, group: 'all', category: 'all', query: '', sort: 'default', descending: true });
+  }
+  root.ChanghengOverseasStocks = { view, handleAction, handleInput, show };
 })(window);
