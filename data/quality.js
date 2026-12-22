@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T02:34:08+00:00",
-  "asOf": "2026-12-22",
+  "checkedAt": "2026-12-22T21:09:54+00:00",
+  "asOf": "2026-12-23",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 6,
+    "warnings": 8,
     "unverified": 8
   },
   "datasets": [
@@ -16,6 +16,18 @@ var DATA_QUALITY={
       "dateRange": null,
       "records": 0,
       "issues": [
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:008401：The read operation timed out；保留历史截至2026-12-18",
+          "affected": "fund:008401"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-18",
+          "affected": "158042"
+        },
         {
           "code": "source_refresh_retained",
           "severity": "warning",
@@ -28,10 +40,10 @@ var DATA_QUALITY={
     {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-21",
       "dateRange": [
-        "2026-12-18",
-        "2026-12-18"
+        "2026-12-21",
+        "2026-12-21"
       ],
       "records": 46,
       "issues": [
@@ -94,10 +106,10 @@ var DATA_QUALITY={
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "dateRange": [
-        "2026-12-21",
-        "2026-12-21"
+        "2026-12-22",
+        "2026-12-22"
       ],
       "records": 79,
       "issues": [
@@ -137,10 +149,10 @@ var DATA_QUALITY={
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "dateRange": [
-        "2026-12-21",
-        "2026-12-21"
+        "2026-12-22",
+        "2026-12-22"
       ],
       "records": 41,
       "issues": [
@@ -194,10 +206,10 @@ var DATA_QUALITY={
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "dateRange": [
         "2026-12-04",
-        "2026-12-21"
+        "2026-12-22"
       ],
       "records": 1577,
       "issues": [
@@ -3044,10 +3056,10 @@ var DATA_QUALITY={
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "dateRange": [
-        "2026-12-21",
-        "2026-12-21"
+        "2026-12-22",
+        "2026-12-22"
       ],
       "records": 13,
       "issues": [
@@ -3065,10 +3077,10 @@ var DATA_QUALITY={
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "dateRange": [
         "2026-12-04",
-        "2026-12-21"
+        "2026-12-22"
       ],
       "records": 1807,
       "issues": [],
