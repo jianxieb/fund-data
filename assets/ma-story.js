@@ -190,7 +190,7 @@
       '<span class="ms-node-title">'+esc(node.label)+'</span>'+(node.note ? '<small class="ms-node-note">'+esc(node.note)+'</small>' : '')+
       '<span class="ms-node-count">'+(p == null ? '' : '<strong>'+share(p)+'</strong>')+'<span>'+s.n+' 次</span>'+(s.open ? '<span>进行中 '+s.open+'</span>' : '')+'</span>'+
       (p == null ? '' : '<span class="ms-node-bar" aria-hidden="true"><i style="width:'+Math.max(2,p).toFixed(1)+'%"></i></span>')+
-      (s.days.n ? '<span class="ms-node-meta">中位 '+s.days.median+' 个交易日后</span>' : '')+
+      (s.days.n ? '<span class="ms-node-meta">距上一步中位 '+s.days.median+' 个交易日</span>' : '')+
       '<span class="ms-node-ret">3个月后 '+(ret.n ? signed(ret.median) : '—')+'</span>'+badge+'</button>';
   }
   function branch(node,steps) {

@@ -115,7 +115,7 @@
 
     // Tree and step detail
     '百分比是上一步之后先走到这一步的比例 · 线越粗比例越高 · 金色是最近一次的路径': 'Percentages are the share of the previous step that reached this step first · thicker lines mean larger shares · gold marks the latest path',
-    '中位 {0} 个交易日后': 'median {0} trading {0?day:days} later',
+    '距上一步中位 {0} 个交易日': 'median {0} trading {0?day:days} after the previous step',
     '进行中 {0}': '{0} in progress',
     '最近一次 {0}': 'Latest {0}',
     '现在 · 第 {0} 天': 'Now · day {0}',
