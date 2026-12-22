@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-22T02:28:48+00:00",
+  "checkedAt": "2026-12-22T02:34:08+00:00",
   "asOf": "2026-12-22",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 8,
+    "warnings": 6,
     "unverified": 8
   },
   "datasets": [
@@ -16,18 +16,6 @@ var DATA_QUALITY={
       "dateRange": null,
       "records": 0,
       "issues": [
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000970：本次历史接口未更新：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-18",
-          "affected": "fund:000970"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-18",
-          "affected": "158042"
-        },
         {
           "code": "source_refresh_retained",
           "severity": "warning",
