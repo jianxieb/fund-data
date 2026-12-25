@@ -3,7 +3,7 @@ var UPDATE_STATUS={
   "datasets": {
     "funds": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:06:52+00:00",
+      "attemptedAt": "2026-12-25T00:22:21+00:00",
       "asOf": "2026-12-23",
       "records": 46,
       "requested": 46,
@@ -12,11 +12,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 69.25
+        "seconds": 85.63
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:06:52+00:00",
+        "attemptedAt": "2026-12-25T00:22:21+00:00",
         "asOf": "2026-12-23",
         "records": 46,
         "requested": 46,
@@ -25,61 +25,61 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 69.25
+          "seconds": 85.63
         }
       }
     },
     "indices": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:06:02+00:00",
+      "attemptedAt": "2026-12-25T00:21:09+00:00",
       "exitCode": 0,
-      "seconds": 19.25,
+      "seconds": 14.38,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:06:02+00:00",
+        "attemptedAt": "2026-12-25T00:21:09+00:00",
         "exitCode": 0,
-        "seconds": 19.25,
+        "seconds": 14.38,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "screening": {
       "status": "checked",
-      "attemptedAt": "2026-12-24T21:09:13+00:00",
+      "attemptedAt": "2026-12-25T00:24:35+00:00",
       "exitCode": 0,
-      "seconds": 1.83,
+      "seconds": 1.44,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2026-12-24T21:09:13+00:00",
+        "attemptedAt": "2026-12-25T00:24:35+00:00",
         "exitCode": 0,
-        "seconds": 1.83,
+        "seconds": 1.44,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "quality": {
       "status": "checked",
-      "attemptedAt": "2026-12-24T21:09:27+00:00",
+      "attemptedAt": "2026-12-25T00:24:48+00:00",
       "exitCode": 0,
-      "seconds": 0.67,
+      "seconds": 0.55,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2026-12-24T21:09:27+00:00",
+        "attemptedAt": "2026-12-25T00:24:48+00:00",
         "exitCode": 0,
-        "seconds": 0.67,
+        "seconds": 0.55,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "research_funds": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:13+00:00",
+      "attemptedAt": "2026-12-25T00:24:35+00:00",
       "records": 395,
       "asOf": "2026-12-24",
       "failures": {},
@@ -88,11 +88,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 1.76
+        "seconds": 1.41
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:13+00:00",
+        "attemptedAt": "2026-12-25T00:24:35+00:00",
         "records": 395,
         "asOf": "2026-12-24",
         "failures": {},
@@ -101,148 +101,123 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 1.76
+          "seconds": 1.41
         }
       }
     },
     "portfolio": {
       "status": "partial",
-      "attemptedAt": "2026-12-24T21:09:09+00:00",
+      "attemptedAt": "2026-12-25T00:24:32+00:00",
       "mode": "online",
       "records": 1807,
       "total": 1807,
       "available": 1807,
       "missing": 0,
       "historyFailures": {
-        "fund:004685": {
+        "fund:519196": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004685.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519196.html"
         },
-        "fund:002910": {
+        "fund:001323": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002910.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001323.html"
         },
         "fund:000940": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000940.html"
         },
-        "fund:001018": {
+        "fund:519195": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001018.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519195.html"
         },
-        "fund:001194": {
+        "fund:006533": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001194.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006533.html"
         },
-        "fund:000480": {
+        "fund:000390": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000480.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000390.html"
         },
-        "fund:000628": {
+        "fund:161912": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000628.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161912.html"
         },
-        "fund:001917": {
+        "fund:007346": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001917.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007346.html"
         },
-        "fund:004206": {
+        "fund:007343": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004206.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007343.html"
         },
-        "fund:005161": {
+        "fund:006976": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005161.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006976.html"
         },
-        "fund:005660": {
+        "fund:163415": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005660.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163415.html"
         },
-        "fund:006551": {
+        "fund:519702": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006551.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519702.html"
         },
-        "fund:005903": {
+        "fund:006195": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005903.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006195.html"
         },
-        "fund:001048": {
+        "fund:006502": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001048.html"
-        },
-        "fund:005310": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005310.html"
-        },
-        "fund:006025": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006025.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006502.html"
         },
         "fund:000534": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000534.html"
         },
-        "fund:002252": {
+        "fund:000242": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002252.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000242.html"
         },
-        "fund:260112": {
+        "fund:630002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260112.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630002.html"
         },
-        "fund:003175": {
+        "fund:005914": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003175.html"
-        },
-        "fund:002258": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002258.html"
-        },
-        "fund:002292": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002292.html"
-        },
-        "fund:000404": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000404.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005914.html"
         },
         "fund:005819": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005819.html"
         },
-        "fund:003822": {
+        "fund:007497": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003822.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007497.html"
         },
-        "fund:000742": {
+        "fund:000969": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000742.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000969.html"
         },
         "fund:006567": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -259,135 +234,110 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000006.html"
         },
-        "fund:006100": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006100.html"
-        },
         "fund:000598": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000598.html"
         },
-        "fund:377240": {
+        "fund:000308": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_377240.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000308.html"
         },
-        "fund:001072": {
+        "fund:519191": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001072.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519191.html"
         },
-        "fund:002095": {
+        "fund:160613": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002095.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160613.html"
         },
-        "fund:005598": {
+        "fund:519674": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005598.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519674.html"
         },
-        "fund:260111": {
+        "fund:007490": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260111.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007490.html"
         },
-        "fund:003857": {
+        "fund:202213": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003857.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202213.html"
         },
-        "fund:005119": {
+        "fund:000418": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005119.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000418.html"
         },
-        "fund:002160": {
+        "fund:519644": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002160.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519644.html"
         },
-        "fund:003624": {
+        "fund:161132": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003624.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161132.html"
         },
-        "fund:020018": {
+        "fund:162201": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020018.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162201.html"
         },
-        "fund:257070": {
+        "fund:519185": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_257070.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519185.html"
         },
-        "fund:003293": {
+        "fund:000688": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003293.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000688.html"
         },
-        "fund:002446": {
+        "fund:020009": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002446.html"
-        },
-        "fund:004958": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004958.html"
-        },
-        "fund:000259": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000259.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020009.html"
         },
         "fund:001216": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001216.html"
         },
-        "fund:002229": {
+        "fund:519773": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002229.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519773.html"
         },
-        "fund:240022": {
+        "fund:006522": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240022.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006522.html"
         },
-        "fund:004390": {
-          "error": "本次历史接口未更新：Remote end closed connection without response",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004390.html"
-        },
-        "fund:460007": {
+        "fund:519704": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460007.html"
-        },
-        "fund:005550": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005550.html"
-        },
-        "fund:002692": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002692.html"
-        },
-        "fund:000020": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000020.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519704.html"
         },
         "fund:006081": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006081.html"
+        },
+        "fund:166001": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166001.html"
+        },
+        "fund:001117": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001117.html"
         },
         "fund:000165": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -399,60 +349,75 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000663.html"
         },
-        "fund:003961": {
-          "error": "本次历史接口未更新：The read operation timed out",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003961.html"
-        },
-        "fund:002563": {
+        "fund:166020": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002563.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166020.html"
         },
-        "fund:003396": {
+        "fund:165516": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003396.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165516.html"
         },
-        "fund:001975": {
-          "error": "本次历史接口未更新：The read operation timed out",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001975.html"
+        "fund:519091": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519091.html"
         },
         "fund:006281": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006281.html"
         },
-        "fund:481015": {
+        "fund:006887": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481015.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006887.html"
         },
-        "fund:001184": {
+        "fund:121006": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001184.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121006.html"
         },
         "fund:000756": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000756.html"
         },
-        "fund:000354": {
+        "fund:519712": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000354.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519712.html"
+        },
+        "fund:673141": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673141.html"
+        },
+        "fund:007146": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007146.html"
+        },
+        "fund:000717": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000717.html"
         },
         "fund:001103": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001103.html"
         },
-        "fund:002244": {
+        "fund:000652": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002244.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000652.html"
+        },
+        "fund:000739": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000739.html"
         },
         "fund:005809": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -464,70 +429,75 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001198.html"
         },
-        "fund:000327": {
+        "fund:007777": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000327.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007777.html"
         },
-        "fund:004890": {
+        "fund:202027": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004890.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202027.html"
         },
-        "fund:004818": {
+        "fund:210002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004818.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_210002.html"
         },
-        "fund:260101": {
+        "fund:005821": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260101.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005821.html"
+        },
+        "fund:163804": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163804.html"
         },
         "fund:000805": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000805.html"
         },
-        "fund:001070": {
+        "fund:000462": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001070.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000462.html"
         },
-        "fund:002256": {
+        "fund:000586": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002256.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000586.html"
         },
-        "fund:501075": {
+        "fund:110015": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501075.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110015.html"
         },
-        "fund:240011": {
+        "fund:000011": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240011.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000011.html"
         },
-        "fund:004138": {
+        "fund:160603": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004138.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160603.html"
         },
-        "fund:375010": {
+        "fund:519089": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_375010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519089.html"
         },
-        "fund:002597": {
+        "fund:519766": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002597.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519766.html"
         },
-        "fund:004450": {
+        "fund:007353": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004450.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007353.html"
         },
         "fund:001302": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -539,75 +509,65 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001008.html"
         },
+        "fund:166005": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166005.html"
+        },
+        "fund:005875": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005875.html"
+        },
         "fund:000263": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000263.html"
+        },
+        "fund:519909": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519909.html"
+        },
+        "fund:200015": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200015.html"
         },
         "fund:001244": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001244.html"
         },
-        "fund:002560": {
+        "fund:163406": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002560.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163406.html"
         },
-        "fund:002179": {
+        "fund:580009": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002179.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_580009.html"
         },
-        "fund:006154": {
+        "fund:160324": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006154.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160324.html"
         },
-        "fund:002420": {
+        "fund:000039": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002420.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000039.html"
         },
-        "fund:004393": {
+        "fund:001036": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004393.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001036.html"
         },
-        "fund:004640": {
+        "fund:673060": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004640.html"
-        },
-        "fund:001044": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001044.html"
-        },
-        "fund:006158": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-18",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006158.html"
-        },
-        "fund:000803": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000803.html"
-        },
-        "fund:003501": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003501.html"
-        },
-        "fund:005794": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005794.html"
-        },
-        "fund:005457": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005457.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673060.html"
         },
         "fund:005760": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -619,65 +579,85 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005876.html"
         },
-        "fund:000520": {
+        "fund:005741": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000520.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005741.html"
         },
-        "fund:001182": {
+        "fund:006392": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001182.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006392.html"
         },
-        "fund:005251": {
+        "fund:550009": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005251.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_550009.html"
         },
         "fund:005668": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005668.html"
         },
-        "fund:320005": {
+        "fund:000823": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320005.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000823.html"
+        },
+        "fund:001186": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001186.html"
         },
         "fund:001188": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001188.html"
         },
-        "fund:240002": {
+        "fund:160133": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240002.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160133.html"
         },
-        "fund:450001": {
+        "fund:000601": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000601.html"
         },
-        "fund:005810": {
+        "fund:000082": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005810.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000082.html"
         },
-        "fund:001039": {
+        "fund:000991": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001039.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000991.html"
         },
-        "fund:501078": {
+        "fund:000436": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501078.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000436.html"
         },
-        "fund:003165": {
+        "fund:169104": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003165.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169104.html"
+        },
+        "fund:162102": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162102.html"
+        },
+        "fund:000609": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000609.html"
+        },
+        "fund:163807": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163807.html"
         },
         "fund:006580": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -694,255 +674,240 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000573.html"
         },
-        "fund:360016": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360016.html"
-        },
         "fund:000603": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000603.html"
         },
-        "fund:481010": {
-          "error": "本次历史接口未更新：Remote end closed connection without response",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481010.html"
-        },
-        "fund:002121": {
+        "fund:519005": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002121.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519005.html"
         },
-        "fund:320015": {
+        "fund:000970": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320015.html"
-        },
-        "fund:006257": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006257.html"
-        },
-        "fund:320011": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320011.html"
-        },
-        "fund:000457": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000457.html"
-        },
-        "fund:002545": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002545.html"
-        },
-        "fund:004745": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004745.html"
+          "asOf": "2026-12-18",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000970.html"
         },
         "fund:000408": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000408.html"
         },
-        "fund:450002": {
+        "fund:200012": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450002.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200012.html"
         },
-        "fund:501077": {
+        "fund:590003": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501077.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_590003.html"
         },
-        "fund:000547": {
+        "fund:007349": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000547.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007349.html"
         },
-        "fund:260115": {
+        "fund:202002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260115.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202002.html"
         },
-        "fund:005268": {
+        "fund:206009": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005268.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206009.html"
         },
-        "fund:320001": {
+        "fund:673110": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673110.html"
         },
-        "fund:001060": {
+        "fund:006430": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001060.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006430.html"
         },
-        "fund:000965": {
+        "fund:006921": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000965.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006921.html"
         },
-        "fund:005176": {
+        "fund:006122": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005176.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006122.html"
         },
-        "fund:005616": {
+        "fund:000925": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005616.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000925.html"
+        },
+        "fund:519198": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519198.html"
+        },
+        "fund:519736": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519736.html"
+        },
+        "fund:005682": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005682.html"
         },
         "fund:000939": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000939.html"
         },
-        "fund:460009": {
+        "fund:163411": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460009.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163411.html"
+        },
+        "fund:519029": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519029.html"
+        },
+        "fund:160106": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160106.html"
         },
         "fund:006013": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006013.html"
         },
-        "fund:257030": {
+        "fund:750001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_257030.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_750001.html"
         },
-        "fund:002181": {
+        "fund:000219": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002181.html"
-        },
-        "fund:005955": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005955.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000219.html"
         },
         "fund:005777": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005777.html"
         },
-        "fund:290011": {
+        "fund:000778": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_290011.html"
-        },
-        "fund:255010": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_255010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000778.html"
         },
         "fund:020023": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020023.html"
         },
-        "fund:005090": {
+        "fund:160605": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005090.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160605.html"
+        },
+        "fund:001272": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001272.html"
         },
         "fund:000173": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000173.html"
         },
-        "fund:481017": {
+        "fund:206012": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481017.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206012.html"
         },
-        "fund:450010": {
+        "fund:007549": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450010.html"
-        },
-        "fund:483003": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_483003.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007549.html"
         },
         "fund:005840": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005840.html"
         },
-        "fund:002846": {
+        "fund:110025": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002846.html"
-        },
-        "fund:240017": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240017.html"
-        },
-        "fund:006603": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006603.html"
-        },
-        "fund:003882": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003882.html"
-        },
-        "fund:002340": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002340.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110025.html"
         },
         "fund:001279": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001279.html"
         },
-        "fund:005421": {
+        "fund:001053": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005421.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001053.html"
         },
-        "fund:004986": {
+        "fund:163402": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004986.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163402.html"
         },
-        "fund:002001": {
+        "fund:163412": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163412.html"
         },
-        "fund:000916": {
+        "fund:005730": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000916.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005730.html"
         },
-        "fund:001125": {
+        "fund:000967": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001125.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000967.html"
         },
-        "fund:450004": {
+        "fund:160607": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450004.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160607.html"
         },
-        "fund:002124": {
+        "fund:540007": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002124.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540007.html"
+        },
+        "fund:160518": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160518.html"
+        },
+        "fund:000751": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000751.html"
+        },
+        "fund:007271": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-22",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007271.html"
+        },
+        "fund:202212": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202212.html"
+        },
+        "fund:160105": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160105.html"
         },
         "fund:001158": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -954,35 +919,35 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000928.html"
         },
-        "fund:002251": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002251.html"
-        },
         "fund:000877": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000877.html"
         },
-        "fund:377010": {
+        "fund:006132": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_377010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006132.html"
         },
-        "fund:002851": {
+        "fund:210004": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002851.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_210004.html"
         },
-        "fund:002137": {
+        "fund:519979": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002137.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519979.html"
         },
-        "fund:002021": {
+        "fund:540006": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002021.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540006.html"
+        },
+        "fund:166009": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166009.html"
         },
         "fund:005732": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1004,105 +969,130 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000714.html"
         },
-        "fund:001256": {
+        "fund:217020": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001256.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217020.html"
         },
-        "fund:005904": {
+        "fund:530006": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005904.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530006.html"
+        },
+        "fund:000689": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000689.html"
+        },
+        "fund:180012": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180012.html"
+        },
+        "fund:519120": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519120.html"
         },
         "fund:000021": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000021.html"
         },
-        "fund:003593": {
+        "fund:180001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003593.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180001.html"
         },
-        "fund:000362": {
+        "fund:519069": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000362.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519069.html"
         },
-        "fund:000595": {
+        "fund:001028": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000595.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001028.html"
         },
-        "fund:002808": {
+        "fund:001156": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002808.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001156.html"
         },
-        "fund:005630": {
+        "fund:121002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005630.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121002.html"
         },
-        "fund:260103": {
+        "fund:202011": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260103.html"
-        },
-        "fund:360011": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360011.html"
-        },
-        "fund:002358": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002358.html"
-        },
-        "fund:004476": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004476.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202011.html"
         },
         "fund:000270": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000270.html"
         },
-        "fund:487021": {
+        "fund:166019": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_487021.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166019.html"
+        },
+        "fund:007470": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007470.html"
         },
         "fund:000061": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000061.html"
         },
-        "fund:420001": {
+        "fund:160127": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160127.html"
+        },
+        "fund:121003": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121003.html"
+        },
+        "fund:206001": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206001.html"
+        },
+        "fund:630011": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630011.html"
+        },
+        "fund:206002": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206002.html"
         },
         "fund:000199": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000199.html"
         },
-        "fund:004905": {
+        "fund:690001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004905.html"
-        },
-        "fund:000993": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000993.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690001.html"
         },
         "fund:005742": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005742.html"
+        },
+        "fund:530003": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530003.html"
         },
         "fund:004848": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1114,120 +1104,120 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000824.html"
         },
-        "fund:006608": {
+        "fund:530012": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006608.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530012.html"
         },
-        "fund:005634": {
+        "fund:000727": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005634.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000727.html"
         },
-        "fund:270021": {
+        "fund:005805": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270021.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005805.html"
         },
-        "fund:001313": {
+        "fund:000584": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001313.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000584.html"
         },
-        "fund:020015": {
+        "fund:169101": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020015.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169101.html"
         },
-        "fund:002031": {
+        "fund:000960": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002031.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000960.html"
         },
-        "fund:001163": {
+        "fund:519015": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001163.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519015.html"
         },
-        "fund:320016": {
+        "fund:660004": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320016.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_660004.html"
         },
-        "fund:005041": {
+        "fund:006299": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005041.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006299.html"
         },
         "fund:000029": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000029.html"
         },
+        "fund:519975": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519975.html"
+        },
         "fund:005738": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005738.html"
+        },
+        "fund:217010": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217010.html"
         },
         "fund:000612": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000612.html"
         },
-        "fund:004394": {
+        "fund:690007": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004394.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690007.html"
         },
-        "fund:004119": {
+        "fund:519772": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004119.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519772.html"
         },
         "fund:005739": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005739.html"
         },
-        "fund:288002": {
+        "fund:217001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_288002.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217001.html"
         },
-        "fund:005075": {
+        "fund:213008": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005075.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213008.html"
+        },
+        "fund:163417": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163417.html"
         },
         "fund:000729": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000729.html"
         },
-        "fund:001236": {
+        "fund:000831": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001236.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000831.html"
         },
-        "fund:020005": {
+        "fund:169102": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020005.html"
-        },
-        "fund:001980": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001980.html"
-        },
-        "fund:002345": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002345.html"
-        },
-        "fund:000336": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000336.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169102.html"
         },
         "fund:006243": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1239,80 +1229,110 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001222.html"
         },
-        "fund:001215": {
+        "fund:630016": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001215.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630016.html"
         },
-        "fund:420003": {
+        "fund:000001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420003.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000001.html"
         },
-        "fund:000294": {
+        "fund:163810": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000294.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163810.html"
         },
-        "fund:320007": {
+        "fund:007137": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320007.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007137.html"
         },
         "fund:001126": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001126.html"
         },
-        "fund:000532": {
+        "fund:690011": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000532.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690011.html"
         },
-        "fund:000279": {
+        "fund:660005": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000279.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_660005.html"
         },
-        "fund:378010": {
+        "fund:007345": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_378010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007345.html"
         },
-        "fund:410001": {
+        "fund:005711": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005711.html"
         },
-        "fund:233011": {
+        "fund:000535": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_233011.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000535.html"
         },
-        "fund:360012": {
+        "fund:000963": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360012.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000963.html"
         },
-        "fund:000524": {
+        "fund:160505": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000524.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160505.html"
+        },
+        "fund:006336": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006336.html"
         },
         "fund:006371": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006371.html"
         },
-        "fund:470008": {
+        "fund:163803": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_470008.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163803.html"
         },
-        "fund:000849": {
+        "fund:121005": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000849.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121005.html"
+        },
+        "fund:519670": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519670.html"
+        },
+        "fund:150103": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_150103.html"
+        },
+        "fund:180018": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180018.html"
+        },
+        "fund:519150": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519150.html"
+        },
+        "fund:519018": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519018.html"
         },
         "fund:020010": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1324,510 +1344,1045 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001171.html"
         },
-        "fund:004812": {
+        "fund:160624": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004812.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160624.html"
         },
         "fund:005680": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005680.html"
         },
-        "fund:460005": {
+        "fund:110022": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460005.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110022.html"
         },
-        "fund:006218": {
+        "fund:200001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006218.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200001.html"
         },
-        "fund:320022": {
+        "fund:163302": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320022.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163302.html"
         },
-        "fund:002168": {
+        "fund:163110": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002168.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163110.html"
+        },
+        "fund:229002": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_229002.html"
         },
         "fund:000566": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000566.html"
         },
-        "fund:002562": {
+        "fund:005968": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002562.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005968.html"
         },
-        "fund:005927": {
+        "fund:519655": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005927.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519655.html"
         },
         "fund:000711": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000711.html"
         },
-        "fund:003745": {
+        "fund:630015": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003745.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630015.html"
         },
-        "fund:398001": {
+        "fund:519068": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_398001.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519068.html"
         },
-        "fund:470021": {
+        "fund:000924": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_470021.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000924.html"
+        },
+        "fund:000452": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000452.html"
         },
         "fund:001298": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001298.html"
         },
-        "fund:000339": {
+        "fund:530011": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000339.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530011.html"
         },
-        "fund:005402": {
+        "fund:530001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005402.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530001.html"
         },
-        "fund:379010": {
+        "fund:007484": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_379010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007484.html"
         },
-        "fund:001951": {
+        "fund:006769": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001951.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006769.html"
         },
-        "fund:310308": {
+        "fund:213001": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310308.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213001.html"
         },
         "fund:006373": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006373.html"
         },
-        "fund:006555": {
+        "fund:007280": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006555.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007280.html"
         },
-        "fund:501018": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501018.html"
-        },
-        "fund:006308": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006308.html"
-        },
-        "fund:002891": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002891.html"
-        },
-        "fund:005534": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005534.html"
-        },
-        "fund:003359": {
+        "fund:160723": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003359.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160723.html"
         },
-        "fund:501060": {
+        "fund:539002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501060.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539002.html"
         },
-        "fund:000368": {
+        "fund:006282": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000368.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006282.html"
+        },
+        "fund:161129": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161129.html"
+        },
+        "fund:009108": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009108.html"
+        },
+        "fund:540012": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540012.html"
+        },
+        "fund:160221": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160221.html"
+        },
+        "fund:008253": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008253.html"
+        },
+        "fund:007817": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007817.html"
+        },
+        "fund:006748": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006748.html"
+        },
+        "fund:006729": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006729.html"
+        },
+        "fund:519677": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519677.html"
+        },
+        "fund:006034": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006034.html"
+        },
+        "fund:165312": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165312.html"
+        },
+        "fund:006809": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006809.html"
+        },
+        "fund:007593": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007593.html"
+        },
+        "fund:007873": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007873.html"
+        },
+        "fund:163116": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163116.html"
         },
         "fund:000835": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000835.html"
         },
-        "fund:320010": {
+        "fund:217019": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320010.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217019.html"
+        },
+        "fund:006909": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006909.html"
+        },
+        "fund:007664": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007664.html"
         },
         "fund:000172": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000172.html"
         },
-        "fund:006341": {
+        "fund:160222": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006341.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160222.html"
         },
-        "fund:512480": {
+        "fund:161725": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512480.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161725.html"
         },
-        "fund:512040": {
+        "fund:161604": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512040.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161604.html"
         },
-        "fund:512770": {
+        "fund:515880": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512770.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515880.html"
         },
-        "fund:510180": {
+        "fund:515050": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510180.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515050.html"
         },
-        "fund:510630": {
+        "fund:513880": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510630.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513880.html"
+        },
+        "fund:159968": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159968.html"
+        },
+        "fund:159915": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159915.html"
         },
         "fund:000047": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000047.html"
         },
+        "fund:110017": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110017.html"
+        },
         "fund:002924": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-18",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002924.html"
         },
-        "fund:005717": {
+        "fund:001257": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005717.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001257.html"
+        },
+        "fund:630009": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630009.html"
         },
         "fund:006150": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-04",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006150.html"
         },
-        "fund:004427": {
+        "fund:162210": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004427.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162210.html"
         },
-        "fund:360013": {
+        "fund:217008": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360013.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217008.html"
         },
-        "fund:000385": {
+        "fund:110027": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000385.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110027.html"
         },
-        "fund:003133": {
+        "fund:206018": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003133.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206018.html"
         },
-        "fund:005121": {
+        "fund:217024": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005121.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217024.html"
         },
-        "fund:000171": {
+        "fund:202105": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000171.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202105.html"
         },
-        "fund:005908": {
+        "fund:110035": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005908.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110035.html"
         },
-        "fund:003401": {
+        "fund:000118": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003401.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000118.html"
         },
-        "fund:003504": {
+        "fund:519669": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003504.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519669.html"
         },
-        "fund:360008": {
+        "fund:000130": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360008.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000130.html"
         },
         "fund:000014": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000014.html"
         },
-        "fund:000184": {
+        "fund:000406": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000184.html"
-        },
-        "fund:320021": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320021.html"
-        },
-        "fund:240003": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240003.html"
-        },
-        "fund:240018": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240018.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000406.html"
         },
         "fund:000122": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000122.html"
         },
-        "fund:240012": {
+        "fund:161010": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161010.html"
+        },
+        "fund:128112": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_128112.html"
+        },
+        "fund:163005": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163005.html"
+        },
+        "fund:217023": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217023.html"
+        },
+        "fund:000189": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000189.html"
+        },
+        "fund:164703": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164703.html"
+        },
+        "fund:163819": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163819.html"
+        },
+        "fund:530017": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530017.html"
+        },
+        "fund:530020": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530020.html"
+        },
+        "fund:160618": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160618.html"
+        },
+        "fund:164210": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164210.html"
+        },
+        "fund:180015": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180015.html"
+        },
+        "fund:166010": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166010.html"
+        },
+        "fund:163003": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163003.html"
+        },
+        "fund:161505": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161505.html"
+        },
+        "fund:018993": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018993.html"
+        },
+        "fund:017102": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017102.html"
+        },
+        "fund:561980": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561980.html"
+        },
+        "fund:159516": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159516.html"
+        },
+        "fund:018504": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018504.html"
+        },
+        "fund:159511": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159511.html"
+        },
+        "fund:016668": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240012.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016668.html"
         },
-        "fund:420102": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420102.html"
+        "fund:017490": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017490.html"
         },
-        "fund:000254": {
+        "fund:588200": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000254.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588200.html"
         },
-        "fund:340009": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_340009.html"
+        "fund:017746": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017746.html"
         },
-        "fund:000107": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000107.html"
+        "fund:015368": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015368.html"
         },
-        "fund:001003": {
+        "fund:019071": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001003.html"
-        },
-        "fund:485105": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_485105.html"
-        },
-        "fund:002738": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002738.html"
-        },
-        "fund:513310": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513310.html"
-        },
-        "fund:501225": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501225.html"
-        },
-        "fund:501312": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501312.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019071.html"
         },
         "fund:019228": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019228.html"
         },
+        "fund:009049": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009049.html"
+        },
+        "fund:588110": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588110.html"
+        },
+        "fund:016664": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016664.html"
+        },
+        "fund:017469": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017469.html"
+        },
         "fund:018442": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018442.html"
+        },
+        "fund:588020": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588020.html"
+        },
+        "fund:017794": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017794.html"
+        },
+        "fund:014915": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014915.html"
+        },
+        "fund:013840": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013840.html"
+        },
+        "fund:018411": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018411.html"
+        },
+        "fund:562660": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562660.html"
+        },
+        "fund:008326": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008326.html"
+        },
+        "fund:016485": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016485.html"
+        },
+        "fund:159519": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159519.html"
+        },
+        "fund:017573": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017573.html"
+        },
+        "fund:008988": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008988.html"
+        },
+        "fund:015967": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015967.html"
+        },
+        "fund:588460": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588460.html"
+        },
+        "fund:017075": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017075.html"
+        },
+        "fund:016237": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016237.html"
+        },
+        "fund:159667": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159667.html"
+        },
+        "fund:588260": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588260.html"
+        },
+        "fund:008657": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008657.html"
+        },
+        "fund:016370": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016370.html"
+        },
+        "fund:016372": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016372.html"
+        },
+        "fund:588030": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588030.html"
+        },
+        "fund:159690": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159690.html"
+        },
+        "fund:159663": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159663.html"
+        },
+        "fund:016729": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016729.html"
+        },
+        "fund:017737": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017737.html"
+        },
+        "fund:009189": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009189.html"
+        },
+        "fund:018294": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018294.html"
+        },
+        "fund:010761": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010761.html"
+        },
+        "fund:588120": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588120.html"
+        },
+        "fund:164212": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164212.html"
         },
         "fund:018167": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018167.html"
         },
-        "fund:018325": {
+        "fund:007305": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018325.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007305.html"
         },
-        "fund:018194": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018194.html"
+        "fund:016157": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016157.html"
         },
         "fund:018124": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018124.html"
         },
-        "fund:501099": {
+        "fund:159532": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501099.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159532.html"
+        },
+        "fund:008980": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008980.html"
+        },
+        "fund:017723": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017723.html"
+        },
+        "fund:011144": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011144.html"
+        },
+        "fund:018122": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018122.html"
+        },
+        "fund:009891": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009891.html"
+        },
+        "fund:014807": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014807.html"
+        },
+        "fund:008528": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008528.html"
         },
         "fund:506009": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-18",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_506009.html"
         },
-        "fund:510300": {
+        "fund:159338": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159338.html"
+        },
+        "fund:159928": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159928.html"
+        },
+        "fund:159996": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159996.html"
+        },
+        "fund:159995": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159995.html"
+        },
+        "fund:159869": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159869.html"
+        },
+        "fund:516800": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516800.html"
+        },
+        "fund:515400": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515400.html"
+        },
+        "fund:515790": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515790.html"
+        },
+        "fund:515700": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515700.html"
+        },
+        "fund:515220": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515220.html"
+        },
+        "fund:561360": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561360.html"
+        },
+        "fund:159666": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159666.html"
+        },
+        "fund:516970": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516970.html"
+        },
+        "fund:561170": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561170.html"
+        },
+        "fund:159787": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159787.html"
+        },
+        "fund:515150": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515150.html"
+        },
+        "fund:159937": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159937.html"
+        },
+        "fund:159985": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159985.html"
+        },
+        "fund:562360": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562360.html"
+        },
+        "fund:159593": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159593.html"
+        },
+        "fund:000071": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000071.html"
+        },
+        "fund:005675": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005675.html"
+        },
+        "fund:006327": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510300.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006327.html"
         },
-        "fund:510500": {
+        "fund:006328": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510500.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006328.html"
         },
-        "fund:512100": {
+        "fund:006479": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512100.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006479.html"
         },
-        "fund:512010": {
+        "fund:007844": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512010.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007844.html"
         },
-        "fund:512800": {
+        "fund:008401": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512800.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008401.html"
         },
-        "fund:512000": {
+        "fund:008971": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512000.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008971.html"
         },
-        "fund:512200": {
+        "fund:009975": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512200.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009975.html"
         },
-        "fund:512660": {
+        "fund:010789": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010789.html"
+        },
+        "fund:012348": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012348.html"
+        },
+        "fund:012349": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012349.html"
+        },
+        "fund:012570": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012570.html"
+        },
+        "fund:012571": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012571.html"
+        },
+        "fund:012752": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512660.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012752.html"
         },
-        "fund:512450": {
+        "fund:012805": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012805.html"
+        },
+        "fund:012864": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512450.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012864.html"
         },
-        "fund:512070": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+        "fund:012870": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512070.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012870.html"
         },
-        "fund:000614": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000614.html"
+        "fund:013171": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013171.html"
         },
-        "fund:004243": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004243.html"
+        "fund:013172": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013172.html"
         },
-        "fund:005613": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005613.html"
+        "fund:013402": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013402.html"
         },
-        "fund:005676": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005676.html"
-        },
-        "fund:006075": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006075.html"
-        },
-        "fund:006263": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+        "fund:014978": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006263.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014978.html"
         },
-        "fund:006381": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+        "fund:015282": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015282.html"
+        },
+        "fund:015283": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015283.html"
+        },
+        "fund:015311": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015311.html"
+        },
+        "fund:016280": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006381.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016280.html"
+        },
+        "fund:016453": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016453.html"
+        },
+        "fund:016971": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016971.html"
+        },
+        "fund:017028": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017028.html"
+        },
+        "fund:017030": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017030.html"
+        },
+        "fund:018044": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018044.html"
+        },
+        "fund:018065": {
+          "error": "本次历史末日倒退，保留上一版已验证序列",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018065.html"
         },
         "fund:018079": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018079.html"
         },
-        "fund:018201": {
+        "fund:018200": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018201.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018200.html"
         },
-        "fund:018432": {
+        "fund:018523": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018432.html"
-        },
-        "fund:018433": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018433.html"
-        },
-        "fund:018577": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018577.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018523.html"
         },
         "fund:018578": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018578.html"
         },
+        "fund:018738": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018738.html"
+        },
         "fund:018853": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018853.html"
         },
-        "fund:018967": {
+        "fund:019102": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018967.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019102.html"
         },
         "fund:019103": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1839,100 +2394,100 @@ var UPDATE_STATUS={
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019118.html"
         },
-        "fund:019173": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019173.html"
-        },
         "fund:019442": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019442.html"
-        },
-        "fund:019455": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019455.html"
         },
         "fund:019495": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019495.html"
         },
-        "fund:019525": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019525.html"
-        },
-        "fund:019670": {
+        "fund:019548": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019670.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019548.html"
         },
         "fund:019671": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019671.html"
         },
+        "fund:019736": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019736.html"
+        },
         "fund:019737": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019737.html"
         },
-        "fund:020516": {
+        "fund:019936": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020516.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019936.html"
         },
         "fund:020634": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020634.html"
         },
-        "fund:020635": {
+        "fund:020712": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020635.html"
-        },
-        "fund:020713": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020713.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020712.html"
         },
         "fund:020743": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020743.html"
         },
-        "fund:020989": {
+        "fund:020744": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020989.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020744.html"
         },
         "fund:021000": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021000.html"
         },
+        "fund:021044": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021044.html"
+        },
+        "fund:021045": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021045.html"
+        },
         "fund:021053": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021053.html"
+        },
+        "fund:021189": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021189.html"
         },
         "fund:021190": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021190.html"
         },
-        "fund:021539": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021539.html"
-        },
-        "fund:021583": {
+        "fund:021540": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021583.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021540.html"
+        },
+        "fund:021584": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021584.html"
         },
         "fund:021658": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1943,6 +2498,11 @@ var UPDATE_STATUS={
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-22",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021773.html"
+        },
+        "fund:021838": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021838.html"
         },
         "fund:022005": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -1964,180 +2524,325 @@ var UPDATE_STATUS={
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022325.html"
         },
-        "fund:022647": {
+        "fund:110031": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110031.html"
+        },
+        "fund:118002": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022647.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_118002.html"
         },
-        "fund:513010": {
+        "fund:158042": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_158042.html"
+        },
+        "fund:159518": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513010.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159518.html"
         },
-        "fund:513030": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513030.html"
-        },
-        "fund:513050": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513050.html"
-        },
-        "fund:513080": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513080.html"
-        },
-        "fund:513170": {
+        "fund:159529": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513170.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159529.html"
         },
-        "fund:513180": {
+        "fund:159605": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513180.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159605.html"
         },
-        "fund:513210": {
+        "fund:159687": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513210.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159687.html"
         },
-        "fund:513220": {
+        "fund:159699": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513220.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159699.html"
         },
-        "fund:513380": {
+        "fund:159740": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513380.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159740.html"
         },
-        "fund:513400": {
+        "fund:159741": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513400.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159741.html"
         },
-        "fund:513520": {
+        "fund:159850": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513520.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159850.html"
         },
-        "fund:513580": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513580.html"
-        },
-        "fund:513730": {
-          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-22",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513730.html"
-        },
-        "fund:513810": {
+        "fund:160141": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513810.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160141.html"
         },
-        "fund:513650": {
+        "fund:160416": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513650.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160416.html"
+        },
+        "fund:160717": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160717.html"
+        },
+        "fund:160924": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160924.html"
+        },
+        "fund:161124": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161124.html"
+        },
+        "fund:161128": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161128.html"
+        },
+        "fund:161831": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161831.html"
+        },
+        "fund:162411": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162411.html"
+        },
+        "fund:513890": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513890.html"
+        },
+        "fund:513950": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513950.html"
+        },
+        "fund:520500": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520500.html"
+        },
+        "fund:520520": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520520.html"
+        },
+        "fund:520590": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520590.html"
+        },
+        "fund:520870": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520870.html"
+        },
+        "fund:018064": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018064.html"
+        },
+        "fund:017641": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017641.html"
+        },
+        "fund:007721": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007721.html"
+        },
+        "fund:159655": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159655.html"
+        },
+        "fund:159612": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159612.html"
+        },
+        "fund:000834": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000834.html"
+        },
+        "fund:015299": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015299.html"
+        },
+        "fund:016055": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016055.html"
+        },
+        "fund:016452": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016452.html"
+        },
+        "fund:019547": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-23",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019547.html"
         },
         "fund:019524": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019524.html"
         },
-        "fund:018966": {
+        "fund:019441": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018966.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019441.html"
         },
-        "fund:513300": {
+        "fund:017894": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513300.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017894.html"
         },
-        "fund:513390": {
+        "fund:017436": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513390.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017436.html"
         },
-        "fund:513110": {
+        "fund:159941": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513110.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159941.html"
         },
-        "fund:513290": {
+        "fund:159660": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513290.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159660.html"
         },
-        "fund:006593": {
+        "fund:159632": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006593.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159632.html"
         },
-        "fund:005994": {
+        "fund:513870": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005994.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513870.html"
         },
-        "fund:006048": {
-          "error": "本次历史接口未更新：Remote end closed connection without response",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006048.html"
-        },
-        "fund:001050": {
+        "fund:159509": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001050.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159509.html"
         },
-        "fund:006214": {
+        "fund:159577": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006214.html"
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159577.html"
+        },
+        "fund:006611": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006611.html"
+        },
+        "fund:162216": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162216.html"
         },
         "fund:000478": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
           "asOf": "2026-12-23",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000478.html"
         },
-        "fund:000656": {
+        "fund:166802": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000656.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166802.html"
         },
-        "fund:001074": {
+        "fund:007044": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001074.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007044.html"
         },
-        "fund:001015": {
+        "fund:162213": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001015.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162213.html"
         },
-        "fund:002310": {
+        "fund:000312": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002310.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000312.html"
         },
-        "fund:004194": {
+        "fund:007275": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004194.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007275.html"
         },
-        "fund:005561": {
+        "fund:160807": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005561.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160807.html"
         },
-        "fund:410008": {
+        "fund:000311": {
           "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-          "asOf": "2026-12-23",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410008.html"
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000311.html"
+        },
+        "fund:000512": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000512.html"
+        },
+        "fund:160706": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160706.html"
+        },
+        "fund:005788": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005788.html"
+        },
+        "fund:161039": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161039.html"
+        },
+        "fund:163808": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163808.html"
+        },
+        "fund:110026": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110026.html"
+        },
+        "fund:159977": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159977.html"
+        },
+        "fund:159957": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159957.html"
+        },
+        "fund:159961": {
+          "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "asOf": "2026-12-24",
+          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159961.html"
         },
         "fx:CNY": {
           "error": "本次汇率历史刷新尚未完成",
@@ -2145,149 +2850,124 @@ var UPDATE_STATUS={
           "sourceUrl": null
         }
       },
-      "navUpdated": 1243,
+      "navUpdated": 297,
       "navWarnings": {},
-      "returnsUpdated": 1289,
+      "returnsUpdated": 637,
       "returnsRetained": {},
       "message": "逐标的保存已验证历史；失败项保留原日期，收益与净值按同一份历史同步。",
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2026-12-24T21:09:09+00:00",
+        "attemptedAt": "2026-12-25T00:24:32+00:00",
         "mode": "online",
         "records": 1807,
         "total": 1807,
         "available": 1807,
         "missing": 0,
         "historyFailures": {
-          "fund:004685": {
+          "fund:519196": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004685.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519196.html"
           },
-          "fund:002910": {
+          "fund:001323": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002910.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001323.html"
           },
           "fund:000940": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000940.html"
           },
-          "fund:001018": {
+          "fund:519195": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001018.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519195.html"
           },
-          "fund:001194": {
+          "fund:006533": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001194.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006533.html"
           },
-          "fund:000480": {
+          "fund:000390": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000480.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000390.html"
           },
-          "fund:000628": {
+          "fund:161912": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000628.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161912.html"
           },
-          "fund:001917": {
+          "fund:007346": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001917.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007346.html"
           },
-          "fund:004206": {
+          "fund:007343": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004206.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007343.html"
           },
-          "fund:005161": {
+          "fund:006976": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005161.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006976.html"
           },
-          "fund:005660": {
+          "fund:163415": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005660.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163415.html"
           },
-          "fund:006551": {
+          "fund:519702": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006551.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519702.html"
           },
-          "fund:005903": {
+          "fund:006195": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005903.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006195.html"
           },
-          "fund:001048": {
+          "fund:006502": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001048.html"
-          },
-          "fund:005310": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005310.html"
-          },
-          "fund:006025": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006025.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006502.html"
           },
           "fund:000534": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000534.html"
           },
-          "fund:002252": {
+          "fund:000242": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002252.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000242.html"
           },
-          "fund:260112": {
+          "fund:630002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260112.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630002.html"
           },
-          "fund:003175": {
+          "fund:005914": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003175.html"
-          },
-          "fund:002258": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002258.html"
-          },
-          "fund:002292": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002292.html"
-          },
-          "fund:000404": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000404.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005914.html"
           },
           "fund:005819": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005819.html"
           },
-          "fund:003822": {
+          "fund:007497": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003822.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007497.html"
           },
-          "fund:000742": {
+          "fund:000969": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000742.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000969.html"
           },
           "fund:006567": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2304,135 +2984,110 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000006.html"
           },
-          "fund:006100": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006100.html"
-          },
           "fund:000598": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000598.html"
           },
-          "fund:377240": {
+          "fund:000308": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_377240.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000308.html"
           },
-          "fund:001072": {
+          "fund:519191": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001072.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519191.html"
           },
-          "fund:002095": {
+          "fund:160613": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002095.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160613.html"
           },
-          "fund:005598": {
+          "fund:519674": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005598.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519674.html"
           },
-          "fund:260111": {
+          "fund:007490": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260111.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007490.html"
           },
-          "fund:003857": {
+          "fund:202213": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003857.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202213.html"
           },
-          "fund:005119": {
+          "fund:000418": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005119.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000418.html"
           },
-          "fund:002160": {
+          "fund:519644": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002160.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519644.html"
           },
-          "fund:003624": {
+          "fund:161132": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003624.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161132.html"
           },
-          "fund:020018": {
+          "fund:162201": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020018.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162201.html"
           },
-          "fund:257070": {
+          "fund:519185": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_257070.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519185.html"
           },
-          "fund:003293": {
+          "fund:000688": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003293.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000688.html"
           },
-          "fund:002446": {
+          "fund:020009": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002446.html"
-          },
-          "fund:004958": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004958.html"
-          },
-          "fund:000259": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000259.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020009.html"
           },
           "fund:001216": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001216.html"
           },
-          "fund:002229": {
+          "fund:519773": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002229.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519773.html"
           },
-          "fund:240022": {
+          "fund:006522": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240022.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006522.html"
           },
-          "fund:004390": {
-            "error": "本次历史接口未更新：Remote end closed connection without response",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004390.html"
-          },
-          "fund:460007": {
+          "fund:519704": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460007.html"
-          },
-          "fund:005550": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005550.html"
-          },
-          "fund:002692": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002692.html"
-          },
-          "fund:000020": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000020.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519704.html"
           },
           "fund:006081": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006081.html"
+          },
+          "fund:166001": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166001.html"
+          },
+          "fund:001117": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001117.html"
           },
           "fund:000165": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2444,60 +3099,75 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000663.html"
           },
-          "fund:003961": {
-            "error": "本次历史接口未更新：The read operation timed out",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003961.html"
-          },
-          "fund:002563": {
+          "fund:166020": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002563.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166020.html"
           },
-          "fund:003396": {
+          "fund:165516": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003396.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165516.html"
           },
-          "fund:001975": {
-            "error": "本次历史接口未更新：The read operation timed out",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001975.html"
+          "fund:519091": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519091.html"
           },
           "fund:006281": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006281.html"
           },
-          "fund:481015": {
+          "fund:006887": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481015.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006887.html"
           },
-          "fund:001184": {
+          "fund:121006": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001184.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121006.html"
           },
           "fund:000756": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000756.html"
           },
-          "fund:000354": {
+          "fund:519712": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000354.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519712.html"
+          },
+          "fund:673141": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673141.html"
+          },
+          "fund:007146": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007146.html"
+          },
+          "fund:000717": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000717.html"
           },
           "fund:001103": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001103.html"
           },
-          "fund:002244": {
+          "fund:000652": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002244.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000652.html"
+          },
+          "fund:000739": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000739.html"
           },
           "fund:005809": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2509,70 +3179,75 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001198.html"
           },
-          "fund:000327": {
+          "fund:007777": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000327.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007777.html"
           },
-          "fund:004890": {
+          "fund:202027": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004890.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202027.html"
           },
-          "fund:004818": {
+          "fund:210002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004818.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_210002.html"
           },
-          "fund:260101": {
+          "fund:005821": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260101.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005821.html"
+          },
+          "fund:163804": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163804.html"
           },
           "fund:000805": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000805.html"
           },
-          "fund:001070": {
+          "fund:000462": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001070.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000462.html"
           },
-          "fund:002256": {
+          "fund:000586": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002256.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000586.html"
           },
-          "fund:501075": {
+          "fund:110015": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501075.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110015.html"
           },
-          "fund:240011": {
+          "fund:000011": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240011.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000011.html"
           },
-          "fund:004138": {
+          "fund:160603": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004138.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160603.html"
           },
-          "fund:375010": {
+          "fund:519089": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_375010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519089.html"
           },
-          "fund:002597": {
+          "fund:519766": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002597.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519766.html"
           },
-          "fund:004450": {
+          "fund:007353": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004450.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007353.html"
           },
           "fund:001302": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2584,75 +3259,65 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001008.html"
           },
+          "fund:166005": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166005.html"
+          },
+          "fund:005875": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005875.html"
+          },
           "fund:000263": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000263.html"
+          },
+          "fund:519909": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519909.html"
+          },
+          "fund:200015": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200015.html"
           },
           "fund:001244": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001244.html"
           },
-          "fund:002560": {
+          "fund:163406": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002560.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163406.html"
           },
-          "fund:002179": {
+          "fund:580009": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002179.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_580009.html"
           },
-          "fund:006154": {
+          "fund:160324": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006154.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160324.html"
           },
-          "fund:002420": {
+          "fund:000039": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002420.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000039.html"
           },
-          "fund:004393": {
+          "fund:001036": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004393.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001036.html"
           },
-          "fund:004640": {
+          "fund:673060": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004640.html"
-          },
-          "fund:001044": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001044.html"
-          },
-          "fund:006158": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-18",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006158.html"
-          },
-          "fund:000803": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000803.html"
-          },
-          "fund:003501": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003501.html"
-          },
-          "fund:005794": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005794.html"
-          },
-          "fund:005457": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005457.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673060.html"
           },
           "fund:005760": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2664,65 +3329,85 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005876.html"
           },
-          "fund:000520": {
+          "fund:005741": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000520.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005741.html"
           },
-          "fund:001182": {
+          "fund:006392": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001182.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006392.html"
           },
-          "fund:005251": {
+          "fund:550009": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005251.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_550009.html"
           },
           "fund:005668": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005668.html"
           },
-          "fund:320005": {
+          "fund:000823": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320005.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000823.html"
+          },
+          "fund:001186": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001186.html"
           },
           "fund:001188": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001188.html"
           },
-          "fund:240002": {
+          "fund:160133": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240002.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160133.html"
           },
-          "fund:450001": {
+          "fund:000601": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000601.html"
           },
-          "fund:005810": {
+          "fund:000082": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005810.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000082.html"
           },
-          "fund:001039": {
+          "fund:000991": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001039.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000991.html"
           },
-          "fund:501078": {
+          "fund:000436": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501078.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000436.html"
           },
-          "fund:003165": {
+          "fund:169104": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003165.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169104.html"
+          },
+          "fund:162102": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162102.html"
+          },
+          "fund:000609": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000609.html"
+          },
+          "fund:163807": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163807.html"
           },
           "fund:006580": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2739,255 +3424,240 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000573.html"
           },
-          "fund:360016": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360016.html"
-          },
           "fund:000603": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000603.html"
           },
-          "fund:481010": {
-            "error": "本次历史接口未更新：Remote end closed connection without response",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481010.html"
-          },
-          "fund:002121": {
+          "fund:519005": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002121.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519005.html"
           },
-          "fund:320015": {
+          "fund:000970": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320015.html"
-          },
-          "fund:006257": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006257.html"
-          },
-          "fund:320011": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320011.html"
-          },
-          "fund:000457": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000457.html"
-          },
-          "fund:002545": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002545.html"
-          },
-          "fund:004745": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004745.html"
+            "asOf": "2026-12-18",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000970.html"
           },
           "fund:000408": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000408.html"
           },
-          "fund:450002": {
+          "fund:200012": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450002.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200012.html"
           },
-          "fund:501077": {
+          "fund:590003": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501077.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_590003.html"
           },
-          "fund:000547": {
+          "fund:007349": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000547.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007349.html"
           },
-          "fund:260115": {
+          "fund:202002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260115.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202002.html"
           },
-          "fund:005268": {
+          "fund:206009": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005268.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206009.html"
           },
-          "fund:320001": {
+          "fund:673110": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673110.html"
           },
-          "fund:001060": {
+          "fund:006430": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001060.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006430.html"
           },
-          "fund:000965": {
+          "fund:006921": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000965.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006921.html"
           },
-          "fund:005176": {
+          "fund:006122": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005176.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006122.html"
           },
-          "fund:005616": {
+          "fund:000925": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005616.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000925.html"
+          },
+          "fund:519198": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519198.html"
+          },
+          "fund:519736": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519736.html"
+          },
+          "fund:005682": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005682.html"
           },
           "fund:000939": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000939.html"
           },
-          "fund:460009": {
+          "fund:163411": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460009.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163411.html"
+          },
+          "fund:519029": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519029.html"
+          },
+          "fund:160106": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160106.html"
           },
           "fund:006013": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006013.html"
           },
-          "fund:257030": {
+          "fund:750001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_257030.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_750001.html"
           },
-          "fund:002181": {
+          "fund:000219": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002181.html"
-          },
-          "fund:005955": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005955.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000219.html"
           },
           "fund:005777": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005777.html"
           },
-          "fund:290011": {
+          "fund:000778": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_290011.html"
-          },
-          "fund:255010": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_255010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000778.html"
           },
           "fund:020023": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020023.html"
           },
-          "fund:005090": {
+          "fund:160605": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005090.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160605.html"
+          },
+          "fund:001272": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001272.html"
           },
           "fund:000173": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000173.html"
           },
-          "fund:481017": {
+          "fund:206012": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_481017.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206012.html"
           },
-          "fund:450010": {
+          "fund:007549": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450010.html"
-          },
-          "fund:483003": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_483003.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007549.html"
           },
           "fund:005840": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005840.html"
           },
-          "fund:002846": {
+          "fund:110025": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002846.html"
-          },
-          "fund:240017": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240017.html"
-          },
-          "fund:006603": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006603.html"
-          },
-          "fund:003882": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003882.html"
-          },
-          "fund:002340": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002340.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110025.html"
           },
           "fund:001279": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001279.html"
           },
-          "fund:005421": {
+          "fund:001053": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005421.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001053.html"
           },
-          "fund:004986": {
+          "fund:163402": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004986.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163402.html"
           },
-          "fund:002001": {
+          "fund:163412": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163412.html"
           },
-          "fund:000916": {
+          "fund:005730": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000916.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005730.html"
           },
-          "fund:001125": {
+          "fund:000967": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001125.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000967.html"
           },
-          "fund:450004": {
+          "fund:160607": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_450004.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160607.html"
           },
-          "fund:002124": {
+          "fund:540007": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002124.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540007.html"
+          },
+          "fund:160518": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160518.html"
+          },
+          "fund:000751": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000751.html"
+          },
+          "fund:007271": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-22",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007271.html"
+          },
+          "fund:202212": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202212.html"
+          },
+          "fund:160105": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160105.html"
           },
           "fund:001158": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -2999,35 +3669,35 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000928.html"
           },
-          "fund:002251": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002251.html"
-          },
           "fund:000877": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000877.html"
           },
-          "fund:377010": {
+          "fund:006132": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_377010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006132.html"
           },
-          "fund:002851": {
+          "fund:210004": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002851.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_210004.html"
           },
-          "fund:002137": {
+          "fund:519979": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002137.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519979.html"
           },
-          "fund:002021": {
+          "fund:540006": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002021.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540006.html"
+          },
+          "fund:166009": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166009.html"
           },
           "fund:005732": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3049,105 +3719,130 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000714.html"
           },
-          "fund:001256": {
+          "fund:217020": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001256.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217020.html"
           },
-          "fund:005904": {
+          "fund:530006": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005904.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530006.html"
+          },
+          "fund:000689": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000689.html"
+          },
+          "fund:180012": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180012.html"
+          },
+          "fund:519120": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519120.html"
           },
           "fund:000021": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000021.html"
           },
-          "fund:003593": {
+          "fund:180001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003593.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180001.html"
           },
-          "fund:000362": {
+          "fund:519069": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000362.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519069.html"
           },
-          "fund:000595": {
+          "fund:001028": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000595.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001028.html"
           },
-          "fund:002808": {
+          "fund:001156": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002808.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001156.html"
           },
-          "fund:005630": {
+          "fund:121002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005630.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121002.html"
           },
-          "fund:260103": {
+          "fund:202011": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_260103.html"
-          },
-          "fund:360011": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360011.html"
-          },
-          "fund:002358": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002358.html"
-          },
-          "fund:004476": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004476.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202011.html"
           },
           "fund:000270": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000270.html"
           },
-          "fund:487021": {
+          "fund:166019": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_487021.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166019.html"
+          },
+          "fund:007470": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007470.html"
           },
           "fund:000061": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000061.html"
           },
-          "fund:420001": {
+          "fund:160127": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160127.html"
+          },
+          "fund:121003": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121003.html"
+          },
+          "fund:206001": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206001.html"
+          },
+          "fund:630011": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630011.html"
+          },
+          "fund:206002": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206002.html"
           },
           "fund:000199": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000199.html"
           },
-          "fund:004905": {
+          "fund:690001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004905.html"
-          },
-          "fund:000993": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000993.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690001.html"
           },
           "fund:005742": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005742.html"
+          },
+          "fund:530003": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530003.html"
           },
           "fund:004848": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3159,120 +3854,120 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000824.html"
           },
-          "fund:006608": {
+          "fund:530012": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006608.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530012.html"
           },
-          "fund:005634": {
+          "fund:000727": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005634.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000727.html"
           },
-          "fund:270021": {
+          "fund:005805": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270021.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005805.html"
           },
-          "fund:001313": {
+          "fund:000584": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001313.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000584.html"
           },
-          "fund:020015": {
+          "fund:169101": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020015.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169101.html"
           },
-          "fund:002031": {
+          "fund:000960": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002031.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000960.html"
           },
-          "fund:001163": {
+          "fund:519015": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001163.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519015.html"
           },
-          "fund:320016": {
+          "fund:660004": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320016.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_660004.html"
           },
-          "fund:005041": {
+          "fund:006299": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005041.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006299.html"
           },
           "fund:000029": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000029.html"
           },
+          "fund:519975": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519975.html"
+          },
           "fund:005738": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005738.html"
+          },
+          "fund:217010": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217010.html"
           },
           "fund:000612": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000612.html"
           },
-          "fund:004394": {
+          "fund:690007": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004394.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690007.html"
           },
-          "fund:004119": {
+          "fund:519772": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004119.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519772.html"
           },
           "fund:005739": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005739.html"
           },
-          "fund:288002": {
+          "fund:217001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_288002.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217001.html"
           },
-          "fund:005075": {
+          "fund:213008": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005075.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213008.html"
+          },
+          "fund:163417": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163417.html"
           },
           "fund:000729": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000729.html"
           },
-          "fund:001236": {
+          "fund:000831": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001236.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000831.html"
           },
-          "fund:020005": {
+          "fund:169102": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020005.html"
-          },
-          "fund:001980": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001980.html"
-          },
-          "fund:002345": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002345.html"
-          },
-          "fund:000336": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000336.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_169102.html"
           },
           "fund:006243": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3284,80 +3979,110 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001222.html"
           },
-          "fund:001215": {
+          "fund:630016": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001215.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630016.html"
           },
-          "fund:420003": {
+          "fund:000001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420003.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000001.html"
           },
-          "fund:000294": {
+          "fund:163810": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000294.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163810.html"
           },
-          "fund:320007": {
+          "fund:007137": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320007.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007137.html"
           },
           "fund:001126": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001126.html"
           },
-          "fund:000532": {
+          "fund:690011": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000532.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_690011.html"
           },
-          "fund:000279": {
+          "fund:660005": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000279.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_660005.html"
           },
-          "fund:378010": {
+          "fund:007345": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_378010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007345.html"
           },
-          "fund:410001": {
+          "fund:005711": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005711.html"
           },
-          "fund:233011": {
+          "fund:000535": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_233011.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000535.html"
           },
-          "fund:360012": {
+          "fund:000963": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360012.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000963.html"
           },
-          "fund:000524": {
+          "fund:160505": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000524.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160505.html"
+          },
+          "fund:006336": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006336.html"
           },
           "fund:006371": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006371.html"
           },
-          "fund:470008": {
+          "fund:163803": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_470008.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163803.html"
           },
-          "fund:000849": {
+          "fund:121005": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000849.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_121005.html"
+          },
+          "fund:519670": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519670.html"
+          },
+          "fund:150103": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_150103.html"
+          },
+          "fund:180018": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180018.html"
+          },
+          "fund:519150": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519150.html"
+          },
+          "fund:519018": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519018.html"
           },
           "fund:020010": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3369,510 +4094,1045 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001171.html"
           },
-          "fund:004812": {
+          "fund:160624": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004812.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160624.html"
           },
           "fund:005680": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005680.html"
           },
-          "fund:460005": {
+          "fund:110022": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_460005.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110022.html"
           },
-          "fund:006218": {
+          "fund:200001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006218.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200001.html"
           },
-          "fund:320022": {
+          "fund:163302": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320022.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163302.html"
           },
-          "fund:002168": {
+          "fund:163110": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002168.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163110.html"
+          },
+          "fund:229002": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_229002.html"
           },
           "fund:000566": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000566.html"
           },
-          "fund:002562": {
+          "fund:005968": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002562.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005968.html"
           },
-          "fund:005927": {
+          "fund:519655": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005927.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519655.html"
           },
           "fund:000711": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000711.html"
           },
-          "fund:003745": {
+          "fund:630015": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003745.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630015.html"
           },
-          "fund:398001": {
+          "fund:519068": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_398001.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519068.html"
           },
-          "fund:470021": {
+          "fund:000924": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_470021.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000924.html"
+          },
+          "fund:000452": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000452.html"
           },
           "fund:001298": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001298.html"
           },
-          "fund:000339": {
+          "fund:530011": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000339.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530011.html"
           },
-          "fund:005402": {
+          "fund:530001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005402.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530001.html"
           },
-          "fund:379010": {
+          "fund:007484": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_379010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007484.html"
           },
-          "fund:001951": {
+          "fund:006769": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001951.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006769.html"
           },
-          "fund:310308": {
+          "fund:213001": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310308.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213001.html"
           },
           "fund:006373": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006373.html"
           },
-          "fund:006555": {
+          "fund:007280": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006555.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007280.html"
           },
-          "fund:501018": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501018.html"
-          },
-          "fund:006308": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006308.html"
-          },
-          "fund:002891": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002891.html"
-          },
-          "fund:005534": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005534.html"
-          },
-          "fund:003359": {
+          "fund:160723": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003359.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160723.html"
           },
-          "fund:501060": {
+          "fund:539002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501060.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539002.html"
           },
-          "fund:000368": {
+          "fund:006282": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000368.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006282.html"
+          },
+          "fund:161129": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161129.html"
+          },
+          "fund:009108": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009108.html"
+          },
+          "fund:540012": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_540012.html"
+          },
+          "fund:160221": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160221.html"
+          },
+          "fund:008253": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008253.html"
+          },
+          "fund:007817": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007817.html"
+          },
+          "fund:006748": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006748.html"
+          },
+          "fund:006729": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006729.html"
+          },
+          "fund:519677": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519677.html"
+          },
+          "fund:006034": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006034.html"
+          },
+          "fund:165312": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165312.html"
+          },
+          "fund:006809": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006809.html"
+          },
+          "fund:007593": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007593.html"
+          },
+          "fund:007873": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007873.html"
+          },
+          "fund:163116": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163116.html"
           },
           "fund:000835": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000835.html"
           },
-          "fund:320010": {
+          "fund:217019": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320010.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217019.html"
+          },
+          "fund:006909": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006909.html"
+          },
+          "fund:007664": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007664.html"
           },
           "fund:000172": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000172.html"
           },
-          "fund:006341": {
+          "fund:160222": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006341.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160222.html"
           },
-          "fund:512480": {
+          "fund:161725": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512480.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161725.html"
           },
-          "fund:512040": {
+          "fund:161604": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512040.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161604.html"
           },
-          "fund:512770": {
+          "fund:515880": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512770.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515880.html"
           },
-          "fund:510180": {
+          "fund:515050": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510180.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515050.html"
           },
-          "fund:510630": {
+          "fund:513880": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510630.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513880.html"
+          },
+          "fund:159968": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159968.html"
+          },
+          "fund:159915": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159915.html"
           },
           "fund:000047": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000047.html"
           },
+          "fund:110017": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110017.html"
+          },
           "fund:002924": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-18",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002924.html"
           },
-          "fund:005717": {
+          "fund:001257": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005717.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001257.html"
+          },
+          "fund:630009": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_630009.html"
           },
           "fund:006150": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-04",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006150.html"
           },
-          "fund:004427": {
+          "fund:162210": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004427.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162210.html"
           },
-          "fund:360013": {
+          "fund:217008": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360013.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217008.html"
           },
-          "fund:000385": {
+          "fund:110027": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000385.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110027.html"
           },
-          "fund:003133": {
+          "fund:206018": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003133.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_206018.html"
           },
-          "fund:005121": {
+          "fund:217024": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005121.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217024.html"
           },
-          "fund:000171": {
+          "fund:202105": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000171.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_202105.html"
           },
-          "fund:005908": {
+          "fund:110035": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005908.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110035.html"
           },
-          "fund:003401": {
+          "fund:000118": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003401.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000118.html"
           },
-          "fund:003504": {
+          "fund:519669": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003504.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519669.html"
           },
-          "fund:360008": {
+          "fund:000130": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_360008.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000130.html"
           },
           "fund:000014": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000014.html"
           },
-          "fund:000184": {
+          "fund:000406": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000184.html"
-          },
-          "fund:320021": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_320021.html"
-          },
-          "fund:240003": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240003.html"
-          },
-          "fund:240018": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240018.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000406.html"
           },
           "fund:000122": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000122.html"
           },
-          "fund:240012": {
+          "fund:161010": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161010.html"
+          },
+          "fund:128112": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_128112.html"
+          },
+          "fund:163005": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163005.html"
+          },
+          "fund:217023": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217023.html"
+          },
+          "fund:000189": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000189.html"
+          },
+          "fund:164703": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164703.html"
+          },
+          "fund:163819": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163819.html"
+          },
+          "fund:530017": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530017.html"
+          },
+          "fund:530020": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_530020.html"
+          },
+          "fund:160618": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160618.html"
+          },
+          "fund:164210": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164210.html"
+          },
+          "fund:180015": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_180015.html"
+          },
+          "fund:166010": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166010.html"
+          },
+          "fund:163003": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163003.html"
+          },
+          "fund:161505": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161505.html"
+          },
+          "fund:018993": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018993.html"
+          },
+          "fund:017102": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017102.html"
+          },
+          "fund:561980": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561980.html"
+          },
+          "fund:159516": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159516.html"
+          },
+          "fund:018504": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018504.html"
+          },
+          "fund:159511": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159511.html"
+          },
+          "fund:016668": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_240012.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016668.html"
           },
-          "fund:420102": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_420102.html"
+          "fund:017490": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017490.html"
           },
-          "fund:000254": {
+          "fund:588200": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000254.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588200.html"
           },
-          "fund:340009": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_340009.html"
+          "fund:017746": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017746.html"
           },
-          "fund:000107": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000107.html"
+          "fund:015368": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015368.html"
           },
-          "fund:001003": {
+          "fund:019071": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001003.html"
-          },
-          "fund:485105": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_485105.html"
-          },
-          "fund:002738": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002738.html"
-          },
-          "fund:513310": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513310.html"
-          },
-          "fund:501225": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501225.html"
-          },
-          "fund:501312": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501312.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019071.html"
           },
           "fund:019228": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019228.html"
           },
+          "fund:009049": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009049.html"
+          },
+          "fund:588110": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588110.html"
+          },
+          "fund:016664": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016664.html"
+          },
+          "fund:017469": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017469.html"
+          },
           "fund:018442": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018442.html"
+          },
+          "fund:588020": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588020.html"
+          },
+          "fund:017794": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017794.html"
+          },
+          "fund:014915": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014915.html"
+          },
+          "fund:013840": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013840.html"
+          },
+          "fund:018411": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018411.html"
+          },
+          "fund:562660": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562660.html"
+          },
+          "fund:008326": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008326.html"
+          },
+          "fund:016485": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016485.html"
+          },
+          "fund:159519": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159519.html"
+          },
+          "fund:017573": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017573.html"
+          },
+          "fund:008988": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008988.html"
+          },
+          "fund:015967": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015967.html"
+          },
+          "fund:588460": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588460.html"
+          },
+          "fund:017075": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017075.html"
+          },
+          "fund:016237": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016237.html"
+          },
+          "fund:159667": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159667.html"
+          },
+          "fund:588260": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588260.html"
+          },
+          "fund:008657": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008657.html"
+          },
+          "fund:016370": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016370.html"
+          },
+          "fund:016372": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016372.html"
+          },
+          "fund:588030": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588030.html"
+          },
+          "fund:159690": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159690.html"
+          },
+          "fund:159663": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159663.html"
+          },
+          "fund:016729": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016729.html"
+          },
+          "fund:017737": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017737.html"
+          },
+          "fund:009189": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009189.html"
+          },
+          "fund:018294": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018294.html"
+          },
+          "fund:010761": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010761.html"
+          },
+          "fund:588120": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588120.html"
+          },
+          "fund:164212": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164212.html"
           },
           "fund:018167": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018167.html"
           },
-          "fund:018325": {
+          "fund:007305": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018325.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007305.html"
           },
-          "fund:018194": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018194.html"
+          "fund:016157": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016157.html"
           },
           "fund:018124": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018124.html"
           },
-          "fund:501099": {
+          "fund:159532": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501099.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159532.html"
+          },
+          "fund:008980": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008980.html"
+          },
+          "fund:017723": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017723.html"
+          },
+          "fund:011144": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011144.html"
+          },
+          "fund:018122": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018122.html"
+          },
+          "fund:009891": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009891.html"
+          },
+          "fund:014807": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014807.html"
+          },
+          "fund:008528": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008528.html"
           },
           "fund:506009": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-18",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_506009.html"
           },
-          "fund:510300": {
+          "fund:159338": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159338.html"
+          },
+          "fund:159928": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159928.html"
+          },
+          "fund:159996": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159996.html"
+          },
+          "fund:159995": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159995.html"
+          },
+          "fund:159869": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159869.html"
+          },
+          "fund:516800": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516800.html"
+          },
+          "fund:515400": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515400.html"
+          },
+          "fund:515790": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515790.html"
+          },
+          "fund:515700": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515700.html"
+          },
+          "fund:515220": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515220.html"
+          },
+          "fund:561360": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561360.html"
+          },
+          "fund:159666": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159666.html"
+          },
+          "fund:516970": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516970.html"
+          },
+          "fund:561170": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561170.html"
+          },
+          "fund:159787": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159787.html"
+          },
+          "fund:515150": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515150.html"
+          },
+          "fund:159937": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159937.html"
+          },
+          "fund:159985": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159985.html"
+          },
+          "fund:562360": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562360.html"
+          },
+          "fund:159593": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159593.html"
+          },
+          "fund:000071": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000071.html"
+          },
+          "fund:005675": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005675.html"
+          },
+          "fund:006327": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510300.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006327.html"
           },
-          "fund:510500": {
+          "fund:006328": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510500.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006328.html"
           },
-          "fund:512100": {
+          "fund:006479": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512100.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006479.html"
           },
-          "fund:512010": {
+          "fund:007844": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512010.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007844.html"
           },
-          "fund:512800": {
+          "fund:008401": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512800.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008401.html"
           },
-          "fund:512000": {
+          "fund:008971": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512000.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008971.html"
           },
-          "fund:512200": {
+          "fund:009975": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512200.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009975.html"
           },
-          "fund:512660": {
+          "fund:010789": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010789.html"
+          },
+          "fund:012348": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012348.html"
+          },
+          "fund:012349": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012349.html"
+          },
+          "fund:012570": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012570.html"
+          },
+          "fund:012571": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012571.html"
+          },
+          "fund:012752": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512660.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012752.html"
           },
-          "fund:512450": {
+          "fund:012805": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012805.html"
+          },
+          "fund:012864": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512450.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012864.html"
           },
-          "fund:512070": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "fund:012870": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512070.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012870.html"
           },
-          "fund:000614": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000614.html"
+          "fund:013171": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013171.html"
           },
-          "fund:004243": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004243.html"
+          "fund:013172": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013172.html"
           },
-          "fund:005613": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005613.html"
+          "fund:013402": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013402.html"
           },
-          "fund:005676": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005676.html"
-          },
-          "fund:006075": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006075.html"
-          },
-          "fund:006263": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "fund:014978": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006263.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014978.html"
           },
-          "fund:006381": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+          "fund:015282": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015282.html"
+          },
+          "fund:015283": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015283.html"
+          },
+          "fund:015311": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015311.html"
+          },
+          "fund:016280": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006381.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016280.html"
+          },
+          "fund:016453": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016453.html"
+          },
+          "fund:016971": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016971.html"
+          },
+          "fund:017028": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017028.html"
+          },
+          "fund:017030": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017030.html"
+          },
+          "fund:018044": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018044.html"
+          },
+          "fund:018065": {
+            "error": "本次历史末日倒退，保留上一版已验证序列",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018065.html"
           },
           "fund:018079": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018079.html"
           },
-          "fund:018201": {
+          "fund:018200": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018201.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018200.html"
           },
-          "fund:018432": {
+          "fund:018523": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018432.html"
-          },
-          "fund:018433": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018433.html"
-          },
-          "fund:018577": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018577.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018523.html"
           },
           "fund:018578": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018578.html"
           },
+          "fund:018738": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018738.html"
+          },
           "fund:018853": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018853.html"
           },
-          "fund:018967": {
+          "fund:019102": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018967.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019102.html"
           },
           "fund:019103": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3884,100 +5144,100 @@ var UPDATE_STATUS={
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019118.html"
           },
-          "fund:019173": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019173.html"
-          },
           "fund:019442": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019442.html"
-          },
-          "fund:019455": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019455.html"
           },
           "fund:019495": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019495.html"
           },
-          "fund:019525": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019525.html"
-          },
-          "fund:019670": {
+          "fund:019548": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019670.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019548.html"
           },
           "fund:019671": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019671.html"
           },
+          "fund:019736": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019736.html"
+          },
           "fund:019737": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019737.html"
           },
-          "fund:020516": {
+          "fund:019936": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020516.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019936.html"
           },
           "fund:020634": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020634.html"
           },
-          "fund:020635": {
+          "fund:020712": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020635.html"
-          },
-          "fund:020713": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020713.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020712.html"
           },
           "fund:020743": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020743.html"
           },
-          "fund:020989": {
+          "fund:020744": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020989.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020744.html"
           },
           "fund:021000": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021000.html"
           },
+          "fund:021044": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021044.html"
+          },
+          "fund:021045": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021045.html"
+          },
           "fund:021053": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021053.html"
+          },
+          "fund:021189": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021189.html"
           },
           "fund:021190": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021190.html"
           },
-          "fund:021539": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021539.html"
-          },
-          "fund:021583": {
+          "fund:021540": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021583.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021540.html"
+          },
+          "fund:021584": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021584.html"
           },
           "fund:021658": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -3988,6 +5248,11 @@ var UPDATE_STATUS={
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-22",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021773.html"
+          },
+          "fund:021838": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021838.html"
           },
           "fund:022005": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
@@ -4009,180 +5274,325 @@ var UPDATE_STATUS={
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022325.html"
           },
-          "fund:022647": {
+          "fund:110031": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110031.html"
+          },
+          "fund:118002": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022647.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_118002.html"
           },
-          "fund:513010": {
+          "fund:158042": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_158042.html"
+          },
+          "fund:159518": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513010.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159518.html"
           },
-          "fund:513030": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513030.html"
-          },
-          "fund:513050": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513050.html"
-          },
-          "fund:513080": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513080.html"
-          },
-          "fund:513170": {
+          "fund:159529": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513170.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159529.html"
           },
-          "fund:513180": {
+          "fund:159605": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513180.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159605.html"
           },
-          "fund:513210": {
+          "fund:159687": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513210.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159687.html"
           },
-          "fund:513220": {
+          "fund:159699": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513220.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159699.html"
           },
-          "fund:513380": {
+          "fund:159740": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513380.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159740.html"
           },
-          "fund:513400": {
+          "fund:159741": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513400.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159741.html"
           },
-          "fund:513520": {
+          "fund:159850": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513520.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159850.html"
           },
-          "fund:513580": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513580.html"
-          },
-          "fund:513730": {
-            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-22",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513730.html"
-          },
-          "fund:513810": {
+          "fund:160141": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513810.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160141.html"
           },
-          "fund:513650": {
+          "fund:160416": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513650.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160416.html"
+          },
+          "fund:160717": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160717.html"
+          },
+          "fund:160924": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160924.html"
+          },
+          "fund:161124": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161124.html"
+          },
+          "fund:161128": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161128.html"
+          },
+          "fund:161831": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161831.html"
+          },
+          "fund:162411": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162411.html"
+          },
+          "fund:513890": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513890.html"
+          },
+          "fund:513950": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513950.html"
+          },
+          "fund:520500": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520500.html"
+          },
+          "fund:520520": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520520.html"
+          },
+          "fund:520590": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520590.html"
+          },
+          "fund:520870": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520870.html"
+          },
+          "fund:018064": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018064.html"
+          },
+          "fund:017641": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017641.html"
+          },
+          "fund:007721": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007721.html"
+          },
+          "fund:159655": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159655.html"
+          },
+          "fund:159612": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159612.html"
+          },
+          "fund:000834": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000834.html"
+          },
+          "fund:015299": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015299.html"
+          },
+          "fund:016055": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016055.html"
+          },
+          "fund:016452": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016452.html"
+          },
+          "fund:019547": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-23",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019547.html"
           },
           "fund:019524": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019524.html"
           },
-          "fund:018966": {
+          "fund:019441": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018966.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019441.html"
           },
-          "fund:513300": {
+          "fund:017894": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513300.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017894.html"
           },
-          "fund:513390": {
+          "fund:017436": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513390.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017436.html"
           },
-          "fund:513110": {
+          "fund:159941": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513110.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159941.html"
           },
-          "fund:513290": {
+          "fund:159660": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513290.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159660.html"
           },
-          "fund:006593": {
+          "fund:159632": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006593.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159632.html"
           },
-          "fund:005994": {
+          "fund:513870": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005994.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513870.html"
           },
-          "fund:006048": {
-            "error": "本次历史接口未更新：Remote end closed connection without response",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006048.html"
-          },
-          "fund:001050": {
+          "fund:159509": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001050.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159509.html"
           },
-          "fund:006214": {
+          "fund:159577": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006214.html"
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159577.html"
+          },
+          "fund:006611": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006611.html"
+          },
+          "fund:162216": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162216.html"
           },
           "fund:000478": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
             "asOf": "2026-12-23",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000478.html"
           },
-          "fund:000656": {
+          "fund:166802": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000656.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166802.html"
           },
-          "fund:001074": {
+          "fund:007044": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001074.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007044.html"
           },
-          "fund:001015": {
+          "fund:162213": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001015.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162213.html"
           },
-          "fund:002310": {
+          "fund:000312": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002310.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000312.html"
           },
-          "fund:004194": {
+          "fund:007275": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004194.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007275.html"
           },
-          "fund:005561": {
+          "fund:160807": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005561.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160807.html"
           },
-          "fund:410008": {
+          "fund:000311": {
             "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
-            "asOf": "2026-12-23",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410008.html"
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000311.html"
+          },
+          "fund:000512": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000512.html"
+          },
+          "fund:160706": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160706.html"
+          },
+          "fund:005788": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005788.html"
+          },
+          "fund:161039": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161039.html"
+          },
+          "fund:163808": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163808.html"
+          },
+          "fund:110026": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110026.html"
+          },
+          "fund:159977": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159977.html"
+          },
+          "fund:159957": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159957.html"
+          },
+          "fund:159961": {
+            "error": "本次历史接口未更新：HTTP Error 403: Forbidden",
+            "asOf": "2026-12-24",
+            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159961.html"
           },
           "fx:CNY": {
             "error": "本次汇率历史刷新尚未完成",
@@ -4190,16 +5600,16 @@ var UPDATE_STATUS={
             "sourceUrl": null
           }
         },
-        "navUpdated": 1243,
+        "navUpdated": 297,
         "navWarnings": {},
-        "returnsUpdated": 1289,
+        "returnsUpdated": 637,
         "returnsRetained": {},
         "message": "逐标的保存已验证历史；失败项保留原日期，收益与净值按同一份历史同步。"
       }
     },
     "overseas_stocks": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:06:09+00:00",
+      "attemptedAt": "2026-12-25T00:21:18+00:00",
       "asOf": "2026-12-24",
       "records": 79,
       "metadataWarnings": [],
@@ -4207,11 +5617,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 26.43
+        "seconds": 23.1
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:06:09+00:00",
+        "attemptedAt": "2026-12-25T00:21:18+00:00",
         "asOf": "2026-12-24",
         "records": 79,
         "metadataWarnings": [],
@@ -4219,93 +5629,93 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 26.43
+          "seconds": 23.1
         }
       }
     },
     "fund_actions": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:14+00:00",
+      "attemptedAt": "2026-12-25T00:24:35+00:00",
       "exitCode": 0,
-      "seconds": 0.12,
+      "seconds": 0.1,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:14+00:00",
+        "attemptedAt": "2026-12-25T00:24:35+00:00",
         "exitCode": 0,
-        "seconds": 0.12,
+        "seconds": 0.1,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "etf_distributions": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:16+00:00",
+      "attemptedAt": "2026-12-25T00:24:37+00:00",
       "exitCode": 0,
-      "seconds": 2.04,
+      "seconds": 1.53,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:16+00:00",
+        "attemptedAt": "2026-12-25T00:24:37+00:00",
         "exitCode": 0,
-        "seconds": 2.04,
+        "seconds": 1.53,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "return_indices": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:17+00:00",
+      "attemptedAt": "2026-12-25T00:24:36+00:00",
       "exitCode": 0,
-      "seconds": 2.42,
+      "seconds": 0.98,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:17+00:00",
+        "attemptedAt": "2026-12-25T00:24:36+00:00",
         "exitCode": 0,
-        "seconds": 2.42,
+        "seconds": 0.98,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "financial_events": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:25+00:00",
+      "attemptedAt": "2026-12-25T00:24:46+00:00",
       "exitCode": 0,
-      "seconds": 4.08,
+      "seconds": 1.76,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:25+00:00",
+        "attemptedAt": "2026-12-25T00:24:46+00:00",
         "exitCode": 0,
-        "seconds": 4.08,
+        "seconds": 1.76,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "bank_fx": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:20+00:00",
+      "attemptedAt": "2026-12-25T00:24:45+00:00",
       "exitCode": 0,
-      "seconds": 5.56,
+      "seconds": 9.18,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:20+00:00",
+        "attemptedAt": "2026-12-25T00:24:45+00:00",
         "exitCode": 0,
-        "seconds": 5.56,
+        "seconds": 9.18,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "crossborder": {
       "status": "partial",
-      "attemptedAt": "2026-12-24T21:09:21+00:00",
+      "attemptedAt": "2026-12-25T00:24:39+00:00",
       "records": 305,
       "historyFailures": {
         "158042": {
@@ -4317,11 +5727,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 6.67
+        "seconds": 4.11
       },
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2026-12-24T21:09:21+00:00",
+        "attemptedAt": "2026-12-25T00:24:39+00:00",
         "records": 305,
         "historyFailures": {
           "158042": {
@@ -4333,15 +5743,15 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 6.67
+          "seconds": 4.11
         }
       }
     },
     "fund_batch": {
       "status": "partial",
-      "attemptedAt": "2026-12-24T21:05:42+00:00",
+      "attemptedAt": "2026-12-25T00:20:55+00:00",
       "mode": "online",
-      "records": 889,
+      "records": 596,
       "requested": 1690,
       "failures": {
         "000001": "HTTP Error 403: Forbidden",
@@ -4545,206 +5955,8 @@ var UPDATE_STATUS={
         "001322": "HTTP Error 403: Forbidden",
         "001323": "HTTP Error 403: Forbidden",
         "001728": "could not convert string to float: '--'",
-        "001917": "HTTP Error 403: Forbidden",
-        "001933": "HTTP Error 403: Forbidden",
-        "001951": "HTTP Error 403: Forbidden",
-        "001955": "HTTP Error 403: Forbidden",
-        "001956": "HTTP Error 403: Forbidden",
-        "001959": "HTTP Error 403: Forbidden",
-        "001974": "HTTP Error 403: Forbidden",
-        "001975": "HTTP Error 403: Forbidden",
-        "001980": "HTTP Error 403: Forbidden",
-        "001985": "HTTP Error 403: Forbidden",
-        "001990": "HTTP Error 403: Forbidden",
-        "002001": "HTTP Error 403: Forbidden",
-        "002011": "HTTP Error 403: Forbidden",
-        "002021": "HTTP Error 403: Forbidden",
-        "002031": "HTTP Error 403: Forbidden",
-        "002049": "HTTP Error 403: Forbidden",
-        "002064": "HTTP Error 403: Forbidden",
-        "002095": "HTTP Error 403: Forbidden",
-        "002121": "HTTP Error 403: Forbidden",
-        "002124": "HTTP Error 403: Forbidden",
-        "002125": "HTTP Error 403: Forbidden",
-        "002137": "HTTP Error 403: Forbidden",
-        "002152": "HTTP Error 403: Forbidden",
-        "002160": "HTTP Error 403: Forbidden",
-        "002168": "HTTP Error 403: Forbidden",
-        "002179": "HTTP Error 403: Forbidden",
-        "002181": "HTTP Error 403: Forbidden",
-        "002190": "HTTP Error 403: Forbidden",
-        "002210": "HTTP Error 403: Forbidden",
-        "002229": "HTTP Error 403: Forbidden",
-        "002236": "HTTP Error 403: Forbidden",
-        "002244": "HTTP Error 403: Forbidden",
-        "002251": "HTTP Error 403: Forbidden",
-        "002252": "HTTP Error 403: Forbidden",
-        "002256": "HTTP Error 403: Forbidden",
-        "002258": "HTTP Error 403: Forbidden",
-        "002272": "HTTP Error 403: Forbidden",
-        "002281": "HTTP Error 403: Forbidden",
-        "002288": "HTTP Error 403: Forbidden",
-        "002289": "HTTP Error 403: Forbidden",
-        "002291": "HTTP Error 403: Forbidden",
-        "002292": "HTTP Error 403: Forbidden",
-        "002300": "HTTP Error 403: Forbidden",
-        "002310": "HTTP Error 403: Forbidden",
-        "002311": "HTTP Error 403: Forbidden",
-        "002340": "HTTP Error 403: Forbidden",
-        "002345": "HTTP Error 403: Forbidden",
-        "002350": "HTTP Error 403: Forbidden",
-        "002351": "HTTP Error 403: Forbidden",
-        "002358": "HTTP Error 403: Forbidden",
-        "002405": "HTTP Error 403: Forbidden",
-        "002407": "HTTP Error 403: Forbidden",
-        "002420": "HTTP Error 403: Forbidden",
-        "002446": "HTTP Error 403: Forbidden",
-        "002450": "HTTP Error 403: Forbidden",
-        "002459": "HTTP Error 403: Forbidden",
-        "002482": "HTTP Error 403: Forbidden",
-        "002537": "HTTP Error 403: Forbidden",
-        "002542": "HTTP Error 403: Forbidden",
-        "002545": "HTTP Error 403: Forbidden",
-        "002560": "HTTP Error 403: Forbidden",
-        "002562": "HTTP Error 403: Forbidden",
-        "002563": "HTTP Error 403: Forbidden",
-        "002597": "HTTP Error 403: Forbidden",
-        "002620": "HTTP Error 403: Forbidden",
-        "002669": "HTTP Error 403: Forbidden",
-        "002692": "HTTP Error 403: Forbidden",
-        "002738": "HTTP Error 403: Forbidden",
-        "002768": "HTTP Error 403: Forbidden",
-        "002770": "HTTP Error 403: Forbidden",
-        "002772": "HTTP Error 403: Forbidden",
-        "002801": "HTTP Error 403: Forbidden",
-        "002808": "HTTP Error 403: Forbidden",
-        "002833": "HTTP Error 403: Forbidden",
-        "002846": "HTTP Error 403: Forbidden",
-        "002851": "HTTP Error 403: Forbidden",
-        "002891": "HTTP Error 403: Forbidden",
-        "002900": "HTTP Error 403: Forbidden",
-        "002910": "HTTP Error 403: Forbidden",
-        "002924": "HTTP Error 403: Forbidden",
-        "002969": "HTTP Error 403: Forbidden",
-        "002980": "HTTP Error 403: Forbidden",
-        "003015": "HTTP Error 403: Forbidden",
-        "003016": "HTTP Error 403: Forbidden",
-        "003025": "HTTP Error 403: Forbidden",
-        "003032": "HTTP Error 403: Forbidden",
-        "003069": "HTTP Error 403: Forbidden",
-        "003092": "HTTP Error 403: Forbidden",
-        "003133": "HTTP Error 403: Forbidden",
-        "003165": "HTTP Error 403: Forbidden",
-        "003175": "HTTP Error 403: Forbidden",
-        "003291": "HTTP Error 403: Forbidden",
-        "003293": "HTTP Error 403: Forbidden",
-        "003304": "HTTP Error 403: Forbidden",
-        "003359": "HTTP Error 403: Forbidden",
-        "003378": "HTTP Error 403: Forbidden",
-        "003396": "HTTP Error 403: Forbidden",
-        "003401": "HTTP Error 403: Forbidden",
-        "003501": "HTTP Error 403: Forbidden",
-        "003504": "HTTP Error 403: Forbidden",
-        "003516": "HTTP Error 403: Forbidden",
-        "003593": "HTTP Error 403: Forbidden",
-        "003598": "HTTP Error 403: Forbidden",
-        "003624": "HTTP Error 403: Forbidden",
-        "003745": "HTTP Error 403: Forbidden",
-        "003822": "HTTP Error 403: Forbidden",
-        "003834": "HTTP Error 403: Forbidden",
-        "003839": "HTTP Error 403: Forbidden",
-        "003853": "HTTP Error 403: Forbidden",
-        "003857": "HTTP Error 403: Forbidden",
-        "003882": "HTTP Error 403: Forbidden",
-        "003961": "HTTP Error 403: Forbidden",
-        "003984": "HTTP Error 403: Forbidden",
-        "003986": "HTTP Error 403: Forbidden",
-        "004075": "HTTP Error 403: Forbidden",
-        "004119": "HTTP Error 403: Forbidden",
-        "004138": "HTTP Error 403: Forbidden",
-        "004148": "HTTP Error 403: Forbidden",
-        "004194": "HTTP Error 403: Forbidden",
-        "004206": "HTTP Error 403: Forbidden",
-        "004243": "HTTP Error 403: Forbidden",
-        "004263": "HTTP Error 403: Forbidden",
-        "004320": "HTTP Error 403: Forbidden",
-        "004355": "HTTP Error 403: Forbidden",
-        "004357": "HTTP Error 403: Forbidden",
-        "004374": "HTTP Error 403: Forbidden",
-        "004390": "HTTP Error 403: Forbidden",
-        "004393": "HTTP Error 403: Forbidden",
-        "004394": "HTTP Error 403: Forbidden",
-        "004423": "HTTP Error 403: Forbidden",
-        "004427": "HTTP Error 403: Forbidden",
-        "004448": "HTTP Error 403: Forbidden",
-        "004450": "HTTP Error 403: Forbidden",
-        "004475": "HTTP Error 403: Forbidden",
-        "004476": "HTTP Error 403: Forbidden",
-        "004604": "HTTP Error 403: Forbidden",
-        "004616": "HTTP Error 403: Forbidden",
-        "004640": "HTTP Error 403: Forbidden",
-        "004641": "HTTP Error 403: Forbidden",
-        "004666": "HTTP Error 403: Forbidden",
-        "004674": "HTTP Error 403: Forbidden",
-        "004685": "HTTP Error 403: Forbidden",
-        "004698": "HTTP Error 403: Forbidden",
-        "004707": "HTTP Error 403: Forbidden",
-        "004745": "HTTP Error 403: Forbidden",
-        "004784": "HTTP Error 403: Forbidden",
-        "004788": "HTTP Error 403: Forbidden",
-        "004812": "HTTP Error 403: Forbidden",
-        "004814": "HTTP Error 403: Forbidden",
-        "004818": "HTTP Error 403: Forbidden",
-        "004848": "HTTP Error 403: Forbidden",
-        "004890": "HTTP Error 403: Forbidden",
-        "004905": "HTTP Error 403: Forbidden",
-        "004945": "HTTP Error 403: Forbidden",
-        "004958": "HTTP Error 403: Forbidden",
-        "004986": "HTTP Error 403: Forbidden",
-        "005001": "HTTP Error 403: Forbidden",
-        "005009": "HTTP Error 403: Forbidden",
-        "005041": "HTTP Error 403: Forbidden",
-        "005075": "HTTP Error 403: Forbidden",
-        "005090": "HTTP Error 403: Forbidden",
-        "005094": "HTTP Error 403: Forbidden",
-        "005109": "HTTP Error 403: Forbidden",
-        "005119": "HTTP Error 403: Forbidden",
-        "005121": "HTTP Error 403: Forbidden",
-        "005128": "HTTP Error 403: Forbidden",
-        "005136": "HTTP Error 403: Forbidden",
-        "005161": "HTTP Error 403: Forbidden",
-        "005176": "HTTP Error 403: Forbidden",
-        "005225": "HTTP Error 403: Forbidden",
-        "005244": "HTTP Error 403: Forbidden",
-        "005251": "HTTP Error 403: Forbidden",
-        "005262": "HTTP Error 403: Forbidden",
-        "005267": "HTTP Error 403: Forbidden",
-        "005268": "HTTP Error 403: Forbidden",
-        "005273": "HTTP Error 403: Forbidden",
-        "005299": "HTTP Error 403: Forbidden",
-        "005301": "HTTP Error 403: Forbidden",
-        "005303": "HTTP Error 403: Forbidden",
-        "005310": "HTTP Error 403: Forbidden",
-        "005311": "HTTP Error 403: Forbidden",
-        "005313": "HTTP Error 403: Forbidden",
-        "005399": "HTTP Error 403: Forbidden",
-        "005402": "HTTP Error 403: Forbidden",
-        "005421": "HTTP Error 403: Forbidden",
-        "005457": "HTTP Error 403: Forbidden",
-        "005472": "HTTP Error 403: Forbidden",
-        "005534": "HTTP Error 403: Forbidden",
-        "005544": "HTTP Error 403: Forbidden",
-        "005550": "HTTP Error 403: Forbidden",
-        "005561": "HTTP Error 403: Forbidden",
-        "005576": "HTTP Error 403: Forbidden",
-        "005596": "HTTP Error 403: Forbidden",
-        "005598": "HTTP Error 403: Forbidden",
-        "005613": "HTTP Error 403: Forbidden",
-        "005616": "HTTP Error 403: Forbidden",
-        "005630": "HTTP Error 403: Forbidden",
-        "005634": "HTTP Error 403: Forbidden",
-        "005635": "HTTP Error 403: Forbidden",
-        "005660": "HTTP Error 403: Forbidden",
+        "002924": "could not convert string to float: '--'",
+        "004848": "could not convert string to float: '--'",
         "005668": "HTTP Error 403: Forbidden",
         "005669": "HTTP Error 403: Forbidden",
         "005675": "HTTP Error 403: Forbidden",
@@ -4845,6 +6057,206 @@ var UPDATE_STATUS={
         "006593": "HTTP Error 403: Forbidden",
         "006603": "HTTP Error 403: Forbidden",
         "006608": "HTTP Error 403: Forbidden",
+        "006611": "HTTP Error 403: Forbidden",
+        "006624": "HTTP Error 403: Forbidden",
+        "006648": "HTTP Error 403: Forbidden",
+        "006682": "HTTP Error 403: Forbidden",
+        "006729": "HTTP Error 403: Forbidden",
+        "006748": "HTTP Error 403: Forbidden",
+        "006751": "HTTP Error 403: Forbidden",
+        "006769": "HTTP Error 403: Forbidden",
+        "006796": "HTTP Error 403: Forbidden",
+        "006809": "HTTP Error 403: Forbidden",
+        "006868": "HTTP Error 403: Forbidden",
+        "006879": "HTTP Error 403: Forbidden",
+        "006881": "HTTP Error 403: Forbidden",
+        "006887": "HTTP Error 403: Forbidden",
+        "006904": "HTTP Error 403: Forbidden",
+        "006909": "HTTP Error 403: Forbidden",
+        "006921": "HTTP Error 403: Forbidden",
+        "006976": "HTTP Error 403: Forbidden",
+        "007028": "HTTP Error 403: Forbidden",
+        "007044": "HTTP Error 403: Forbidden",
+        "007119": "HTTP Error 403: Forbidden",
+        "007126": "HTTP Error 403: Forbidden",
+        "007137": "HTTP Error 403: Forbidden",
+        "007139": "HTTP Error 403: Forbidden",
+        "007146": "HTTP Error 403: Forbidden",
+        "007271": "HTTP Error 403: Forbidden",
+        "007275": "HTTP Error 403: Forbidden",
+        "007280": "HTTP Error 403: Forbidden",
+        "007300": "HTTP Error 403: Forbidden",
+        "007305": "HTTP Error 403: Forbidden",
+        "007340": "HTTP Error 403: Forbidden",
+        "007343": "HTTP Error 403: Forbidden",
+        "007345": "HTTP Error 403: Forbidden",
+        "007346": "HTTP Error 403: Forbidden",
+        "007349": "HTTP Error 403: Forbidden",
+        "007353": "HTTP Error 403: Forbidden",
+        "007355": "HTTP Error 403: Forbidden",
+        "007431": "HTTP Error 403: Forbidden",
+        "007449": "HTTP Error 403: Forbidden",
+        "007460": "HTTP Error 403: Forbidden",
+        "007466": "HTTP Error 403: Forbidden",
+        "007470": "HTTP Error 403: Forbidden",
+        "007474": "HTTP Error 403: Forbidden",
+        "007484": "HTTP Error 403: Forbidden",
+        "007490": "HTTP Error 403: Forbidden",
+        "007497": "HTTP Error 403: Forbidden",
+        "007549": "HTTP Error 403: Forbidden",
+        "007593": "HTTP Error 403: Forbidden",
+        "007639": "HTTP Error 403: Forbidden",
+        "007664": "HTTP Error 403: Forbidden",
+        "007685": "HTTP Error 403: Forbidden",
+        "007721": "HTTP Error 403: Forbidden",
+        "007737": "HTTP Error 403: Forbidden",
+        "007751": "HTTP Error 403: Forbidden",
+        "007777": "HTTP Error 403: Forbidden",
+        "007817": "HTTP Error 403: Forbidden",
+        "007844": "HTTP Error 403: Forbidden",
+        "007872": "HTTP Error 403: Forbidden",
+        "007873": "HTTP Error 403: Forbidden",
+        "007937": "HTTP Error 403: Forbidden",
+        "008009": "HTTP Error 403: Forbidden",
+        "008253": "HTTP Error 403: Forbidden",
+        "008326": "HTTP Error 403: Forbidden",
+        "008401": "HTTP Error 403: Forbidden",
+        "008528": "HTTP Error 403: Forbidden",
+        "008657": "HTTP Error 403: Forbidden",
+        "008706": "HTTP Error 403: Forbidden",
+        "008971": "HTTP Error 403: Forbidden",
+        "008980": "HTTP Error 403: Forbidden",
+        "008988": "HTTP Error 403: Forbidden",
+        "009008": "HTTP Error 403: Forbidden",
+        "009049": "HTTP Error 403: Forbidden",
+        "009062": "HTTP Error 403: Forbidden",
+        "009108": "HTTP Error 403: Forbidden",
+        "009189": "HTTP Error 403: Forbidden",
+        "009225": "HTTP Error 403: Forbidden",
+        "009226": "HTTP Error 403: Forbidden",
+        "009644": "HTTP Error 403: Forbidden",
+        "009707": "HTTP Error 403: Forbidden",
+        "009891": "HTTP Error 403: Forbidden",
+        "009931": "HTTP Error 403: Forbidden",
+        "009975": "HTTP Error 403: Forbidden",
+        "010115": "HTTP Error 403: Forbidden",
+        "010391": "HTTP Error 403: Forbidden",
+        "010761": "HTTP Error 403: Forbidden",
+        "010789": "HTTP Error 403: Forbidden",
+        "011144": "HTTP Error 403: Forbidden",
+        "011369": "HTTP Error 403: Forbidden",
+        "011891": "HTTP Error 403: Forbidden",
+        "012348": "HTTP Error 403: Forbidden",
+        "012349": "HTTP Error 403: Forbidden",
+        "012570": "HTTP Error 403: Forbidden",
+        "012571": "HTTP Error 403: Forbidden",
+        "012752": "HTTP Error 403: Forbidden",
+        "012804": "HTTP Error 403: Forbidden",
+        "012805": "HTTP Error 403: Forbidden",
+        "012860": "HTTP Error 403: Forbidden",
+        "012864": "HTTP Error 403: Forbidden",
+        "012866": "HTTP Error 403: Forbidden",
+        "012868": "HTTP Error 403: Forbidden",
+        "012870": "HTTP Error 403: Forbidden",
+        "012920": "HTTP Error 403: Forbidden",
+        "012979": "HTTP Error 403: Forbidden",
+        "012980": "HTTP Error 403: Forbidden",
+        "013107": "HTTP Error 403: Forbidden",
+        "013127": "HTTP Error 403: Forbidden",
+        "013128": "HTTP Error 403: Forbidden",
+        "013171": "HTTP Error 403: Forbidden",
+        "013172": "HTTP Error 403: Forbidden",
+        "013238": "HTTP Error 403: Forbidden",
+        "013308": "HTTP Error 403: Forbidden",
+        "013309": "HTTP Error 403: Forbidden",
+        "013369": "HTTP Error 403: Forbidden",
+        "013402": "HTTP Error 403: Forbidden",
+        "013403": "HTTP Error 403: Forbidden",
+        "013721": "HTTP Error 403: Forbidden",
+        "013840": "HTTP Error 403: Forbidden",
+        "013945": "HTTP Error 403: Forbidden",
+        "014023": "HTTP Error 403: Forbidden",
+        "014191": "HTTP Error 403: Forbidden",
+        "014341": "HTTP Error 403: Forbidden",
+        "014424": "HTTP Error 403: Forbidden",
+        "014425": "HTTP Error 403: Forbidden",
+        "014438": "HTTP Error 403: Forbidden",
+        "014439": "HTTP Error 403: Forbidden",
+        "014611": "HTTP Error 403: Forbidden",
+        "014727": "HTTP Error 403: Forbidden",
+        "014736": "HTTP Error 403: Forbidden",
+        "014807": "HTTP Error 403: Forbidden",
+        "014854": "HTTP Error 403: Forbidden",
+        "014915": "HTTP Error 403: Forbidden",
+        "014978": "HTTP Error 403: Forbidden",
+        "014982": "HTTP Error 403: Forbidden",
+        "015016": "HTTP Error 403: Forbidden",
+        "015096": "HTTP Error 403: Forbidden",
+        "015282": "HTTP Error 403: Forbidden",
+        "015283": "HTTP Error 403: Forbidden",
+        "015299": "HTTP Error 403: Forbidden",
+        "015300": "HTTP Error 403: Forbidden",
+        "015310": "HTTP Error 403: Forbidden",
+        "015311": "HTTP Error 403: Forbidden",
+        "015368": "HTTP Error 403: Forbidden",
+        "015546": "HTTP Error 403: Forbidden",
+        "015967": "HTTP Error 403: Forbidden",
+        "016055": "HTTP Error 403: Forbidden",
+        "016057": "HTTP Error 403: Forbidden",
+        "016157": "HTTP Error 403: Forbidden",
+        "016237": "HTTP Error 403: Forbidden",
+        "016278": "HTTP Error 403: Forbidden",
+        "016280": "HTTP Error 403: Forbidden",
+        "016370": "HTTP Error 403: Forbidden",
+        "016372": "HTTP Error 403: Forbidden",
+        "016452": "HTTP Error 403: Forbidden",
+        "016453": "HTTP Error 403: Forbidden",
+        "016470": "HTTP Error 403: Forbidden",
+        "016485": "HTTP Error 403: Forbidden",
+        "016500": "HTTP Error 403: Forbidden",
+        "016507": "HTTP Error 403: Forbidden",
+        "016532": "HTTP Error 403: Forbidden",
+        "016533": "HTTP Error 403: Forbidden",
+        "016558": "HTTP Error 403: Forbidden",
+        "016664": "HTTP Error 403: Forbidden",
+        "016668": "HTTP Error 403: Forbidden",
+        "016701": "HTTP Error 403: Forbidden",
+        "016729": "HTTP Error 403: Forbidden",
+        "016970": "HTTP Error 403: Forbidden",
+        "016971": "HTTP Error 403: Forbidden",
+        "017028": "HTTP Error 403: Forbidden",
+        "017030": "HTTP Error 403: Forbidden",
+        "017075": "HTTP Error 403: Forbidden",
+        "017086": "HTTP Error 403: Forbidden",
+        "017091": "HTTP Error 403: Forbidden",
+        "017093": "HTTP Error 403: Forbidden",
+        "017102": "HTTP Error 403: Forbidden",
+        "017192": "HTTP Error 403: Forbidden",
+        "017436": "HTTP Error 403: Forbidden",
+        "017469": "HTTP Error 403: Forbidden",
+        "017488": "HTTP Error 403: Forbidden",
+        "017490": "HTTP Error 403: Forbidden",
+        "017559": "HTTP Error 403: Forbidden",
+        "017573": "HTTP Error 403: Forbidden",
+        "017639": "HTTP Error 403: Forbidden",
+        "017641": "HTTP Error 403: Forbidden",
+        "017644": "HTTP Error 403: Forbidden",
+        "017723": "HTTP Error 403: Forbidden",
+        "017730": "HTTP Error 403: Forbidden",
+        "017737": "HTTP Error 403: Forbidden",
+        "017744": "HTTP Error 403: Forbidden",
+        "017746": "HTTP Error 403: Forbidden",
+        "017794": "HTTP Error 403: Forbidden",
+        "017801": "HTTP Error 403: Forbidden",
+        "017828": "HTTP Error 403: Forbidden",
+        "017894": "HTTP Error 403: Forbidden",
+        "017895": "HTTP Error 403: Forbidden",
+        "017960": "HTTP Error 403: Forbidden",
+        "018000": "HTTP Error 403: Forbidden",
+        "018043": "HTTP Error 403: Forbidden",
+        "018044": "HTTP Error 403: Forbidden",
+        "018064": "HTTP Error 403: Forbidden",
+        "018065": "HTTP Error 403: Forbidden",
         "018078": "HTTP Error 403: Forbidden",
         "018079": "HTTP Error 403: Forbidden",
         "018122": "HTTP Error 403: Forbidden",
@@ -4945,213 +6357,504 @@ var UPDATE_STATUS={
         "022326": "HTTP Error 403: Forbidden",
         "022525": "HTTP Error 403: Forbidden",
         "022647": "HTTP Error 403: Forbidden",
-        "233011": "HTTP Error 403: Forbidden",
-        "240001": "HTTP Error 403: Forbidden",
-        "240002": "HTTP Error 403: Forbidden",
-        "240003": "HTTP Error 403: Forbidden",
-        "240004": "HTTP Error 403: Forbidden",
-        "240005": "HTTP Error 403: Forbidden",
-        "240008": "HTTP Error 403: Forbidden",
-        "240009": "HTTP Error 403: Forbidden",
-        "240011": "HTTP Error 403: Forbidden",
-        "240012": "HTTP Error 403: Forbidden",
-        "240016": "HTTP Error 403: Forbidden",
-        "240017": "HTTP Error 403: Forbidden",
-        "240018": "HTTP Error 403: Forbidden",
-        "240020": "HTTP Error 403: Forbidden",
-        "240022": "HTTP Error 403: Forbidden",
-        "255010": "HTTP Error 403: Forbidden",
-        "257010": "HTTP Error 403: Forbidden",
-        "257020": "HTTP Error 403: Forbidden",
-        "257030": "HTTP Error 403: Forbidden",
-        "257070": "HTTP Error 403: Forbidden",
-        "260101": "HTTP Error 403: Forbidden",
-        "260103": "HTTP Error 403: Forbidden",
-        "260108": "HTTP Error 403: Forbidden",
-        "260111": "HTTP Error 403: Forbidden",
-        "260112": "HTTP Error 403: Forbidden",
-        "260115": "HTTP Error 403: Forbidden",
-        "260117": "HTTP Error 403: Forbidden",
-        "270002": "HTTP Error 403: Forbidden",
-        "270005": "HTTP Error 403: Forbidden",
-        "270006": "HTTP Error 403: Forbidden",
-        "270007": "HTTP Error 403: Forbidden",
-        "270021": "HTTP Error 403: Forbidden",
-        "270023": "HTTP Error 403: Forbidden",
-        "270028": "HTTP Error 403: Forbidden",
-        "270042": "HTTP Error 403: Forbidden",
-        "288001": "HTTP Error 403: Forbidden",
-        "288002": "HTTP Error 403: Forbidden",
-        "288102": "HTTP Error 403: Forbidden",
-        "290011": "HTTP Error 403: Forbidden",
-        "310308": "HTTP Error 403: Forbidden",
-        "310318": "HTTP Error 403: Forbidden",
-        "310358": "HTTP Error 403: Forbidden",
-        "310398": "HTTP Error 403: Forbidden",
-        "320001": "HTTP Error 403: Forbidden",
-        "320003": "HTTP Error 403: Forbidden",
-        "320004": "HTTP Error 403: Forbidden",
-        "320005": "HTTP Error 403: Forbidden",
-        "320006": "HTTP Error 403: Forbidden",
-        "320007": "HTTP Error 403: Forbidden",
-        "320010": "HTTP Error 403: Forbidden",
-        "320011": "HTTP Error 403: Forbidden",
-        "320012": "HTTP Error 403: Forbidden",
-        "320015": "HTTP Error 403: Forbidden",
-        "320016": "HTTP Error 403: Forbidden",
-        "320021": "HTTP Error 403: Forbidden",
-        "320022": "HTTP Error 403: Forbidden",
-        "340006": "HTTP Error 403: Forbidden",
-        "340007": "HTTP Error 403: Forbidden",
-        "340008": "HTTP Error 403: Forbidden",
-        "340009": "HTTP Error 403: Forbidden",
-        "360001": "HTTP Error 403: Forbidden",
-        "360006": "HTTP Error 403: Forbidden",
-        "360008": "HTTP Error 403: Forbidden",
-        "360011": "HTTP Error 403: Forbidden",
-        "360012": "HTTP Error 403: Forbidden",
-        "360013": "HTTP Error 403: Forbidden",
-        "360016": "HTTP Error 403: Forbidden",
-        "370024": "HTTP Error 403: Forbidden",
-        "370027": "HTTP Error 403: Forbidden",
-        "373020": "HTTP Error 403: Forbidden",
-        "375010": "HTTP Error 403: Forbidden",
-        "377010": "HTTP Error 403: Forbidden",
-        "377240": "HTTP Error 403: Forbidden",
-        "378010": "HTTP Error 403: Forbidden",
-        "379010": "HTTP Error 403: Forbidden",
-        "380009": "HTTP Error 403: Forbidden",
-        "398001": "HTTP Error 403: Forbidden",
-        "398011": "HTTP Error 403: Forbidden",
-        "400001": "HTTP Error 403: Forbidden",
-        "400003": "HTTP Error 403: Forbidden",
-        "400027": "HTTP Error 403: Forbidden",
-        "410001": "HTTP Error 403: Forbidden",
-        "410007": "HTTP Error 403: Forbidden",
-        "410008": "HTTP Error 403: Forbidden",
-        "420001": "HTTP Error 403: Forbidden",
-        "420003": "HTTP Error 403: Forbidden",
-        "420102": "HTTP Error 403: Forbidden",
-        "450001": "HTTP Error 403: Forbidden",
-        "450002": "HTTP Error 403: Forbidden",
-        "450003": "HTTP Error 403: Forbidden",
-        "450004": "HTTP Error 403: Forbidden",
-        "450005": "HTTP Error 403: Forbidden",
-        "450009": "HTTP Error 403: Forbidden",
-        "450010": "HTTP Error 403: Forbidden",
-        "457001": "HTTP Error 403: Forbidden",
-        "460005": "HTTP Error 403: Forbidden",
-        "460007": "HTTP Error 403: Forbidden",
-        "460009": "HTTP Error 403: Forbidden",
-        "470008": "HTTP Error 403: Forbidden",
-        "470009": "HTTP Error 403: Forbidden",
-        "470018": "HTTP Error 403: Forbidden",
-        "470021": "HTTP Error 403: Forbidden",
-        "470058": "HTTP Error 403: Forbidden",
-        "470098": "HTTP Error 403: Forbidden",
-        "481001": "HTTP Error 403: Forbidden",
-        "481010": "HTTP Error 403: Forbidden",
-        "481015": "HTTP Error 403: Forbidden",
-        "481017": "HTTP Error 403: Forbidden",
-        "483003": "HTTP Error 403: Forbidden",
-        "485105": "HTTP Error 403: Forbidden",
-        "485107": "HTTP Error 403: Forbidden",
-        "485111": "HTTP Error 403: Forbidden",
-        "487016": "HTTP Error 403: Forbidden",
-        "487021": "HTTP Error 403: Forbidden",
-        "501015": "HTTP Error 403: Forbidden",
-        "501018": "HTTP Error 403: Forbidden",
-        "501022": "HTTP Error 403: Forbidden",
-        "501025": "HTTP Error 403: Forbidden",
-        "501046": "HTTP Error 403: Forbidden",
-        "501051": "HTTP Error 403: Forbidden",
-        "501054": "HTTP Error 403: Forbidden",
-        "501057": "HTTP Error 403: Forbidden",
-        "501059": "HTTP Error 403: Forbidden",
-        "501060": "HTTP Error 403: Forbidden",
-        "501070": "HTTP Error 403: Forbidden",
-        "501073": "HTTP Error 403: Forbidden",
-        "501075": "HTTP Error 403: Forbidden",
-        "501077": "HTTP Error 403: Forbidden",
-        "501078": "HTTP Error 403: Forbidden",
-        "501079": "HTTP Error 403: Forbidden",
-        "501083": "HTTP Error 403: Forbidden",
-        "501099": "HTTP Error 403: Forbidden",
-        "501225": "HTTP Error 403: Forbidden",
-        "501226": "HTTP Error 403: Forbidden",
-        "501312": "HTTP Error 403: Forbidden",
-        "506009": "HTTP Error 403: Forbidden",
-        "510050": "HTTP Error 403: Forbidden",
-        "510180": "HTTP Error 403: Forbidden",
-        "510300": "HTTP Error 403: Forbidden",
-        "510500": "HTTP Error 403: Forbidden",
-        "510630": "HTTP Error 403: Forbidden",
-        "510900": "HTTP Error 403: Forbidden",
-        "511010": "HTTP Error 403: Forbidden",
-        "512000": "HTTP Error 403: Forbidden",
-        "512010": "HTTP Error 403: Forbidden",
-        "512040": "HTTP Error 403: Forbidden",
-        "512070": "HTTP Error 403: Forbidden",
-        "512090": "HTTP Error 403: Forbidden",
-        "512100": "HTTP Error 403: Forbidden",
-        "512170": "HTTP Error 403: Forbidden",
-        "512190": "HTTP Error 403: Forbidden",
-        "512200": "HTTP Error 403: Forbidden",
-        "512220": "HTTP Error 403: Forbidden",
-        "512290": "HTTP Error 403: Forbidden",
-        "512400": "HTTP Error 403: Forbidden",
-        "512450": "HTTP Error 403: Forbidden",
-        "512480": "HTTP Error 403: Forbidden",
-        "512580": "HTTP Error 403: Forbidden",
-        "512600": "HTTP Error 403: Forbidden",
-        "512660": "HTTP Error 403: Forbidden",
-        "512690": "HTTP Error 403: Forbidden",
-        "512760": "HTTP Error 403: Forbidden",
-        "512770": "HTTP Error 403: Forbidden",
-        "512800": "HTTP Error 403: Forbidden",
-        "512890": "HTTP Error 403: Forbidden",
-        "513000": "HTTP Error 403: Forbidden",
-        "513010": "HTTP Error 403: Forbidden",
-        "513030": "HTTP Error 403: Forbidden",
-        "513050": "HTTP Error 403: Forbidden",
-        "513060": "HTTP Error 403: Forbidden",
-        "513080": "HTTP Error 403: Forbidden",
-        "513100": "HTTP Error 403: Forbidden",
-        "513110": "HTTP Error 403: Forbidden",
-        "513120": "HTTP Error 403: Forbidden",
-        "513130": "HTTP Error 403: Forbidden",
-        "513140": "HTTP Error 403: Forbidden",
-        "513170": "HTTP Error 403: Forbidden",
-        "513180": "HTTP Error 403: Forbidden",
-        "513210": "HTTP Error 403: Forbidden",
-        "513220": "HTTP Error 403: Forbidden",
-        "513260": "HTTP Error 403: Forbidden",
-        "513280": "HTTP Error 403: Forbidden",
-        "513290": "HTTP Error 403: Forbidden",
-        "513300": "HTTP Error 403: Forbidden",
-        "513310": "HTTP Error 403: Forbidden",
-        "513330": "HTTP Error 403: Forbidden",
-        "513350": "HTTP Error 403: Forbidden",
-        "513360": "HTTP Error 403: Forbidden",
-        "513380": "HTTP Error 403: Forbidden",
-        "513390": "HTTP Error 403: Forbidden",
-        "513400": "HTTP Error 403: Forbidden",
-        "513500": "HTTP Error 403: Forbidden",
-        "513520": "HTTP Error 403: Forbidden",
-        "513530": "HTTP Error 403: Forbidden",
-        "513580": "HTTP Error 403: Forbidden",
-        "513650": "HTTP Error 403: Forbidden",
-        "513730": "HTTP Error 403: Forbidden",
-        "513800": "HTTP Error 403: Forbidden",
-        "513810": "HTTP Error 403: Forbidden",
-        "513850": "HTTP Error 403: Forbidden"
+        "110005": "HTTP Error 403: Forbidden",
+        "110008": "HTTP Error 403: Forbidden",
+        "110009": "HTTP Error 403: Forbidden",
+        "110012": "HTTP Error 403: Forbidden",
+        "110013": "HTTP Error 403: Forbidden",
+        "110015": "HTTP Error 403: Forbidden",
+        "110017": "HTTP Error 403: Forbidden",
+        "110021": "HTTP Error 403: Forbidden",
+        "110022": "HTTP Error 403: Forbidden",
+        "110023": "HTTP Error 403: Forbidden",
+        "110025": "HTTP Error 403: Forbidden",
+        "110026": "HTTP Error 403: Forbidden",
+        "110027": "HTTP Error 403: Forbidden",
+        "110029": "HTTP Error 403: Forbidden",
+        "110030": "HTTP Error 403: Forbidden",
+        "110031": "HTTP Error 403: Forbidden",
+        "110035": "HTTP Error 403: Forbidden",
+        "112002": "HTTP Error 403: Forbidden",
+        "118002": "HTTP Error 403: Forbidden",
+        "121002": "HTTP Error 403: Forbidden",
+        "121003": "HTTP Error 403: Forbidden",
+        "121005": "HTTP Error 403: Forbidden",
+        "121006": "HTTP Error 403: Forbidden",
+        "121008": "HTTP Error 403: Forbidden",
+        "121009": "HTTP Error 403: Forbidden",
+        "121010": "HTTP Error 403: Forbidden",
+        "121012": "HTTP Error 403: Forbidden",
+        "128112": "HTTP Error 403: Forbidden",
+        "150103": "HTTP Error 403: Forbidden",
+        "150968": "HTTP Error 403: Forbidden",
+        "151001": "HTTP Error 403: Forbidden",
+        "158042": "HTTP Error 403: Forbidden",
+        "159100": "HTTP Error 403: Forbidden",
+        "159202": "HTTP Error 403: Forbidden",
+        "159303": "HTTP Error 403: Forbidden",
+        "159329": "HTTP Error 403: Forbidden",
+        "159338": "HTTP Error 403: Forbidden",
+        "159501": "HTTP Error 403: Forbidden",
+        "159502": "HTTP Error 403: Forbidden",
+        "159509": "HTTP Error 403: Forbidden",
+        "159511": "HTTP Error 403: Forbidden",
+        "159513": "HTTP Error 403: Forbidden",
+        "159516": "HTTP Error 403: Forbidden",
+        "159518": "HTTP Error 403: Forbidden",
+        "159519": "HTTP Error 403: Forbidden",
+        "159529": "HTTP Error 403: Forbidden",
+        "159532": "HTTP Error 403: Forbidden",
+        "159557": "HTTP Error 403: Forbidden",
+        "159561": "HTTP Error 403: Forbidden",
+        "159577": "HTTP Error 403: Forbidden",
+        "159593": "HTTP Error 403: Forbidden",
+        "159605": "HTTP Error 403: Forbidden",
+        "159607": "HTTP Error 403: Forbidden",
+        "159611": "HTTP Error 403: Forbidden",
+        "159612": "HTTP Error 403: Forbidden",
+        "159615": "HTTP Error 403: Forbidden",
+        "159632": "HTTP Error 403: Forbidden",
+        "159655": "HTTP Error 403: Forbidden",
+        "159659": "HTTP Error 403: Forbidden",
+        "159660": "HTTP Error 403: Forbidden",
+        "159663": "HTTP Error 403: Forbidden",
+        "159665": "HTTP Error 403: Forbidden",
+        "159666": "HTTP Error 403: Forbidden",
+        "159667": "HTTP Error 403: Forbidden",
+        "159687": "HTTP Error 403: Forbidden",
+        "159688": "HTTP Error 403: Forbidden",
+        "159690": "HTTP Error 403: Forbidden",
+        "159695": "HTTP Error 403: Forbidden",
+        "159696": "HTTP Error 403: Forbidden",
+        "159699": "HTTP Error 403: Forbidden",
+        "159740": "HTTP Error 403: Forbidden",
+        "159741": "HTTP Error 403: Forbidden",
+        "159742": "HTTP Error 403: Forbidden",
+        "159747": "HTTP Error 403: Forbidden",
+        "159750": "HTTP Error 403: Forbidden",
+        "159755": "HTTP Error 403: Forbidden",
+        "159787": "HTTP Error 403: Forbidden",
+        "159811": "HTTP Error 403: Forbidden",
+        "159822": "HTTP Error 403: Forbidden",
+        "159850": "HTTP Error 403: Forbidden",
+        "159866": "HTTP Error 403: Forbidden",
+        "159869": "HTTP Error 403: Forbidden",
+        "159892": "HTTP Error 403: Forbidden",
+        "159901": "HTTP Error 403: Forbidden",
+        "159909": "HTTP Error 403: Forbidden",
+        "159915": "HTTP Error 403: Forbidden",
+        "159920": "HTTP Error 403: Forbidden",
+        "159928": "HTTP Error 403: Forbidden",
+        "159937": "HTTP Error 403: Forbidden",
+        "159941": "HTTP Error 403: Forbidden",
+        "159957": "HTTP Error 403: Forbidden",
+        "159958": "HTTP Error 403: Forbidden",
+        "159961": "HTTP Error 403: Forbidden",
+        "159964": "HTTP Error 403: Forbidden",
+        "159967": "HTTP Error 403: Forbidden",
+        "159968": "HTTP Error 403: Forbidden",
+        "159971": "HTTP Error 403: Forbidden",
+        "159973": "HTTP Error 403: Forbidden",
+        "159977": "HTTP Error 403: Forbidden",
+        "159985": "HTTP Error 403: Forbidden",
+        "159992": "HTTP Error 403: Forbidden",
+        "159995": "HTTP Error 403: Forbidden",
+        "159996": "HTTP Error 403: Forbidden",
+        "159998": "HTTP Error 403: Forbidden",
+        "160105": "HTTP Error 403: Forbidden",
+        "160106": "HTTP Error 403: Forbidden",
+        "160127": "HTTP Error 403: Forbidden",
+        "160133": "HTTP Error 403: Forbidden",
+        "160137": "HTTP Error 403: Forbidden",
+        "160140": "HTTP Error 403: Forbidden",
+        "160141": "HTTP Error 403: Forbidden",
+        "160213": "HTTP Error 403: Forbidden",
+        "160221": "HTTP Error 403: Forbidden",
+        "160222": "HTTP Error 403: Forbidden",
+        "160324": "HTTP Error 403: Forbidden",
+        "160416": "HTTP Error 403: Forbidden",
+        "160505": "HTTP Error 403: Forbidden",
+        "160512": "HTTP Error 403: Forbidden",
+        "160513": "HTTP Error 403: Forbidden",
+        "160517": "HTTP Error 403: Forbidden",
+        "160518": "HTTP Error 403: Forbidden",
+        "160603": "HTTP Error 403: Forbidden",
+        "160605": "HTTP Error 403: Forbidden",
+        "160607": "HTTP Error 403: Forbidden",
+        "160610": "HTTP Error 403: Forbidden",
+        "160613": "HTTP Error 403: Forbidden",
+        "160618": "HTTP Error 403: Forbidden",
+        "160620": "HTTP Error 403: Forbidden",
+        "160624": "HTTP Error 403: Forbidden",
+        "160626": "HTTP Error 403: Forbidden",
+        "160627": "HTTP Error 403: Forbidden",
+        "160706": "HTTP Error 403: Forbidden",
+        "160717": "HTTP Error 403: Forbidden",
+        "160723": "HTTP Error 403: Forbidden",
+        "160806": "HTTP Error 403: Forbidden",
+        "160807": "HTTP Error 403: Forbidden",
+        "160813": "HTTP Error 403: Forbidden",
+        "160916": "HTTP Error 403: Forbidden",
+        "160918": "HTTP Error 403: Forbidden",
+        "160919": "HTTP Error 403: Forbidden",
+        "160924": "HTTP Error 403: Forbidden",
+        "161005": "HTTP Error 403: Forbidden",
+        "161010": "HTTP Error 403: Forbidden",
+        "161015": "HTTP Error 403: Forbidden",
+        "161017": "HTTP Error 403: Forbidden",
+        "161019": "HTTP Error 403: Forbidden",
+        "161029": "HTTP Error 403: Forbidden",
+        "161037": "HTTP Error 403: Forbidden",
+        "161039": "HTTP Error 403: Forbidden",
+        "161115": "HTTP Error 403: Forbidden",
+        "161121": "HTTP Error 403: Forbidden",
+        "161124": "HTTP Error 403: Forbidden",
+        "161125": "HTTP Error 403: Forbidden",
+        "161126": "HTTP Error 403: Forbidden",
+        "161127": "HTTP Error 403: Forbidden",
+        "161128": "HTTP Error 403: Forbidden",
+        "161129": "HTTP Error 403: Forbidden",
+        "161130": "HTTP Error 403: Forbidden",
+        "161132": "HTTP Error 403: Forbidden",
+        "161217": "HTTP Error 403: Forbidden",
+        "161219": "HTTP Error 403: Forbidden",
+        "161222": "HTTP Error 403: Forbidden",
+        "161225": "HTTP Error 403: Forbidden",
+        "161505": "HTTP Error 403: Forbidden",
+        "161604": "HTTP Error 403: Forbidden",
+        "161606": "HTTP Error 403: Forbidden",
+        "161607": "HTTP Error 403: Forbidden",
+        "161611": "HTTP Error 403: Forbidden",
+        "161613": "HTTP Error 403: Forbidden",
+        "161626": "HTTP Error 403: Forbidden",
+        "161631": "HTTP Error 403: Forbidden",
+        "161706": "HTTP Error 403: Forbidden",
+        "161715": "HTTP Error 403: Forbidden",
+        "161723": "HTTP Error 403: Forbidden",
+        "161724": "HTTP Error 403: Forbidden",
+        "161725": "HTTP Error 403: Forbidden",
+        "161729": "HTTP Error 403: Forbidden",
+        "161810": "HTTP Error 403: Forbidden",
+        "161831": "HTTP Error 403: Forbidden",
+        "161903": "HTTP Error 403: Forbidden",
+        "161907": "HTTP Error 403: Forbidden",
+        "161908": "HTTP Error 403: Forbidden",
+        "161912": "HTTP Error 403: Forbidden",
+        "162006": "HTTP Error 403: Forbidden",
+        "162102": "HTTP Error 403: Forbidden",
+        "162105": "HTTP Error 403: Forbidden",
+        "162201": "HTTP Error 403: Forbidden",
+        "162204": "HTTP Error 403: Forbidden",
+        "162208": "HTTP Error 403: Forbidden",
+        "162210": "HTTP Error 403: Forbidden",
+        "162213": "HTTP Error 403: Forbidden",
+        "162214": "HTTP Error 403: Forbidden",
+        "162216": "HTTP Error 403: Forbidden",
+        "162411": "HTTP Error 403: Forbidden",
+        "162415": "HTTP Error 403: Forbidden",
+        "162607": "HTTP Error 403: Forbidden",
+        "162719": "HTTP Error 403: Forbidden",
+        "163003": "HTTP Error 403: Forbidden",
+        "163005": "HTTP Error 403: Forbidden",
+        "163110": "HTTP Error 403: Forbidden",
+        "163116": "HTTP Error 403: Forbidden",
+        "163302": "HTTP Error 403: Forbidden",
+        "163402": "HTTP Error 403: Forbidden",
+        "163406": "HTTP Error 403: Forbidden",
+        "163407": "HTTP Error 403: Forbidden",
+        "163411": "HTTP Error 403: Forbidden",
+        "163412": "HTTP Error 403: Forbidden",
+        "163415": "HTTP Error 403: Forbidden",
+        "163417": "HTTP Error 403: Forbidden",
+        "163801": "HTTP Error 403: Forbidden",
+        "163803": "HTTP Error 403: Forbidden",
+        "163804": "HTTP Error 403: Forbidden",
+        "163807": "HTTP Error 403: Forbidden",
+        "163808": "HTTP Error 403: Forbidden",
+        "163810": "HTTP Error 403: Forbidden",
+        "163811": "HTTP Error 403: Forbidden",
+        "163819": "HTTP Error 403: Forbidden",
+        "163822": "HTTP Error 403: Forbidden",
+        "164205": "HTTP Error 403: Forbidden",
+        "164208": "HTTP Error 403: Forbidden",
+        "164210": "HTTP Error 403: Forbidden",
+        "164212": "HTTP Error 403: Forbidden",
+        "164703": "HTTP Error 403: Forbidden",
+        "164705": "HTTP Error 403: Forbidden",
+        "164906": "HTTP Error 403: Forbidden",
+        "165310": "HTTP Error 403: Forbidden",
+        "165312": "HTTP Error 403: Forbidden",
+        "165313": "HTTP Error 403: Forbidden",
+        "165509": "HTTP Error 403: Forbidden",
+        "165516": "HTTP Error 403: Forbidden",
+        "165517": "HTTP Error 403: Forbidden",
+        "165520": "HTTP Error 403: Forbidden",
+        "165531": "HTTP Error 403: Forbidden",
+        "166001": "HTTP Error 403: Forbidden",
+        "166002": "HTTP Error 403: Forbidden",
+        "166005": "HTTP Error 403: Forbidden",
+        "166009": "HTTP Error 403: Forbidden",
+        "166010": "HTTP Error 403: Forbidden",
+        "166011": "HTTP Error 403: Forbidden",
+        "166019": "HTTP Error 403: Forbidden",
+        "166020": "HTTP Error 403: Forbidden",
+        "166301": "HTTP Error 403: Forbidden",
+        "166802": "HTTP Error 403: Forbidden",
+        "167002": "HTTP Error 403: Forbidden",
+        "168401": "HTTP Error 403: Forbidden",
+        "168601": "HTTP Error 403: Forbidden",
+        "169101": "HTTP Error 403: Forbidden",
+        "169102": "HTTP Error 403: Forbidden",
+        "169103": "HTTP Error 403: Forbidden",
+        "169104": "HTTP Error 403: Forbidden",
+        "169105": "HTTP Error 403: Forbidden",
+        "180001": "HTTP Error 403: Forbidden",
+        "180003": "HTTP Error 403: Forbidden",
+        "180010": "HTTP Error 403: Forbidden",
+        "180012": "HTTP Error 403: Forbidden",
+        "180015": "HTTP Error 403: Forbidden",
+        "180018": "HTTP Error 403: Forbidden",
+        "180031": "HTTP Error 403: Forbidden",
+        "200001": "HTTP Error 403: Forbidden",
+        "200002": "HTTP Error 403: Forbidden",
+        "200007": "HTTP Error 403: Forbidden",
+        "200012": "HTTP Error 403: Forbidden",
+        "200015": "HTTP Error 403: Forbidden",
+        "202001": "HTTP Error 403: Forbidden",
+        "202002": "HTTP Error 403: Forbidden",
+        "202011": "HTTP Error 403: Forbidden",
+        "202023": "HTTP Error 403: Forbidden",
+        "202027": "HTTP Error 403: Forbidden",
+        "202105": "HTTP Error 403: Forbidden",
+        "202107": "HTTP Error 403: Forbidden",
+        "202212": "HTTP Error 403: Forbidden",
+        "202213": "HTTP Error 403: Forbidden",
+        "206001": "HTTP Error 403: Forbidden",
+        "206002": "HTTP Error 403: Forbidden",
+        "206009": "HTTP Error 403: Forbidden",
+        "206012": "HTTP Error 403: Forbidden",
+        "206018": "HTTP Error 403: Forbidden",
+        "210002": "HTTP Error 403: Forbidden",
+        "210003": "HTTP Error 403: Forbidden",
+        "210004": "HTTP Error 403: Forbidden",
+        "213001": "HTTP Error 403: Forbidden",
+        "213008": "HTTP Error 403: Forbidden",
+        "213010": "HTTP Error 403: Forbidden",
+        "217001": "HTTP Error 403: Forbidden",
+        "217008": "HTTP Error 403: Forbidden",
+        "217010": "HTTP Error 403: Forbidden",
+        "217011": "HTTP Error 403: Forbidden",
+        "217013": "HTTP Error 403: Forbidden",
+        "217016": "HTTP Error 403: Forbidden",
+        "217018": "HTTP Error 403: Forbidden",
+        "217019": "HTTP Error 403: Forbidden",
+        "217020": "HTTP Error 403: Forbidden",
+        "217021": "HTTP Error 403: Forbidden",
+        "217022": "HTTP Error 403: Forbidden",
+        "217023": "HTTP Error 403: Forbidden",
+        "217024": "HTTP Error 403: Forbidden",
+        "217027": "HTTP Error 403: Forbidden",
+        "229002": "HTTP Error 403: Forbidden",
+        "233005": "HTTP Error 403: Forbidden",
+        "233007": "HTTP Error 403: Forbidden",
+        "506009": "could not convert string to float: '--'",
+        "513870": "HTTP Error 403: Forbidden",
+        "513880": "HTTP Error 403: Forbidden",
+        "513890": "HTTP Error 403: Forbidden",
+        "513950": "HTTP Error 403: Forbidden",
+        "513970": "HTTP Error 403: Forbidden",
+        "515000": "HTTP Error 403: Forbidden",
+        "515050": "HTTP Error 403: Forbidden",
+        "515070": "HTTP Error 403: Forbidden",
+        "515150": "HTTP Error 403: Forbidden",
+        "515170": "HTTP Error 403: Forbidden",
+        "515210": "HTTP Error 403: Forbidden",
+        "515220": "HTTP Error 403: Forbidden",
+        "515230": "HTTP Error 403: Forbidden",
+        "515250": "HTTP Error 403: Forbidden",
+        "515400": "HTTP Error 403: Forbidden",
+        "515700": "HTTP Error 403: Forbidden",
+        "515790": "HTTP Error 403: Forbidden",
+        "515880": "HTTP Error 403: Forbidden",
+        "516070": "HTTP Error 403: Forbidden",
+        "516110": "HTTP Error 403: Forbidden",
+        "516150": "HTTP Error 403: Forbidden",
+        "516160": "HTTP Error 403: Forbidden",
+        "516220": "HTTP Error 403: Forbidden",
+        "516510": "HTTP Error 403: Forbidden",
+        "516550": "HTTP Error 403: Forbidden",
+        "516800": "HTTP Error 403: Forbidden",
+        "516970": "HTTP Error 403: Forbidden",
+        "518880": "HTTP Error 403: Forbidden",
+        "519001": "HTTP Error 403: Forbidden",
+        "519003": "HTTP Error 403: Forbidden",
+        "519005": "HTTP Error 403: Forbidden",
+        "519008": "HTTP Error 403: Forbidden",
+        "519011": "HTTP Error 403: Forbidden",
+        "519013": "HTTP Error 403: Forbidden",
+        "519015": "HTTP Error 403: Forbidden",
+        "519017": "HTTP Error 403: Forbidden",
+        "519018": "HTTP Error 403: Forbidden",
+        "519019": "HTTP Error 403: Forbidden",
+        "519020": "HTTP Error 403: Forbidden",
+        "519025": "HTTP Error 403: Forbidden",
+        "519029": "HTTP Error 403: Forbidden",
+        "519030": "HTTP Error 403: Forbidden",
+        "519033": "HTTP Error 403: Forbidden",
+        "519035": "HTTP Error 403: Forbidden",
+        "519066": "HTTP Error 403: Forbidden",
+        "519068": "HTTP Error 403: Forbidden",
+        "519069": "HTTP Error 403: Forbidden",
+        "519089": "HTTP Error 403: Forbidden",
+        "519091": "HTTP Error 403: Forbidden",
+        "519097": "HTTP Error 403: Forbidden",
+        "519100": "HTTP Error 403: Forbidden",
+        "519116": "HTTP Error 403: Forbidden",
+        "519120": "HTTP Error 403: Forbidden",
+        "519133": "HTTP Error 403: Forbidden",
+        "519150": "HTTP Error 403: Forbidden",
+        "519162": "HTTP Error 403: Forbidden",
+        "519181": "HTTP Error 403: Forbidden",
+        "519185": "HTTP Error 403: Forbidden",
+        "519191": "HTTP Error 403: Forbidden",
+        "519195": "HTTP Error 403: Forbidden",
+        "519196": "HTTP Error 403: Forbidden",
+        "519198": "HTTP Error 403: Forbidden",
+        "519212": "HTTP Error 403: Forbidden",
+        "519644": "HTTP Error 403: Forbidden",
+        "519655": "HTTP Error 403: Forbidden",
+        "519668": "HTTP Error 403: Forbidden",
+        "519669": "HTTP Error 403: Forbidden",
+        "519670": "HTTP Error 403: Forbidden",
+        "519671": "HTTP Error 403: Forbidden",
+        "519672": "HTTP Error 403: Forbidden",
+        "519674": "HTTP Error 403: Forbidden",
+        "519677": "HTTP Error 403: Forbidden",
+        "519679": "HTTP Error 403: Forbidden",
+        "519680": "HTTP Error 403: Forbidden",
+        "519688": "HTTP Error 403: Forbidden",
+        "519690": "HTTP Error 403: Forbidden",
+        "519692": "HTTP Error 403: Forbidden",
+        "519696": "HTTP Error 403: Forbidden",
+        "519697": "HTTP Error 403: Forbidden",
+        "519698": "HTTP Error 403: Forbidden",
+        "519700": "HTTP Error 403: Forbidden",
+        "519702": "HTTP Error 403: Forbidden",
+        "519704": "HTTP Error 403: Forbidden",
+        "519712": "HTTP Error 403: Forbidden",
+        "519714": "HTTP Error 403: Forbidden",
+        "519726": "HTTP Error 403: Forbidden",
+        "519727": "HTTP Error 403: Forbidden",
+        "519736": "HTTP Error 403: Forbidden",
+        "519756": "HTTP Error 403: Forbidden",
+        "519766": "HTTP Error 403: Forbidden",
+        "519772": "HTTP Error 403: Forbidden",
+        "519773": "HTTP Error 403: Forbidden",
+        "519778": "HTTP Error 403: Forbidden",
+        "519908": "HTTP Error 403: Forbidden",
+        "519909": "HTTP Error 403: Forbidden",
+        "519918": "HTTP Error 403: Forbidden",
+        "519929": "HTTP Error 403: Forbidden",
+        "519935": "HTTP Error 403: Forbidden",
+        "519975": "HTTP Error 403: Forbidden",
+        "519979": "HTTP Error 403: Forbidden",
+        "519981": "HTTP Error 403: Forbidden",
+        "519995": "HTTP Error 403: Forbidden",
+        "519997": "HTTP Error 403: Forbidden",
+        "520500": "HTTP Error 403: Forbidden",
+        "520520": "HTTP Error 403: Forbidden",
+        "520570": "HTTP Error 403: Forbidden",
+        "520580": "HTTP Error 403: Forbidden",
+        "520590": "HTTP Error 403: Forbidden",
+        "520830": "HTTP Error 403: Forbidden",
+        "520870": "HTTP Error 403: Forbidden",
+        "520920": "HTTP Error 403: Forbidden",
+        "530001": "HTTP Error 403: Forbidden",
+        "530003": "HTTP Error 403: Forbidden",
+        "530006": "HTTP Error 403: Forbidden",
+        "530008": "HTTP Error 403: Forbidden",
+        "530011": "HTTP Error 403: Forbidden",
+        "530012": "HTTP Error 403: Forbidden",
+        "530017": "HTTP Error 403: Forbidden",
+        "530020": "HTTP Error 403: Forbidden",
+        "539001": "HTTP Error 403: Forbidden",
+        "539002": "HTTP Error 403: Forbidden",
+        "539003": "HTTP Error 403: Forbidden",
+        "540006": "HTTP Error 403: Forbidden",
+        "540007": "HTTP Error 403: Forbidden",
+        "540010": "HTTP Error 403: Forbidden",
+        "540012": "HTTP Error 403: Forbidden",
+        "550002": "HTTP Error 403: Forbidden",
+        "550009": "HTTP Error 403: Forbidden",
+        "550015": "HTTP Error 403: Forbidden",
+        "561170": "HTTP Error 403: Forbidden",
+        "561360": "HTTP Error 403: Forbidden",
+        "561980": "HTTP Error 403: Forbidden",
+        "562360": "HTTP Error 403: Forbidden",
+        "562510": "HTTP Error 403: Forbidden",
+        "562660": "HTTP Error 403: Forbidden",
+        "563010": "HTTP Error 403: Forbidden",
+        "563300": "HTTP Error 403: Forbidden",
+        "570001": "HTTP Error 403: Forbidden",
+        "570008": "HTTP Error 403: Forbidden",
+        "580001": "HTTP Error 403: Forbidden",
+        "580008": "HTTP Error 403: Forbidden",
+        "580009": "HTTP Error 403: Forbidden",
+        "588020": "HTTP Error 403: Forbidden",
+        "588030": "HTTP Error 403: Forbidden",
+        "588100": "HTTP Error 403: Forbidden",
+        "588110": "HTTP Error 403: Forbidden",
+        "588120": "HTTP Error 403: Forbidden",
+        "588190": "HTTP Error 403: Forbidden",
+        "588200": "HTTP Error 403: Forbidden",
+        "588220": "HTTP Error 403: Forbidden",
+        "588260": "HTTP Error 403: Forbidden",
+        "588290": "HTTP Error 403: Forbidden",
+        "588460": "HTTP Error 403: Forbidden",
+        "590003": "HTTP Error 403: Forbidden",
+        "590006": "HTTP Error 403: Forbidden",
+        "590009": "HTTP Error 403: Forbidden",
+        "610008": "HTTP Error 403: Forbidden",
+        "630002": "HTTP Error 403: Forbidden",
+        "630007": "HTTP Error 403: Forbidden",
+        "630008": "HTTP Error 403: Forbidden",
+        "630009": "HTTP Error 403: Forbidden",
+        "630010": "HTTP Error 403: Forbidden",
+        "630011": "HTTP Error 403: Forbidden",
+        "630015": "HTTP Error 403: Forbidden",
+        "630016": "HTTP Error 403: Forbidden",
+        "660001": "HTTP Error 403: Forbidden",
+        "660003": "HTTP Error 403: Forbidden",
+        "660004": "HTTP Error 403: Forbidden",
+        "660005": "HTTP Error 403: Forbidden",
+        "660012": "HTTP Error 403: Forbidden",
+        "660015": "HTTP Error 403: Forbidden",
+        "671030": "HTTP Error 403: Forbidden",
+        "673010": "HTTP Error 403: Forbidden",
+        "673060": "HTTP Error 403: Forbidden",
+        "673100": "HTTP Error 403: Forbidden",
+        "673110": "HTTP Error 403: Forbidden",
+        "673141": "HTTP Error 403: Forbidden",
+        "675011": "HTTP Error 403: Forbidden",
+        "690001": "HTTP Error 403: Forbidden",
+        "690002": "HTTP Error 403: Forbidden",
+        "690005": "HTTP Error 403: Forbidden",
+        "690007": "HTTP Error 403: Forbidden",
+        "690011": "HTTP Error 403: Forbidden",
+        "700003": "HTTP Error 403: Forbidden",
+        "700005": "HTTP Error 403: Forbidden",
+        "720001": "HTTP Error 403: Forbidden",
+        "720003": "HTTP Error 403: Forbidden",
+        "750001": "HTTP Error 403: Forbidden",
+        "750002": "HTTP Error 403: Forbidden",
+        "952004": "HTTP Error 403: Forbidden"
       },
       "message": "批量取得最新净值及其原日期；缺项基金使用独立历史接口",
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2026-12-24T21:05:42+00:00",
+        "attemptedAt": "2026-12-25T00:20:55+00:00",
         "mode": "online",
-        "records": 889,
+        "records": 596,
         "requested": 1690,
         "failures": {
           "000001": "HTTP Error 403: Forbidden",
@@ -5355,206 +7058,8 @@ var UPDATE_STATUS={
           "001322": "HTTP Error 403: Forbidden",
           "001323": "HTTP Error 403: Forbidden",
           "001728": "could not convert string to float: '--'",
-          "001917": "HTTP Error 403: Forbidden",
-          "001933": "HTTP Error 403: Forbidden",
-          "001951": "HTTP Error 403: Forbidden",
-          "001955": "HTTP Error 403: Forbidden",
-          "001956": "HTTP Error 403: Forbidden",
-          "001959": "HTTP Error 403: Forbidden",
-          "001974": "HTTP Error 403: Forbidden",
-          "001975": "HTTP Error 403: Forbidden",
-          "001980": "HTTP Error 403: Forbidden",
-          "001985": "HTTP Error 403: Forbidden",
-          "001990": "HTTP Error 403: Forbidden",
-          "002001": "HTTP Error 403: Forbidden",
-          "002011": "HTTP Error 403: Forbidden",
-          "002021": "HTTP Error 403: Forbidden",
-          "002031": "HTTP Error 403: Forbidden",
-          "002049": "HTTP Error 403: Forbidden",
-          "002064": "HTTP Error 403: Forbidden",
-          "002095": "HTTP Error 403: Forbidden",
-          "002121": "HTTP Error 403: Forbidden",
-          "002124": "HTTP Error 403: Forbidden",
-          "002125": "HTTP Error 403: Forbidden",
-          "002137": "HTTP Error 403: Forbidden",
-          "002152": "HTTP Error 403: Forbidden",
-          "002160": "HTTP Error 403: Forbidden",
-          "002168": "HTTP Error 403: Forbidden",
-          "002179": "HTTP Error 403: Forbidden",
-          "002181": "HTTP Error 403: Forbidden",
-          "002190": "HTTP Error 403: Forbidden",
-          "002210": "HTTP Error 403: Forbidden",
-          "002229": "HTTP Error 403: Forbidden",
-          "002236": "HTTP Error 403: Forbidden",
-          "002244": "HTTP Error 403: Forbidden",
-          "002251": "HTTP Error 403: Forbidden",
-          "002252": "HTTP Error 403: Forbidden",
-          "002256": "HTTP Error 403: Forbidden",
-          "002258": "HTTP Error 403: Forbidden",
-          "002272": "HTTP Error 403: Forbidden",
-          "002281": "HTTP Error 403: Forbidden",
-          "002288": "HTTP Error 403: Forbidden",
-          "002289": "HTTP Error 403: Forbidden",
-          "002291": "HTTP Error 403: Forbidden",
-          "002292": "HTTP Error 403: Forbidden",
-          "002300": "HTTP Error 403: Forbidden",
-          "002310": "HTTP Error 403: Forbidden",
-          "002311": "HTTP Error 403: Forbidden",
-          "002340": "HTTP Error 403: Forbidden",
-          "002345": "HTTP Error 403: Forbidden",
-          "002350": "HTTP Error 403: Forbidden",
-          "002351": "HTTP Error 403: Forbidden",
-          "002358": "HTTP Error 403: Forbidden",
-          "002405": "HTTP Error 403: Forbidden",
-          "002407": "HTTP Error 403: Forbidden",
-          "002420": "HTTP Error 403: Forbidden",
-          "002446": "HTTP Error 403: Forbidden",
-          "002450": "HTTP Error 403: Forbidden",
-          "002459": "HTTP Error 403: Forbidden",
-          "002482": "HTTP Error 403: Forbidden",
-          "002537": "HTTP Error 403: Forbidden",
-          "002542": "HTTP Error 403: Forbidden",
-          "002545": "HTTP Error 403: Forbidden",
-          "002560": "HTTP Error 403: Forbidden",
-          "002562": "HTTP Error 403: Forbidden",
-          "002563": "HTTP Error 403: Forbidden",
-          "002597": "HTTP Error 403: Forbidden",
-          "002620": "HTTP Error 403: Forbidden",
-          "002669": "HTTP Error 403: Forbidden",
-          "002692": "HTTP Error 403: Forbidden",
-          "002738": "HTTP Error 403: Forbidden",
-          "002768": "HTTP Error 403: Forbidden",
-          "002770": "HTTP Error 403: Forbidden",
-          "002772": "HTTP Error 403: Forbidden",
-          "002801": "HTTP Error 403: Forbidden",
-          "002808": "HTTP Error 403: Forbidden",
-          "002833": "HTTP Error 403: Forbidden",
-          "002846": "HTTP Error 403: Forbidden",
-          "002851": "HTTP Error 403: Forbidden",
-          "002891": "HTTP Error 403: Forbidden",
-          "002900": "HTTP Error 403: Forbidden",
-          "002910": "HTTP Error 403: Forbidden",
-          "002924": "HTTP Error 403: Forbidden",
-          "002969": "HTTP Error 403: Forbidden",
-          "002980": "HTTP Error 403: Forbidden",
-          "003015": "HTTP Error 403: Forbidden",
-          "003016": "HTTP Error 403: Forbidden",
-          "003025": "HTTP Error 403: Forbidden",
-          "003032": "HTTP Error 403: Forbidden",
-          "003069": "HTTP Error 403: Forbidden",
-          "003092": "HTTP Error 403: Forbidden",
-          "003133": "HTTP Error 403: Forbidden",
-          "003165": "HTTP Error 403: Forbidden",
-          "003175": "HTTP Error 403: Forbidden",
-          "003291": "HTTP Error 403: Forbidden",
-          "003293": "HTTP Error 403: Forbidden",
-          "003304": "HTTP Error 403: Forbidden",
-          "003359": "HTTP Error 403: Forbidden",
-          "003378": "HTTP Error 403: Forbidden",
-          "003396": "HTTP Error 403: Forbidden",
-          "003401": "HTTP Error 403: Forbidden",
-          "003501": "HTTP Error 403: Forbidden",
-          "003504": "HTTP Error 403: Forbidden",
-          "003516": "HTTP Error 403: Forbidden",
-          "003593": "HTTP Error 403: Forbidden",
-          "003598": "HTTP Error 403: Forbidden",
-          "003624": "HTTP Error 403: Forbidden",
-          "003745": "HTTP Error 403: Forbidden",
-          "003822": "HTTP Error 403: Forbidden",
-          "003834": "HTTP Error 403: Forbidden",
-          "003839": "HTTP Error 403: Forbidden",
-          "003853": "HTTP Error 403: Forbidden",
-          "003857": "HTTP Error 403: Forbidden",
-          "003882": "HTTP Error 403: Forbidden",
-          "003961": "HTTP Error 403: Forbidden",
-          "003984": "HTTP Error 403: Forbidden",
-          "003986": "HTTP Error 403: Forbidden",
-          "004075": "HTTP Error 403: Forbidden",
-          "004119": "HTTP Error 403: Forbidden",
-          "004138": "HTTP Error 403: Forbidden",
-          "004148": "HTTP Error 403: Forbidden",
-          "004194": "HTTP Error 403: Forbidden",
-          "004206": "HTTP Error 403: Forbidden",
-          "004243": "HTTP Error 403: Forbidden",
-          "004263": "HTTP Error 403: Forbidden",
-          "004320": "HTTP Error 403: Forbidden",
-          "004355": "HTTP Error 403: Forbidden",
-          "004357": "HTTP Error 403: Forbidden",
-          "004374": "HTTP Error 403: Forbidden",
-          "004390": "HTTP Error 403: Forbidden",
-          "004393": "HTTP Error 403: Forbidden",
-          "004394": "HTTP Error 403: Forbidden",
-          "004423": "HTTP Error 403: Forbidden",
-          "004427": "HTTP Error 403: Forbidden",
-          "004448": "HTTP Error 403: Forbidden",
-          "004450": "HTTP Error 403: Forbidden",
-          "004475": "HTTP Error 403: Forbidden",
-          "004476": "HTTP Error 403: Forbidden",
-          "004604": "HTTP Error 403: Forbidden",
-          "004616": "HTTP Error 403: Forbidden",
-          "004640": "HTTP Error 403: Forbidden",
-          "004641": "HTTP Error 403: Forbidden",
-          "004666": "HTTP Error 403: Forbidden",
-          "004674": "HTTP Error 403: Forbidden",
-          "004685": "HTTP Error 403: Forbidden",
-          "004698": "HTTP Error 403: Forbidden",
-          "004707": "HTTP Error 403: Forbidden",
-          "004745": "HTTP Error 403: Forbidden",
-          "004784": "HTTP Error 403: Forbidden",
-          "004788": "HTTP Error 403: Forbidden",
-          "004812": "HTTP Error 403: Forbidden",
-          "004814": "HTTP Error 403: Forbidden",
-          "004818": "HTTP Error 403: Forbidden",
-          "004848": "HTTP Error 403: Forbidden",
-          "004890": "HTTP Error 403: Forbidden",
-          "004905": "HTTP Error 403: Forbidden",
-          "004945": "HTTP Error 403: Forbidden",
-          "004958": "HTTP Error 403: Forbidden",
-          "004986": "HTTP Error 403: Forbidden",
-          "005001": "HTTP Error 403: Forbidden",
-          "005009": "HTTP Error 403: Forbidden",
-          "005041": "HTTP Error 403: Forbidden",
-          "005075": "HTTP Error 403: Forbidden",
-          "005090": "HTTP Error 403: Forbidden",
-          "005094": "HTTP Error 403: Forbidden",
-          "005109": "HTTP Error 403: Forbidden",
-          "005119": "HTTP Error 403: Forbidden",
-          "005121": "HTTP Error 403: Forbidden",
-          "005128": "HTTP Error 403: Forbidden",
-          "005136": "HTTP Error 403: Forbidden",
-          "005161": "HTTP Error 403: Forbidden",
-          "005176": "HTTP Error 403: Forbidden",
-          "005225": "HTTP Error 403: Forbidden",
-          "005244": "HTTP Error 403: Forbidden",
-          "005251": "HTTP Error 403: Forbidden",
-          "005262": "HTTP Error 403: Forbidden",
-          "005267": "HTTP Error 403: Forbidden",
-          "005268": "HTTP Error 403: Forbidden",
-          "005273": "HTTP Error 403: Forbidden",
-          "005299": "HTTP Error 403: Forbidden",
-          "005301": "HTTP Error 403: Forbidden",
-          "005303": "HTTP Error 403: Forbidden",
-          "005310": "HTTP Error 403: Forbidden",
-          "005311": "HTTP Error 403: Forbidden",
-          "005313": "HTTP Error 403: Forbidden",
-          "005399": "HTTP Error 403: Forbidden",
-          "005402": "HTTP Error 403: Forbidden",
-          "005421": "HTTP Error 403: Forbidden",
-          "005457": "HTTP Error 403: Forbidden",
-          "005472": "HTTP Error 403: Forbidden",
-          "005534": "HTTP Error 403: Forbidden",
-          "005544": "HTTP Error 403: Forbidden",
-          "005550": "HTTP Error 403: Forbidden",
-          "005561": "HTTP Error 403: Forbidden",
-          "005576": "HTTP Error 403: Forbidden",
-          "005596": "HTTP Error 403: Forbidden",
-          "005598": "HTTP Error 403: Forbidden",
-          "005613": "HTTP Error 403: Forbidden",
-          "005616": "HTTP Error 403: Forbidden",
-          "005630": "HTTP Error 403: Forbidden",
-          "005634": "HTTP Error 403: Forbidden",
-          "005635": "HTTP Error 403: Forbidden",
-          "005660": "HTTP Error 403: Forbidden",
+          "002924": "could not convert string to float: '--'",
+          "004848": "could not convert string to float: '--'",
           "005668": "HTTP Error 403: Forbidden",
           "005669": "HTTP Error 403: Forbidden",
           "005675": "HTTP Error 403: Forbidden",
@@ -5655,6 +7160,206 @@ var UPDATE_STATUS={
           "006593": "HTTP Error 403: Forbidden",
           "006603": "HTTP Error 403: Forbidden",
           "006608": "HTTP Error 403: Forbidden",
+          "006611": "HTTP Error 403: Forbidden",
+          "006624": "HTTP Error 403: Forbidden",
+          "006648": "HTTP Error 403: Forbidden",
+          "006682": "HTTP Error 403: Forbidden",
+          "006729": "HTTP Error 403: Forbidden",
+          "006748": "HTTP Error 403: Forbidden",
+          "006751": "HTTP Error 403: Forbidden",
+          "006769": "HTTP Error 403: Forbidden",
+          "006796": "HTTP Error 403: Forbidden",
+          "006809": "HTTP Error 403: Forbidden",
+          "006868": "HTTP Error 403: Forbidden",
+          "006879": "HTTP Error 403: Forbidden",
+          "006881": "HTTP Error 403: Forbidden",
+          "006887": "HTTP Error 403: Forbidden",
+          "006904": "HTTP Error 403: Forbidden",
+          "006909": "HTTP Error 403: Forbidden",
+          "006921": "HTTP Error 403: Forbidden",
+          "006976": "HTTP Error 403: Forbidden",
+          "007028": "HTTP Error 403: Forbidden",
+          "007044": "HTTP Error 403: Forbidden",
+          "007119": "HTTP Error 403: Forbidden",
+          "007126": "HTTP Error 403: Forbidden",
+          "007137": "HTTP Error 403: Forbidden",
+          "007139": "HTTP Error 403: Forbidden",
+          "007146": "HTTP Error 403: Forbidden",
+          "007271": "HTTP Error 403: Forbidden",
+          "007275": "HTTP Error 403: Forbidden",
+          "007280": "HTTP Error 403: Forbidden",
+          "007300": "HTTP Error 403: Forbidden",
+          "007305": "HTTP Error 403: Forbidden",
+          "007340": "HTTP Error 403: Forbidden",
+          "007343": "HTTP Error 403: Forbidden",
+          "007345": "HTTP Error 403: Forbidden",
+          "007346": "HTTP Error 403: Forbidden",
+          "007349": "HTTP Error 403: Forbidden",
+          "007353": "HTTP Error 403: Forbidden",
+          "007355": "HTTP Error 403: Forbidden",
+          "007431": "HTTP Error 403: Forbidden",
+          "007449": "HTTP Error 403: Forbidden",
+          "007460": "HTTP Error 403: Forbidden",
+          "007466": "HTTP Error 403: Forbidden",
+          "007470": "HTTP Error 403: Forbidden",
+          "007474": "HTTP Error 403: Forbidden",
+          "007484": "HTTP Error 403: Forbidden",
+          "007490": "HTTP Error 403: Forbidden",
+          "007497": "HTTP Error 403: Forbidden",
+          "007549": "HTTP Error 403: Forbidden",
+          "007593": "HTTP Error 403: Forbidden",
+          "007639": "HTTP Error 403: Forbidden",
+          "007664": "HTTP Error 403: Forbidden",
+          "007685": "HTTP Error 403: Forbidden",
+          "007721": "HTTP Error 403: Forbidden",
+          "007737": "HTTP Error 403: Forbidden",
+          "007751": "HTTP Error 403: Forbidden",
+          "007777": "HTTP Error 403: Forbidden",
+          "007817": "HTTP Error 403: Forbidden",
+          "007844": "HTTP Error 403: Forbidden",
+          "007872": "HTTP Error 403: Forbidden",
+          "007873": "HTTP Error 403: Forbidden",
+          "007937": "HTTP Error 403: Forbidden",
+          "008009": "HTTP Error 403: Forbidden",
+          "008253": "HTTP Error 403: Forbidden",
+          "008326": "HTTP Error 403: Forbidden",
+          "008401": "HTTP Error 403: Forbidden",
+          "008528": "HTTP Error 403: Forbidden",
+          "008657": "HTTP Error 403: Forbidden",
+          "008706": "HTTP Error 403: Forbidden",
+          "008971": "HTTP Error 403: Forbidden",
+          "008980": "HTTP Error 403: Forbidden",
+          "008988": "HTTP Error 403: Forbidden",
+          "009008": "HTTP Error 403: Forbidden",
+          "009049": "HTTP Error 403: Forbidden",
+          "009062": "HTTP Error 403: Forbidden",
+          "009108": "HTTP Error 403: Forbidden",
+          "009189": "HTTP Error 403: Forbidden",
+          "009225": "HTTP Error 403: Forbidden",
+          "009226": "HTTP Error 403: Forbidden",
+          "009644": "HTTP Error 403: Forbidden",
+          "009707": "HTTP Error 403: Forbidden",
+          "009891": "HTTP Error 403: Forbidden",
+          "009931": "HTTP Error 403: Forbidden",
+          "009975": "HTTP Error 403: Forbidden",
+          "010115": "HTTP Error 403: Forbidden",
+          "010391": "HTTP Error 403: Forbidden",
+          "010761": "HTTP Error 403: Forbidden",
+          "010789": "HTTP Error 403: Forbidden",
+          "011144": "HTTP Error 403: Forbidden",
+          "011369": "HTTP Error 403: Forbidden",
+          "011891": "HTTP Error 403: Forbidden",
+          "012348": "HTTP Error 403: Forbidden",
+          "012349": "HTTP Error 403: Forbidden",
+          "012570": "HTTP Error 403: Forbidden",
+          "012571": "HTTP Error 403: Forbidden",
+          "012752": "HTTP Error 403: Forbidden",
+          "012804": "HTTP Error 403: Forbidden",
+          "012805": "HTTP Error 403: Forbidden",
+          "012860": "HTTP Error 403: Forbidden",
+          "012864": "HTTP Error 403: Forbidden",
+          "012866": "HTTP Error 403: Forbidden",
+          "012868": "HTTP Error 403: Forbidden",
+          "012870": "HTTP Error 403: Forbidden",
+          "012920": "HTTP Error 403: Forbidden",
+          "012979": "HTTP Error 403: Forbidden",
+          "012980": "HTTP Error 403: Forbidden",
+          "013107": "HTTP Error 403: Forbidden",
+          "013127": "HTTP Error 403: Forbidden",
+          "013128": "HTTP Error 403: Forbidden",
+          "013171": "HTTP Error 403: Forbidden",
+          "013172": "HTTP Error 403: Forbidden",
+          "013238": "HTTP Error 403: Forbidden",
+          "013308": "HTTP Error 403: Forbidden",
+          "013309": "HTTP Error 403: Forbidden",
+          "013369": "HTTP Error 403: Forbidden",
+          "013402": "HTTP Error 403: Forbidden",
+          "013403": "HTTP Error 403: Forbidden",
+          "013721": "HTTP Error 403: Forbidden",
+          "013840": "HTTP Error 403: Forbidden",
+          "013945": "HTTP Error 403: Forbidden",
+          "014023": "HTTP Error 403: Forbidden",
+          "014191": "HTTP Error 403: Forbidden",
+          "014341": "HTTP Error 403: Forbidden",
+          "014424": "HTTP Error 403: Forbidden",
+          "014425": "HTTP Error 403: Forbidden",
+          "014438": "HTTP Error 403: Forbidden",
+          "014439": "HTTP Error 403: Forbidden",
+          "014611": "HTTP Error 403: Forbidden",
+          "014727": "HTTP Error 403: Forbidden",
+          "014736": "HTTP Error 403: Forbidden",
+          "014807": "HTTP Error 403: Forbidden",
+          "014854": "HTTP Error 403: Forbidden",
+          "014915": "HTTP Error 403: Forbidden",
+          "014978": "HTTP Error 403: Forbidden",
+          "014982": "HTTP Error 403: Forbidden",
+          "015016": "HTTP Error 403: Forbidden",
+          "015096": "HTTP Error 403: Forbidden",
+          "015282": "HTTP Error 403: Forbidden",
+          "015283": "HTTP Error 403: Forbidden",
+          "015299": "HTTP Error 403: Forbidden",
+          "015300": "HTTP Error 403: Forbidden",
+          "015310": "HTTP Error 403: Forbidden",
+          "015311": "HTTP Error 403: Forbidden",
+          "015368": "HTTP Error 403: Forbidden",
+          "015546": "HTTP Error 403: Forbidden",
+          "015967": "HTTP Error 403: Forbidden",
+          "016055": "HTTP Error 403: Forbidden",
+          "016057": "HTTP Error 403: Forbidden",
+          "016157": "HTTP Error 403: Forbidden",
+          "016237": "HTTP Error 403: Forbidden",
+          "016278": "HTTP Error 403: Forbidden",
+          "016280": "HTTP Error 403: Forbidden",
+          "016370": "HTTP Error 403: Forbidden",
+          "016372": "HTTP Error 403: Forbidden",
+          "016452": "HTTP Error 403: Forbidden",
+          "016453": "HTTP Error 403: Forbidden",
+          "016470": "HTTP Error 403: Forbidden",
+          "016485": "HTTP Error 403: Forbidden",
+          "016500": "HTTP Error 403: Forbidden",
+          "016507": "HTTP Error 403: Forbidden",
+          "016532": "HTTP Error 403: Forbidden",
+          "016533": "HTTP Error 403: Forbidden",
+          "016558": "HTTP Error 403: Forbidden",
+          "016664": "HTTP Error 403: Forbidden",
+          "016668": "HTTP Error 403: Forbidden",
+          "016701": "HTTP Error 403: Forbidden",
+          "016729": "HTTP Error 403: Forbidden",
+          "016970": "HTTP Error 403: Forbidden",
+          "016971": "HTTP Error 403: Forbidden",
+          "017028": "HTTP Error 403: Forbidden",
+          "017030": "HTTP Error 403: Forbidden",
+          "017075": "HTTP Error 403: Forbidden",
+          "017086": "HTTP Error 403: Forbidden",
+          "017091": "HTTP Error 403: Forbidden",
+          "017093": "HTTP Error 403: Forbidden",
+          "017102": "HTTP Error 403: Forbidden",
+          "017192": "HTTP Error 403: Forbidden",
+          "017436": "HTTP Error 403: Forbidden",
+          "017469": "HTTP Error 403: Forbidden",
+          "017488": "HTTP Error 403: Forbidden",
+          "017490": "HTTP Error 403: Forbidden",
+          "017559": "HTTP Error 403: Forbidden",
+          "017573": "HTTP Error 403: Forbidden",
+          "017639": "HTTP Error 403: Forbidden",
+          "017641": "HTTP Error 403: Forbidden",
+          "017644": "HTTP Error 403: Forbidden",
+          "017723": "HTTP Error 403: Forbidden",
+          "017730": "HTTP Error 403: Forbidden",
+          "017737": "HTTP Error 403: Forbidden",
+          "017744": "HTTP Error 403: Forbidden",
+          "017746": "HTTP Error 403: Forbidden",
+          "017794": "HTTP Error 403: Forbidden",
+          "017801": "HTTP Error 403: Forbidden",
+          "017828": "HTTP Error 403: Forbidden",
+          "017894": "HTTP Error 403: Forbidden",
+          "017895": "HTTP Error 403: Forbidden",
+          "017960": "HTTP Error 403: Forbidden",
+          "018000": "HTTP Error 403: Forbidden",
+          "018043": "HTTP Error 403: Forbidden",
+          "018044": "HTTP Error 403: Forbidden",
+          "018064": "HTTP Error 403: Forbidden",
+          "018065": "HTTP Error 403: Forbidden",
           "018078": "HTTP Error 403: Forbidden",
           "018079": "HTTP Error 403: Forbidden",
           "018122": "HTTP Error 403: Forbidden",
@@ -5755,271 +7460,562 @@ var UPDATE_STATUS={
           "022326": "HTTP Error 403: Forbidden",
           "022525": "HTTP Error 403: Forbidden",
           "022647": "HTTP Error 403: Forbidden",
-          "233011": "HTTP Error 403: Forbidden",
-          "240001": "HTTP Error 403: Forbidden",
-          "240002": "HTTP Error 403: Forbidden",
-          "240003": "HTTP Error 403: Forbidden",
-          "240004": "HTTP Error 403: Forbidden",
-          "240005": "HTTP Error 403: Forbidden",
-          "240008": "HTTP Error 403: Forbidden",
-          "240009": "HTTP Error 403: Forbidden",
-          "240011": "HTTP Error 403: Forbidden",
-          "240012": "HTTP Error 403: Forbidden",
-          "240016": "HTTP Error 403: Forbidden",
-          "240017": "HTTP Error 403: Forbidden",
-          "240018": "HTTP Error 403: Forbidden",
-          "240020": "HTTP Error 403: Forbidden",
-          "240022": "HTTP Error 403: Forbidden",
-          "255010": "HTTP Error 403: Forbidden",
-          "257010": "HTTP Error 403: Forbidden",
-          "257020": "HTTP Error 403: Forbidden",
-          "257030": "HTTP Error 403: Forbidden",
-          "257070": "HTTP Error 403: Forbidden",
-          "260101": "HTTP Error 403: Forbidden",
-          "260103": "HTTP Error 403: Forbidden",
-          "260108": "HTTP Error 403: Forbidden",
-          "260111": "HTTP Error 403: Forbidden",
-          "260112": "HTTP Error 403: Forbidden",
-          "260115": "HTTP Error 403: Forbidden",
-          "260117": "HTTP Error 403: Forbidden",
-          "270002": "HTTP Error 403: Forbidden",
-          "270005": "HTTP Error 403: Forbidden",
-          "270006": "HTTP Error 403: Forbidden",
-          "270007": "HTTP Error 403: Forbidden",
-          "270021": "HTTP Error 403: Forbidden",
-          "270023": "HTTP Error 403: Forbidden",
-          "270028": "HTTP Error 403: Forbidden",
-          "270042": "HTTP Error 403: Forbidden",
-          "288001": "HTTP Error 403: Forbidden",
-          "288002": "HTTP Error 403: Forbidden",
-          "288102": "HTTP Error 403: Forbidden",
-          "290011": "HTTP Error 403: Forbidden",
-          "310308": "HTTP Error 403: Forbidden",
-          "310318": "HTTP Error 403: Forbidden",
-          "310358": "HTTP Error 403: Forbidden",
-          "310398": "HTTP Error 403: Forbidden",
-          "320001": "HTTP Error 403: Forbidden",
-          "320003": "HTTP Error 403: Forbidden",
-          "320004": "HTTP Error 403: Forbidden",
-          "320005": "HTTP Error 403: Forbidden",
-          "320006": "HTTP Error 403: Forbidden",
-          "320007": "HTTP Error 403: Forbidden",
-          "320010": "HTTP Error 403: Forbidden",
-          "320011": "HTTP Error 403: Forbidden",
-          "320012": "HTTP Error 403: Forbidden",
-          "320015": "HTTP Error 403: Forbidden",
-          "320016": "HTTP Error 403: Forbidden",
-          "320021": "HTTP Error 403: Forbidden",
-          "320022": "HTTP Error 403: Forbidden",
-          "340006": "HTTP Error 403: Forbidden",
-          "340007": "HTTP Error 403: Forbidden",
-          "340008": "HTTP Error 403: Forbidden",
-          "340009": "HTTP Error 403: Forbidden",
-          "360001": "HTTP Error 403: Forbidden",
-          "360006": "HTTP Error 403: Forbidden",
-          "360008": "HTTP Error 403: Forbidden",
-          "360011": "HTTP Error 403: Forbidden",
-          "360012": "HTTP Error 403: Forbidden",
-          "360013": "HTTP Error 403: Forbidden",
-          "360016": "HTTP Error 403: Forbidden",
-          "370024": "HTTP Error 403: Forbidden",
-          "370027": "HTTP Error 403: Forbidden",
-          "373020": "HTTP Error 403: Forbidden",
-          "375010": "HTTP Error 403: Forbidden",
-          "377010": "HTTP Error 403: Forbidden",
-          "377240": "HTTP Error 403: Forbidden",
-          "378010": "HTTP Error 403: Forbidden",
-          "379010": "HTTP Error 403: Forbidden",
-          "380009": "HTTP Error 403: Forbidden",
-          "398001": "HTTP Error 403: Forbidden",
-          "398011": "HTTP Error 403: Forbidden",
-          "400001": "HTTP Error 403: Forbidden",
-          "400003": "HTTP Error 403: Forbidden",
-          "400027": "HTTP Error 403: Forbidden",
-          "410001": "HTTP Error 403: Forbidden",
-          "410007": "HTTP Error 403: Forbidden",
-          "410008": "HTTP Error 403: Forbidden",
-          "420001": "HTTP Error 403: Forbidden",
-          "420003": "HTTP Error 403: Forbidden",
-          "420102": "HTTP Error 403: Forbidden",
-          "450001": "HTTP Error 403: Forbidden",
-          "450002": "HTTP Error 403: Forbidden",
-          "450003": "HTTP Error 403: Forbidden",
-          "450004": "HTTP Error 403: Forbidden",
-          "450005": "HTTP Error 403: Forbidden",
-          "450009": "HTTP Error 403: Forbidden",
-          "450010": "HTTP Error 403: Forbidden",
-          "457001": "HTTP Error 403: Forbidden",
-          "460005": "HTTP Error 403: Forbidden",
-          "460007": "HTTP Error 403: Forbidden",
-          "460009": "HTTP Error 403: Forbidden",
-          "470008": "HTTP Error 403: Forbidden",
-          "470009": "HTTP Error 403: Forbidden",
-          "470018": "HTTP Error 403: Forbidden",
-          "470021": "HTTP Error 403: Forbidden",
-          "470058": "HTTP Error 403: Forbidden",
-          "470098": "HTTP Error 403: Forbidden",
-          "481001": "HTTP Error 403: Forbidden",
-          "481010": "HTTP Error 403: Forbidden",
-          "481015": "HTTP Error 403: Forbidden",
-          "481017": "HTTP Error 403: Forbidden",
-          "483003": "HTTP Error 403: Forbidden",
-          "485105": "HTTP Error 403: Forbidden",
-          "485107": "HTTP Error 403: Forbidden",
-          "485111": "HTTP Error 403: Forbidden",
-          "487016": "HTTP Error 403: Forbidden",
-          "487021": "HTTP Error 403: Forbidden",
-          "501015": "HTTP Error 403: Forbidden",
-          "501018": "HTTP Error 403: Forbidden",
-          "501022": "HTTP Error 403: Forbidden",
-          "501025": "HTTP Error 403: Forbidden",
-          "501046": "HTTP Error 403: Forbidden",
-          "501051": "HTTP Error 403: Forbidden",
-          "501054": "HTTP Error 403: Forbidden",
-          "501057": "HTTP Error 403: Forbidden",
-          "501059": "HTTP Error 403: Forbidden",
-          "501060": "HTTP Error 403: Forbidden",
-          "501070": "HTTP Error 403: Forbidden",
-          "501073": "HTTP Error 403: Forbidden",
-          "501075": "HTTP Error 403: Forbidden",
-          "501077": "HTTP Error 403: Forbidden",
-          "501078": "HTTP Error 403: Forbidden",
-          "501079": "HTTP Error 403: Forbidden",
-          "501083": "HTTP Error 403: Forbidden",
-          "501099": "HTTP Error 403: Forbidden",
-          "501225": "HTTP Error 403: Forbidden",
-          "501226": "HTTP Error 403: Forbidden",
-          "501312": "HTTP Error 403: Forbidden",
-          "506009": "HTTP Error 403: Forbidden",
-          "510050": "HTTP Error 403: Forbidden",
-          "510180": "HTTP Error 403: Forbidden",
-          "510300": "HTTP Error 403: Forbidden",
-          "510500": "HTTP Error 403: Forbidden",
-          "510630": "HTTP Error 403: Forbidden",
-          "510900": "HTTP Error 403: Forbidden",
-          "511010": "HTTP Error 403: Forbidden",
-          "512000": "HTTP Error 403: Forbidden",
-          "512010": "HTTP Error 403: Forbidden",
-          "512040": "HTTP Error 403: Forbidden",
-          "512070": "HTTP Error 403: Forbidden",
-          "512090": "HTTP Error 403: Forbidden",
-          "512100": "HTTP Error 403: Forbidden",
-          "512170": "HTTP Error 403: Forbidden",
-          "512190": "HTTP Error 403: Forbidden",
-          "512200": "HTTP Error 403: Forbidden",
-          "512220": "HTTP Error 403: Forbidden",
-          "512290": "HTTP Error 403: Forbidden",
-          "512400": "HTTP Error 403: Forbidden",
-          "512450": "HTTP Error 403: Forbidden",
-          "512480": "HTTP Error 403: Forbidden",
-          "512580": "HTTP Error 403: Forbidden",
-          "512600": "HTTP Error 403: Forbidden",
-          "512660": "HTTP Error 403: Forbidden",
-          "512690": "HTTP Error 403: Forbidden",
-          "512760": "HTTP Error 403: Forbidden",
-          "512770": "HTTP Error 403: Forbidden",
-          "512800": "HTTP Error 403: Forbidden",
-          "512890": "HTTP Error 403: Forbidden",
-          "513000": "HTTP Error 403: Forbidden",
-          "513010": "HTTP Error 403: Forbidden",
-          "513030": "HTTP Error 403: Forbidden",
-          "513050": "HTTP Error 403: Forbidden",
-          "513060": "HTTP Error 403: Forbidden",
-          "513080": "HTTP Error 403: Forbidden",
-          "513100": "HTTP Error 403: Forbidden",
-          "513110": "HTTP Error 403: Forbidden",
-          "513120": "HTTP Error 403: Forbidden",
-          "513130": "HTTP Error 403: Forbidden",
-          "513140": "HTTP Error 403: Forbidden",
-          "513170": "HTTP Error 403: Forbidden",
-          "513180": "HTTP Error 403: Forbidden",
-          "513210": "HTTP Error 403: Forbidden",
-          "513220": "HTTP Error 403: Forbidden",
-          "513260": "HTTP Error 403: Forbidden",
-          "513280": "HTTP Error 403: Forbidden",
-          "513290": "HTTP Error 403: Forbidden",
-          "513300": "HTTP Error 403: Forbidden",
-          "513310": "HTTP Error 403: Forbidden",
-          "513330": "HTTP Error 403: Forbidden",
-          "513350": "HTTP Error 403: Forbidden",
-          "513360": "HTTP Error 403: Forbidden",
-          "513380": "HTTP Error 403: Forbidden",
-          "513390": "HTTP Error 403: Forbidden",
-          "513400": "HTTP Error 403: Forbidden",
-          "513500": "HTTP Error 403: Forbidden",
-          "513520": "HTTP Error 403: Forbidden",
-          "513530": "HTTP Error 403: Forbidden",
-          "513580": "HTTP Error 403: Forbidden",
-          "513650": "HTTP Error 403: Forbidden",
-          "513730": "HTTP Error 403: Forbidden",
-          "513800": "HTTP Error 403: Forbidden",
-          "513810": "HTTP Error 403: Forbidden",
-          "513850": "HTTP Error 403: Forbidden"
+          "110005": "HTTP Error 403: Forbidden",
+          "110008": "HTTP Error 403: Forbidden",
+          "110009": "HTTP Error 403: Forbidden",
+          "110012": "HTTP Error 403: Forbidden",
+          "110013": "HTTP Error 403: Forbidden",
+          "110015": "HTTP Error 403: Forbidden",
+          "110017": "HTTP Error 403: Forbidden",
+          "110021": "HTTP Error 403: Forbidden",
+          "110022": "HTTP Error 403: Forbidden",
+          "110023": "HTTP Error 403: Forbidden",
+          "110025": "HTTP Error 403: Forbidden",
+          "110026": "HTTP Error 403: Forbidden",
+          "110027": "HTTP Error 403: Forbidden",
+          "110029": "HTTP Error 403: Forbidden",
+          "110030": "HTTP Error 403: Forbidden",
+          "110031": "HTTP Error 403: Forbidden",
+          "110035": "HTTP Error 403: Forbidden",
+          "112002": "HTTP Error 403: Forbidden",
+          "118002": "HTTP Error 403: Forbidden",
+          "121002": "HTTP Error 403: Forbidden",
+          "121003": "HTTP Error 403: Forbidden",
+          "121005": "HTTP Error 403: Forbidden",
+          "121006": "HTTP Error 403: Forbidden",
+          "121008": "HTTP Error 403: Forbidden",
+          "121009": "HTTP Error 403: Forbidden",
+          "121010": "HTTP Error 403: Forbidden",
+          "121012": "HTTP Error 403: Forbidden",
+          "128112": "HTTP Error 403: Forbidden",
+          "150103": "HTTP Error 403: Forbidden",
+          "150968": "HTTP Error 403: Forbidden",
+          "151001": "HTTP Error 403: Forbidden",
+          "158042": "HTTP Error 403: Forbidden",
+          "159100": "HTTP Error 403: Forbidden",
+          "159202": "HTTP Error 403: Forbidden",
+          "159303": "HTTP Error 403: Forbidden",
+          "159329": "HTTP Error 403: Forbidden",
+          "159338": "HTTP Error 403: Forbidden",
+          "159501": "HTTP Error 403: Forbidden",
+          "159502": "HTTP Error 403: Forbidden",
+          "159509": "HTTP Error 403: Forbidden",
+          "159511": "HTTP Error 403: Forbidden",
+          "159513": "HTTP Error 403: Forbidden",
+          "159516": "HTTP Error 403: Forbidden",
+          "159518": "HTTP Error 403: Forbidden",
+          "159519": "HTTP Error 403: Forbidden",
+          "159529": "HTTP Error 403: Forbidden",
+          "159532": "HTTP Error 403: Forbidden",
+          "159557": "HTTP Error 403: Forbidden",
+          "159561": "HTTP Error 403: Forbidden",
+          "159577": "HTTP Error 403: Forbidden",
+          "159593": "HTTP Error 403: Forbidden",
+          "159605": "HTTP Error 403: Forbidden",
+          "159607": "HTTP Error 403: Forbidden",
+          "159611": "HTTP Error 403: Forbidden",
+          "159612": "HTTP Error 403: Forbidden",
+          "159615": "HTTP Error 403: Forbidden",
+          "159632": "HTTP Error 403: Forbidden",
+          "159655": "HTTP Error 403: Forbidden",
+          "159659": "HTTP Error 403: Forbidden",
+          "159660": "HTTP Error 403: Forbidden",
+          "159663": "HTTP Error 403: Forbidden",
+          "159665": "HTTP Error 403: Forbidden",
+          "159666": "HTTP Error 403: Forbidden",
+          "159667": "HTTP Error 403: Forbidden",
+          "159687": "HTTP Error 403: Forbidden",
+          "159688": "HTTP Error 403: Forbidden",
+          "159690": "HTTP Error 403: Forbidden",
+          "159695": "HTTP Error 403: Forbidden",
+          "159696": "HTTP Error 403: Forbidden",
+          "159699": "HTTP Error 403: Forbidden",
+          "159740": "HTTP Error 403: Forbidden",
+          "159741": "HTTP Error 403: Forbidden",
+          "159742": "HTTP Error 403: Forbidden",
+          "159747": "HTTP Error 403: Forbidden",
+          "159750": "HTTP Error 403: Forbidden",
+          "159755": "HTTP Error 403: Forbidden",
+          "159787": "HTTP Error 403: Forbidden",
+          "159811": "HTTP Error 403: Forbidden",
+          "159822": "HTTP Error 403: Forbidden",
+          "159850": "HTTP Error 403: Forbidden",
+          "159866": "HTTP Error 403: Forbidden",
+          "159869": "HTTP Error 403: Forbidden",
+          "159892": "HTTP Error 403: Forbidden",
+          "159901": "HTTP Error 403: Forbidden",
+          "159909": "HTTP Error 403: Forbidden",
+          "159915": "HTTP Error 403: Forbidden",
+          "159920": "HTTP Error 403: Forbidden",
+          "159928": "HTTP Error 403: Forbidden",
+          "159937": "HTTP Error 403: Forbidden",
+          "159941": "HTTP Error 403: Forbidden",
+          "159957": "HTTP Error 403: Forbidden",
+          "159958": "HTTP Error 403: Forbidden",
+          "159961": "HTTP Error 403: Forbidden",
+          "159964": "HTTP Error 403: Forbidden",
+          "159967": "HTTP Error 403: Forbidden",
+          "159968": "HTTP Error 403: Forbidden",
+          "159971": "HTTP Error 403: Forbidden",
+          "159973": "HTTP Error 403: Forbidden",
+          "159977": "HTTP Error 403: Forbidden",
+          "159985": "HTTP Error 403: Forbidden",
+          "159992": "HTTP Error 403: Forbidden",
+          "159995": "HTTP Error 403: Forbidden",
+          "159996": "HTTP Error 403: Forbidden",
+          "159998": "HTTP Error 403: Forbidden",
+          "160105": "HTTP Error 403: Forbidden",
+          "160106": "HTTP Error 403: Forbidden",
+          "160127": "HTTP Error 403: Forbidden",
+          "160133": "HTTP Error 403: Forbidden",
+          "160137": "HTTP Error 403: Forbidden",
+          "160140": "HTTP Error 403: Forbidden",
+          "160141": "HTTP Error 403: Forbidden",
+          "160213": "HTTP Error 403: Forbidden",
+          "160221": "HTTP Error 403: Forbidden",
+          "160222": "HTTP Error 403: Forbidden",
+          "160324": "HTTP Error 403: Forbidden",
+          "160416": "HTTP Error 403: Forbidden",
+          "160505": "HTTP Error 403: Forbidden",
+          "160512": "HTTP Error 403: Forbidden",
+          "160513": "HTTP Error 403: Forbidden",
+          "160517": "HTTP Error 403: Forbidden",
+          "160518": "HTTP Error 403: Forbidden",
+          "160603": "HTTP Error 403: Forbidden",
+          "160605": "HTTP Error 403: Forbidden",
+          "160607": "HTTP Error 403: Forbidden",
+          "160610": "HTTP Error 403: Forbidden",
+          "160613": "HTTP Error 403: Forbidden",
+          "160618": "HTTP Error 403: Forbidden",
+          "160620": "HTTP Error 403: Forbidden",
+          "160624": "HTTP Error 403: Forbidden",
+          "160626": "HTTP Error 403: Forbidden",
+          "160627": "HTTP Error 403: Forbidden",
+          "160706": "HTTP Error 403: Forbidden",
+          "160717": "HTTP Error 403: Forbidden",
+          "160723": "HTTP Error 403: Forbidden",
+          "160806": "HTTP Error 403: Forbidden",
+          "160807": "HTTP Error 403: Forbidden",
+          "160813": "HTTP Error 403: Forbidden",
+          "160916": "HTTP Error 403: Forbidden",
+          "160918": "HTTP Error 403: Forbidden",
+          "160919": "HTTP Error 403: Forbidden",
+          "160924": "HTTP Error 403: Forbidden",
+          "161005": "HTTP Error 403: Forbidden",
+          "161010": "HTTP Error 403: Forbidden",
+          "161015": "HTTP Error 403: Forbidden",
+          "161017": "HTTP Error 403: Forbidden",
+          "161019": "HTTP Error 403: Forbidden",
+          "161029": "HTTP Error 403: Forbidden",
+          "161037": "HTTP Error 403: Forbidden",
+          "161039": "HTTP Error 403: Forbidden",
+          "161115": "HTTP Error 403: Forbidden",
+          "161121": "HTTP Error 403: Forbidden",
+          "161124": "HTTP Error 403: Forbidden",
+          "161125": "HTTP Error 403: Forbidden",
+          "161126": "HTTP Error 403: Forbidden",
+          "161127": "HTTP Error 403: Forbidden",
+          "161128": "HTTP Error 403: Forbidden",
+          "161129": "HTTP Error 403: Forbidden",
+          "161130": "HTTP Error 403: Forbidden",
+          "161132": "HTTP Error 403: Forbidden",
+          "161217": "HTTP Error 403: Forbidden",
+          "161219": "HTTP Error 403: Forbidden",
+          "161222": "HTTP Error 403: Forbidden",
+          "161225": "HTTP Error 403: Forbidden",
+          "161505": "HTTP Error 403: Forbidden",
+          "161604": "HTTP Error 403: Forbidden",
+          "161606": "HTTP Error 403: Forbidden",
+          "161607": "HTTP Error 403: Forbidden",
+          "161611": "HTTP Error 403: Forbidden",
+          "161613": "HTTP Error 403: Forbidden",
+          "161626": "HTTP Error 403: Forbidden",
+          "161631": "HTTP Error 403: Forbidden",
+          "161706": "HTTP Error 403: Forbidden",
+          "161715": "HTTP Error 403: Forbidden",
+          "161723": "HTTP Error 403: Forbidden",
+          "161724": "HTTP Error 403: Forbidden",
+          "161725": "HTTP Error 403: Forbidden",
+          "161729": "HTTP Error 403: Forbidden",
+          "161810": "HTTP Error 403: Forbidden",
+          "161831": "HTTP Error 403: Forbidden",
+          "161903": "HTTP Error 403: Forbidden",
+          "161907": "HTTP Error 403: Forbidden",
+          "161908": "HTTP Error 403: Forbidden",
+          "161912": "HTTP Error 403: Forbidden",
+          "162006": "HTTP Error 403: Forbidden",
+          "162102": "HTTP Error 403: Forbidden",
+          "162105": "HTTP Error 403: Forbidden",
+          "162201": "HTTP Error 403: Forbidden",
+          "162204": "HTTP Error 403: Forbidden",
+          "162208": "HTTP Error 403: Forbidden",
+          "162210": "HTTP Error 403: Forbidden",
+          "162213": "HTTP Error 403: Forbidden",
+          "162214": "HTTP Error 403: Forbidden",
+          "162216": "HTTP Error 403: Forbidden",
+          "162411": "HTTP Error 403: Forbidden",
+          "162415": "HTTP Error 403: Forbidden",
+          "162607": "HTTP Error 403: Forbidden",
+          "162719": "HTTP Error 403: Forbidden",
+          "163003": "HTTP Error 403: Forbidden",
+          "163005": "HTTP Error 403: Forbidden",
+          "163110": "HTTP Error 403: Forbidden",
+          "163116": "HTTP Error 403: Forbidden",
+          "163302": "HTTP Error 403: Forbidden",
+          "163402": "HTTP Error 403: Forbidden",
+          "163406": "HTTP Error 403: Forbidden",
+          "163407": "HTTP Error 403: Forbidden",
+          "163411": "HTTP Error 403: Forbidden",
+          "163412": "HTTP Error 403: Forbidden",
+          "163415": "HTTP Error 403: Forbidden",
+          "163417": "HTTP Error 403: Forbidden",
+          "163801": "HTTP Error 403: Forbidden",
+          "163803": "HTTP Error 403: Forbidden",
+          "163804": "HTTP Error 403: Forbidden",
+          "163807": "HTTP Error 403: Forbidden",
+          "163808": "HTTP Error 403: Forbidden",
+          "163810": "HTTP Error 403: Forbidden",
+          "163811": "HTTP Error 403: Forbidden",
+          "163819": "HTTP Error 403: Forbidden",
+          "163822": "HTTP Error 403: Forbidden",
+          "164205": "HTTP Error 403: Forbidden",
+          "164208": "HTTP Error 403: Forbidden",
+          "164210": "HTTP Error 403: Forbidden",
+          "164212": "HTTP Error 403: Forbidden",
+          "164703": "HTTP Error 403: Forbidden",
+          "164705": "HTTP Error 403: Forbidden",
+          "164906": "HTTP Error 403: Forbidden",
+          "165310": "HTTP Error 403: Forbidden",
+          "165312": "HTTP Error 403: Forbidden",
+          "165313": "HTTP Error 403: Forbidden",
+          "165509": "HTTP Error 403: Forbidden",
+          "165516": "HTTP Error 403: Forbidden",
+          "165517": "HTTP Error 403: Forbidden",
+          "165520": "HTTP Error 403: Forbidden",
+          "165531": "HTTP Error 403: Forbidden",
+          "166001": "HTTP Error 403: Forbidden",
+          "166002": "HTTP Error 403: Forbidden",
+          "166005": "HTTP Error 403: Forbidden",
+          "166009": "HTTP Error 403: Forbidden",
+          "166010": "HTTP Error 403: Forbidden",
+          "166011": "HTTP Error 403: Forbidden",
+          "166019": "HTTP Error 403: Forbidden",
+          "166020": "HTTP Error 403: Forbidden",
+          "166301": "HTTP Error 403: Forbidden",
+          "166802": "HTTP Error 403: Forbidden",
+          "167002": "HTTP Error 403: Forbidden",
+          "168401": "HTTP Error 403: Forbidden",
+          "168601": "HTTP Error 403: Forbidden",
+          "169101": "HTTP Error 403: Forbidden",
+          "169102": "HTTP Error 403: Forbidden",
+          "169103": "HTTP Error 403: Forbidden",
+          "169104": "HTTP Error 403: Forbidden",
+          "169105": "HTTP Error 403: Forbidden",
+          "180001": "HTTP Error 403: Forbidden",
+          "180003": "HTTP Error 403: Forbidden",
+          "180010": "HTTP Error 403: Forbidden",
+          "180012": "HTTP Error 403: Forbidden",
+          "180015": "HTTP Error 403: Forbidden",
+          "180018": "HTTP Error 403: Forbidden",
+          "180031": "HTTP Error 403: Forbidden",
+          "200001": "HTTP Error 403: Forbidden",
+          "200002": "HTTP Error 403: Forbidden",
+          "200007": "HTTP Error 403: Forbidden",
+          "200012": "HTTP Error 403: Forbidden",
+          "200015": "HTTP Error 403: Forbidden",
+          "202001": "HTTP Error 403: Forbidden",
+          "202002": "HTTP Error 403: Forbidden",
+          "202011": "HTTP Error 403: Forbidden",
+          "202023": "HTTP Error 403: Forbidden",
+          "202027": "HTTP Error 403: Forbidden",
+          "202105": "HTTP Error 403: Forbidden",
+          "202107": "HTTP Error 403: Forbidden",
+          "202212": "HTTP Error 403: Forbidden",
+          "202213": "HTTP Error 403: Forbidden",
+          "206001": "HTTP Error 403: Forbidden",
+          "206002": "HTTP Error 403: Forbidden",
+          "206009": "HTTP Error 403: Forbidden",
+          "206012": "HTTP Error 403: Forbidden",
+          "206018": "HTTP Error 403: Forbidden",
+          "210002": "HTTP Error 403: Forbidden",
+          "210003": "HTTP Error 403: Forbidden",
+          "210004": "HTTP Error 403: Forbidden",
+          "213001": "HTTP Error 403: Forbidden",
+          "213008": "HTTP Error 403: Forbidden",
+          "213010": "HTTP Error 403: Forbidden",
+          "217001": "HTTP Error 403: Forbidden",
+          "217008": "HTTP Error 403: Forbidden",
+          "217010": "HTTP Error 403: Forbidden",
+          "217011": "HTTP Error 403: Forbidden",
+          "217013": "HTTP Error 403: Forbidden",
+          "217016": "HTTP Error 403: Forbidden",
+          "217018": "HTTP Error 403: Forbidden",
+          "217019": "HTTP Error 403: Forbidden",
+          "217020": "HTTP Error 403: Forbidden",
+          "217021": "HTTP Error 403: Forbidden",
+          "217022": "HTTP Error 403: Forbidden",
+          "217023": "HTTP Error 403: Forbidden",
+          "217024": "HTTP Error 403: Forbidden",
+          "217027": "HTTP Error 403: Forbidden",
+          "229002": "HTTP Error 403: Forbidden",
+          "233005": "HTTP Error 403: Forbidden",
+          "233007": "HTTP Error 403: Forbidden",
+          "506009": "could not convert string to float: '--'",
+          "513870": "HTTP Error 403: Forbidden",
+          "513880": "HTTP Error 403: Forbidden",
+          "513890": "HTTP Error 403: Forbidden",
+          "513950": "HTTP Error 403: Forbidden",
+          "513970": "HTTP Error 403: Forbidden",
+          "515000": "HTTP Error 403: Forbidden",
+          "515050": "HTTP Error 403: Forbidden",
+          "515070": "HTTP Error 403: Forbidden",
+          "515150": "HTTP Error 403: Forbidden",
+          "515170": "HTTP Error 403: Forbidden",
+          "515210": "HTTP Error 403: Forbidden",
+          "515220": "HTTP Error 403: Forbidden",
+          "515230": "HTTP Error 403: Forbidden",
+          "515250": "HTTP Error 403: Forbidden",
+          "515400": "HTTP Error 403: Forbidden",
+          "515700": "HTTP Error 403: Forbidden",
+          "515790": "HTTP Error 403: Forbidden",
+          "515880": "HTTP Error 403: Forbidden",
+          "516070": "HTTP Error 403: Forbidden",
+          "516110": "HTTP Error 403: Forbidden",
+          "516150": "HTTP Error 403: Forbidden",
+          "516160": "HTTP Error 403: Forbidden",
+          "516220": "HTTP Error 403: Forbidden",
+          "516510": "HTTP Error 403: Forbidden",
+          "516550": "HTTP Error 403: Forbidden",
+          "516800": "HTTP Error 403: Forbidden",
+          "516970": "HTTP Error 403: Forbidden",
+          "518880": "HTTP Error 403: Forbidden",
+          "519001": "HTTP Error 403: Forbidden",
+          "519003": "HTTP Error 403: Forbidden",
+          "519005": "HTTP Error 403: Forbidden",
+          "519008": "HTTP Error 403: Forbidden",
+          "519011": "HTTP Error 403: Forbidden",
+          "519013": "HTTP Error 403: Forbidden",
+          "519015": "HTTP Error 403: Forbidden",
+          "519017": "HTTP Error 403: Forbidden",
+          "519018": "HTTP Error 403: Forbidden",
+          "519019": "HTTP Error 403: Forbidden",
+          "519020": "HTTP Error 403: Forbidden",
+          "519025": "HTTP Error 403: Forbidden",
+          "519029": "HTTP Error 403: Forbidden",
+          "519030": "HTTP Error 403: Forbidden",
+          "519033": "HTTP Error 403: Forbidden",
+          "519035": "HTTP Error 403: Forbidden",
+          "519066": "HTTP Error 403: Forbidden",
+          "519068": "HTTP Error 403: Forbidden",
+          "519069": "HTTP Error 403: Forbidden",
+          "519089": "HTTP Error 403: Forbidden",
+          "519091": "HTTP Error 403: Forbidden",
+          "519097": "HTTP Error 403: Forbidden",
+          "519100": "HTTP Error 403: Forbidden",
+          "519116": "HTTP Error 403: Forbidden",
+          "519120": "HTTP Error 403: Forbidden",
+          "519133": "HTTP Error 403: Forbidden",
+          "519150": "HTTP Error 403: Forbidden",
+          "519162": "HTTP Error 403: Forbidden",
+          "519181": "HTTP Error 403: Forbidden",
+          "519185": "HTTP Error 403: Forbidden",
+          "519191": "HTTP Error 403: Forbidden",
+          "519195": "HTTP Error 403: Forbidden",
+          "519196": "HTTP Error 403: Forbidden",
+          "519198": "HTTP Error 403: Forbidden",
+          "519212": "HTTP Error 403: Forbidden",
+          "519644": "HTTP Error 403: Forbidden",
+          "519655": "HTTP Error 403: Forbidden",
+          "519668": "HTTP Error 403: Forbidden",
+          "519669": "HTTP Error 403: Forbidden",
+          "519670": "HTTP Error 403: Forbidden",
+          "519671": "HTTP Error 403: Forbidden",
+          "519672": "HTTP Error 403: Forbidden",
+          "519674": "HTTP Error 403: Forbidden",
+          "519677": "HTTP Error 403: Forbidden",
+          "519679": "HTTP Error 403: Forbidden",
+          "519680": "HTTP Error 403: Forbidden",
+          "519688": "HTTP Error 403: Forbidden",
+          "519690": "HTTP Error 403: Forbidden",
+          "519692": "HTTP Error 403: Forbidden",
+          "519696": "HTTP Error 403: Forbidden",
+          "519697": "HTTP Error 403: Forbidden",
+          "519698": "HTTP Error 403: Forbidden",
+          "519700": "HTTP Error 403: Forbidden",
+          "519702": "HTTP Error 403: Forbidden",
+          "519704": "HTTP Error 403: Forbidden",
+          "519712": "HTTP Error 403: Forbidden",
+          "519714": "HTTP Error 403: Forbidden",
+          "519726": "HTTP Error 403: Forbidden",
+          "519727": "HTTP Error 403: Forbidden",
+          "519736": "HTTP Error 403: Forbidden",
+          "519756": "HTTP Error 403: Forbidden",
+          "519766": "HTTP Error 403: Forbidden",
+          "519772": "HTTP Error 403: Forbidden",
+          "519773": "HTTP Error 403: Forbidden",
+          "519778": "HTTP Error 403: Forbidden",
+          "519908": "HTTP Error 403: Forbidden",
+          "519909": "HTTP Error 403: Forbidden",
+          "519918": "HTTP Error 403: Forbidden",
+          "519929": "HTTP Error 403: Forbidden",
+          "519935": "HTTP Error 403: Forbidden",
+          "519975": "HTTP Error 403: Forbidden",
+          "519979": "HTTP Error 403: Forbidden",
+          "519981": "HTTP Error 403: Forbidden",
+          "519995": "HTTP Error 403: Forbidden",
+          "519997": "HTTP Error 403: Forbidden",
+          "520500": "HTTP Error 403: Forbidden",
+          "520520": "HTTP Error 403: Forbidden",
+          "520570": "HTTP Error 403: Forbidden",
+          "520580": "HTTP Error 403: Forbidden",
+          "520590": "HTTP Error 403: Forbidden",
+          "520830": "HTTP Error 403: Forbidden",
+          "520870": "HTTP Error 403: Forbidden",
+          "520920": "HTTP Error 403: Forbidden",
+          "530001": "HTTP Error 403: Forbidden",
+          "530003": "HTTP Error 403: Forbidden",
+          "530006": "HTTP Error 403: Forbidden",
+          "530008": "HTTP Error 403: Forbidden",
+          "530011": "HTTP Error 403: Forbidden",
+          "530012": "HTTP Error 403: Forbidden",
+          "530017": "HTTP Error 403: Forbidden",
+          "530020": "HTTP Error 403: Forbidden",
+          "539001": "HTTP Error 403: Forbidden",
+          "539002": "HTTP Error 403: Forbidden",
+          "539003": "HTTP Error 403: Forbidden",
+          "540006": "HTTP Error 403: Forbidden",
+          "540007": "HTTP Error 403: Forbidden",
+          "540010": "HTTP Error 403: Forbidden",
+          "540012": "HTTP Error 403: Forbidden",
+          "550002": "HTTP Error 403: Forbidden",
+          "550009": "HTTP Error 403: Forbidden",
+          "550015": "HTTP Error 403: Forbidden",
+          "561170": "HTTP Error 403: Forbidden",
+          "561360": "HTTP Error 403: Forbidden",
+          "561980": "HTTP Error 403: Forbidden",
+          "562360": "HTTP Error 403: Forbidden",
+          "562510": "HTTP Error 403: Forbidden",
+          "562660": "HTTP Error 403: Forbidden",
+          "563010": "HTTP Error 403: Forbidden",
+          "563300": "HTTP Error 403: Forbidden",
+          "570001": "HTTP Error 403: Forbidden",
+          "570008": "HTTP Error 403: Forbidden",
+          "580001": "HTTP Error 403: Forbidden",
+          "580008": "HTTP Error 403: Forbidden",
+          "580009": "HTTP Error 403: Forbidden",
+          "588020": "HTTP Error 403: Forbidden",
+          "588030": "HTTP Error 403: Forbidden",
+          "588100": "HTTP Error 403: Forbidden",
+          "588110": "HTTP Error 403: Forbidden",
+          "588120": "HTTP Error 403: Forbidden",
+          "588190": "HTTP Error 403: Forbidden",
+          "588200": "HTTP Error 403: Forbidden",
+          "588220": "HTTP Error 403: Forbidden",
+          "588260": "HTTP Error 403: Forbidden",
+          "588290": "HTTP Error 403: Forbidden",
+          "588460": "HTTP Error 403: Forbidden",
+          "590003": "HTTP Error 403: Forbidden",
+          "590006": "HTTP Error 403: Forbidden",
+          "590009": "HTTP Error 403: Forbidden",
+          "610008": "HTTP Error 403: Forbidden",
+          "630002": "HTTP Error 403: Forbidden",
+          "630007": "HTTP Error 403: Forbidden",
+          "630008": "HTTP Error 403: Forbidden",
+          "630009": "HTTP Error 403: Forbidden",
+          "630010": "HTTP Error 403: Forbidden",
+          "630011": "HTTP Error 403: Forbidden",
+          "630015": "HTTP Error 403: Forbidden",
+          "630016": "HTTP Error 403: Forbidden",
+          "660001": "HTTP Error 403: Forbidden",
+          "660003": "HTTP Error 403: Forbidden",
+          "660004": "HTTP Error 403: Forbidden",
+          "660005": "HTTP Error 403: Forbidden",
+          "660012": "HTTP Error 403: Forbidden",
+          "660015": "HTTP Error 403: Forbidden",
+          "671030": "HTTP Error 403: Forbidden",
+          "673010": "HTTP Error 403: Forbidden",
+          "673060": "HTTP Error 403: Forbidden",
+          "673100": "HTTP Error 403: Forbidden",
+          "673110": "HTTP Error 403: Forbidden",
+          "673141": "HTTP Error 403: Forbidden",
+          "675011": "HTTP Error 403: Forbidden",
+          "690001": "HTTP Error 403: Forbidden",
+          "690002": "HTTP Error 403: Forbidden",
+          "690005": "HTTP Error 403: Forbidden",
+          "690007": "HTTP Error 403: Forbidden",
+          "690011": "HTTP Error 403: Forbidden",
+          "700003": "HTTP Error 403: Forbidden",
+          "700005": "HTTP Error 403: Forbidden",
+          "720001": "HTTP Error 403: Forbidden",
+          "720003": "HTTP Error 403: Forbidden",
+          "750001": "HTTP Error 403: Forbidden",
+          "750002": "HTTP Error 403: Forbidden",
+          "952004": "HTTP Error 403: Forbidden"
         },
         "message": "批量取得最新净值及其原日期；缺项基金使用独立历史接口"
       }
     },
     "benchmark_sync": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:11+00:00",
+      "attemptedAt": "2026-12-25T00:24:33+00:00",
       "exitCode": 0,
-      "seconds": 1.91,
+      "seconds": 1.48,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:11+00:00",
+        "attemptedAt": "2026-12-25T00:24:33+00:00",
         "exitCode": 0,
-        "seconds": 1.91,
+        "seconds": 1.48,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "portfolio_sync": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:09+00:00",
+      "attemptedAt": "2026-12-25T00:24:32+00:00",
       "exitCode": 0,
-      "seconds": 36.83,
+      "seconds": 31.68,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:09+00:00",
+        "attemptedAt": "2026-12-25T00:24:32+00:00",
         "exitCode": 0,
-        "seconds": 36.83,
+        "seconds": 31.68,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "benchmark_valuations": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:16+00:00",
+      "attemptedAt": "2026-12-25T00:24:37+00:00",
       "exitCode": 0,
-      "seconds": 1.69,
+      "seconds": 1.35,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:16+00:00",
+        "attemptedAt": "2026-12-25T00:24:37+00:00",
         "exitCode": 0,
-        "seconds": 1.69,
+        "seconds": 1.35,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "portfolio_stress": {
       "status": "failed",
-      "attemptedAt": "2026-12-24T21:09:15+00:00",
+      "attemptedAt": "2026-12-25T00:24:36+00:00",
       "exitCode": 1,
-      "seconds": 0.7,
+      "seconds": 0.53,
       "message": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history\n",
       "error": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history",
       "mode": "online",
       "lastOnlineAttempt": {
         "status": "failed",
-        "attemptedAt": "2026-12-24T21:09:15+00:00",
+        "attemptedAt": "2026-12-25T00:24:36+00:00",
         "exitCode": 1,
-        "seconds": 0.7,
+        "seconds": 0.53,
         "message": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history\n",
         "error": "Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history",
         "mode": "online"
@@ -6027,36 +8023,36 @@ var UPDATE_STATUS={
     },
     "drop_highs": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:26+00:00",
+      "attemptedAt": "2026-12-25T00:24:47+00:00",
       "exitCode": 0,
-      "seconds": 1.42,
+      "seconds": 0.6,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:26+00:00",
+        "attemptedAt": "2026-12-25T00:24:47+00:00",
         "exitCode": 0,
-        "seconds": 1.42,
+        "seconds": 0.6,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "condition_vix": {
       "status": "success",
-      "attemptedAt": "2026-12-24T21:09:15+00:00",
+      "attemptedAt": "2026-12-25T00:24:36+00:00",
       "exitCode": 0,
-      "seconds": 0.47,
+      "seconds": 0.36,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2026-12-24T21:09:15+00:00",
+        "attemptedAt": "2026-12-25T00:24:36+00:00",
         "exitCode": 0,
-        "seconds": 0.47,
+        "seconds": 0.36,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     }
   },
-  "checkedAt": "2026-12-24T21:09:27+00:00"
+  "checkedAt": "2026-12-25T00:24:48+00:00"
 };
