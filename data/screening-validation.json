@@ -103,7 +103,7 @@
       "dz": -0.11
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 11.85347515994799,
       "mdd": -16.732417017181056,
@@ -245,7 +245,7 @@
       "dz": 0.02
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 1.9255102724664044,
       "mdd": -1.2950501717818086,
@@ -387,7 +387,7 @@
       "dz": -0.06
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 1.1671035583115295,
       "mdd": -1.5121965636767376,
@@ -529,7 +529,7 @@
       "dz": -0.01
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 2.2022444620070236,
       "mdd": -1.1843823917485397,
@@ -671,7 +671,7 @@
       "dz": -0.02
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 1.1795831967665795,
       "mdd": -1.5401464102185347,
@@ -813,7 +813,7 @@
       "dz": 0.01
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 4.753711273571365,
       "mdd": -5.664762994038542,
@@ -956,7 +956,7 @@
       "dz": -0.41
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 14.87370164227988,
       "mdd": -14.01106058237469,
@@ -1098,7 +1098,7 @@
       "dz": -0.11
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.68189168998074,
       "mdd": -11.691391426973885,
@@ -1240,7 +1240,7 @@
       "dz": 0.5
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.790573502454134,
       "mdd": -20.579365649947825,
@@ -1382,7 +1382,7 @@
       "dz": -0.36
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.71590100204151,
       "mdd": -17.376521938892708,
@@ -1524,7 +1524,7 @@
       "dz": -0.04
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 8.280775689073602,
       "mdd": -8.491324785311038,
@@ -1666,7 +1666,7 @@
       "dz": -0.53
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 14.785619699043483,
       "mdd": -14.120022167729651,
@@ -1808,7 +1808,7 @@
       "dz": 0.0
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.139471005730677,
       "mdd": -20.993947028750746,
@@ -1872,14 +1872,14 @@
     "historyNote": null,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      2.2679346644376874,
-      10.242499174801,
-      33.176978911515256,
-      27.465347398532792,
+      2.343618494687605,
+      10.337872001291881,
+      33.25189356681699,
+      27.532271778519778,
       null
     ],
-    "mdd5": -17.17512411414711,
-    "vol5": 14.943195704477223,
+    "mdd5": -17.198227765287488,
+    "vol5": 14.942074082842662,
     "fees": [
       1.2,
       0.1,
@@ -1950,10 +1950,10 @@
       "dz": -0.12
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 14.125474309036656,
-      "mdd": -17.17512411414711,
+      "vol": 14.123742454055705,
+      "mdd": -17.198227765287488,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -1969,8 +1969,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 14.943195704477223,
-      "mdd": -17.17512411414711,
+      "vol": 14.942074082842662,
+      "mdd": -17.198227765287488,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -1985,8 +1985,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/006567-0639dad6c4265ca5.json",
-    "historySha256": "0639dad6c4265ca58d3e28e3d2626c6334cc9fee51d7a1e11776bfc7a6707d4c"
+    "historyUrl": "data/portfolio/fund/006567-fb959da345757a81.json",
+    "historySha256": "fb959da345757a8175ee22704631ca02d87f6325a9e5ae1de839968eec72e722"
   },
   {
     "oldAsOf": "2026-09-16",
@@ -2092,7 +2092,7 @@
       "dz": 0.47
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.88452626637959,
       "mdd": -18.22653117908115,
@@ -2234,7 +2234,7 @@
       "dz": -0.16
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.854224834272424,
       "mdd": -16.15037671877869,
@@ -2377,7 +2377,7 @@
       "dz": 0.08
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.32219805295921,
       "mdd": -15.169577989547323,
@@ -2519,7 +2519,7 @@
       "dz": -0.43
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.92626691621166,
       "mdd": -11.884227432228734,
@@ -2661,7 +2661,7 @@
       "dz": 0.99
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.9558762385351,
       "mdd": -11.34857310801669,
@@ -2804,7 +2804,7 @@
       "dz": -0.03
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.532959852823755,
       "mdd": -14.261837646781238,
@@ -2947,7 +2947,7 @@
       "dz": 0.51
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.591445168402938,
       "mdd": -21.98098438049919,
@@ -3089,7 +3089,7 @@
       "dz": -0.25
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 14.927876922445153,
       "mdd": -14.141660171484528,
@@ -3231,7 +3231,7 @@
       "dz": -0.31
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.010343653921808,
       "mdd": -21.005980743265862,
@@ -3373,7 +3373,7 @@
       "dz": 0.63
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 44.454193000185995,
       "mdd": -63.03157031739741,
@@ -3515,7 +3515,7 @@
       "dz": 0.69
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 44.42736814156446,
       "mdd": -63.68218482352154,
@@ -3579,14 +3579,14 @@
     "historyNote": null,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      91.08921476574214,
-      180.01429383797566,
-      186.74129639763783,
-      192.6910665927171,
+      91.12372430182654,
+      179.898299832919,
+      186.55500337957972,
+      192.6872719713281,
       null
     ],
-    "mdd5": -40.130138464859535,
-    "vol5": 28.779163753094515,
+    "mdd5": -40.10925248974725,
+    "vol5": 28.778339076586168,
     "fees": [
       1.2,
       0.2,
@@ -3658,10 +3658,10 @@
       "dz": 0.65
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 30.89092581262679,
-      "mdd": -24.737352200038764,
+      "vol": 30.891396848360564,
+      "mdd": -24.744215585922824,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -3677,8 +3677,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 28.779163753094515,
-      "mdd": -40.130138464859535,
+      "vol": 28.778339076586168,
+      "mdd": -40.10925248974725,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -3693,8 +3693,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/002910-55a5b7dcd81e9e2e.json",
-    "historySha256": "55a5b7dcd81e9e2efd06e59889c8e9f0b791aee0d633f7641a3637dc74142a69"
+    "historyUrl": "data/portfolio/fund/002910-98a995396b05c617.json",
+    "historySha256": "98a995396b05c617a8992d752f6ddd8d662e55c17bdaa902dcc441caf1b7fa33"
   },
   {
     "oldAsOf": "2026-09-16",
@@ -3801,7 +3801,7 @@
       "dz": -0.34
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.882772111046556,
       "mdd": -20.585860398349187,
@@ -3944,7 +3944,7 @@
       "dz": 0.8
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 41.088480515036565,
       "mdd": -56.329481771043646,
@@ -4087,7 +4087,7 @@
       "dz": 0.34
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 51.61025094343991,
       "mdd": -67.14942631075415,
@@ -4230,7 +4230,7 @@
       "dz": 0.27
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.440750365168675,
       "mdd": -47.96314751639219,
@@ -4372,7 +4372,7 @@
       "dz": -0.93
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 26.357803334179923,
       "mdd": -31.34413166787532,
@@ -4436,14 +4436,14 @@
     "historyNote": null,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      41.09118198470176,
-      117.71104258366054,
-      210.64049213311228,
-      116.25631053133247,
-      160.5549515177896
+      41.03118486037549,
+      117.5070814948747,
+      210.33810692751405,
+      116.10174751873723,
+      160.69523036273782
     ],
-    "mdd5": -55.7446009870877,
-    "vol5": 40.147759517110174,
+    "mdd5": -55.74616657286864,
+    "vol5": 40.14982281082546,
     "fees": [
       0.7,
       0.2,
@@ -4514,10 +4514,10 @@
       "dz": -0.01
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 45.74163589288998,
-      "mdd": -55.7446009870877,
+      "vol": 45.74544994421154,
+      "mdd": -55.74616657286864,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -4533,8 +4533,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 40.147759517110174,
-      "mdd": -55.7446009870877,
+      "vol": 40.14982281082546,
+      "mdd": -55.74616657286864,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -4549,8 +4549,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/001198-0c6491a1777664b8.json",
-    "historySha256": "0c6491a1777664b8860344ef0c9585cc3cd3d70deb556a75e5805d3c39b8ecb1"
+    "historyUrl": "data/portfolio/fund/001198-6d9afc2f3c261023.json",
+    "historySha256": "6d9afc2f3c261023f0c56599464ded4f26c49c90f42972b24f71778a8539e833"
   },
   {
     "oldAsOf": "2026-09-10",
@@ -4657,7 +4657,7 @@
       "dz": 0.29
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.26640763459056,
       "mdd": -46.05474185424912,
@@ -4800,7 +4800,7 @@
       "dz": -0.65
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.51320361431947,
       "mdd": -32.449954005823066,
@@ -4864,14 +4864,14 @@
     "historyNote": null,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      19.34177918435429,
-      60.135139134959736,
-      95.54080395053295,
-      76.5427923397693,
-      185.05330743227094
+      19.400919840715147,
+      60.25365705481316,
+      95.52083905432254,
+      76.42072551888319,
+      184.45166136609384
     ],
-    "mdd5": -36.00174739256266,
-    "vol5": 24.45024201146315,
+    "mdd5": -36.064753873582845,
+    "vol5": 24.449882562023486,
     "fees": [
       1.2,
       0.2,
@@ -4942,10 +4942,10 @@
       "dz": 1.87
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 25.277275632768436,
-      "mdd": -24.93054090556861,
+      "vol": 25.27706789090005,
+      "mdd": -24.894665122612125,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -4961,8 +4961,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 24.45024201146315,
-      "mdd": -36.00174739256266,
+      "vol": 24.449882562023486,
+      "mdd": -36.064753873582845,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -4977,8 +4977,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/002292-84a85379722ccc48.json",
-    "historySha256": "84a85379722ccc485136615be87d0f9cfe99574b77095e11a69fd002a21f0379"
+    "historyUrl": "data/portfolio/fund/002292-e262d64dc411365d.json",
+    "historySha256": "e262d64dc411365da3c6700130c4492bbc738c3046f122f71e4df8dccbf9b272"
   },
   {
     "oldAsOf": "2026-09-09",
@@ -5084,7 +5084,7 @@
       "dz": 1.25
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.87013811653439,
       "mdd": -47.73265498811141,
@@ -5226,7 +5226,7 @@
       "dz": 2.23
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.177400709561233,
       "mdd": -27.29863222910448,
@@ -5368,7 +5368,7 @@
       "dz": -0.27
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.174472846549076,
       "mdd": -49.48412637758405,
@@ -5510,7 +5510,7 @@
       "dz": 2.39
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.035201250704727,
       "mdd": -27.94463172967315,
@@ -5652,7 +5652,7 @@
       "dz": -0.63
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.282817535415585,
       "mdd": -28.777070173297446,
@@ -5794,7 +5794,7 @@
       "dz": 1.28
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.01001123410592,
       "mdd": -46.4508145470877,
@@ -5936,7 +5936,7 @@
       "dz": -0.06
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.513636842717982,
       "mdd": -34.384087822654806,
@@ -6078,7 +6078,7 @@
       "dz": 2.03
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 37.50788179800637,
       "mdd": -52.61307253818028,
@@ -6220,7 +6220,7 @@
       "dz": 0.62
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.402646606388043,
       "mdd": -37.54267904419891,
@@ -6362,7 +6362,7 @@
       "dz": 0.37
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.84130517995934,
       "mdd": -57.89369638472193,
@@ -6504,7 +6504,7 @@
       "dz": 1.6
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 47.93873921258955,
       "mdd": -66.90222082901252,
@@ -6646,7 +6646,7 @@
       "dz": 0.22
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.615203675128992,
       "mdd": -38.253930082509946,
@@ -6788,7 +6788,7 @@
       "dz": 1.01
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.615330458306154,
       "mdd": -42.491806314792036,
@@ -6930,7 +6930,7 @@
       "dz": -0.72
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.68591194779081,
       "mdd": -30.93969006020698,
@@ -7073,7 +7073,7 @@
       "dz": 0.43
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 41.65901274626041,
       "mdd": -57.70291975894567,
@@ -7216,7 +7216,7 @@
       "dz": 0.39
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.892646365035986,
       "mdd": -43.33602343878101,
@@ -7358,7 +7358,7 @@
       "dz": 0.54
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 42.98818223857686,
       "mdd": -48.443579817499625,
@@ -7500,7 +7500,7 @@
       "dz": 0.56
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.16709731703936,
       "mdd": -39.15263030316881,
@@ -7642,7 +7642,7 @@
       "dz": 0.54
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 51.65168033093821,
       "mdd": -64.63145828166124,
@@ -7784,7 +7784,7 @@
       "dz": 1.03
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.148127213973886,
       "mdd": -35.28902485528644,
@@ -7926,7 +7926,7 @@
       "dz": 1.06
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.41219290286979,
       "mdd": -48.611401637524644,
@@ -8068,7 +8068,7 @@
       "dz": 1.62
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 38.32084293009772,
       "mdd": -50.576345947498154,
@@ -8210,7 +8210,7 @@
       "dz": 0.61
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 41.2880309374767,
       "mdd": -58.03451915427226,
@@ -8353,7 +8353,7 @@
       "dz": 0.76
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.0715722454998,
       "mdd": -53.22396348935592,
@@ -8495,7 +8495,7 @@
       "dz": 0.57
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 44.963239899389635,
       "mdd": -54.39429921333597,
@@ -8637,7 +8637,7 @@
       "dz": 1.75
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 38.20253119980674,
       "mdd": -54.14893811656376,
@@ -8779,7 +8779,7 @@
       "dz": 1.24
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 18.71797571515845,
       "mdd": -15.835741935772607,
@@ -8921,7 +8921,7 @@
       "dz": 1.01
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.919952368571288,
       "mdd": -27.20185241593368,
@@ -9063,7 +9063,7 @@
       "dz": 0.02
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.789740793139828,
       "mdd": -35.58278848721994,
@@ -9205,7 +9205,7 @@
       "dz": 0.38
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 52.75559447115587,
       "mdd": -64.54168480514517,
@@ -9347,7 +9347,7 @@
       "dz": -0.99
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.091188534978144,
       "mdd": -52.40019115829991,
@@ -9489,7 +9489,7 @@
       "dz": 0.03
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.08628421595627,
       "mdd": -51.535389749955485,
@@ -9631,7 +9631,7 @@
       "dz": 0.72
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.631679971745896,
       "mdd": -56.02252809481653,
@@ -9773,7 +9773,7 @@
       "dz": -0.45
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 18.116880477940732,
       "mdd": -13.489451169621635,
@@ -9915,7 +9915,7 @@
       "dz": -0.67
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.97411723440305,
       "mdd": -62.12526732304232,
@@ -10057,7 +10057,7 @@
       "dz": 0.53
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 48.52017896808895,
       "mdd": -53.51882317023807,
@@ -10199,7 +10199,7 @@
       "dz": 0.75
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.543642392790886,
       "mdd": -32.11560866881155,
@@ -10341,7 +10341,7 @@
       "dz": 0.64
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 51.459180500343734,
       "mdd": -65.0730332012247,
@@ -10483,7 +10483,7 @@
       "dz": 0.7
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.00876631919947,
       "mdd": -41.03753833410666,
@@ -10625,7 +10625,7 @@
       "dz": 0.0
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 41.50026203635587,
       "mdd": -58.29327456781244,
@@ -10768,7 +10768,7 @@
       "dz": 0.22
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.1627378481184,
       "mdd": -31.821387879116703,
@@ -10910,7 +10910,7 @@
       "dz": 0.88
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.36858629742713,
       "mdd": -52.59656608700243,
@@ -11052,7 +11052,7 @@
       "dz": 1.28
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.53095411256956,
       "mdd": -50.39811753997263,
@@ -11194,7 +11194,7 @@
       "dz": 0.74
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 46.34056467698161,
       "mdd": -53.75159952180425,
@@ -11336,7 +11336,7 @@
       "dz": 1.33
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.22374616608244,
       "mdd": -47.278758087754134,
@@ -11478,7 +11478,7 @@
       "dz": 1.37
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.96100225608117,
       "mdd": -42.95078202300432,
@@ -11620,7 +11620,7 @@
       "dz": 0.53
     },
     "navSyncStatus": "matched_return_endpoint",
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.05657104884362,
       "mdd": -49.39610699456794,
@@ -11720,7 +11720,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "1e41b802f67eb1282c63c1b3bc44e7410baff11d088fba0cdf84825024474735",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.840517742124948,
       "mdd": -12.32228371032913,
@@ -11820,7 +11820,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "2da070119402836f2df901af0e619b3b0fb1c54b46c3e42c509296b8dda38428",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 26.3873738185511,
       "mdd": -34.620418500432905,
@@ -11920,7 +11920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "c5620368c40b7d2a41c62deb16c11b490676a435287386d1bdf1bde3dd5cf9aa",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.222830375829282,
       "mdd": -37.4844195150963,
@@ -12020,7 +12020,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "2c66bcb601fbe2eb7842f2ef392f5dfb02d0ebb1f9678cd19ce3e95476b0efcd",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.79765068421933,
       "mdd": -35.074815076033836,
@@ -12120,7 +12120,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "6ab9ee7416c1c9846c9435bebf2647eb40f4c23733e076d650221c8e48d32055",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.803289679880294,
       "mdd": -26.8542814938308,
@@ -12169,14 +12169,14 @@
     "metricRows": 3221,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      0.020187131702242844,
-      4.112045234353845,
-      -4.503588727634189,
-      -38.90658840063593,
-      19.331591944724778
+      0.035506177405264516,
+      4.087551883421803,
+      -4.483062192460318,
+      -38.98814436007012,
+      19.216975212360545
     ],
-    "mdd5": -51.85591229444009,
-    "vol5": 24.445737256607288,
+    "mdd5": -51.935371803874,
+    "vol5": 24.44579259429624,
     "returnPeriods": [
       {
         "years": 1,
@@ -12220,10 +12220,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "57cb3a8b5972a6f0d2c65039cf3f0c8f4b6c06e3ade5cec89eefaee9f2667be7",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 24.35446654708115,
-      "mdd": -29.725576289791444,
+      "vol": 24.354402420017937,
+      "mdd": -29.720514716663025,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -12239,8 +12239,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 24.445737256607288,
-      "mdd": -51.85591229444009,
+      "vol": 24.44579259429624,
+      "mdd": -51.935371803874,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -12255,8 +12255,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/512010-2659fc6a0bbfecfa.json",
-    "historySha256": "2659fc6a0bbfecfa7f795266c296f673f4050183da83ead9e470b66890c60679"
+    "historyUrl": "data/portfolio/fund/512010-bc762aa6f230e191.json",
+    "historySha256": "bc762aa6f230e19139fb68bdfdaf20d6b7b340ff7310ae677dca1cd4caeada67"
   },
   {
     "code": "512170",
@@ -12320,7 +12320,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "161464232f7b27542ba81e750e5dcd9f6f3b0fa4e7aa2c7794239a3924b73fc9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.01749802602027,
       "mdd": -31.381728008623,
@@ -12420,7 +12420,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "720efd236df1225dd925f7ddb31f4cf4910f0fab1ff5fee31d7a48e7e8f6d0d6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.994742630281365,
       "mdd": -29.890071123900242,
@@ -12520,7 +12520,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "82efa441fcaa3d4b98b394e643fdc13dfe742eae93fdeeb84116d39f4a20f370",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 26.75161774415281,
       "mdd": -31.37242740795615,
@@ -12620,7 +12620,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "0ae0d4be827a5da442901059b7c42c96e1ebb08cb8e0f7d1fc8f59e7657927a0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.393416876641215,
       "mdd": -18.961700243411773,
@@ -12669,14 +12669,14 @@
     "metricRows": 2509,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -21.577266154911413,
-      -21.10905047304663,
-      6.74894083631894,
-      -17.72017835186356,
-      -5.528680584084544
+      -21.584650243064907,
+      -21.1410281452056,
+      6.704017523082695,
+      -17.751391026149797,
+      -5.571501919168598
     ],
-    "mdd5": -36.23201279090424,
-    "vol5": 25.997979369640817,
+    "mdd5": -36.23613106866962,
+    "vol5": 25.999903961627624,
     "returnPeriods": [
       {
         "years": 1,
@@ -12720,10 +12720,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "61a4cda85a3c3f5640c4ef72897d5cb22fad5e96a20f3ab3c63d543e4d250593",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 27.083908240931247,
-      "mdd": -30.15361057679814,
+      "vol": 27.08589966161953,
+      "mdd": -30.209448072446065,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -12739,8 +12739,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 25.997979369640817,
-      "mdd": -36.23201279090424,
+      "vol": 25.999903961627624,
+      "mdd": -36.23613106866962,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -12755,8 +12755,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/512000-3644734c31420567.json",
-    "historySha256": "3644734c31420567006eb6f8e0ca6086b625e03260487d4f38eb97675bbdeac5"
+    "historyUrl": "data/portfolio/fund/512000-197470ad44254877.json",
+    "historySha256": "197470ad442548772fe1398ea57a510e0b50f7b9629f4573b6d2fb60cabbfafd"
   },
   {
     "code": "512200",
@@ -12820,7 +12820,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "6e0db8d5d456a3643215dfd2a255c170f955d448df28ed3af0d4db9c5f5f796c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.07466591731121,
       "mdd": -45.864692404860364,
@@ -12920,7 +12920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "48cf8b8f99a2319c6a4cfc5068c0547cc2863bd6bdd2e911088cd6362510da14",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.55887576826406,
       "mdd": -34.412339778505356,
@@ -13020,7 +13020,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "8b2210f87fcfe5934e1bb33d86f5a0757896e4f553f6ce98b2c44d8f6b5b12c3",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.40651490515377,
       "mdd": -21.575502571295,
@@ -13120,7 +13120,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "0c1587c5a4c265f1c89cd3d09207769569dc2dd20f669c156896a887124278e5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.932419319381953,
       "mdd": -34.91166979777,
@@ -13220,7 +13220,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ad15da712b5f7003a0bef23f6fe0f2cfeb508f054a3515aeb6fe1bd2f1d44cd4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.418286888465296,
       "mdd": -47.13369043068323,
@@ -13320,7 +13320,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "27778242491c472a6cbb0bb8eae988786bd9ae7d4958776e900081916f18cb47",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 43.43956271428163,
       "mdd": -54.84903300023723,
@@ -13420,7 +13420,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ccebf217247a483ba67847c65a30e54e4b58dcb0c7aab9bdecdab01a0f6ce914",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.62046284801183,
       "mdd": -38.00446318432725,
@@ -13520,7 +13520,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "c5b330fddff2dfc076a2917aebf018413525caca048dd794408892d5c32cf328",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 37.88243174371251,
       "mdd": -48.6915500266631,
@@ -13620,7 +13620,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ef661cc6b91c6a5f03dd310cc11ebcccb30998a1eea850eeadf6a4df4118953c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.18469380602871,
       "mdd": -40.18793612492695,
@@ -13720,7 +13720,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ef5fee7e31dcec5f789cdb026f97a6653de8bc04d86314ea0ae33c10cebbd282",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.535858018979084,
       "mdd": -44.6303799261106,
@@ -13820,7 +13820,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "50e59cfbacd89f420d83e757e7c704e5b62a66350499dde34404f89e9cd931aa",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 38.62560380973607,
       "mdd": -48.444858285164116,
@@ -13920,7 +13920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "93e23ba1c5b2b0f724fd8643dd834ac5aa23fb576fc6377b0cccecb5f1897e9e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.336133924951316,
       "mdd": -46.49217772356786,
@@ -14020,7 +14020,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "6fbd4fea0129947f315ba7e22345a0836af575ae57d054b0b8a5f74d80156a1c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.91208765793638,
       "mdd": -46.52860460465299,
@@ -14120,7 +14120,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "2ba632331287250c61f4732ec32c0628e12347aa1042b38730917e0676cd599a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.360248440576022,
       "mdd": -37.103421088821555,
@@ -14220,7 +14220,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "56a27821b099a6840a8bd1a661c95f322e63c7486a1414266abde6562d61f7a4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 38.39278356007612,
       "mdd": -44.13800758216138,
@@ -14320,7 +14320,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "453526676cd5d24794de3c51f364085e4f8515e95d48b12267217fe1459ff23f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.67708597824603,
       "mdd": -47.59039883708339,
@@ -14420,7 +14420,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "bb04c933d53930763ae31754983c7315d07ab3d8db5aec9717b3821972dd3314",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.899747616119484,
       "mdd": -47.83811193936318,
@@ -14520,7 +14520,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "2b444be62bbd3dad75a9954a289e74dc3311741845ceaad9969768a5b1f43e2d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.74201318186133,
       "mdd": -48.539803384672155,
@@ -14620,7 +14620,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "a715e429b66b879a401e1244ef58b6f956f38bbba27f2eea675f7c1a71a025fa",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.642714475539712,
       "mdd": -48.014028633657034,
@@ -14720,7 +14720,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "acb11c6fcda169ddd2710ae7d3db5d2b5596458a3250a5ab0ab354da96f29d98",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.880568140935665,
       "mdd": -46.68560228572086,
@@ -14820,7 +14820,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "80d23684625c443e3a3cce91a6f2b158bceddf49f0dae5149bd96cfdb1feddbf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.68482037522635,
       "mdd": -50.99577281824514,
@@ -14920,7 +14920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "8825097e4af13427086f2bf258a676b1b0ac76d52f49549c85240e1fff19f0c7",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.200202382897665,
       "mdd": -41.61891710096116,
@@ -15020,7 +15020,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "42bf96455fe43540550a5e714baa570b928b42a1f07d2a3adc04ebf9b62f1b37",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.55268854452259,
       "mdd": -35.90990741871494,
@@ -15120,7 +15120,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "4befa2a68552163f753de7a997c7f0febf213e444c604bd323858faa9f23a4e0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.31488988925687,
       "mdd": -28.43845356979403,
@@ -15220,7 +15220,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "cd94cb1bcceb8108d8a3176245e78add353767f855e302dc914cc24e09e0f0a4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.43708848915871,
       "mdd": -30.81837490979098,
@@ -15320,7 +15320,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "85fe5c1a23da973fe6d23a4ec53219c9f0e2d42bca3170a33fc9c1a4dead8228",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.237133661806745,
       "mdd": -16.078032544378694,
@@ -15420,7 +15420,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ced23590f7a066e45ad6f5eb82022e01c8182dad4d2b5987c447c97c91b86ae6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.48148275493657,
       "mdd": -29.89584296619445,
@@ -15520,7 +15520,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "1bc4dc73129c94afac9f4ddd3ac4204f74852343242a6be438273b9836d99a1e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.828661407522656,
       "mdd": -19.61983832176797,
@@ -15620,7 +15620,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "becddd0a916dee709583063110f1f77b03bd5a3daffd67ad9f78df5a2a815dac",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.43135900526229,
       "mdd": -38.76460652241806,
@@ -15720,7 +15720,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "2c8b467a7ec580673464427758b83e4b3c07cdf4167ac17f8019f6909b794d9d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.64999316388927,
       "mdd": -21.510770842441595,
@@ -15775,8 +15775,8 @@
       null,
       null
     ],
-    "mdd5": -23.6270133902581,
-    "vol5": 21.470085999445562,
+    "mdd5": -23.603941930914583,
+    "vol5": 21.32762965234305,
     "returnPeriods": [
       {
         "years": 1,
@@ -15820,10 +15820,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "9006f84fadb2b6accdf1d3ad414c7074bced23780bf11f7a41acd12a936f7610",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 21.470085999445562,
-      "mdd": -23.6270133902581,
+      "vol": 21.32762965234305,
+      "mdd": -23.603941930914583,
       "start": "2026-03-18",
       "end": "2026-12-24",
       "years": 3,
@@ -15839,8 +15839,8 @@
       "requiredObservations": 153
     },
     "risk5Period": {
-      "vol": 21.470085999445562,
-      "mdd": -23.6270133902581,
+      "vol": 21.32762965234305,
+      "mdd": -23.603941930914583,
       "start": "2026-03-18",
       "end": "2026-12-24",
       "years": 5,
@@ -15855,8 +15855,8 @@
       "windowYears": 0.7693518689637706,
       "requiredObservations": 153
     },
-    "historyUrl": "data/portfolio/fund/512450-590e7ffd951d1216.json",
-    "historySha256": "590e7ffd951d121663a1a162254bd06ba42d1828c9715b93843d66dd073b5c6b"
+    "historyUrl": "data/portfolio/fund/512450-6a07dfb0fa046110.json",
+    "historySha256": "6a07dfb0fa046110bee45ca3a8492d41dfafbd6533e7dd0b8240deceea1dacbc"
   },
   {
     "code": "159787",
@@ -15920,7 +15920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "06eb182ed81a17f9ad0275bf3677da217000d634981fd8a6a06b258677bad586",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.95881273526448,
       "mdd": -39.19980382345143,
@@ -16020,7 +16020,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "48fef95e8558949436c36efcc49e2b63b8f0a5d76a5ccd7350c35400cb33d525",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.776884507994264,
       "mdd": -22.69473792003097,
@@ -16120,7 +16120,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "9c8f9ac58464f7a4623bef81752f1e6701937a1b9b864561df7225d6c006e39b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.700142143857562,
       "mdd": -37.47257635398339,
@@ -16220,7 +16220,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "73ff1e6ac1fc4aee13d9c1750db3bf6cf26e484b337331bc97ad460473db620d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.559042990403825,
       "mdd": -33.82590716921402,
@@ -16320,7 +16320,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "79148581c3a5f2f0318f874a343208a9823fcbc9d40353ca070a714b0413059a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.606129202422746,
       "mdd": -42.41261667653588,
@@ -16420,7 +16420,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "bbbc6d5e956246d956b8309c67cbdae9499b520fab5de93a8556c8430d163365",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.96466906145831,
       "mdd": -20.06579730441875,
@@ -16520,7 +16520,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ed31479db9187a0ec39cdc546cbe3d6267030f91b7cf692c289d729b95493833",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.160138672396336,
       "mdd": -39.3961949817359,
@@ -16569,14 +16569,14 @@
     "metricRows": 3007,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -22.5534519032071,
-      25.668526573353212,
-      60.8907079738148,
-      104.52478443964242,
-      185.5436576863184
+      -22.55634381349204,
+      25.70502353246491,
+      60.85819839026409,
+      104.50595466318057,
+      185.56338248675965
     ],
-    "mdd5": -39.39653323274297,
-    "vol5": 18.550556089360523,
+    "mdd5": -39.39729233892363,
+    "vol5": 18.548862806744474,
     "returnPeriods": [
       {
         "years": 1,
@@ -16620,10 +16620,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "da6bf3ebb18fbb3d71c1c53ad7bba4009be0749670f63ea1c3a017cc3a9b729c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 22.16173747795515,
-      "mdd": -39.39653323274297,
+      "vol": 22.16071200420847,
+      "mdd": -39.39729233892363,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -16639,8 +16639,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 18.550556089360523,
-      "mdd": -39.39653323274297,
+      "vol": 18.548862806744474,
+      "mdd": -39.39729233892363,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -16655,8 +16655,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/159937-a48cf72b019ecc4e.json",
-    "historySha256": "a48cf72b019ecc4ea8a02832aaced90d76250abbe4300a5c7bc94a9ee0b0bdc2"
+    "historyUrl": "data/portfolio/fund/159937-e099048f732a1118.json",
+    "historySha256": "e099048f732a11187100ea2b4d1d083589f35c54f959cf05c88ab7fd0f042b95"
   },
   {
     "code": "159985",
@@ -16669,14 +16669,14 @@
     "metricRows": 1727,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      12.610971105527625,
-      19.80362457794036,
-      -2.776160718363263,
-      70.77734708406867,
+      12.635943456618826,
+      19.825743821220442,
+      -2.796380583934732,
+      70.73535484983013,
       null
     ],
-    "mdd5": -26.719487525286578,
-    "vol5": 15.396076999730044,
+    "mdd5": -26.73941503853563,
+    "vol5": 15.398184876771195,
     "returnPeriods": [
       {
         "years": 1,
@@ -16720,10 +16720,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "4d26b0359e5f6c7cc695c9dafbe18b21ec86cc59738195b258e6c0e54af4a23a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 12.982766775163801,
-      "mdd": -25.793786275179244,
+      "vol": 12.985641977420428,
+      "mdd": -25.792681719764122,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -16739,8 +16739,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 15.396076999730044,
-      "mdd": -26.719487525286578,
+      "vol": 15.398184876771195,
+      "mdd": -26.73941503853563,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -16755,8 +16755,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/159985-89bd31459f465d76.json",
-    "historySha256": "89bd31459f465d7631ea7ede258fe43ffbd842274aa2be91d8ff6c506bf315ec"
+    "historyUrl": "data/portfolio/fund/159985-ab9738e150924986.json",
+    "historySha256": "ab9738e150924986a95675f4f5a0e7c9fbf2e231da78b9040ebfa1db2ea17e5e"
   },
   {
     "code": "511010",
@@ -16820,7 +16820,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "ff3bb27eb944b07da446d3fb15df6571305371e18b3adbaaaf4d484897b41308",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 1.2329465451921027,
       "mdd": -1.5612396497463932,
@@ -16920,7 +16920,7 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "58ed6b45009682c5ba5ae412babdf9a69b59f8a137cb567158e7e3353dfe1e62",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.72537467293132,
       "mdd": -37.30533329922765,
@@ -16969,14 +16969,14 @@
     "metricRows": 682,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -10.436461293052258,
-      4.04414878503061,
+      -10.42649195782902,
+      4.079051453167493,
       null,
       null,
       null
     ],
-    "mdd5": -17.433627864259037,
-    "vol5": 17.979158041660774,
+    "mdd5": -17.390700066340624,
+    "vol5": 17.97535045907074,
     "returnPeriods": [
       {
         "years": 1,
@@ -17020,10 +17020,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "687afbfb48fb05807acdb22e6d442c19c5f47cc6b8fd73c7c5e2fbcbc2235d7b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 17.979158041660774,
-      "mdd": -17.433627864259037,
+      "vol": 17.97535045907074,
+      "mdd": -17.390700066340624,
       "start": "2024-03-04",
       "end": "2026-12-24",
       "years": 3,
@@ -17039,8 +17039,8 @@
       "requiredObservations": 561
     },
     "risk5Period": {
-      "vol": 17.979158041660774,
-      "mdd": -17.433627864259037,
+      "vol": 17.97535045907074,
+      "mdd": -17.390700066340624,
       "start": "2024-03-04",
       "end": "2026-12-24",
       "years": 5,
@@ -17055,8 +17055,8 @@
       "windowYears": 2.8063546821632204,
       "requiredObservations": 561
     },
-    "historyUrl": "data/portfolio/fund/159593-d3a21ff417b77aad.json",
-    "historySha256": "d3a21ff417b77aad28ac944d694135baea1789eedffafcb0af2c029e4955918a"
+    "historyUrl": "data/portfolio/fund/159593-f9c53c37d3deceb9.json",
+    "historySha256": "f9c53c37d3deceb967ce7077d2ea5923ac5a3115f2e222855c7f842ddea762b5"
   },
   {
     "code": "512070",
@@ -17069,14 +17069,14 @@
     "metricRows": 3041,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -20.701395475703055,
-      -11.595153322522522,
-      25.914516439692047,
-      0.03674712382764067,
-      32.47201330593388
+      -20.679170955530914,
+      -11.558884809435021,
+      25.953882650718697,
+      0.08393620841617988,
+      32.62727470027309
     ],
-    "mdd5": -30.158304266165814,
-    "vol5": 24.46434964935617,
+    "mdd5": -30.17286591498194,
+    "vol5": 24.46469394494546,
     "returnPeriods": [
       {
         "years": 1,
@@ -17120,10 +17120,10 @@
     "comparisonNote": "首次补齐，未声称旧快照收益已重演",
     "rawHistorySha256": "62885d8ec4812233c885ef8dde1c18027a2c32ea36e34c5542f113ab5df001bd",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 24.802659894381414,
-      "mdd": -26.295645085194863,
+      "vol": 24.803614354917734,
+      "mdd": -26.27382171222009,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -17139,8 +17139,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 24.46434964935617,
-      "mdd": -30.158304266165814,
+      "vol": 24.46469394494546,
+      "mdd": -30.17286591498194,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -17155,8 +17155,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/512070-e284f1456892f126.json",
-    "historySha256": "e284f1456892f12685758ae003c18e0d5c4df63c6990c0b0a0ec9086893bfd1c"
+    "historyUrl": "data/portfolio/fund/512070-ddef2e28a0518138.json",
+    "historySha256": "ddef2e28a0518138bd4766d57e693be9ee3cdc5653031a32b70ac41937a59d6f"
   },
   {
     "code": "000369",
@@ -17220,7 +17220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "eecaf5a8dbca90c22e43d9331df898678a7afc4516a56276bc4d6258a92779de",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.022652218833,
       "mdd": -15.126319727421244,
@@ -17320,7 +17320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bd867ad10ac308cecf071b323716ad96cc819663f62da0fabee7e1a0f4d2cd8e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.128517891444826,
       "mdd": -18.192986454068706,
@@ -17420,7 +17420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d846cdefdf309fd077814771ca39e76c67a926c2ee876768df748dad82a9adbc",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.83050447624548,
       "mdd": -22.888489078830943,
@@ -17520,7 +17520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c8421f4dcc9a30c762925b06f246127e2afe40b6a99aa1047f8af308a1a2ea9a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.02392284042466,
       "mdd": -14.55610530651037,
@@ -17620,7 +17620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "22be75773bdb3d0e330ead5426a958f4a223987cff825d10b5a8217a0f6b0e72",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.645907900798225,
       "mdd": -29.386278868251516,
@@ -17720,7 +17720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5a882a0d5e1cdad2f8b7edca991f3eff06e833368bddd915d9e45faf9215f609",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.00242602695206,
       "mdd": -22.224647553805234,
@@ -17820,7 +17820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f3a7a45b1bf774fcce101b4a514ac4d5837ad1fa85855086e80a3631d6b071d7",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.127863465816864,
       "mdd": -15.695803956465193,
@@ -17920,7 +17920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "02cdc703c0fb89116327a414ed5fc5f487ccade1393ec2b3a75c6bcc25880c38",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.222383003618837,
       "mdd": -26.151577900587462,
@@ -18020,7 +18020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8bf4ae8e8084e80de8425add445b064dd07e26745e5195b17a1052205f3c2330",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.193713433146748,
       "mdd": -24.72136545321598,
@@ -18120,7 +18120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d60f98351fecc46043f4602a11adda1ab5d01f565d54d7f583a2aed23cd34157",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.746822416623086,
       "mdd": -49.35848808830268,
@@ -18220,7 +18220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d8c4119791fae8090174c396bb453f779e23b852de06c37c19ebbb2381bc14d5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.277461518545005,
       "mdd": -17.68317737566525,
@@ -18320,7 +18320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6db93972895831cea59d3c83395a393c1a65faa412829d9d039ec4a6979c888d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.48828375334834,
       "mdd": -41.79973614304665,
@@ -18420,7 +18420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cc9ed5ad9107aadafe48f98bbed2f0f0dabb93cc81dae05f8f32eb5552376156",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.829568140023074,
       "mdd": -23.11976533628647,
@@ -18520,7 +18520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "22e4ab23ab82623881e5114b4eb68518b3f349e53e559a7f71f08e6ec5c0998c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.0720600417089,
       "mdd": -22.562580147663112,
@@ -18620,7 +18620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cb9a5294bc52ae61d4df0f4204972a84951db6d5ed4e6248ba7c5ea4f05921f3",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.8833952829724,
       "mdd": -33.669682208438445,
@@ -18720,7 +18720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c4d210722eb60cbfd771d5932f8726a94538833b6d75775274320d26725e93b4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.74468888323299,
       "mdd": -49.61635978281479,
@@ -18820,7 +18820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1fec62191ec07df15a60c4d40143a923f3ebbb4be45fe2064d9a3bfb6a30b80f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.117715302959269,
       "mdd": -17.274566612710718,
@@ -18920,7 +18920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f584fb11f0b45db9a3d5c236e998162e56cfbcf6960fc376be413db0711fc019",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.78664561972204,
       "mdd": -23.37975000457595,
@@ -19020,7 +19020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d9e116401eacf16740a338b3ad4e18d1777de7398f92301edeecb14d9ff59579",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.387010457611899,
       "mdd": -11.532056383070689,
@@ -19120,7 +19120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8bcf37d4c6704286d137660b57dc8f26dd2c19ebe8f994a2569dbb243a0c3e85",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.43100367641966,
       "mdd": -35.271339474271976,
@@ -19220,7 +19220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a93ed097e9906e42ce496ba92507de5656046e11717350351e3326f1319159ce",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.57431844894979,
       "mdd": -23.04043508865944,
@@ -19320,7 +19320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "08ec9f33a2ef88a1e6639b0c638fdc5d4fa192e9086369519f5bbafd80513163",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.076071838355176,
       "mdd": -24.777301220583393,
@@ -19420,7 +19420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4dad0259e3b3e27d4cb82262137ecbcc1db6dc2a803debc94e188abe5c2114cf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.425154507758116,
       "mdd": -35.464608900392825,
@@ -19520,7 +19520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "49d6974dfdb1ec9cbe23faca514213752ec60225288165e5629e6de494fc8c72",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.87611384776932,
       "mdd": -49.74096675704772,
@@ -19620,7 +19620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6ed5ddc6faa7104fb76507bffe3f0ea769d03775c376c5eae7464728ec311842",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.996238647724006,
       "mdd": -51.18765581345153,
@@ -19720,7 +19720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0a546dcdc1fdac48495fe8fa90cde5852a9bf8c651ad8c6f8081725554a35fe6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.882298909579237,
       "mdd": -49.856380920094765,
@@ -19820,7 +19820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a880e64366dbe55b7766eb9eb9321fe4529ba6e0e13bfcc24784cb333e4da049",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.0303122251906,
       "mdd": -51.378473606983086,
@@ -19920,7 +19920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f4f0e9052c7c3d75a812b0dfa4c1d17ed589ff53d7236a2d05d94a796612458b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.095973449040148,
       "mdd": -49.76528843798681,
@@ -20020,7 +20020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bc211d52c4dde4afe0c9b6e6b4700dcab4efab260fd3940194dcfc0ed16eeb27",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.099998733396315,
       "mdd": -49.870782802417054,
@@ -20120,7 +20120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "07bf7eb973435f760b7f54a97bcdf872c674e6984246dd75f04bdf58e3f21027",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.21517057457456,
       "mdd": -22.26543870871387,
@@ -20220,7 +20220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9bf559dfa951971fb398a4b714351c483f95c01261534af4cda45905c216c19d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.179210119077885,
       "mdd": -17.62650463257205,
@@ -20320,7 +20320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4c27f923ef93ed3114c1c16336c94b723f91333b81654a9ffb15ad24d51df312",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.297640722575917,
       "mdd": -15.899830515790924,
@@ -20420,7 +20420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ad23b73432c808aafbd35b4e90742c2c50d815f111e40125bd766dba95a6c2ad",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.49384295862213,
       "mdd": -31.23282171769016,
@@ -20520,7 +20520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2db038fe7cf82091615db87ce05d0349c998a86edff79f68581585257ca1c076",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.50409356513082,
       "mdd": -25.567920906691622,
@@ -20620,7 +20620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0dae6cdf0694e4d89f7aa9d9f4429b39c872df198baf1d323c1b6ee9eb0757a6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.182910060584515,
       "mdd": -21.8414308679173,
@@ -20720,7 +20720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4d79546644c02fe94abbc9b55f4bd7335a1a933eff9e7e03a9edc1ea3bcbe5f2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.2654826427328,
       "mdd": -49.4338425345361,
@@ -20820,7 +20820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2d226e5591a6a795b6187b1cf379ea4b14bf3c711508b6866bc4c97202072466",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.25683080116186,
       "mdd": -49.69678322352343,
@@ -20920,7 +20920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "27d2f28c16ec106ad11b011cf259acc5becab99e8104c541d3e21b811d2017fe",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.595421490545316,
       "mdd": -49.113332121418466,
@@ -21020,7 +21020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "44c22c88b02e683d0c6cb5cf37a6911481921fc49f99857e381e50a8f7bee616",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.605945819448756,
       "mdd": -48.98212730284144,
@@ -21120,7 +21120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2192a3df84d277157af6fa0aac45da90a8a7142a1504692f8bd29859430a1eb5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.70042353078569,
       "mdd": -53.9024838552681,
@@ -21220,7 +21220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fa0a193035fe2e2c4d1b4846d4c501d5dc43a1c28b0ca0915e4537fb8b66204c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.712915825523936,
       "mdd": -53.7240780851638,
@@ -21320,7 +21320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2c4f2f6716bb4312ef33ebc7462e33d64262a4f6b34187ba696f1aa705541b7c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.81289607070106,
       "mdd": -49.06888129437233,
@@ -21420,7 +21420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5c21998a0b83671af12ce99b8566140e8ab5f74d249724745481eeae060e8774",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.814111684637744,
       "mdd": -49.205448298954366,
@@ -21520,7 +21520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b7a7d38c613da5a790835ebd8de1d10cff2dcfbafc18cb5f4de98a9912e9602a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.952243214484483,
       "mdd": -49.600297901325106,
@@ -21620,7 +21620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "148d8e8d60d615da97a4105be901544f54cb7d4ffd6411af59b23c6766dc0fbc",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.955518643009576,
       "mdd": -49.78922977907671,
@@ -21720,7 +21720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "31ded316439dab791043cb8d444e37c17c2e809d6a454be3835566e185207d99",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.683996126180904,
       "mdd": -48.90408643842419,
@@ -21820,7 +21820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c738a0de75c73bbbb5eb61e99a2f7fb97e723efd59160c8b50186df42f9ffba9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.54538170322744,
       "mdd": -37.18886717761842,
@@ -21920,7 +21920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c12ae6b5e4c7ab241a9fe9f6336cc2e01110687492187149a623a57a483afa2a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.534712346790926,
       "mdd": -37.270731282109125,
@@ -22020,7 +22020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cfeb900aa760eaa6da552e2783ee579141757e879f5a8fca8de8ac86f07959b9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.760792704803023,
       "mdd": -49.54904705515285,
@@ -22120,7 +22120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "93f78501016f9662a3b101ac1d20ea4c54d7385544787a8aca507ded7bcbf175",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.754225878274376,
       "mdd": -49.69017147686448,
@@ -22220,7 +22220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1df94abfda76c5b923937a8d0511b3e23edec35577c7ef43aed866b40ae59606",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.943222727824065,
       "mdd": -23.084045820382336,
@@ -22320,7 +22320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a32e327127c30e012042604aedadcdc914caed56dec9f82acdcf2b3db2fd14dd",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.020599488751607,
       "mdd": -14.794399948053272,
@@ -22420,7 +22420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7a18f756372f760a12fd771451eb511166073aba7e8df4f23ab8428ddf6900be",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.09006619072057,
       "mdd": -17.775874680845593,
@@ -22520,7 +22520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "62d9b74ee8e86ce8c790ab42e4822381a639c58b67fd4bc505fecd73aa3f5629",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.302748633541615,
       "mdd": -50.063149748189616,
@@ -22620,7 +22620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8095ff61788862d74213d4c39865a6d588982f6228b8348dd3a9078d99876b5a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.302490501812386,
       "mdd": -49.94820123628586,
@@ -22720,7 +22720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d7c37bf5307b6ccb2ba9893a709ed45318e68fbe5bef3e0277593cb869ceffb6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.687908419689304,
       "mdd": -49.33609822003765,
@@ -22820,7 +22820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "99c305788ea49f4d16553a7be3eef246c6b5b59b32546da8b163b9ffc3bcd6c8",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.18674202289234,
       "mdd": -21.901035028415738,
@@ -22920,7 +22920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0bca1572c1c5accaf6cbbc55c1e0feb77636089c3d74aa4ab2a635ba9cd6d26a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.566593515112412,
       "mdd": -23.79021952810636,
@@ -23020,7 +23020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "41316ccd31854f081d7783469065d38b5de134c513c6331de74035081dc46739",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.711611565472474,
       "mdd": -49.499442701721144,
@@ -23120,7 +23120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "978c0f792ce0332e75266f0cc95dee9b8bba045a9fcb7f0d9a346a498fbdea1e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.225151405310434,
       "mdd": -21.375059189117884,
@@ -23220,7 +23220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "023942c2892a023c24f0bd2cd17b14b7d88cc72c3dbf97eed6db9d9d7776fc06",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.17550931297772,
       "mdd": -18.345148618094676,
@@ -23320,7 +23320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "09a2f3f6d9b5c3221f1973fd7d7484dcd15cc6d2d59295e982984d5b44fb0895",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.000199362455064,
       "mdd": -15.37820159493033,
@@ -23420,7 +23420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0c46c8fccf079f8a7120390d3f4c70d698172141c963abaced067610dfaafdf0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.292809419206264,
       "mdd": -21.730044984034823,
@@ -23520,7 +23520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7ab456fcb9f21f4d49c2051266ad2c505c1e06fefe6720ebb1df5e1761b183c5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.99102226821468,
       "mdd": -22.34940006691386,
@@ -23620,7 +23620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7a595127bcd828b6fb3f7c4f06bffe5ed24af08720542d4570f71efe14e7ccc4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.152061677030165,
       "mdd": -22.021658145353474,
@@ -23720,7 +23720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "3aec6e4938b7bc162222224ba15a189484a94283d984d0180254e5eb6da66e5e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.44971655162216,
       "mdd": -36.78644901744128,
@@ -23820,7 +23820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "88784e55f9c433d84c2229af2addd21931a7adf4c1ce8d8de8041df8a42673c2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.45359883500973,
       "mdd": -36.571031513793415,
@@ -23920,7 +23920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "71fe0e911ec99a3768d78bef494512acba506d4ab487440a404a9dc71d354858",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.18088142407201,
       "mdd": -24.70716480331866,
@@ -24020,7 +24020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "48c4c42cb21d7461340108a9f43962800a77d4ff7f30e65160d3f95c4465ad15",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.304746729184703,
       "mdd": -17.9547045170785,
@@ -24120,7 +24120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1375c233c213b883b6f48d487003c2441a9724ad8dc63d97ad1f56df78a67eac",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.30732896390906,
       "mdd": -17.897078674239143,
@@ -24220,7 +24220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6a387eb1a0ccc707dcae054df49b3f3ba37bdf58db1e35a6c8a7b75a786f6f2f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.00929937825554,
       "mdd": -22.2291222375424,
@@ -24320,7 +24320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9f15dd42b834051214f3a624df731c7812f6fe55e409e1e8c05b297396e177f8",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.270567282257545,
       "mdd": -21.509784210342385,
@@ -24420,7 +24420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8e6e70d9e1982ec38434e1b0261823955cfdefeb10a6f9c375306519e1257a63",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.274496104657779,
       "mdd": -17.669520673104387,
@@ -24520,7 +24520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "255e011b6f1d1ee179326b1df9435674ad33fdd5b455e7221af5e4a2ea7a94c2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.41094572123689,
       "mdd": -36.16088192955495,
@@ -24620,7 +24620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8e2567114e8fdff52b332f3ac620f096392aab1fc3c0967762f394c00d0664df",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.441915826340406,
       "mdd": -30.011094909358437,
@@ -24720,7 +24720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "848cd5750a35ceb60b4c92bc4b7b5d2f145106478ea95939912549589e4cd89a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.43491214226905,
       "mdd": -36.290687892318644,
@@ -24820,7 +24820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "790b6414be27877566c307f7c23a65b4e43c87f93f09b2e7a3ac7adac65a7106",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.449576515480786,
       "mdd": -29.703647587474613,
@@ -24920,7 +24920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f5b361b3d41b80b70f17f7091ec97b1e01cabc9f2bd8214b62f64aa66fe2a025",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.35296950551419,
       "mdd": -37.37928824392044,
@@ -25020,7 +25020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1c8c4bcb50e3a374ff838a1ad823ee49d90cead4d53175b059d4958fb782bc1e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.35305843532674,
       "mdd": -37.44003215131192,
@@ -25120,7 +25120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8994cff75053728fa4bb7cd0c589afc1bcb176965822d931bc5f4b4a0e767385",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.32276813266712,
       "mdd": -53.796363046291276,
@@ -25220,7 +25220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d7fa6299d3ffd0f6268aaa8fb5044278184fe9531155732b0168da2485319996",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.387690661379395,
       "mdd": -53.96727965782515,
@@ -25320,7 +25320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4bf5e06f41c3a63fcde9aadc96ed446fcbb3e9192d3c742bf2d123d0551a4837",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.302945767697224,
       "mdd": -54.17851483961397,
@@ -25420,7 +25420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d8db4dc966d24749eeb1ad44b836c29a77efb94d9271e5b2b7013156d3da9035",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.33621182094439,
       "mdd": -54.33388351654269,
@@ -25520,7 +25520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "92e75f6f0d59e251542f046882791a3dc60f376788c76da2c94df214450671f3",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.051224519961167,
       "mdd": -48.69754469442129,
@@ -25620,7 +25620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8bc9591b98693413db36025f09eceb43f27d99d783c77ab9515373f19e7741cf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.07370544872453,
       "mdd": -48.92336444799697,
@@ -25720,7 +25720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "46369026409b0d450d3f9f190d610e2010a86cf6f35189c504425ca3d6714eea",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.277203717539715,
       "mdd": -17.632827362519343,
@@ -25820,7 +25820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "464ceee4e5d7d9663844ecca9e3a46293e6c389a14d5abe756b6e4dd18058f4e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.364957461392862,
       "mdd": -31.453922472428474,
@@ -25863,45 +25863,45 @@
     "name": "博时标普石油天然气勘探及生产精选行业指数发起(QDII)C人民币",
     "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018853.html",
     "feeSource": "https://fundf10.eastmoney.com/jjfl_018853.html",
-    "asof": "2026-12-22",
+    "asof": "2026-12-23",
     "first": "2023-09-05",
-    "rows": 781,
-    "metricRows": 781,
+    "rows": 782,
+    "metricRows": 782,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      24.588161892089833,
-      19.32961793756578,
-      9.099542727952969,
+      23.414416575421626,
+      18.3478862545299,
+      9.025542473139314,
       null,
       null
     ],
-    "mdd5": -31.922196796338675,
-    "vol5": 27.035934924908595,
+    "mdd5": -31.915257846975685,
+    "vol5": 26.965771072992666,
     "returnPeriods": [
       {
         "years": 1,
-        "start": "2025-12-22",
-        "end": "2026-12-22"
+        "start": "2025-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 2,
-        "start": "2024-12-20",
-        "end": "2026-12-22"
+        "start": "2024-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 3,
         "start": "2023-12-22",
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 5,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 10,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       }
     ],
     "fees": [
@@ -25911,52 +25911,52 @@
     ],
     "checkedAt": "2026-10-01T14:08:14.152693+00:00",
     "navObservation": {
-      "nav": 1.0207,
-      "navdate": "2026-12-22",
-      "dz": 1.92
+      "nav": 1.0194,
+      "navdate": "2026-12-23",
+      "dz": -0.13
     },
     "navSyncStatus": "matched_return_endpoint",
     "comparisonStatus": "initial_full_history",
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8e514cbcac20eb1f6cc0248e8c216fdb80fc6f5ca2df5c8bae45b3f92f4942bf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 27.39386865545922,
-      "mdd": -31.922196796338675,
+      "vol": 27.376136506764265,
+      "mdd": -31.915257846975685,
       "start": "2023-12-22",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 3,
-      "observations": 728,
+      "observations": 729,
       "annualization": 250,
       "partial": false,
-      "actualYears": 3.0007460796594043,
+      "actualYears": 3.0034839866663927,
       "status": "available",
       "reason": null,
       "windowStart": "2023-12-22",
       "windowPartial": false,
-      "windowYears": 3.0007460796594043,
+      "windowYears": 3.0034839866663927,
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 27.035934924908595,
-      "mdd": -31.922196796338675,
+      "vol": 26.965771072992666,
+      "mdd": -31.915257846975685,
       "start": "2023-09-05",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 5,
-      "observations": 781,
+      "observations": 782,
       "annualization": 250,
       "partial": true,
-      "actualYears": 3.2964400364141633,
+      "actualYears": 3.2991779434211517,
       "status": "available",
       "reason": null,
       "windowStart": "2023-09-05",
       "windowPartial": true,
-      "windowYears": 3.2964400364141633,
+      "windowYears": 3.2991779434211517,
       "requiredObservations": 659
     },
-    "historyUrl": "data/portfolio/fund/018853-c067ed080dac7a16.json",
-    "historySha256": "c067ed080dac7a168dfb9ecc8e9b581de6043129bec69dacdc93081f907791dc"
+    "historyUrl": "data/portfolio/fund/018853-3e58dfe75c3c7b75.json",
+    "historySha256": "3e58dfe75c3c7b75c37336421fddb7208c137f1c08c99036f859b1c51bcd8bb0"
   },
   {
     "code": "019102",
@@ -26020,7 +26020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ae02d2acc4d29ff85ee229f925ab487d320e5d721231c540179dad6464674183",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.87391598191109,
       "mdd": -29.181046250670306,
@@ -26120,7 +26120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "831ecb97bc5f119f78ff4cbedace543055c15c277ee144c89eedb4ee445d8457",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.90482203189232,
       "mdd": -21.920747112390572,
@@ -26220,7 +26220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "60148b61dc5f3d81d628e0a87ddb89e08e2083399236ba4bd90671e4d875e1c4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.87150259665047,
       "mdd": -29.357728028210484,
@@ -26320,7 +26320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7b6d2a9940fbbdabbe47a017cb5b8877f1bf7e1c6594eaba4cedc7bbb551b86a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.178855741098122,
       "mdd": -24.64588863061512,
@@ -26420,7 +26420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8559f1fb1a6528119d1974cc32a41ddb17cd51cb84c4e457ac2569c0d92af091",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 14.9484465118323,
       "mdd": -17.43967183914882,
@@ -26520,7 +26520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5da7ec02c789bb2d32eb16ace384b9c50f195c759e85a2753cc9129ee9ca5401",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.3531344435041,
       "mdd": -45.72485625940244,
@@ -26620,7 +26620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9c2327f211a7328615295a2178756f418f477db51698cfed6a2d1e4eeda55c5d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.904953343656913,
       "mdd": -21.46496916154944,
@@ -26720,7 +26720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4ce50f28440c952c400d659bf429ac4a52fc27efa921933f0f3813922e338d12",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.805988516564454,
       "mdd": -21.03494600497109,
@@ -26820,7 +26820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "47a1164a9cc73a249429fbcf0a3369839c91b0da4f495245c7d3369408b5defb",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 39.35233701038056,
       "mdd": -45.80098363805946,
@@ -26863,45 +26863,45 @@
     "name": "摩根富时发达市场REITs指数(QDII)人民币C",
     "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019495.html",
     "feeSource": "https://fundf10.eastmoney.com/jjfl_019495.html",
-    "asof": "2026-12-22",
+    "asof": "2026-12-23",
     "first": "2023-09-15",
-    "rows": 784,
-    "metricRows": 784,
+    "rows": 785,
+    "metricRows": 785,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      7.068596189445664,
-      10.9809492358528,
-      16.046866352006028,
+      7.73719563136237,
+      11.185371594976923,
+      18.09568176107781,
       null,
       null
     ],
-    "mdd5": -15.817271418038459,
-    "vol5": 13.7405105831341,
+    "mdd5": -15.491131583674989,
+    "vol5": 13.729048087026877,
     "returnPeriods": [
       {
         "years": 1,
-        "start": "2025-12-22",
-        "end": "2026-12-22"
+        "start": "2025-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 2,
-        "start": "2024-12-20",
-        "end": "2026-12-22"
+        "start": "2024-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 3,
         "start": "2023-12-22",
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 5,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 10,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       }
     ],
     "fees": [
@@ -26911,52 +26911,52 @@
     ],
     "checkedAt": "2026-10-01T14:08:18.780161+00:00",
     "navObservation": {
-      "nav": 1.4823,
-      "navdate": "2026-12-22",
-      "dz": 0.59
+      "nav": 1.4964,
+      "navdate": "2026-12-23",
+      "dz": 0.95
     },
     "navSyncStatus": "matched_return_endpoint",
     "comparisonStatus": "initial_full_history",
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "127cb10d2b6e857fdabfed871637121ba1fd7efc76835d03ee231f882029a5b9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 13.12109912729897,
-      "mdd": -15.817271418038459,
+      "vol": 13.10915648905287,
+      "mdd": -15.491131583674989,
       "start": "2023-12-22",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 3,
-      "observations": 720,
+      "observations": 721,
       "annualization": 250,
       "partial": false,
-      "actualYears": 3.0007460796594043,
+      "actualYears": 3.0034839866663927,
       "status": "available",
       "reason": null,
       "windowStart": "2023-12-22",
       "windowPartial": false,
-      "windowYears": 3.0007460796594043,
+      "windowYears": 3.0034839866663927,
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 13.7405105831341,
-      "mdd": -15.817271418038459,
+      "vol": 13.729048087026877,
+      "mdd": -15.491131583674989,
       "start": "2023-09-15",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 5,
-      "observations": 784,
+      "observations": 785,
       "annualization": 250,
       "partial": true,
-      "actualYears": 3.269060966344278,
+      "actualYears": 3.2717988733512664,
       "status": "available",
       "reason": null,
       "windowStart": "2023-09-15",
       "windowPartial": true,
-      "windowYears": 3.269060966344278,
-      "requiredObservations": 653
+      "windowYears": 3.2717988733512664,
+      "requiredObservations": 654
     },
-    "historyUrl": "data/portfolio/fund/019495-dfc2a86eb6c95b49.json",
-    "historySha256": "dfc2a86eb6c95b49de15dbd20407ea41860b8845ca3f4da9596da969a5980a34"
+    "historyUrl": "data/portfolio/fund/019495-c89d97a4d5e23a29.json",
+    "historySha256": "c89d97a4d5e23a29b0c2ce0643bb3fa715fb7aed43706f39eed5caf2d5b88dcb"
   },
   {
     "code": "019525",
@@ -27020,7 +27020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5f1d912aa814acbe4bbfe5d0c42c30759c444981ece3cdaa70ac661e4a6e70a9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.945314741241873,
       "mdd": -23.346381355277313,
@@ -27120,7 +27120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d1564a473170b21e0c7e3a6f569a4185df5ad1b4ee49be99cbcb5769efef34cc",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.76893314582356,
       "mdd": -21.821917463871664,
@@ -27220,7 +27220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f5ff368dad7b861c289a90a87cf7c4580d3eeeae54cb3aa88c9f278d0b9b6e56",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.39200825619388,
       "mdd": -36.36568056058034,
@@ -27320,7 +27320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "172ceacf4c008258cfb1c48cdad21c43c896e1cd38e3c90b80a71e012500d720",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 35.39391070997825,
       "mdd": -36.47464578990694,
@@ -27420,7 +27420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "838e4e9639a087610f8812897558564e42e71ac550f14b69007e975b118959da",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.655900379741404,
       "mdd": -21.33814139517317,
@@ -27520,7 +27520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0dee573f67304e4d84a958b3568560c46ee7e558293591e3c1380014f4afff21",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.561147906930586,
       "mdd": -53.08727515938989,
@@ -27563,45 +27563,45 @@
     "name": "宝盈纳斯达克100指数发起(QDII)C人民币",
     "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019737.html",
     "feeSource": "https://fundf10.eastmoney.com/jjfl_019737.html",
-    "asof": "2026-12-22",
+    "asof": "2026-12-23",
     "first": "2024-03-22",
-    "rows": 656,
-    "metricRows": 656,
+    "rows": 657,
+    "metricRows": 657,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      2.0850088580338433,
-      18.483359126163368,
+      2.8814196222504584,
+      18.796990102694224,
       null,
       null,
       null
     ],
-    "mdd5": -21.411354002161087,
-    "vol5": 21.765035578319935,
+    "mdd5": -21.401950143635418,
+    "vol5": 21.65254108676707,
     "returnPeriods": [
       {
         "years": 1,
-        "start": "2025-12-22",
-        "end": "2026-12-22"
+        "start": "2025-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 2,
-        "start": "2024-12-20",
-        "end": "2026-12-22"
+        "start": "2024-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 3,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 5,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 10,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       }
     ],
     "fees": [
@@ -27611,52 +27611,52 @@
     ],
     "checkedAt": "2026-10-01T14:08:21.887041+00:00",
     "navObservation": {
-      "nav": 1.3747,
-      "navdate": "2026-12-22",
-      "dz": -1.28
+      "nav": 1.3909,
+      "navdate": "2026-12-23",
+      "dz": 1.18
     },
     "navSyncStatus": "matched_return_endpoint",
     "comparisonStatus": "initial_full_history",
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2ff515024bc23842aeac4018a32d67f3a473a4d66ecfa67e9a1b6e593d23d28f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 21.765035578319935,
-      "mdd": -21.411354002161087,
+      "vol": 21.65254108676707,
+      "mdd": -21.401950143635418,
       "start": "2024-03-22",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 3,
-      "observations": 656,
+      "observations": 657,
       "annualization": 250,
       "partial": true,
-      "actualYears": 2.7515965420234503,
+      "actualYears": 2.7543344490304387,
       "status": "available",
       "reason": null,
       "windowStart": "2024-03-22",
       "windowPartial": true,
-      "windowYears": 2.7515965420234503,
+      "windowYears": 2.7543344490304387,
       "requiredObservations": 550
     },
     "risk5Period": {
-      "vol": 21.765035578319935,
-      "mdd": -21.411354002161087,
+      "vol": 21.65254108676707,
+      "mdd": -21.401950143635418,
       "start": "2024-03-22",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 5,
-      "observations": 656,
+      "observations": 657,
       "annualization": 250,
       "partial": true,
-      "actualYears": 2.7515965420234503,
+      "actualYears": 2.7543344490304387,
       "status": "available",
       "reason": null,
       "windowStart": "2024-03-22",
       "windowPartial": true,
-      "windowYears": 2.7515965420234503,
+      "windowYears": 2.7543344490304387,
       "requiredObservations": 550
     },
-    "historyUrl": "data/portfolio/fund/019737-fa705044192bbc83.json",
-    "historySha256": "fa705044192bbc83eed2775ab6232d6033df675bd94cbfd7abd1b4d2eddc9009"
+    "historyUrl": "data/portfolio/fund/019737-2dd4d9591c20a5cf.json",
+    "historySha256": "2dd4d9591c20a5cfb62cf1f8e3ce7862c8c6fb6a14f1b74be999ee385efe6128"
   },
   {
     "code": "019937",
@@ -27720,7 +27720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8616f526030f0bc0d35daa69c5ee5d8de4fd91c4e9a338e24b164ec96bfad8af",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.557192737354235,
       "mdd": -53.14826154686594,
@@ -27820,7 +27820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4441f3666fa35a3a784ee7e91b99aad3f1a1ca306461fada4a0953bcd312d7a2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.333850418046577,
       "mdd": -34.381613368397815,
@@ -27920,7 +27920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b3d4b98766a08a8cb6ff5ba70b456647d12e54365226224bbb1eb8ee701642b9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.345286312932746,
       "mdd": -34.571326743018325,
@@ -28020,7 +28020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fccd941096e3f6519763d378ac54152076f8e1af464e4a98d034054da6035728",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.188889877136265,
       "mdd": -13.014620634540396,
@@ -28120,7 +28120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "789e658ec1c3d1b5230d9eb6a94bd6ec2dfd27cd91ea28fb9f222eba8d98043f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.18533844966639,
       "mdd": -13.032063445466523,
@@ -28220,7 +28220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c709eabe48c6bbe42c08820d0727d72ac379300363bb53e00daa06003096739e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.33931680851696,
       "mdd": -35.839872851892316,
@@ -28320,7 +28320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ab860f58b4dcd1da330a31a862a821824979f265240b7531cad5000a72b0073c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.546394869501317,
       "mdd": -21.15701308556379,
@@ -28420,7 +28420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4de25b3f3789542e56d9a413f7180fccbd8828e8eedf745f02395d2d1de8248e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.531756424241145,
       "mdd": -29.4622729554881,
@@ -28520,7 +28520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c8f80bcf854cff9913365fc53f2aee43941a8fc9655a56961851738b3dfed7e7",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.304507017829046,
       "mdd": -35.90058806150771,
@@ -28620,7 +28620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "209112aa4277dd929f3e2fccdd3b23ace8847301ffde38030f9eb97ed876af34",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.545132746016886,
       "mdd": -21.236389550250003,
@@ -28720,7 +28720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "849793085c6b41165232b9a3dc216a9bf54430b6a85f887e98e5d21a58f5ca01",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.533401218814245,
       "mdd": -29.68819730175526,
@@ -28820,7 +28820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fd7791eec8675180acfb884b253a4a458564ed789985e9fe83e54870bee4a6f0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.277425246089702,
       "mdd": -49.27390808921566,
@@ -28920,7 +28920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "43436e1b243179324a916bc7f601ea1dadda972c67f1e419a15c76acc7957d2d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.847873207241303,
       "mdd": -12.557367518586915,
@@ -29020,7 +29020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "32694cbbc0ff73c7331e92a7f61d666a1a82995ba10d216cc230abbf2cb94131",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.24093459272608,
       "mdd": -49.221816501756244,
@@ -29120,7 +29120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0c9c67fa54be8b57dc6e5322c574333538341e90b4ded0548fa1480f06db435c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.75227323958708,
       "mdd": -21.665742361752795,
@@ -29220,7 +29220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "06d42b7374282b93ba86df5fee2f822ce4399a0c30fec3a00b859254f65128fa",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.853939449387322,
       "mdd": -12.567139303960728,
@@ -29320,7 +29320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "3b9ad0534cf4345985e68b29a27121bdd0c447e8e1b1f3ffb4325017f840419a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.24349113066229,
       "mdd": -36.1636085965194,
@@ -29420,7 +29420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bf34235510aed4d524802b4d83fe52b23608792ef9b6409514844b40d97fdc53",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.33002809711914,
       "mdd": -19.191133798561733,
@@ -29463,45 +29463,45 @@
     "name": "南方亚太精选ETF联接(QDII)C",
     "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021190.html",
     "feeSource": "https://fundf10.eastmoney.com/jjfl_021190.html",
-    "asof": "2026-12-22",
+    "asof": "2026-12-23",
     "first": "2024-05-21",
-    "rows": 613,
-    "metricRows": 613,
+    "rows": 614,
+    "metricRows": 614,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      3.2742605457818597,
-      27.770271120672184,
+      2.0174812312080626,
+      25.42868427333371,
       null,
       null,
       null
     ],
-    "mdd5": -19.24309878900545,
-    "vol5": 21.339379791666524,
+    "mdd5": -19.23074443014968,
+    "vol5": 21.324551944139593,
     "returnPeriods": [
       {
         "years": 1,
-        "start": "2025-12-22",
-        "end": "2026-12-22"
+        "start": "2025-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 2,
-        "start": "2024-12-20",
-        "end": "2026-12-22"
+        "start": "2024-12-23",
+        "end": "2026-12-23"
       },
       {
         "years": 3,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 5,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       },
       {
         "years": 10,
         "start": null,
-        "end": "2026-12-22"
+        "end": "2026-12-23"
       }
     ],
     "fees": [
@@ -29511,52 +29511,52 @@
     ],
     "checkedAt": "2026-10-01T14:08:28.232659+00:00",
     "navObservation": {
-      "nav": 1.2622,
-      "navdate": "2026-12-22",
-      "dz": -1.05
+      "nav": 1.2548,
+      "navdate": "2026-12-23",
+      "dz": -0.59
     },
     "navSyncStatus": "matched_return_endpoint",
     "comparisonStatus": "initial_full_history",
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a6e1f915d8c1485fd728072b4996114e22e1c94e9cec293517c0fa3e0ee124bf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 21.339379791666524,
-      "mdd": -19.24309878900545,
+      "vol": 21.324551944139593,
+      "mdd": -19.23074443014968,
       "start": "2024-05-21",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 3,
-      "observations": 613,
+      "observations": 614,
       "annualization": 250,
       "partial": true,
-      "actualYears": 2.5873221216041395,
+      "actualYears": 2.5900600286111284,
       "status": "available",
       "reason": null,
       "windowStart": "2024-05-21",
       "windowPartial": true,
-      "windowYears": 2.5873221216041395,
-      "requiredObservations": 517
+      "windowYears": 2.5900600286111284,
+      "requiredObservations": 518
     },
     "risk5Period": {
-      "vol": 21.339379791666524,
-      "mdd": -19.24309878900545,
+      "vol": 21.324551944139593,
+      "mdd": -19.23074443014968,
       "start": "2024-05-21",
-      "end": "2026-12-22",
+      "end": "2026-12-23",
       "years": 5,
-      "observations": 613,
+      "observations": 614,
       "annualization": 250,
       "partial": true,
-      "actualYears": 2.5873221216041395,
+      "actualYears": 2.5900600286111284,
       "status": "available",
       "reason": null,
       "windowStart": "2024-05-21",
       "windowPartial": true,
-      "windowYears": 2.5873221216041395,
-      "requiredObservations": 517
+      "windowYears": 2.5900600286111284,
+      "requiredObservations": 518
     },
-    "historyUrl": "data/portfolio/fund/021190-c26cec0c15b21931.json",
-    "historySha256": "c26cec0c15b219314abbe0a3ea5e4fad25a8492ae1f260d765e36e21008e0891"
+    "historyUrl": "data/portfolio/fund/021190-0e2472a45889413d.json",
+    "historySha256": "0e2472a45889413dc7644a1799f1eaa67fe5e5001ff1548f3e1120c71938f3bc"
   },
   {
     "code": "021539",
@@ -29620,7 +29620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "35b9456c265ae6628c889828e73f9bd305eafe274cdb5ba8089fc0bc6086bd07",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.418996492460547,
       "mdd": -16.902100930800867,
@@ -29720,7 +29720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b8e383a85c4e8b237d55be16cce89132f99da7699c55e0c8b6984dd6a65f475a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.427386492802048,
       "mdd": -17.085249017208028,
@@ -29820,7 +29820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "afd815390cee7601c31c0365f714651d577fd993bb08f9aa53296b435b190d16",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.299379023101537,
       "mdd": -17.90057988158952,
@@ -29920,7 +29920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bfe88b977ecc61133a6c59e2357510843a360270b799a987c2d4c1b7739614ed",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.223742723637987,
       "mdd": -17.841035316307106,
@@ -30020,7 +30020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fdfafdf3ca8860308eb97e2f67f88d6c8a1842e4141eb52354c1e4c0cd9c7c16",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.579244596218473,
       "mdd": -46.25642632895184,
@@ -30120,7 +30120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fa956cc0c0a0f91e8c7ac8510922229673da0603d76de2857ba324e94cc6fed4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.575885789781932,
       "mdd": -46.459198506401464,
@@ -30220,7 +30220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b4390551ba6f0393fec0cb9565555453c2c9f6add98b188e4cd8c1838820793f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.61187878304298,
       "mdd": -35.60276155071694,
@@ -30320,7 +30320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "95f52a582571c57cdc35c12096c84cfe5fad4c9f75218cac9008955d7fbcd08e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.582013072185184,
       "mdd": -35.72053814397641,
@@ -30420,7 +30420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fbc04229798478d6aaffc2f5838080dd40b23d66489d0a71ece6fd684e96955f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.103518027179213,
       "mdd": -22.562779538681323,
@@ -30520,7 +30520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4a11f805c8782d795bd595f229a17e6bf85bd604145a0d21703c5130e37facef",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.114682856726407,
       "mdd": -21.78781595713588,
@@ -30620,7 +30620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f72f2f60b8d66f90e51a4a51cda886ff248efd9089dd9ea4218ec1004d9aaf9e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.399789179870112,
       "mdd": -21.934829000929025,
@@ -30720,7 +30720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d941a330fb63c62dee3629b72ec823647eb0612fc4a6f2118a2bdef49e977dda",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.309789289829194,
       "mdd": -49.81444007195051,
@@ -30820,7 +30820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bba12301686335f2a98d153386a4f31549536d5e334eb3e83da0049212da04bb",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.85814401413029,
       "mdd": -47.001498323934285,
@@ -30920,7 +30920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "53ab2f4f1d5f935d2e34f96893b4df0a261f42a5e7148078fa2a9deeb7ce397f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.854046513693444,
       "mdd": -47.143653377853546,
@@ -31020,7 +31020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "10044e653fb9c4403b5718e0207eaac0c00e987c5b58a32964aee133f5adf397",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.414837867116878,
       "mdd": -16.21744564852601,
@@ -31120,7 +31120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "3996493b9e71113cae9102d55e4689a3def549e558c0925e8923e576f05c7ff8",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.60169497233558,
       "mdd": -21.64061921758159,
@@ -31220,7 +31220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "788d16fb097ab5ee0e7f92d10aae7667f01ae965fd8f9b80fd3121cbbb15071f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.413997492375467,
       "mdd": -16.116542426022164,
@@ -31320,7 +31320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4d1e8d5fd096af4edb03700c813b3ba0640d482170fdeaf12cabb72220186473",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.249496798658555,
       "mdd": -49.94746960733174,
@@ -31420,7 +31420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "39541be2ed9d81ad4abef002be4b1ff3a74ea0482da80f1c33754fa917e3eae2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.601612977935652,
       "mdd": -23.21545752810866,
@@ -31520,7 +31520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "db59c3080d0f4f2086a8992d30a227a4dbd62c31dd96bd40256947ffb569c5e4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.209998041418807,
       "mdd": -49.374474325751535,
@@ -31620,7 +31620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c5cf9e700fd5e471bdc9ec87d7df5648d55888568d6318841afd14f4a89a4463",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.343079196130812,
       "mdd": -49.27757229167297,
@@ -31720,7 +31720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ba9c184d9673cfd4cf9cbc37d6a3d67f95c50a46da3a2ee8ee95f4d67d970a49",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 43.68957781513772,
       "mdd": -45.76309894699511,
@@ -31820,7 +31820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "08fd8969beef863d72877af2aad65dfcdf2f65193179b0c34cbad3e3165974ee",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.338249844047272,
       "mdd": -49.14831558072562,
@@ -31920,7 +31920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1841e4bf5e2706ec87de61dde3127e2d0a5264b20a82ced4ecf15a3475668639",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.01221336257024,
       "mdd": -16.247192751490747,
@@ -32020,7 +32020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "16719a01834cbc3dc4f2daa64855632f0e0ef1ab2a03899e6b45338bf1470e18",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.012293669153728,
       "mdd": -16.124294658730776,
@@ -32120,7 +32120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "38f386a5abb95971980f0b6604ceb3e111493594c6123d575b8cedc2808550d5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 18.84436417568718,
       "mdd": -30.07746416169531,
@@ -32220,7 +32220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bb817857936138def7aa09be2991ef4022420ef6e2becc6fbc66ba07bcfc0877",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.609861368744907,
       "mdd": -11.498371335576007,
@@ -32320,7 +32320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7f35329262844bf69bd18e0db753e100315eba1493fb61a695cabef260f3799d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 18.834336206728917,
       "mdd": -29.74030594094629,
@@ -32420,7 +32420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "92ccca5ba3af48d99194739a44ec1495c7ec0f21bc2fd1c254e3468fa8a91263",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.945301650425385,
       "mdd": -21.194640183783655,
@@ -32520,7 +32520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5b2f4b5efc972ad7a586cbfc2485e30738bf6646dceb4f26e099f9bdecd241ea",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.336620297418865,
       "mdd": -49.72213105657275,
@@ -32620,7 +32620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e2c059a25629c9c5a07ec71f246f30acb31d7f0fe6646fbcd2dd1e4eddeda109",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.49414281084052,
       "mdd": -53.83530070365825,
@@ -32720,7 +32720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8ec376302521a52287be35067fa97bc3519efa597d60969b2c3e336cdf2b018d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.932525545665317,
       "mdd": -36.324431912423286,
@@ -32820,7 +32820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d37c0eae3999520cc8059d02d82e1cd9a7ea6481f26159244b349a75c94ec120",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.933721650130234,
       "mdd": -36.22647765895714,
@@ -32920,7 +32920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0cc7ad0267fc2c2b3272d3f6822a6f3c3bba1a92bccba0b301b085603b882935",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.68517199107526,
       "mdd": -48.656042792068234,
@@ -33020,7 +33020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "25654018f18fa392476dc0ac5c784eb87b8063c678c0bb26fc9a4106b8cad65b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.6882647067094,
       "mdd": -48.78857662284446,
@@ -33120,7 +33120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e96732ec253f36ccac3f6524d2f9f731e230a4acb230ef9dea5a53e7696b1bb2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.64614637338028,
       "mdd": -48.705200866356556,
@@ -33220,7 +33220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0e017c641f744a20398fa87d268ac2d62440364d527ceea6a8c2399052248dd4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.652955930691128,
       "mdd": -48.841671744562774,
@@ -33320,7 +33320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7f65aed5ab7c3d83df3edde55971ce902e2993aafa44579f6e0dd7e14cd59691",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.338835323541726,
       "mdd": -18.42164152649971,
@@ -33420,7 +33420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "629a192fe332a9683f0ae5fafa04e72ab63d2d45fcb510b81d6fbacfc5026d21",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.46066703591796,
       "mdd": -28.364565587734237,
@@ -33520,7 +33520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "d59186840d607b9cdb7dbff72c0ffd482be49688f26db5970277a01291670d14",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.46272275058734,
       "mdd": -28.082126975115905,
@@ -33620,7 +33620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "574e2abfaf3976377c51bf17b35142e2514ac49139fea6cff2d14ba10c00dc84",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.750293770921463,
       "mdd": -30.760766043298826,
@@ -33720,7 +33720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1b693efde6dbd037cc191d84d0a52fb5146883912bc2940f7014d096b05f1216",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.082121121403986,
       "mdd": -32.926240562829264,
@@ -33820,7 +33820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cbeb714d7dbc1a7338d5ee5553a9f4d0acc26941e36a9638f5857f0542bed547",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.058530060918983,
       "mdd": -38.607978557728764,
@@ -33920,7 +33920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b4d52d532aaa8d02ede64c8242c025428b1ec560060d6786d7d1177b927e795b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.044612567653452,
       "mdd": -38.49960078656955,
@@ -34020,7 +34020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a6841e4429dcc898312f8f012fb4d35dd551c18034b44a4f8d23f4a2f80afe63",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 26.60781850267082,
       "mdd": -31.253896732551535,
@@ -34120,7 +34120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "744ef616708aa8a6204c75b222b2782ac68cadc0e6e656dfc6c116f6e2573eba",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.083801489459724,
       "mdd": -32.988393472862164,
@@ -34220,7 +34220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4ae6e88c762c0bcf3bde5cba61d30f4dbf9f58dfea8ebc0234554dac0774973c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 26.625370268153524,
       "mdd": -31.318118839750262,
@@ -34320,7 +34320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "653f96aa2df74658d9a618b40f68e2b0b69a00765e77ee30bd231aefd64ec9b4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.73133377936133,
       "mdd": -31.063021399867242,
@@ -34420,7 +34420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0707f17d00fa16e267d732fc70e3a7cf32746dce4fc65e1825eb84c9dd61c585",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.738649272563876,
       "mdd": -31.108194818552594,
@@ -34469,14 +34469,14 @@
     "metricRows": 3413,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -16.289116073464726,
-      1.1436065386414285,
-      36.841350022867815,
-      6.725508324060581,
-      -3.9125523420521113
+      -16.309788234510293,
+      1.0601184018719012,
+      36.71995192073232,
+      6.697043648340983,
+      2.0736845680224825
     ],
-    "mdd5": -34.07126291376766,
-    "vol5": 25.101817988373842,
+    "mdd5": -34.04112871686237,
+    "vol5": 25.102823586113214,
     "returnPeriods": [
       {
         "years": 1,
@@ -34520,10 +34520,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ac15522ce7ca5dc4048be787ca66daeb3220d4f7506785c388642bf611c31cf9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 22.225435295141484,
-      "mdd": -26.00386163843329,
+      "vol": 22.226366419099875,
+      "mdd": -26.047145713601715,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -34539,8 +34539,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 25.101817988373842,
-      "mdd": -34.07126291376766,
+      "vol": 25.102823586113214,
+      "mdd": -34.04112871686237,
       "start": "2021-12-24",
       "end": "2026-12-24",
       "years": 5,
@@ -34555,8 +34555,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/110031-a6aa3fcf7a6637c1.json",
-    "historySha256": "a6aa3fcf7a6637c1bcd769c29dbb0a7a4e84c66a2292e2243c20aba6e9193aab"
+    "historyUrl": "data/portfolio/fund/110031-a417c1483ce21985.json",
+    "historySha256": "a417c1483ce21985d77f5fde65e5faa431055dcf40dbcc30169c0ce3c9c22119"
   },
   {
     "code": "118002",
@@ -34620,7 +34620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fd73ce6fdbd3c7cb72e07ee6c9dbf7fba707d9cc0b0f7ebc890e99afe792d6af",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.187512976189417,
       "mdd": -24.558135973995267,
@@ -34720,7 +34720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f0b04880769b989e87ed8443dccdac9389736444140456699f9ddc31136b4bdd",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.02235796109477,
       "mdd": -23.554552077344216,
@@ -34820,7 +34820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "141de076dcd5054439613cbd76104943018ce3ba39ba01139a5f0a85a3c2b687",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.52006774631047,
       "mdd": -34.52228907740008,
@@ -34920,7 +34920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2020179ddad2bfa596ab21c0b9c1385f24eb60af29fc11abf2a3db54aff8738f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.9851528536904,
       "mdd": -55.31470496762081,
@@ -35020,7 +35020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "98c217a4d8ffb42f37f8365ab825372d2666b3122676f1bf695beb0c898e7e29",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 33.49730953669956,
       "mdd": -38.30212583039967,
@@ -35120,7 +35120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "91787578fb65736a9ca95b495675d9f15b822b321c59136dcdd4bf3d169f0c0d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.0291159172056,
       "mdd": -23.336745711455155,
@@ -35220,7 +35220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "014e6c86b1513080bca8f88e74d1a1b84cac15cf2748ffac0378a34196cd9446",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.96734414110859,
       "mdd": -32.92652307929076,
@@ -35269,14 +35269,14 @@
     "metricRows": 760,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      24.44130318725999,
-      23.106513789944128,
-      13.86970839396444,
+      24.392226583711828,
+      23.109800081317445,
+      13.844399519624218,
       null,
       null
     ],
-    "mdd5": -34.67377552864631,
-    "vol5": 29.097122977968787,
+    "mdd5": -34.66145628427656,
+    "vol5": 29.013564076040037,
     "returnPeriods": [
       {
         "years": 1,
@@ -35320,10 +35320,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4dd77c148d5f111cc369c95df7b6ca931ea930544838cffb2c731f9bb4793722",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 29.26873995372946,
-      "mdd": -34.67377552864631,
+      "vol": 29.27072699365932,
+      "mdd": -34.66145628427656,
       "start": "2023-12-22",
       "end": "2026-12-23",
       "years": 3,
@@ -35339,8 +35339,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 29.097122977968787,
-      "mdd": -34.67377552864631,
+      "vol": 29.013564076040037,
+      "mdd": -34.66145628427656,
       "start": "2023-11-01",
       "end": "2026-12-23",
       "years": 5,
@@ -35355,8 +35355,8 @@
       "windowYears": 3.1431172440228066,
       "requiredObservations": 628
     },
-    "historyUrl": "data/portfolio/fund/159518-f047a14dd3eafbbf.json",
-    "historySha256": "f047a14dd3eafbbfe8a0afb1273f5e2a52e502b0b7a149289e3a838242bac8ea"
+    "historyUrl": "data/portfolio/fund/159518-92acb47435728991.json",
+    "historySha256": "92acb474357289916dfa18b50dea6f378b8d87d62ebde8fd6b24526683a74454"
   },
   {
     "code": "159519",
@@ -35369,14 +35369,14 @@
     "metricRows": 809,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      1.4861421579349665,
-      29.909289453560127,
-      80.95772905011533,
+      1.4717613919962957,
+      29.99012607130782,
+      81.03727600711149,
       null,
       null
     ],
-    "mdd5": -13.385043754972159,
-    "vol5": 17.282180548061234,
+    "mdd5": -13.370141808940883,
+    "vol5": 17.262276312651938,
     "returnPeriods": [
       {
         "years": 1,
@@ -35420,10 +35420,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "3ebf6833ab8ccd1126a807e88f7f096ea34d634942f09aa07a327c37a354e72e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 17.31670966673829,
-      "mdd": -13.385043754972159,
+      "vol": 17.31530551201353,
+      "mdd": -13.370141808940883,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -35439,8 +35439,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 17.282180548061234,
-      "mdd": -13.385043754972159,
+      "vol": 17.262276312651938,
+      "mdd": -13.370141808940883,
       "start": "2023-08-23",
       "end": "2026-12-24",
       "years": 5,
@@ -35455,8 +35455,8 @@
       "windowYears": 3.337508641518991,
       "requiredObservations": 667
     },
-    "historyUrl": "data/portfolio/fund/159519-c86d130d645c9fe4.json",
-    "historySha256": "c86d130d645c9fe47c033e527a4332a829ceedb75c296def07f829df8f0c0c45"
+    "historyUrl": "data/portfolio/fund/159519-f43199e31b8f2b5f.json",
+    "historySha256": "f43199e31b8f2b5f84614f497fd5e31f1c12733d9ccd01e430ad4b3a6b9b5058"
   },
   {
     "code": "159529",
@@ -35469,14 +35469,14 @@
     "metricRows": 703,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      0.2854793118361121,
-      3.0212484279033447,
+      0.28406531534539425,
+      3.06711456699047,
       null,
       null,
       null
     ],
-    "mdd5": -18.280454953606707,
-    "vol5": 15.497923201339509,
+    "mdd5": -18.271861151046632,
+    "vol5": 15.478083229087883,
     "returnPeriods": [
       {
         "years": 1,
@@ -35520,10 +35520,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "170067f9321231ffd30c9961a69e6342234a60521b3cf4ab58b66ec83495b191",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 15.497923201339509,
-      "mdd": -18.280454953606707,
+      "vol": 15.478083229087883,
+      "mdd": -18.271861151046632,
       "start": "2024-01-24",
       "end": "2026-12-23",
       "years": 3,
@@ -35539,8 +35539,8 @@
       "requiredObservations": 582
     },
     "risk5Period": {
-      "vol": 15.497923201339509,
-      "mdd": -18.280454953606707,
+      "vol": 15.478083229087883,
+      "mdd": -18.271861151046632,
       "start": "2024-01-24",
       "end": "2026-12-23",
       "years": 5,
@@ -35555,8 +35555,8 @@
       "windowYears": 2.913133055435772,
       "requiredObservations": 582
     },
-    "historyUrl": "data/portfolio/fund/159529-a7717e9adfbd6eb9.json",
-    "historySha256": "a7717e9adfbd6eb98a05069939076c54d4a703fb62a8f89e5be9ecf133c88cca"
+    "historyUrl": "data/portfolio/fund/159529-c6c2db93f17e992b.json",
+    "historySha256": "c6c2db93f17e992b685b810f3dd4094840b959e370195ca0e68e06b706f454e6"
   },
   {
     "code": "159557",
@@ -35620,7 +35620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7d7016fa1c32280b4beaf88f2e7e55f1bd95a0d2fc8f7b9b20223004fa3f5f55",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.017118179538095,
       "mdd": -38.35254051119039,
@@ -35720,7 +35720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "fd595354d5975a236e45f6312746fcd34a292fe86b0760f0e4a1c7e376cec273",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.68864030674813,
       "mdd": -14.661547214317395,
@@ -35820,7 +35820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6f539e23da34ce63421301f29b91c0ac4aa299ac9668832188d21887d0d95858",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.292588913410807,
       "mdd": -48.98610390821821,
@@ -35920,7 +35920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9ac624e9ab43a9f6e35b4acf7b64faffefda8f25b58e1c5aeff9304e5a6f668c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 30.560857030904014,
       "mdd": -49.06024612412542,
@@ -36020,7 +36020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cea1fb1f38069b193d786eda4e20b1959005a14c5b3d685e2c043edf4bd49b62",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.43774760393869,
       "mdd": -37.642934569278395,
@@ -36120,7 +36120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6f125aca5df52033c9f4150211cf3e24e27bb8c3b3453fbd780bb92d16855cb5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.796604264927495,
       "mdd": -20.843312074209564,
@@ -36220,7 +36220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9e9561c6f228a7d9af52cbf015f4d80ee039ec7c17a705d5f692e5d556a2df2a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.21249228832951,
       "mdd": -55.4504757278045,
@@ -36320,7 +36320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f6b9721249506490fb8f33e40425f0b0f8b9ed2d58ae0dcd2bf9eddca307e4b9",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.455144506002085,
       "mdd": -50.843102845848406,
@@ -36420,7 +36420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "470fbd2e90f5622c509c7cf51d468f364725b410db3da47206c147f0985c86b0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.294310146096386,
       "mdd": -51.16359048489443,
@@ -36520,7 +36520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4fe411abef43cf5f56a04474902918656007eff172341777dc48298285e66df4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.4360757434761,
       "mdd": -51.17410751882419,
@@ -36569,14 +36569,14 @@
     "metricRows": 816,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -12.20857592846759,
-      -5.504003949295777,
-      7.481205903168386,
+      -12.188461005323948,
+      -5.4943779419237,
+      7.506291520120101,
       null,
       null
     ],
-    "mdd5": -29.6995410858083,
-    "vol5": 22.2084833023767,
+    "mdd5": -29.698112900505393,
+    "vol5": 22.17407423658472,
     "returnPeriods": [
       {
         "years": 1,
@@ -36620,10 +36620,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f302386019d6b19593aac58122e1005b6e90da54db38be81095b2efc72b9b29b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 22.309553054873632,
-      "mdd": -29.6995410858083,
+      "vol": 22.311153660631376,
+      "mdd": -29.698112900505393,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -36639,8 +36639,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 22.2084833023767,
-      "mdd": -29.6995410858083,
+      "vol": 22.17407423658472,
+      "mdd": -29.698112900505393,
       "start": "2023-08-10",
       "end": "2026-12-24",
       "years": 5,
@@ -36655,8 +36655,8 @@
       "windowYears": 3.3731014326098414,
       "requiredObservations": 674
     },
-    "historyUrl": "data/portfolio/fund/159699-e4bab8ec95c0f5cf.json",
-    "historySha256": "e4bab8ec95c0f5cf3e874b21b6c9dbdbc6339ff991267ee9bc281e24242c168f"
+    "historyUrl": "data/portfolio/fund/159699-5f3b14dcce55c58a.json",
+    "historySha256": "5f3b14dcce55c58a2fb9cd268c7608a93ddde1e3fb1d58fc0aa40f3e0e67e69b"
   },
   {
     "code": "159747",
@@ -36720,7 +36720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "903fcf64e4b28096e37b971f191602bb6df4d8df27e796687bcefe17332eb61a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.809523764469912,
       "mdd": -48.71044845416003,
@@ -36820,7 +36820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bded5bb8477cd671ec698077d7f1d955199fae0cbe22bcdfa6cb221a95d55fee",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.881441305980513,
       "mdd": -38.776930550347124,
@@ -36920,7 +36920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "277a1a54779098bb5e6f38c3fcd0bb7626a0d23c69aeac48e8f6a9898b40537b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.587666091617837,
       "mdd": -48.19211263751419,
@@ -37020,7 +37020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4a78a2492aede9165fc46cff4bb8d302ce3174b6ab52fd2473377886cb03f443",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.442726549946798,
       "mdd": -27.067942442254676,
@@ -37120,7 +37120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a6d57741d86741be37c0590107914e18c7217c41095f3febcd797fb8b8bd4066",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.82306150131287,
       "mdd": -23.81108891344138,
@@ -37220,7 +37220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9126387528badaad0af590665f69069742ceaf014c090682a9a4c609d4f976e5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.66962193686001,
       "mdd": -21.86855953130422,
@@ -37320,7 +37320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "be038a24a8abc15eed8fc558c4aeb2715d7fc8918bc07a4f7eda39ee2b0004dc",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.4261753994702,
       "mdd": -37.53622186964729,
@@ -37420,7 +37420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "77c7de552e2f2296289754708b0c7bc198b81803de70342328d1d92a592a6de0",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.432376485868934,
       "mdd": -17.902223394358398,
@@ -37520,7 +37520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7570745ef62c8f643d232bc3a086eb6e2ec31401852cbdca962810e2a12c5b32",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.435899685952533,
       "mdd": -18.051153533812702,
@@ -37620,7 +37620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ce64ed6b4955b1a08533ccc099990a492016ebacc7ddb1bcfcfa5950670bda91",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.587827301575963,
       "mdd": -23.64281580775002,
@@ -37720,7 +37720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "97935b72a21c67178ac989a14a66067a33402234541111f504790f3a9373d7f5",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.05357402310135,
       "mdd": -17.480403135499113,
@@ -37820,7 +37820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7d3f8fd745973b171928a3def02bf6f0aeb3307a1ec35f85b4925c7acecfd963",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.487032662934535,
       "mdd": -41.71779263095807,
@@ -37920,7 +37920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a4f45ab88c872901aa24bb9bd100d649dff141582e106444c53dc2484d8acb7e",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.106212992743924,
       "mdd": -25.96744796402288,
@@ -38020,7 +38020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1164e6f72851de7619f03dfe725fdcc2808d59db0a1bbbabdf9be4f82ea75a75",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 15.303614524393087,
       "mdd": -15.716660609301236,
@@ -38120,7 +38120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e3509f844d3e89de959da5522c23afe2a8929ec8e30bf8651b77803ffa2c469f",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.5095254349204,
       "mdd": -25.540679711637495,
@@ -38220,7 +38220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e79e3fe6db5b2b8fbb03077499e04634a9b6aefef93bad56b334e68c1aef9c18",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.513577589778425,
       "mdd": -31.18345371689939,
@@ -38320,7 +38320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "ee3de448e632429719d0b1701c470c53b33836f4ed0319fd320f7db8df0e842d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.425900923104308,
       "mdd": -30.545228749410214,
@@ -38420,7 +38420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "813db2434235a49a7c60ba1d06c6337029572a5eb24c2b97a823746f2ca7d20a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.083770960896725,
       "mdd": -24.63495954175969,
@@ -38520,7 +38520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "f5bbca1aa86d0659cc5bee5e763ee975c85d66312122739dae2a9776d0d076eb",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.88124334818797,
       "mdd": -33.40541770999318,
@@ -38620,7 +38620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4aff4f182ad4fef4842b155b5ed7990301125b9fb6458c8975f3900fe7197a57",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.64416318838839,
       "mdd": -29.178582644715657,
@@ -38720,7 +38720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e9151f7dccd545d2806dac3e3cbc19b1cb693a30c2de9461cde01dd8afa5aefb",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.57171251012761,
       "mdd": -22.971002040561515,
@@ -38820,7 +38820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "52b4c5ba292163f2fae3d2cb802f8c80aea1b21e267859fa15a80040f6a9fd6b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.68066983254639,
       "mdd": -48.84335883716293,
@@ -38920,7 +38920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "4c16eba5c09e7f083db0d9b39778757c43fc70a45343d7809a4ffbbcb4502f94",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 23.3935483549914,
       "mdd": -26.739031938915524,
@@ -39020,7 +39020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "35441e6d03dcd69321347a27e9e1aca29c6b5f3551ca249fda517c789d409a3b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.389967878807862,
       "mdd": -22.15161937264928,
@@ -39120,7 +39120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "44d81e7d9579706eb1a937dc340f1fcebdef7b882041ad78a2ca8330835526a3",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.54340851881454,
       "mdd": -50.96317239853123,
@@ -39169,14 +39169,14 @@
     "metricRows": 3003,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -7.5190596264645855,
-      21.218765522367033,
-      34.95689228156864,
-      47.446476143101954,
-      77.39179140103094
+      -7.510713116711731,
+      21.285917431474587,
+      35.01145434584674,
+      47.58207324949453,
+      78.9803159127246
     ],
-    "mdd5": -30.61564059900167,
-    "vol5": 18.380752561067244,
+    "mdd5": -30.61292974633719,
+    "vol5": 18.379032694759655,
     "returnPeriods": [
       {
         "years": 1,
@@ -39220,10 +39220,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "c519119bf377d711ce7a004cc248ce1df88e230b5f725f276743152f56ec141d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 17.07766851278206,
-      "mdd": -14.770543529534653,
+      "vol": 17.074265400806215,
+      "mdd": -14.734426776581277,
       "start": "2023-12-22",
       "end": "2026-12-23",
       "years": 3,
@@ -39239,8 +39239,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 18.380752561067244,
-      "mdd": -30.61564059900167,
+      "vol": 18.379032694759655,
+      "mdd": -30.61292974633719,
       "start": "2021-12-23",
       "end": "2026-12-23",
       "years": 5,
@@ -39255,8 +39255,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/513030-916778683f895e7b.json",
-    "historySha256": "916778683f895e7be5e2daceb81fdb38f883e701708ff98fff70a4a7a22fa0cb"
+    "historyUrl": "data/portfolio/fund/513030-6f16680efbdfdc4d.json",
+    "historySha256": "6f16680efbdfdc4d648589abb9d5f40f6ecc1ce46ca92e136802910bc6ea73e3"
   },
   {
     "code": "513050",
@@ -39320,7 +39320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "adcf233a2532b0f54bc8b19b7a1487604ee79611de444ba89ff9628c688d2767",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.32476384893724,
       "mdd": -51.3391275433001,
@@ -39420,7 +39420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "018b42ed098d188306fc379a6159e1a700ba1e7ab9e9abbaa7de0228910d11de",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.30181912528912,
       "mdd": -38.61258916102954,
@@ -39469,14 +39469,14 @@
     "metricRows": 1591,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -9.08549188902883,
-      12.190755936388943,
-      4.164182755933532,
-      24.008032606366257,
+      -9.11648622774781,
+      12.113774115144981,
+      4.0790943723168605,
+      23.970720317260064,
       null
     ],
-    "mdd5": -24.39513136379553,
-    "vol5": 17.4875989666137,
+    "mdd5": -24.36628958108633,
+    "vol5": 17.489253901183115,
     "returnPeriods": [
       {
         "years": 1,
@@ -39520,10 +39520,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "a2474b3f13b0574cf818c035967430ac8ffefda4858314e3c75b026a6b4d4c2b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 15.887013508286213,
-      "mdd": -16.215738456454186,
+      "vol": 15.88905156834302,
+      "mdd": -16.25654299320727,
       "start": "2023-12-22",
       "end": "2026-12-23",
       "years": 3,
@@ -39539,8 +39539,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 17.4875989666137,
-      "mdd": -24.39513136379553,
+      "vol": 17.489253901183115,
+      "mdd": -24.36628958108633,
       "start": "2021-12-23",
       "end": "2026-12-23",
       "years": 5,
@@ -39555,8 +39555,8 @@
       "windowYears": 4.999418194761015,
       "requiredObservations": 1000
     },
-    "historyUrl": "data/portfolio/fund/513080-39f1336e7442d54f.json",
-    "historySha256": "39f1336e7442d54f323fc9f539906263133a439f2be2e77a0f65c8fdb2171ea1"
+    "historyUrl": "data/portfolio/fund/513080-7bc456090ff53111.json",
+    "historySha256": "7bc456090ff531114c720a573a111da058673880a95766ba8ae1d6b40d2771a5"
   },
   {
     "code": "513120",
@@ -39620,7 +39620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "07a4a75a782ca15f13edb8d17fd501e284e63f8136dd9e120b44044e4d05ad26",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 37.75343655583879,
       "mdd": -37.98288474801208,
@@ -39720,7 +39720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b00b3986d087239096ba0d88b911e8936710427333f6a423db147d34bfd0afef",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.78543902520219,
       "mdd": -51.08467688249303,
@@ -39820,7 +39820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "27774af58d4dd5bfff166c2e7aea07428d23b1c64995507afa87dbc0df5872bd",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 19.07631021649718,
       "mdd": -15.663421871413274,
@@ -39920,7 +39920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6844b6cf7c51df8a5ca08e6bf1da53d794114e44a9da1b58f0d3385b1a0b6e30",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.74244722698271,
       "mdd": -13.873260290198397,
@@ -40020,7 +40020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "20d0b8b7b06fe348df6334b7760e5938aefe143afb82f4f9e39bd0f19a41a6a2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.60267307559005,
       "mdd": -51.51009945022265,
@@ -40120,7 +40120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e93d77178e1a7e0e3266443346ecebfff629d8f3fbeca1c014161de835511b90",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 21.516358146561927,
       "mdd": -23.80243246870237,
@@ -40220,7 +40220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e6800fd226fd047733f5a8ca5b92cdbd816bcf4503a93390fc9924e2d97af34b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.53747050058705,
       "mdd": -50.971743713439864,
@@ -40320,7 +40320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "5e8a7006336fa46321b6b8682686b2ead85a832bac88983cfb7f0379707b5e7b",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.11272668601348,
       "mdd": -37.31079305479923,
@@ -40420,7 +40420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "883e01c8ca76a3d0df8e84600edb46a534549be53c15a80aedfdabe9d9e59c71",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.875496184685556,
       "mdd": -47.79682905629481,
@@ -40520,7 +40520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "cc164bec96305b4419e35c1b9ad46a3bf0df2a20ede9fdfa5cb701eb06ef882a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 41.955709258040166,
       "mdd": -48.42498771828004,
@@ -40620,7 +40620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b2b6c71bacd9181aea96cfb187df1dbc548f43042f1d82bed96943e73f4d57bf",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.556182731618343,
       "mdd": -41.354956993813985,
@@ -40720,7 +40720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "556ccac312d42611fb4dfb73a4141ab6c9071371473ce84d53b92fb3d6ddc45c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 29.360100120179688,
       "mdd": -34.86928621064668,
@@ -40820,7 +40820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "69dbbb406e071c1087d0d5d0807a3b954086e59e1a03d09c68a92b72da21cfa1",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 34.479199751071626,
       "mdd": -55.71091478010486,
@@ -40869,14 +40869,14 @@
     "metricRows": 1132,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -38.1255104453219,
-      -26.572365840860414,
-      -5.5255841618052415,
+      -38.14032390970862,
+      -26.527062092068764,
+      -5.4987812139432375,
       null,
       null
     ],
-    "mdd5": -51.49141343177794,
-    "vol5": 34.63966427091838,
+    "mdd5": -51.511680413012584,
+    "vol5": 34.629419973620415,
     "returnPeriods": [
       {
         "years": 1,
@@ -40920,10 +40920,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "dc92a1462144baa6750559f2f348edd24cfd99aa6ffd3689c5b482439d5ea2ee",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 32.55950590966225,
-      "mdd": -51.49141343177794,
+      "vol": 32.56117034353744,
+      "mdd": -51.511680413012584,
       "start": "2023-12-22",
       "end": "2026-12-24",
       "years": 3,
@@ -40939,8 +40939,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 34.63966427091838,
-      "mdd": -51.49141343177794,
+      "vol": 34.629419973620415,
+      "mdd": -51.511680413012584,
       "start": "2022-04-27",
       "end": "2026-12-24",
       "years": 5,
@@ -40955,8 +40955,8 @@
       "windowYears": 4.65991772589444,
       "requiredObservations": 931
     },
-    "historyUrl": "data/portfolio/fund/513380-00488565b1e8053a.json",
-    "historySha256": "00488565b1e8053a89f9db9090c27ffe0cde4391f403c052fa1d57b0befb5f8b"
+    "historyUrl": "data/portfolio/fund/513380-7c2ca4f15fe00a88.json",
+    "historySha256": "7c2ca4f15fe00a88322a820b67c99b7e6f0faf23ce0cab0d07b9c13f63821be0"
   },
   {
     "code": "513400",
@@ -41020,7 +41020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "010fe37c69b87e5dc10bf28e6671cdb76b72263736a03df2a1912a69f2c1927c",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 14.591183011516698,
       "mdd": -15.921853054148972,
@@ -41120,7 +41120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "160c845adefe28e05e0f5d026064c5be329a9b331437a2e62cabdd0059a4cf83",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 32.457654331062145,
       "mdd": -51.14706182877982,
@@ -41220,7 +41220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "9af73c0b5cdaed6ec7319a23bf7619e911855c35b1a3f6f715c663fb1d724374",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.797181218496412,
       "mdd": -16.492561924998295,
@@ -41269,14 +41269,14 @@
     "metricRows": 749,
     "basis": "provider_daily_return_or_explicit_actions",
     "r": [
-      -30.198588712318898,
-      -25.297194294556824,
-      -0.8734703002800215,
+      -31.234768121952982,
+      -28.293480739462517,
+      -7.048074643506064,
       null,
       null
     ],
-    "mdd5": -34.845676423251504,
-    "vol5": 18.513694080111346,
+    "mdd5": -35.81971392884179,
+    "vol5": 18.413407380141617,
     "returnPeriods": [
       {
         "years": 1,
@@ -41320,10 +41320,10 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8264ed05f6782c3ad03741198ccdc8328b45bcd6deed31a3072a9eb00bd023a4",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
-      "vol": 18.565210250620606,
-      "mdd": -34.845676423251504,
+      "vol": 18.4737201664187,
+      "mdd": -35.81971392884179,
       "start": "2023-12-22",
       "end": "2026-12-23",
       "years": 3,
@@ -41339,8 +41339,8 @@
       "requiredObservations": 600
     },
     "risk5Period": {
-      "vol": 18.513694080111346,
-      "mdd": -34.845676423251504,
+      "vol": 18.413407380141617,
+      "mdd": -35.81971392884179,
       "start": "2023-11-15",
       "end": "2026-12-23",
       "years": 5,
@@ -41355,8 +41355,8 @@
       "windowYears": 3.1047865459249677,
       "requiredObservations": 620
     },
-    "historyUrl": "data/portfolio/fund/513730-76781aaad6c3fbc0.json",
-    "historySha256": "76781aaad6c3fbc01b643a02b6d100298f4a4184b3f24084582481a03c82beb3"
+    "historyUrl": "data/portfolio/fund/513730-662370bf91aca846.json",
+    "historySha256": "662370bf91aca846caf20f1eff06831976c719cc4f8f52e8e4f1e366f930045d"
   },
   {
     "code": "513800",
@@ -41420,7 +41420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "e67f4190438bd4f075127380b32acb4105ef9f5effd93ae08d97c6a794f992e6",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.419093122652995,
       "mdd": -19.840507746860602,
@@ -41520,7 +41520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "694a988c59886485c5e1fbfe51740e0118f047c0050dca809c63ed975935fe8d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 24.40602313249835,
       "mdd": -21.75933653362544,
@@ -41620,7 +41620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "8c523d605727d8f170401df9c633b1f5337a89cf976ea15584159f7a5d5c8b9a",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 17.575198810878327,
       "mdd": -13.775339533016663,
@@ -41720,7 +41720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "456200445f2fc6e3c1ce242a244515459177bab171c8cbd80a3e67efe075665d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 16.414499370065013,
       "mdd": -20.98734991345316,
@@ -41820,7 +41820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bcdb3356367043fd6d08c36705748a16a2514162ceab4c8d233e7f648f06be14",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 31.646264409617615,
       "mdd": -50.622493066058816,
@@ -41920,7 +41920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "dafdd6a3071e5dc771ec67f0e79bea34dc7e8476ba01fa4e12982df7e8249355",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 20.410537457185168,
       "mdd": -29.88765861149276,
@@ -42020,7 +42020,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "60d59a456d274df99d6f8425aeba38e5d6f358b479cf6fb2cd52b2637bfda801",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 22.321871356653066,
       "mdd": -29.80893601426786,
@@ -42120,7 +42120,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "b36af0643957c1cdd0ff28d1fe5a0d3c8da82f3c0d4fb8b8baef07ff95f753ab",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.635871073728197,
       "mdd": -45.3254623971291,
@@ -42220,7 +42220,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "1d08cb63deb0d36ff26ab186b4a3a531531f33edbdb342731142ebc3ba2f1fe7",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 40.98865059848234,
       "mdd": -45.93903401047369,
@@ -42320,7 +42320,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "6f83df6f546e696cbb448646199c62ffaa759360493a34dc40b6bdce21b4c599",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 27.488730006119106,
       "mdd": -45.26295588607111,
@@ -42420,7 +42420,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "2323b75672a411f50e50a5bf0ebc39b6904715987fe017b72b036e9deebc7e70",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.48303182848936,
       "mdd": -17.172920224076936,
@@ -42520,7 +42520,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "7e3d7a1c71683c4492b54524cdcd227d8f827f7669b44c8844ab2e0743b48ac2",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 36.033405621028116,
       "mdd": -34.29105806582696,
@@ -42620,7 +42620,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "0678172c557474e7de2d62d7b90d51e62111a03b26c5df196ca84e6561b6505d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 13.000838251645735,
       "mdd": -23.70307672167681,
@@ -42720,7 +42720,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "122d21c38101d9dfc23b86a6a80034e9f904d470ea3b0efdd3de13e06d45aeae",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 28.132166583238476,
       "mdd": -51.322178773936656,
@@ -42820,7 +42820,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "bf01dc9fc45dc95bfc4cf9d943b01e52df188c6a3bf13046f6dcae6133b14d50",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 12.38642387039777,
       "mdd": -11.504373538265234,
@@ -42920,7 +42920,7 @@
     "comparisonNote": "目录补齐并复算实际净值历史",
     "rawHistorySha256": "95f519c5373655b0bbe616af8f99d51c1ed06b73be28b8042867c18c846f2e7d",
     "historyNote": null,
-    "performanceCheckedAt": "2026-12-25T01:23:53+00:00",
+    "performanceCheckedAt": "2026-12-25T02:31:01+00:00",
     "risk3Period": {
       "vol": 25.653513127341736,
       "mdd": -29.65235027260672,
