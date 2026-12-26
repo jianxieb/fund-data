@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-25T21:10:13+00:00",
-  "asOf": "2026-12-26",
+  "checkedAt": "2026-12-26T21:09:39+00:00",
+  "asOf": "2026-12-27",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 458,
+    "warnings": 687,
     "unverified": 8
   },
   "datasets": [
@@ -19,20 +19,14 @@ var DATA_QUALITY={
         {
           "code": "source_refresh_retained",
           "severity": "warning",
-          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
-          "affected": "indices"
+          "message": "海外基金：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
+          "affected": "funds"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001323：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "message": "fund:001323：本次历史接口未更新：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-24",
           "affected": "fund:001323"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005094：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005094"
         },
         {
           "code": "source_history_retained",
@@ -43,14 +37,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005851：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005851"
+          "message": "fund:519195：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519195"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001018"
+          "message": "fund:002450：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002450"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001194：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001194"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000390：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000390"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000480：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000480"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007346：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007346"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000979：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000979"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001917：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001917"
         },
         {
           "code": "source_history_retained",
@@ -61,14 +91,44 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:660015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:660015"
+          "message": "fund:000411：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000411"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005161：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005161"
+          "message": "fund:720001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:720001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006751：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006751"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002152：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002152"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006976：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006976"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002289：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002289"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519212：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519212"
         },
         {
           "code": "source_history_retained",
@@ -79,44 +139,56 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006195：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006195"
+          "message": "fund:519702：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519702"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006502：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006502"
+          "message": "fund:110013：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110013"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005660：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005660"
+          "message": "fund:002980：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002980"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005310：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005310"
+          "message": "fund:002833：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002833"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005729：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005729"
+          "message": "fund:090018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:090018"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004320：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004320"
+          "message": "fund:000242：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000242"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:470009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:470009"
+          "message": "fund:002252：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002252"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003175：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:003175"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:630002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:630002"
         },
         {
           "code": "source_history_retained",
@@ -127,8 +199,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:090019：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:090019"
+          "message": "fund:002258：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002258"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002770：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002770"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002292：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002292"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000404：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000404"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:040025：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:040025"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110009：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110009"
         },
         {
           "code": "source_history_retained",
@@ -139,20 +241,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005914：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005914"
+          "message": "fund:006904：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006904"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005819：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005819"
+          "message": "fund:007497：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007497"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001144：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001144"
+          "message": "fund:000742：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000742"
         },
         {
           "code": "source_history_retained",
@@ -163,26 +265,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006567：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006567"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
           "message": "fund:001170：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:001170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006100：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006100"
+          "message": "fund:000006：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000006"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004475：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004475"
+          "message": "fund:000513：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000513"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000598：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000598"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519191：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519191"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001959：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:001959"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519674：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519674"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007490：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007490"
         },
         {
           "code": "source_history_retained",
@@ -199,20 +325,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003853：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:003853"
+          "message": "fund:002095：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002095"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006265：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006265"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005119：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005119"
+          "message": "fund:000418：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000418"
         },
         {
           "code": "source_history_retained",
@@ -223,14 +343,44 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004616：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004616"
+          "message": "fund:501015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005299：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005299"
+          "message": "fund:519181：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519181"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:121010：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:121010"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007685：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007685"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:570008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:570008"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000574：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000574"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110029：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110029"
         },
         {
           "code": "source_history_retained",
@@ -241,50 +391,110 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004448：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004448"
+          "message": "fund:003293：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003293"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004958：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004958"
+          "message": "fund:000688：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000688"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:270028：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:270028"
+          "message": "fund:020009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020009"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006522：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006522"
+          "message": "fund:002446：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002446"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:310358：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:310358"
+          "message": "fund:050010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:050010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004390：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004390"
+          "message": "fund:110012：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110012"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005550：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005550"
+          "message": "fund:006624：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006624"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320003"
+          "message": "fund:000259：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000259"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001071：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001071"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001216：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001216"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:481001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:481001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519773：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519773"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519704：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519704"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002692：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002692"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001117：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001117"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000165：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000165"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002563：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002563"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519688：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519688"
         },
         {
           "code": "source_history_retained",
@@ -295,20 +505,80 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:007639：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007639"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003396：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:003396"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519091：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519091"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001956：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:001956"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001975：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:001975"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:481015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:481015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000756：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:000756"
+          "message": "fund:006887：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006887"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:121006：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:121006"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:487016：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:487016"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:090013：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:090013"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519712：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519712"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:673141：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:673141"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007146：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007146"
         },
         {
           "code": "source_history_retained",
@@ -331,68 +601,146 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:002244：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002244"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519700：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519700"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519697：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519697"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:000739：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:000739"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005576：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005576"
+          "message": "fund:007777：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007777"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004890：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004890"
+          "message": "fund:000327：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000327"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004818：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004818"
+          "message": "fund:001167：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001167"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006314：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006314"
+          "message": "fund:002125：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002125"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501075：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:501075"
+          "message": "fund:000805：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000805"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240011"
+          "message": "fund:000462：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000462"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004138：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004138"
+          "message": "fund:002407：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002407"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:375010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:375010"
+          "message": "fund:001070：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001070"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004450：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004450"
+          "message": "fund:110023：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110023"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001302：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001302"
+          "message": "fund:000586：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000586"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:501073：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501073"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002291：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002291"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110015：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110015"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000011：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000011"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519089：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519089"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519766：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519766"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007353：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007353"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002597：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002597"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006879：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006879"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:540010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:540010"
         },
         {
           "code": "source_history_retained",
@@ -403,38 +751,80 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:000263：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000263"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519909：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519909"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001990：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:001990"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:001244：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:001244"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:952004：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:952004"
+          "message": "fund:002560：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002560"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004674：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004674"
+          "message": "fund:630008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:630008"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:580009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:580009"
+          "message": "fund:519698：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519698"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004707：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004707"
+          "message": "fund:002179：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002179"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004393：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004393"
+          "message": "fund:002064：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002064"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006868：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006868"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002350：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002350"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002482：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002482"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006158：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:006158"
         },
         {
           "code": "source_history_retained",
@@ -445,62 +835,44 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005794：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005794"
+          "message": "fund:673060：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:673060"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005472：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005472"
+          "message": "fund:003501：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:003501"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005876：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005876"
+          "message": "fund:519727：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519727"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005741：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005741"
+          "message": "fund:110002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:110002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006392：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006392"
+          "message": "fund:001181：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001181"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005001"
+          "message": "fund:000520：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000520"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005251：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005251"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:004666：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004666"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005668：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005668"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005669：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005669"
+          "message": "fund:001182：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001182"
         },
         {
           "code": "source_history_retained",
@@ -517,20 +889,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005128：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005128"
+          "message": "fund:080002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:080002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240002"
+          "message": "fund:007340：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007340"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:450001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:450001"
+          "message": "fund:000601：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000601"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000082：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000082"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002772：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002772"
         },
         {
           "code": "source_history_retained",
@@ -541,50 +925,44 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005810：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005810"
+          "message": "fund:007460：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007460"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001039：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001039"
+          "message": "fund:519997：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519997"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501078：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:501078"
+          "message": "fund:007126：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007126"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006274：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006274"
+          "message": "fund:003165：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:003165"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006580：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-22",
-          "affected": "fund:006580"
+          "message": "fund:000573：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000573"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001105：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001105"
+          "message": "fund:002768：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002768"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:360016：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:360016"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005136：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005136"
+          "message": "fund:000603：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000603"
         },
         {
           "code": "source_history_retained",
@@ -595,14 +973,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320015"
+          "message": "fund:002121：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002121"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006257：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006257"
+          "message": "fund:000457：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000457"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002049：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002049"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000408：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000408"
         },
         {
           "code": "source_history_retained",
@@ -613,62 +1003,62 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004148：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004148"
+          "message": "fund:007349：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007349"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004075：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004075"
+          "message": "fund:000527：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000527"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:450002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:450002"
+          "message": "fund:501077：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501077"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006348：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006348"
+          "message": "fund:673110：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:673110"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:260115：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:260115"
+          "message": "fund:519935：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519935"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:080005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:080005"
+          "message": "fund:006921：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006921"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006430：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006430"
+          "message": "fund:000925：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000925"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006122：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006122"
+          "message": "fund:001227：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001227"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001060：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001060"
+          "message": "fund:002537：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002537"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000965：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:000965"
+          "message": "fund:519198：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519198"
         },
         {
           "code": "source_history_retained",
@@ -679,62 +1069,86 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005176：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005176"
+          "message": "fund:519736：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519736"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005616：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005616"
+          "message": "fund:501022：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501022"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005682：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005682"
+          "message": "fund:000939：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000939"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006013：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006013"
+          "message": "fund:519029：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519029"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:100016：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:100016"
+          "message": "fund:750001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:750001"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:257030：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:257030"
+          "message": "fund:000219：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000219"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005955：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005955"
+          "message": "fund:002181：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002181"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240004：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240004"
+          "message": "fund:550002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:550002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:570001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:570001"
+          "message": "fund:020023：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020023"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005090：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005090"
+          "message": "fund:150968：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:150968"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001974：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:001974"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000136：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000136"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001272：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001272"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000173：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000173"
         },
         {
           "code": "source_history_retained",
@@ -745,14 +1159,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005743：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005743"
+          "message": "fund:112002：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:112002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005840：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005840"
+          "message": "fund:007549：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-25",
+          "affected": "fund:007549"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002846：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002846"
         },
         {
           "code": "source_history_retained",
@@ -763,20 +1183,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240017：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240017"
+          "message": "fund:110025：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:110025"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006603：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006603"
+          "message": "fund:519908：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519908"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003839：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:003839"
+          "message": "fund:002340：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002340"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:550015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:550015"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:100060：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:100060"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519672：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519672"
         },
         {
           "code": "source_history_retained",
@@ -787,20 +1225,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004355：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004355"
+          "message": "fund:001279：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001279"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005826：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005826"
+          "message": "fund:001053：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001053"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005225：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005225"
+          "message": "fund:519035：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519035"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000541：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000541"
         },
         {
           "code": "source_history_retained",
@@ -811,8 +1255,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000916：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:000916"
+          "message": "fund:002001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002001"
         },
         {
           "code": "source_history_retained",
@@ -823,50 +1267,92 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:070019：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:070019"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007271：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-23",
+          "affected": "fund:007271"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519008：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519008"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:151001：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:151001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:000928：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:000928"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:580008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:580008"
+          "message": "fund:519019：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519019"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006132：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006132"
+          "message": "fund:002251：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002251"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:377010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:377010"
+          "message": "fund:519020：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519020"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006002"
+          "message": "fund:002851：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002851"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:270002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:270002"
+          "message": "fund:540006：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:540006"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005732：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005732"
+          "message": "fund:002137：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002137"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002021：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002021"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:040008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:040008"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519017：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519017"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519013：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519013"
         },
         {
           "code": "source_history_retained",
@@ -883,20 +1369,62 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005904：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005904"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
           "message": "fund:070003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:070003"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006429：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006429"
+          "message": "fund:000689：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000689"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:070032：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:070032"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519120：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519120"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000021：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000021"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:040015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:040015"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000362：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000362"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519069：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519069"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003291：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003291"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000595：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000595"
         },
         {
           "code": "source_history_retained",
@@ -907,8 +1435,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005630：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005630"
+          "message": "fund:519918：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519918"
         },
         {
           "code": "source_history_retained",
@@ -919,8 +1447,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001156：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001156"
+          "message": "fund:000634：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000634"
         },
         {
           "code": "source_history_retained",
@@ -931,20 +1459,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:360011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:360011"
+          "message": "fund:000977：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000977"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004476：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004476"
+          "message": "fund:001173：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001173"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003516：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:003516"
+          "message": "fund:121002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:121002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002358：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002358"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000270：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000270"
         },
         {
           "code": "source_history_retained",
@@ -955,32 +1495,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:690005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:690005"
+          "message": "fund:519011：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519011"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006266：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006266"
+          "message": "fund:000061：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000061"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005596：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005596"
+          "message": "fund:121003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:121003"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:690001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:690001"
+          "message": "fund:050001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:050001"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004905：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004905"
+          "message": "fund:630011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:630011"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:660003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:660003"
         },
         {
           "code": "source_history_retained",
@@ -991,8 +1537,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:090003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:090003"
+          "message": "fund:519668：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519668"
         },
         {
           "code": "source_history_retained",
@@ -1003,8 +1549,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:370024：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:370024"
+          "message": "fund:519929：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519929"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:004848：本次历史接口未更新：Remote end closed connection without response；保留历史截至2026-12-25",
+          "affected": "fund:004848"
         },
         {
           "code": "source_history_retained",
@@ -1021,14 +1573,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006259：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006259"
+          "message": "fund:090009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:090009"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:090009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:090009"
+          "message": "fund:000431：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000431"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000584：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000584"
         },
         {
           "code": "source_history_retained",
@@ -1057,20 +1615,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001163：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001163"
+          "message": "fund:519015：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006299：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006299"
+          "message": "fund:660004：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:660004"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005041：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005041"
+          "message": "fund:121008：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:121008"
         },
         {
           "code": "source_history_retained",
@@ -1081,26 +1639,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:519975：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519975"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000471：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000471"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000612：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000612"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:690007：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:690007"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004394：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004394"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:004119：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004119"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:288002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:288002"
+          "message": "fund:501051：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501051"
         },
         {
           "code": "source_history_retained",
@@ -1111,32 +1675,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:020005"
+          "message": "fund:000831：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000831"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006250：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006250"
+          "message": "fund:001980：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001980"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:590006：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:590006"
+          "message": "fund:000083：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000083"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006243：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006243"
+          "message": "fund:002345：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002345"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000336：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000336"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:070010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:070010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:001222：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:001222"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:501083：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501083"
         },
         {
           "code": "source_history_retained",
@@ -1153,8 +1735,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320012：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320012"
+          "message": "fund:000294：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000294"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000001：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000001"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007137：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007137"
         },
         {
           "code": "source_history_retained",
@@ -1165,32 +1759,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:378010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:378010"
+          "message": "fund:090015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:090015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:410001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:410001"
+          "message": "fund:501054：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501054"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004698：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004698"
+          "message": "fund:007345：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007345"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000963：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:000963"
+          "message": "fund:000535：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000535"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240001"
+          "message": "fund:006881：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006881"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000524：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000524"
         },
         {
           "code": "source_history_retained",
@@ -1201,20 +1801,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:470008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:470008"
+          "message": "fund:121005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:121005"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:630010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:630010"
+          "message": "fund:519670：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519670"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005911：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005911"
+          "message": "fund:003069：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003069"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519150：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519150"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002190：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002190"
         },
         {
           "code": "source_history_retained",
@@ -1225,62 +1837,74 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:519018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519018"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:020010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:020010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005544：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005544"
+          "message": "fund:001009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001009"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:260108：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:260108"
+          "message": "fund:519714：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519714"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005680：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005680"
+          "message": "fund:070022：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:070022"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001043：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001043"
+          "message": "fund:110022：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110022"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:460005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:460005"
+          "message": "fund:519025：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519025"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320006：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320006"
+          "message": "fund:007139：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007139"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320022：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320022"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:240009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240009"
+          "message": "fund:002168：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002168"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:070006：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:070006"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519692：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519692"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000566：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000566"
         },
         {
           "code": "source_history_retained",
@@ -1297,14 +1921,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:398011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:398011"
+          "message": "fund:519655：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519655"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005927：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005927"
+          "message": "fund:002300：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002300"
         },
         {
           "code": "source_history_retained",
@@ -1321,56 +1945,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003745：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:003745"
+          "message": "fund:000220：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000220"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000924：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:000924"
+          "message": "fund:001298：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001298"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:530011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:530011"
+          "message": "fund:530001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:530001"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005402：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005402"
+          "message": "fund:000339：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000339"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:340008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:340008"
+          "message": "fund:007484：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007484"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003984：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:003984"
+          "message": "fund:519001：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519001"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:379010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:379010"
+          "message": "fund:001951：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001951"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:270005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:270005"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006555：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:006555"
+          "message": "fund:080012：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:080012"
         },
         {
           "code": "source_history_retained",
@@ -1381,14 +1999,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:457001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:457001"
+          "message": "fund:007280：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007280"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:501018"
+          "message": "fund:539002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:539002"
         },
         {
           "code": "source_history_retained",
@@ -1399,50 +2017,152 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006282：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:006282"
+          "message": "fund:519696：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:519696"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005534：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:005534"
+          "message": "fund:009108：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:009108"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004788：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004788"
+          "message": "fund:540012：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:540012"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501059：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:501059"
+          "message": "fund:002891：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:002891"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006034：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006034"
+          "message": "fund:008253：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:008253"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006165：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006165"
+          "message": "fund:007817：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007817"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:090010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:090010"
+          "message": "fund:007431：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007431"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006341：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006341"
+          "message": "fund:003359：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003359"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006729：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:006729"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519677：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:519677"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000368：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000368"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:501025：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:501025"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007466：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007466"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006809：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006809"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007593：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007593"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007751：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007751"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007873：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007873"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000835：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000835"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519671：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519671"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006909：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006909"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007664：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-25",
+          "affected": "fund:007664"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007474：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007474"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002900：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002900"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110021：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110021"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007737：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007737"
         },
         {
           "code": "source_history_retained",
@@ -1453,8 +2173,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:515880：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:515880"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515050：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515050"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:512190：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512190"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:512890：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:512890"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513880：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513880"
         },
         {
           "code": "source_history_retained",
@@ -1471,8 +2215,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:512040：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512040"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:512770：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:512770"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159909：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159909"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159967：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159967"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:512090：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512090"
         },
         {
           "code": "source_history_retained",
@@ -1483,8 +2251,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512600：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:512600"
+          "message": "fund:159901：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159901"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:510630：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:510630"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000047：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000047"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110017：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:110017"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000143：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000143"
         },
         {
           "code": "source_history_retained",
@@ -1495,8 +2287,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005273：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005273"
+          "message": "fund:720003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:720003"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003092：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003092"
         },
         {
           "code": "source_history_retained",
@@ -1507,20 +2305,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:630009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:630009"
+          "message": "fund:000385：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000385"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006150：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-04",
-          "affected": "fund:006150"
+          "message": "fund:003133：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:003133"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005121：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005121"
+          "message": "fund:519162：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519162"
         },
         {
           "code": "source_history_retained",
@@ -1531,20 +2329,62 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:110027：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110027"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:100018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:100018"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005301：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005301"
+          "message": "fund:610008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:610008"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320021：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320021"
+          "message": "fund:002459：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002459"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003504：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003504"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002351：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002351"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110035：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:110035"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:121012：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:121012"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000118：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000118"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000668：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000668"
         },
         {
           "code": "source_history_retained",
@@ -1561,44 +2401,62 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240003：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240003"
+          "message": "fund:050023：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:050023"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:320004：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:320004"
+          "message": "fund:000406：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000406"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:240012：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:240012"
+          "message": "fund:040012：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:040012"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:050011：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:050011"
+          "message": "fund:000122：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000122"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:050111：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:050111"
+          "message": "fund:040022：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:040022"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:485107：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:485107"
+          "message": "fund:470018：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:470018"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:530017：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:530017"
+          "message": "fund:590009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:590009"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519680：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519680"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000189：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000189"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000254：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000254"
         },
         {
           "code": "source_history_retained",
@@ -1609,8 +2467,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:121009：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:121009"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:700005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:700005"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:090002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:090002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:750002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:750002"
         },
         {
           "code": "source_history_retained",
@@ -1621,14 +2497,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:040009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:040009"
+          "message": "fund:530008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:530008"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:400027：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:400027"
+          "message": "fund:040009：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:040009"
         },
         {
           "code": "source_history_retained",
@@ -1639,20 +2515,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:070015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:070015"
+          "message": "fund:002738：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002738"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:288102：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:288102"
+          "message": "fund:690002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:690002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501226：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:501226"
+          "message": "fund:519726：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519726"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:100051：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:100051"
         },
         {
           "code": "source_history_retained",
@@ -1663,8 +2545,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:501225：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:501225"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:018876：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:018876"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159695：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159695"
         },
         {
           "code": "source_history_retained",
@@ -1675,68 +2569,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016668：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-23",
-          "affected": "fund:016668"
+          "message": "fund:159511：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159511"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017828：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017828"
+          "message": "fund:011891：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:011891"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017490：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:017490"
+          "message": "fund:588200：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588200"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014727：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014727"
+          "message": "fund:019228：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:019228"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017488：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017488"
+          "message": "fund:010115：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:010115"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017746：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:017746"
+          "message": "fund:018287：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018287"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019071：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:019071"
+          "message": "fund:009049：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:009049"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588290：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:588290"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016701：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:016701"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016500：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:016500"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016558：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:016558"
+          "message": "fund:588110：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588110"
         },
         {
           "code": "source_history_retained",
@@ -1747,14 +2623,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014854：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014854"
+          "message": "fund:018442：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018442"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014915：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:014915"
+          "message": "fund:588020：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588020"
         },
         {
           "code": "source_history_retained",
@@ -1765,8 +2641,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014736：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014736"
+          "message": "fund:159665：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159665"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018177：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018177"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159519：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159519"
         },
         {
           "code": "source_history_retained",
@@ -1777,50 +2665,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013107：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:013107"
+          "message": "fund:018868：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018868"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017573：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:017573"
+          "message": "fund:008988：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:008988"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014341：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014341"
+          "message": "fund:588460：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588460"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017075：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:017075"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017644：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017644"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:588260：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:588260"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:013721：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:013721"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017960：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017960"
+          "message": "fund:008657：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:008657"
         },
         {
           "code": "source_history_retained",
@@ -1831,32 +2695,50 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017744：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017744"
+          "message": "fund:588220：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588220"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016729：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:016729"
+          "message": "fund:159690：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159690"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018294：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:018294"
+          "message": "fund:159663：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159663"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013369：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:013369"
+          "message": "fund:588190：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588190"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017192：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017192"
+          "message": "fund:009189：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:009189"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159811：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159811"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:010761：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:010761"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:588120：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:588120"
         },
         {
           "code": "source_history_retained",
@@ -1867,8 +2749,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015096：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:015096"
+          "message": "fund:007872：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007872"
         },
         {
           "code": "source_history_retained",
@@ -1885,14 +2767,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016507：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:016507"
+          "message": "fund:010391：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:010391"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014807：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:014807"
+          "message": "fund:159532：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159532"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:008980：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:008980"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:011144：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:011144"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:009891：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:009891"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:009062：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:009062"
         },
         {
           "code": "source_history_retained",
@@ -1903,14 +2809,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014191：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014191"
+          "message": "fund:009644：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:009644"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013238：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:013238"
+          "message": "fund:009008：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:009008"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:510300：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:510300"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000961：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:000961"
         },
         {
           "code": "source_history_retained",
@@ -1927,8 +2845,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:563300：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:563300"
+          "message": "fund:159338：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159338"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:512010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512010"
         },
         {
           "code": "source_history_retained",
@@ -1939,14 +2863,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512800：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:512800"
+          "message": "fund:512290：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512290"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512200：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:512200"
+          "message": "fund:159928：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159928"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515170：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515170"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:512690：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:512690"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515230：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515230"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159869：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159869"
         },
         {
           "code": "source_history_retained",
@@ -1957,14 +2905,86 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:561170：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:561170"
+          "message": "fund:516800：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:516800"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:516110：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:516110"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515400：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515400"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515790：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:515790"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515700：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:515700"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159755：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159755"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:516160：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:516160"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:516150：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:516150"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:515220：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515220"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:561360：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:561360"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159666：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159666"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:516970：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:516970"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:562510：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:562510"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:516550：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:516550"
         },
         {
           "code": "source_history_retained",
@@ -1981,128 +3001,134 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512070：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:512070"
+          "message": "fund:515250：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:515250"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005613：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:005613"
+          "message": "fund:159611：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005676：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:005676"
+          "message": "fund:518880：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:518880"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006381：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006381"
+          "message": "fund:159937：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159937"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006479：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:006479"
+          "message": "fund:159985：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159985"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012870：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-23",
-          "affected": "fund:012870"
+          "message": "fund:511010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:511010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013171：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:013171"
+          "message": "fund:159593：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159593"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013172：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:013172"
+          "message": "fund:000071：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000071"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013309：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:013309"
+          "message": "fund:000179：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:000179"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013402：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:013402"
+          "message": "fund:000369：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:000369"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013945：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:013945"
+          "message": "fund:000614：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:000614"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014425：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014425"
+          "message": "fund:007844：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:007844"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014438：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:014438"
+          "message": "fund:008401：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:008401"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014982：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:014982"
+          "message": "fund:009226：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:009226"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015283：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:015283"
+          "message": "fund:009975：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:009975"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015300：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:015300"
+          "message": "fund:010789：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:010789"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015310：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:015310"
+          "message": "fund:012348：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:012348"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015311：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:015311"
+          "message": "fund:012570：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:012570"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016278：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:016278"
+          "message": "fund:012571：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:012571"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016533：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:016533"
+          "message": "fund:012804：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:012804"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017030：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-23",
-          "affected": "fund:017030"
+          "message": "fund:012866：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:012866"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012868：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:012868"
         },
         {
           "code": "source_history_retained",
@@ -2131,14 +3157,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018433：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:018433"
+          "message": "fund:018475：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018475"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018476：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:018476"
+          "message": "fund:018524：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018524"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018577：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:018577"
         },
         {
           "code": "source_history_retained",
@@ -2161,20 +3193,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019102：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:019102"
+          "message": "fund:018853：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:018853"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019118：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:019118"
+          "message": "fund:018967：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:018967"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:019173：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
           "affected": "fund:019173"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019305：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:019305"
         },
         {
           "code": "source_history_retained",
@@ -2197,6 +3235,12 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:019495：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:019495"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:019525：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
           "affected": "fund:019525"
         },
@@ -2215,14 +3259,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019671：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:019671"
+          "message": "fund:019736：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
+          "affected": "fund:019736"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019736：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:019736"
+          "message": "fund:019737：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:019737"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019936：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:019936"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019937：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:019937"
         },
         {
           "code": "source_history_retained",
@@ -2233,20 +3289,38 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020516：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:020516"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
           "message": "fund:020622：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:020622"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020635：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:020635"
+          "message": "fund:020634：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020634"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020712：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020712"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020713：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020713"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020743：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020743"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020744：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:020744"
         },
         {
           "code": "source_history_retained",
@@ -2281,26 +3355,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021189：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:021189"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021190：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:021190"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021540：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:021540"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021584：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:021584"
+          "message": "fund:021539：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:021539"
         },
         {
           "code": "source_history_retained",
@@ -2317,20 +3373,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:021658：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:021658"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021659：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:021659"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:021778：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
           "affected": "fund:021778"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:022005"
+          "message": "fund:021838：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:021838"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022122：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:022122"
+          "message": "fund:022005：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:022005"
         },
         {
           "code": "source_history_retained",
@@ -2347,8 +3415,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022525：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:022525"
+          "message": "fund:022647：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:022647"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:022664：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:022664"
         },
         {
           "code": "source_history_retained",
@@ -2359,8 +3433,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023073：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:023073"
+          "message": "fund:022681：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:022681"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023034：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:023034"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023035：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:023035"
         },
         {
           "code": "source_history_retained",
@@ -2371,20 +3457,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:023243：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:023243"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023373：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:023373"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023422：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:023422"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:023763：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:023763"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024056：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:024056"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:024149：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:024149"
+          "message": "fund:023764：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:023764"
         },
         {
           "code": "source_history_retained",
@@ -2401,14 +3499,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024394：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:024394"
+          "message": "fund:024237：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:024237"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:025330：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:025330"
+          "message": "fund:024393：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:024393"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:024394：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:024394"
         },
         {
           "code": "source_history_retained",
@@ -2419,8 +3523,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:027165：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:027165"
+          "message": "fund:026534：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:026534"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:026535：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:026535"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:027164：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:027164"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:027765：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:027765"
         },
         {
           "code": "source_history_retained",
@@ -2431,8 +3553,116 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:510900：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:510900"
+          "message": "fund:118002：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:118002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159100"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159303：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159303"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159329：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159329"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159502：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159502"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159518：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159518"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159557：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159557"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159605：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159605"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159607：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159607"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159615：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159615"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159687：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159687"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159741：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159741"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159742：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159742"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159747：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159747"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159750：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159750"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159822：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
+          "affected": "fund:159822"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159866：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159866"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159892：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159892"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159920：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159920"
         },
         {
           "code": "source_history_retained",
@@ -2443,14 +3673,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513010：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:513010"
+          "message": "fund:513030：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513030"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513060：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:513060"
+          "message": "fund:513050：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513050"
         },
         {
           "code": "source_history_retained",
@@ -2467,14 +3697,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513140：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:513140"
+          "message": "fund:513130：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513130"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513170：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:513210：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:513210"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513260：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513260"
         },
         {
           "code": "source_history_retained",
@@ -2497,8 +3739,20 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
+          "message": "fund:513360：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513360"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
           "message": "fund:513380：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:513380"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513400：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513400"
         },
         {
           "code": "source_history_retained",
@@ -2509,8 +3763,26 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513580：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:513580"
+          "message": "fund:513530：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513530"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513810：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:513810"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513890：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:513890"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513950：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:513950"
         },
         {
           "code": "source_history_retained",
@@ -2533,18 +3805,6 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520590：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:520590"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:520830：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
-          "affected": "fund:520830"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
           "message": "fund:520870：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-23",
           "affected": "fund:520870"
         },
@@ -2563,14 +3823,32 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017641：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017641"
+          "message": "fund:019710：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:019710"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513650：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:513650"
+          "message": "fund:050025：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:050025"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007721：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:007721"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159655：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159655"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159612：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159612"
         },
         {
           "code": "source_history_retained",
@@ -2587,20 +3865,8 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015299：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:015299"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016055：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:016055"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016452：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:016452"
+          "message": "fund:539001：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:539001"
         },
         {
           "code": "source_history_retained",
@@ -2617,26 +3883,68 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019441：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:019441"
+          "message": "fund:018966：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:018966"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017894：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017894"
+          "message": "fund:513100：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017436：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:017436"
+          "message": "fund:159941：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159941"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513300：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513300"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513390：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513390"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
           "message": "fund:513110：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
           "affected": "fund:513110"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159660：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159660"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159501：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159501"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159659：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159659"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513870：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:513870"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159509：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
+          "affected": "fund:159509"
         },
         {
           "code": "source_history_retained",
@@ -2659,8 +3967,14 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005994：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005994"
+          "message": "fund:002236：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:002236"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:003016：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003016"
         },
         {
           "code": "source_history_retained",
@@ -2671,62 +3985,122 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004945：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:004945"
+          "message": "fund:007028：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:007028"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006214：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006214"
+          "message": "fund:006611：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:006611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:310318：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:310318"
+          "message": "fund:006682：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:006682"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001015：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:001015"
+          "message": "fund:673100：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:673100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005313：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005313"
+          "message": "fund:000656：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000656"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005561：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:005561"
+          "message": "fund:001074：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:001074"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:410008：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:410008"
+          "message": "fund:003015：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:003015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:310398：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:310398"
+          "message": "fund:007044：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007044"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006248：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-24",
-          "affected": "fund:006248"
+          "message": "fund:007275：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:007275"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-23",
-          "affected": "158042"
+          "message": "fund:519116：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519116"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:002310：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:002310"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000512：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:000512"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:100032：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:100032"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:519100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:519100"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:050021：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:050021"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:110026：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:110026"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159977：本次历史接口未更新：HTTP Error 403: Forbidden；保留历史截至2026-12-25",
+          "affected": "fund:159977"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159957：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159957"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159958：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-25",
+          "affected": "fund:159958"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-12-25",
+          "affected": "fx:CNY"
         },
         {
           "code": "source_refresh_retained",
@@ -5756,10 +7130,10 @@ var DATA_QUALITY={
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "dateRange": [
-        "2026-12-24",
-        "2026-12-24"
+        "2026-12-25",
+        "2026-12-25"
       ],
       "records": 13,
       "issues": [
