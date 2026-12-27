@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-26T21:09:39+00:00",
+  "checkedAt": "2026-12-27T10:45:15+00:00",
   "asOf": "2026-12-27",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 687,
+    "warnings": 686,
     "unverified": 8
   },
   "datasets": [
@@ -4101,12 +4101,6 @@ var DATA_QUALITY={
           "severity": "warning",
           "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-12-25",
           "affected": "fx:CNY"
-        },
-        {
-          "code": "source_refresh_retained",
-          "severity": "warning",
-          "message": "portfolio_stress：Entry context unchanged: refresh revised saved closes on 2026-11-27; review the source revision before replacing history；保留已发布数据及原日期",
-          "affected": "portfolio_stress"
         }
       ],
       "status": "warning"

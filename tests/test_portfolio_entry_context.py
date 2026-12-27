@@ -118,6 +118,52 @@ class EntryContextTests(unittest.TestCase):
                     context.build(target, refresh=True)
                 self.assertEqual(target.read_bytes(), before)
 
+    def refreshed(self, target, vix, term, retrieved, **options):
+        fresh = snapshots(vix, term, retrieved)
+        with patch.object(context, "fetch", side_effect=lambda symbol: fresh[symbol]):
+            return context.build(target, refresh=True, **options)
+
+    def test_small_recent_correction_is_taken_and_logged_across_later_refreshes(self):
+        days = [f"11/{day:02d}/2026" for day in range(2, 28)]
+        base = [(day, 20.0) for day in days]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "context.json"
+            context.build(target, local_snapshots=snapshots(base, base, "2026-11-28T03:00:00Z"))
+            fixed = base[:-3] + [(days[-3], 19.8)] + base[-2:] + [("11/30/2026", 21.0)]
+            doc = self.refreshed(target, fixed, base + [("11/30/2026", 21.0)], "2026-12-01T03:00:00Z")
+            self.assertEqual(doc["asOf"], "2026-11-30")
+            self.assertEqual(doc["series"][-4], ["2026-11-25", 19.8, 20.0])
+            self.assertEqual(doc["revisions"], [{
+                "date": "2026-11-25", "symbol": "VIX", "replaced": 20.0, "close": 19.8,
+                "replacedRetrievedAt": "2026-11-28T03:00:00Z", "retrievedAt": "2026-12-01T03:00:00Z"}])
+            self.assertEqual(doc["overlapVerification"]["revisedPairedRows"], 1)
+            self.assertEqual(doc["overlapVerification"]["unchangedPairedRows"], len(base) - 1)
+            later = self.refreshed(target, fixed + [("12/01/2026", 22.0)],
+                                   base + [("11/30/2026", 21.0), ("12/01/2026", 22.0)], "2026-12-02T03:00:00Z")
+            self.assertEqual(later["revisions"], doc["revisions"])
+            self.assertEqual(later["overlapVerification"]["revisedPairedRows"], 0)
+            broken = copy.deepcopy(later)
+            broken["revisions"][0]["close"] = 19.7
+            with self.assertRaises(ValueError):
+                context.validate_document(broken)
+
+    def test_large_or_old_correction_waits_for_an_explicit_review(self):
+        days = [f"11/{day:02d}/2026" for day in range(2, 28)]
+        base = [(day, 20.0) for day in days]
+        large = base[:-1] + [(days[-1], 20.5)]
+        old = base[:5] + [(days[5], 19.9)] + base[6:]
+        for changed, symbol in ((large, "VIX"), (old, "VIX"), (large, "VIX3M"), (old, "VIX3M")):
+            with self.subTest(symbol=symbol, changed=changed is old), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "context.json"
+                context.build(target, local_snapshots=snapshots(base, base, "2026-11-28T03:00:00Z"))
+                before = target.read_bytes()
+                pair = (changed, base) if symbol == "VIX" else (base, changed)
+                with self.assertRaisesRegex(ValueError, f"revised the saved {symbol} close.*--accept-revisions"):
+                    self.refreshed(target, *pair, "2026-12-01T03:00:00Z")
+                self.assertEqual(target.read_bytes(), before)
+                doc = self.refreshed(target, *pair, "2026-12-01T03:00:00Z", accept_revisions=True)
+                self.assertEqual([item["symbol"] for item in doc["revisions"]], [symbol])
+
     def test_saved_schema_does_not_accept_nonfinite_or_misidentified_sources(self):
         good = context.pair_snapshots(snapshots())
         for mutate in (lambda d: d["series"][0].__setitem__(1, float("nan")),
