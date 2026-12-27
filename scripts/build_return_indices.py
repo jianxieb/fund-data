@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import indices
 import strategy_backtest
-from data_status import atomic_text, published_event_sources
+from data_status import atomic_text, history_filename, published_event_sources
 from scripts.build_portfolio_data import performance_preview
 
 OUT = ROOT / 'data' / 'return-comparison'
@@ -29,7 +29,7 @@ def publish(meta, series):
                'asOf': series[-1][0], 'sourceUrl': meta['sourceUrl'], 'series': series}
     text = encode(history)
     sha = hashlib.sha256(text.encode()).hexdigest()
-    filename = meta['code'].replace('^', '') + '-' + sha[:16] + '.json'
+    filename = history_filename(meta['code'].replace('^', ''), sha)
     atomic_text(OUT / filename, text)
     return {**meta, 'status': 'available', 'basis': 'price_index', 'first': history['first'],
             'asOf': history['asOf'], 'observations': len(series),

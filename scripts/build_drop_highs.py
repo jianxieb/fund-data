@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import strategy_backtest
-from data_status import atomic_text
+from data_status import atomic_text, history_filename
 
 OUT = ROOT / 'data' / 'drop-study'
 CACHE = ROOT / '.tmp-strategy'
@@ -178,7 +178,7 @@ def build(refresh=False, offline=False):
             else:
                 text = encode(history)
                 sha = hashlib.sha256(text.encode()).hexdigest()
-                filename = symbol[1:] + '-' + sha[:16] + '.json'
+                filename = history_filename(symbol[1:], sha)
                 atomic_text(OUT / filename, text)
                 row = {**meta, 'status': 'available', 'first': history['first'], 'asOf': history['asOf'],
                     'observations': len(history['series']), 'historyUrl': 'data/drop-study/' + filename, 'sha256': sha,

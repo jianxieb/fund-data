@@ -122,6 +122,17 @@ class PortfolioHistoryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '预览与每日历史不一致'):
                     portfolio.validate_catalog(catalog, [row])
 
+    def test_each_version_of_a_history_ends_with_its_security_so_git_can_pair_them(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(portfolio, 'ROOT', root), patch.object(portfolio, 'OUTPUT', root / 'data/portfolio'):
+                urls = [portfolio.publish_history({'id': 'fund:000001', 'currency': 'CNY'},
+                    [['2026-09-%02d' % day, day] for day in range(1, last)],
+                    'provider_daily_return_or_explicit_actions', 'https://example.test/nav')['historyUrl'] for last in (10, 11)]
+        self.assertNotEqual(*urls)  # An open page can never read a half-updated version.
+        for url in urls:
+            self.assertRegex(url, r'^data/portfolio/fund/[a-f0-9]{16}-000001\.json$')
+
     def test_published_catalog_covers_all_research_objects_with_valid_history_files(self):
         source = (portfolio.OUTPUT / 'catalog.js').read_text(encoding='utf-8')
         catalog = json.loads(source.split('=', 1)[1].strip().rstrip(';'))

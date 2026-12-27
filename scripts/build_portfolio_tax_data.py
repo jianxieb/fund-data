@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from data_status import atomic_text
+from data_status import atomic_text, history_filename
 
 
 def finite(value):
@@ -131,7 +131,7 @@ def enrich(row, offline):
     encoded = json.dumps(body, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n'
     digest = hashlib.sha256(encoded.encode()).hexdigest()
     namespace, code = row['id'].split(':')
-    relative = 'data/portfolio/%s/%s-%s.json' % (namespace, code, digest[:16])
+    relative = 'data/portfolio/' + namespace + '/' + history_filename(code, digest)
     atomic_text(ROOT / relative, encoded)
     return {**row, 'historyUrl': relative, 'sha256': digest,
             'dividendTaxData': {k: v for k, v in evidence.items() if k not in ('fractions', 'sourceSha256')}}

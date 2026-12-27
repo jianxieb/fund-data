@@ -26,13 +26,13 @@ function walk(length = 2600, seed = 7) {
 function fixture({ hash = '#ma-story', failHighs = false, failCloses = false } = {}) {
   const { series, highs } = walk();
   const assets = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, kind:'index', currency:'USD', basis:'price_index' }));
-  const highRows = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, status:'available', basis:'price_index_high', historyUrl:'data/drop-study/' + code + '-0123456789abcdef.json', sha256:'x' }));
+  const highRows = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, status:'available', basis:'price_index_high', historyUrl:'data/drop-study/' + (code === 'NDX' ? '0123456789abcdef-NDX' : 'GSPC-0123456789abcdef') + '.json', sha256:'x' }));
   const location = { hash }, listeners = {}, modals = [];
   const response = body => ({ ok:true, json:async () => body, text:async () => JSON.stringify(body) });
   const fetch = async url => {
     if (failHighs) return { ok:false, status:503 };
     if (url.endsWith('catalog.json')) return response({ schemaVersion:1, assets:highRows });
-    const code = /drop-study\/([A-Z]+)-/.exec(url)[1];
+    const code = /drop-study\/.*(NDX|GSPC)/.exec(url)[1];
     return response({ id:'index:^' + code, basis:'price_index_high', series:highs, closes:series });
   };
   const context = { window:{ Changheng:M, ChanghengMAStoryModel:S, ChanghengResearchHistory:{

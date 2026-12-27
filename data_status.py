@@ -23,6 +23,16 @@ def atomic_text(path, text):
     os.replace(temporary, path)
 
 
+def history_filename(code, digest):
+    """Content-addressed name for one published version of a daily history.
+
+    The hash leads and the security ends the name on purpose. Git looks for a
+    similar older file by the last characters of the path, so a trailing hash
+    made every refreshed history look unrelated and stored it whole.
+    """
+    return digest[:16] + '-' + code + '.json'
+
+
 def published_event_sources(root):
     """Keep histories alive while the published event chapters still use them."""
     path = Path(root) / 'data/financial-events-history.json'

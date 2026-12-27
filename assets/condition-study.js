@@ -228,7 +228,7 @@
     const catalog = await response.json();
     const row = catalog.schemaVersion === 1 && catalog.assets?.find(item => item.id === 'index:^VIX');
     if (!row || row.status !== 'available') throw new Error(row?.missing || '目录中没有可用的 VIX 日线');
-    if (row.code !== '^VIX' || row.basis !== 'implied_volatility_index' || !/^data\/condition-study\/VIX-[a-f0-9]{16}\.json$/.test(row.historyUrl || ''))
+    if (row.code !== '^VIX' || row.basis !== 'implied_volatility_index' || !/^data\/condition-study\/(?:[a-f0-9]{16}-VIX|VIX-[a-f0-9]{16})\.json$/.test(row.historyUrl || ''))
       throw new Error('VIX 身份或文件路径无效');
     const fetched = await fetch(row.historyUrl);
     if (!fetched.ok) throw new Error('VIX 文件加载失败（' + fetched.status + '）');
@@ -278,7 +278,7 @@
       const row = catalog.schemaVersion === 1 && catalog.assets?.find(item => item.id === 'index:' + code);
       if (!row || row.status !== 'available') throw new Error(row?.missing || code + ' 缺历史最高价');
       if (row.code !== code || row.currency !== 'USD' || row.basis !== 'price_index_high' ||
-          !/^data\/drop-study\/[A-Z]+-[a-f0-9]{16}\.json$/.test(row.historyUrl || '')) throw new Error(code + ' 最高价身份或文件路径无效');
+          !/^data\/drop-study\/(?:[a-f0-9]{16}-[A-Z]+|[A-Z]+-[a-f0-9]{16})\.json$/.test(row.historyUrl || '')) throw new Error(code + ' 最高价身份或文件路径无效');
       const fetched = await fetch(row.historyUrl);
       if (!fetched.ok) throw new Error(code + ' 最高价文件加载失败（' + fetched.status + '）');
       const text = await fetched.text();

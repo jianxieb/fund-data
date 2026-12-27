@@ -38,14 +38,15 @@ function fixture({ hash = '#condition-study', seed = 2, series = sessions(walk(2
   let ticks = 0;
   const location = { hash }, listeners = {}, downloads = [], modals = [], renders = [], toasts = [], state = { fail, fetches:[] }, nodes = {}, paints = [];
   const vixRow = { id:'index:^VIX', code:'^VIX', basis:'implied_volatility_index', status:'available', first:vix[0][0], asOf:vix.at(-1)[0],
-    historyUrl:'data/condition-study/VIX-0123456789abcdef.json', sha256:'0'.repeat(64), ...(vixMode === 'stale' ? { refreshMissing:'source timed out' } : {}) };
+    historyUrl:'data/condition-study/0123456789abcdef-VIX.json', sha256:'0'.repeat(64), ...(vixMode === 'stale' ? { refreshMissing:'source timed out' } : {}) };
   const vixHistory = { schemaVersion:1, id:vixRow.id, basis:vixRow.basis, field:'CLOSE', closedSessionsOnly:true, first:vixRow.first, asOf:vixRow.asOf,
     series:vixMode === 'unordered' ? [...vix.slice(0, 5), vix[6], vix[5], ...vix.slice(7)] : vix };
   // Daily highs 0.6% above each close; "mismatch" publishes one close that disagrees with the index file.
   const highs = series.map(([date, close]) => [date, Number((close * 1.006).toFixed(2))]);
   const highCloses = series.map(([date, close], i) => [date, highsMode === 'mismatch' && i === series.length - 300 ? close + .01 : close]);
+  // Files published before the hash moved to the front keep their name until their next new day.
   const highRows = ['NDX', 'GSPC'].map(code => ({ id:'index:^' + code, code:'^' + code, currency:'USD', basis:'price_index_high', status:'available',
-    first:series[0][0], asOf:series.at(-1)[0], historyUrl:'data/drop-study/' + code + '-0123456789abcdef.json', sha256:'0'.repeat(64),
+    first:series[0][0], asOf:series.at(-1)[0], historyUrl:'data/drop-study/' + (code === 'NDX' ? '0123456789abcdef-NDX' : 'GSPC-0123456789abcdef') + '.json', sha256:'0'.repeat(64),
     ...(highsMode === 'stale' ? { refreshMissing:'source timed out' } : {}) }));
   async function fetch(url) {
     state.fetches.push(url);

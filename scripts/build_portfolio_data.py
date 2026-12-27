@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import strategy_backtest
 import update
-from data_status import atomic_text, now_iso, write_status, file_transaction, published_event_sources
+from data_status import atomic_text, history_filename, now_iso, write_status, file_transaction, published_event_sources
 from screens.fund_screen import parse_js_record, js_str, latest_nav_observation
 
 OUTPUT = ROOT / 'data' / 'portfolio'
@@ -276,7 +276,7 @@ def publish_history(asset, series, basis, source, warning=None, dividend_evidenc
     encoded = json.dumps(body, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n'
     digest = hashlib.sha256(encoded.encode()).hexdigest()
     namespace, code = asset['id'].split(':')
-    relative = '%s/%s-%s.json' % (namespace, code, digest[:16])
+    relative = namespace + '/' + history_filename(code, digest)
     destination = OUTPUT / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
     if not destination.exists():

@@ -57,7 +57,7 @@
       const catalog = await response.json();
       const row = catalog.schemaVersion === 1 && catalog.assets?.find(item => item.id === 'index:'+code);
       if (!row || row.status !== 'available' || row.code !== code || row.basis !== 'price_index_high' ||
-          !/^data\/drop-study\/[A-Z]+-[a-f0-9]{16}\.json$/.test(row.historyUrl || '')) throw new Error(code+' 缺历史最高价');
+          !/^data\/drop-study\/(?:[a-f0-9]{16}-[A-Z]+|[A-Z]+-[a-f0-9]{16})\.json$/.test(row.historyUrl || '')) throw new Error(code+' 缺历史最高价');
       const fetched = await fetch(row.historyUrl);
       if (!fetched.ok) throw new Error(code+' 最高价文件加载失败');
       const text = await fetched.text();

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from data_status import atomic_text
+from data_status import atomic_text, history_filename
 
 OUT = ROOT / 'data' / 'condition-study'
 CACHE = ROOT / '.tmp-strategy'
@@ -152,7 +152,7 @@ def build(refresh=False, offline=False):
         else:
             text = encode(history)
             sha = digest(text)
-            filename = 'VIX-' + sha[:16] + '.json'
+            filename = history_filename('VIX', sha)
             atomic_text(OUT / filename, text)
             row = {**META, 'status': 'available', 'first': history['first'], 'asOf': history['asOf'],
                    'observations': len(history['series']), 'missingObservations': len(history['missingObservations']),
@@ -167,7 +167,7 @@ def build(refresh=False, offline=False):
                    'missing': (str(error) or type(error).__name__) + ('；旧记录无效：' + prior_error if prior_error else '')}
     atomic_text(path, encode({'schemaVersion': 1, 'assets': [row]}))
     used = {Path(row['historyUrl']).name} if row.get('historyUrl') else set()
-    for file in OUT.glob('VIX-*.json'):
+    for file in OUT.glob('*VIX*.json'):
         if file.name not in used:
             file.unlink()
     return row
