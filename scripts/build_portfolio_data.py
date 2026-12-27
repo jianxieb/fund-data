@@ -25,6 +25,9 @@ from screens.fund_screen import parse_js_record, js_str, latest_nav_observation
 
 OUTPUT = ROOT / 'data' / 'portfolio'
 END = (datetime.now(ZoneInfo('Asia/Shanghai')).date() - timedelta(days=1)).isoformat()
+# Yahoo derives adjusted closes anew for every request; the same day differs by
+# up to 0.0003% between two requests. Dividends and corrections move far more.
+ADJUSTED_CLOSE_NOISE = 5e-6
 
 
 def universe():
@@ -264,6 +267,29 @@ def publish_fx_history(series, basis, source, warning=None):
     return publish_history(asset, sorted(merged.items()), basis, source, warning, supplement_dates=dates)
 
 
+def keep_published_values(series, basis, previous):
+    """Reuse published adjusted closes when a new request differs only by float noise.
+
+    All or nothing: a dividend, split, correction or missing day anywhere in the
+    published range takes the source's new series unchanged. The comparison is
+    always with the source's own numbers, so reuse can never drift past the limit.
+    """
+    if basis != 'provider_adjusted_close' or (previous or {}).get('status') != 'available' or previous.get('basis') != basis:
+        return series
+    try:
+        raw = (ROOT / previous['historyUrl']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != previous['sha256']:
+            return series
+        published = dict(json.loads(raw)['series'])
+    except (OSError, ValueError, KeyError):
+        return series
+    fresh = dict(series)
+    if any(day not in fresh or not math.isclose(fresh[day], value, rel_tol=ADJUSTED_CLOSE_NOISE)
+           for day, value in published.items()):
+        return series
+    return [(day, published.get(day, value)) for day, value in series]
+
+
 def publish_history(asset, series, basis, source, warning=None, dividend_evidence=None, supplement_dates=None):
     series = validate_series(series)
     body = {'schemaVersion': 1, 'id': asset['id'], 'currency': asset['currency'],
@@ -374,6 +400,7 @@ def build_asset(asset, offline=False, refresh=False, previous=None):
             values = ([(r['date'], r['adjustedClose']) for r in history['data']], 'provider_adjusted_close', history['source'], None)
         else:
             values = overseas_history(asset['code'], offline, refresh)
+        values = (keep_published_values(values[0], values[1], previous), *values[1:])
         evidence = None
         if not asset['id'].startswith('fx:'):
             from scripts.build_portfolio_tax_data import dividend_evidence

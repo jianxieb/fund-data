@@ -133,6 +133,25 @@ class PortfolioHistoryTests(unittest.TestCase):
         for url in urls:
             self.assertRegex(url, r'^data/portfolio/fund/[a-f0-9]{16}-000001\.json$')
 
+    def test_vendor_float_noise_keeps_published_prices_but_real_changes_replace_them(self):
+        asset, basis = {'id': 'us:SPY', 'currency': 'USD'}, 'provider_adjusted_close'
+        published = [('2026-09-%02d' % day, 100.0 + day) for day in range(1, 11)]
+        noisy = [(day, value * (1 + 2e-6)) for day, value in published] + [('2026-09-11', 111.0)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(portfolio, 'ROOT', root), patch.object(portfolio, 'OUTPUT', root / 'data/portfolio'):
+                previous = portfolio.publish_history(asset, published, basis, 'https://example.test/')
+                keep = lambda series, row=previous: portfolio.keep_published_values(series, basis, row)
+                self.assertEqual(keep(noisy), published + noisy[-1:])
+                dividend = [(day, value * (.9998 if day < '2026-09-08' else 1)) for day, value in noisy]
+                correction = [(day, value * (1.0002 if day == '2026-09-10' else 1)) for day, value in noisy]
+                for changed in (dividend, correction, noisy[1:]):
+                    self.assertEqual(keep(changed), changed)
+                for row in (None, {'status': 'missing'}, {**previous, 'basis': 'price_index'}, {**previous, 'sha256': '0' * 64}):
+                    self.assertEqual(portfolio.keep_published_values(noisy, basis, row), noisy)
+                (root / previous['historyUrl']).unlink()
+                self.assertEqual(keep(noisy), noisy)
+
     def test_published_catalog_covers_all_research_objects_with_valid_history_files(self):
         source = (portfolio.OUTPUT / 'catalog.js').read_text(encoding='utf-8')
         catalog = json.loads(source.split('=', 1)[1].strip().rstrip(';'))
