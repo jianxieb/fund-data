@@ -4,29 +4,29 @@ window.MONEY_FLOW_QUOTES = {
     "cmb": {
       "quotes": {
         "HKD": {
-          "buy": 0.85087,
-          "sell": 0.85429,
-          "asOf": "2026-12-28 05:10:06"
+          "buy": 0.85084,
+          "sell": 0.85426,
+          "asOf": "2026-12-29 05:08:10"
         },
         "USD": {
-          "buy": 6.66345,
-          "sell": 6.70589,
-          "asOf": "2026-12-28 05:10:06"
+          "buy": 6.67044,
+          "sell": 6.69951,
+          "asOf": "2026-12-29 05:08:10"
         },
         "EUR": {
-          "buy": 7.12234,
-          "sell": 7.17954,
-          "asOf": "2026-12-28 05:10:06"
+          "buy": 7.10003,
+          "sell": 7.15705,
+          "asOf": "2026-12-29 05:08:10"
         },
         "GBP": {
-          "buy": 8.51406,
-          "sell": 8.58244,
-          "asOf": "2026-12-28 05:10:06"
+          "buy": 8.50246,
+          "sell": 8.57076,
+          "asOf": "2026-12-29 05:08:10"
         },
         "JPY": {
-          "buy": 0.0411104,
-          "sell": 0.0414406,
-          "asOf": "2026-12-28 05:10:06"
+          "buy": 0.0409025,
+          "sell": 0.0412311,
+          "asOf": "2026-12-29 05:08:10"
         }
       },
       "source": "https://fx.cmbchina.com/hq/"
@@ -34,29 +34,29 @@ window.MONEY_FLOW_QUOTES = {
     "boc": {
       "quotes": {
         "EUR": {
-          "buy": 7.1251,
-          "sell": 7.1773,
-          "asOf": "2026-12-28 00:00:05"
+          "buy": 7.1043,
+          "sell": 7.1564,
+          "asOf": "2026-12-29 02:46:08"
         },
         "GBP": {
-          "buy": 8.526,
-          "sell": 8.5893,
-          "asOf": "2026-12-28 00:00:05"
+          "buy": 8.5008,
+          "sell": 8.564,
+          "asOf": "2026-12-29 02:46:08"
         },
         "HKD": {
-          "buy": 0.8511,
-          "sell": 0.8545,
-          "asOf": "2026-12-28 00:00:05"
+          "buy": 0.851,
+          "sell": 0.8544,
+          "asOf": "2026-12-29 02:46:08"
         },
         "JPY": {
-          "buy": 0.041108,
-          "sell": 0.041426,
-          "asOf": "2026-12-28 00:00:05"
+          "buy": 0.04092,
+          "sell": 0.041236,
+          "asOf": "2026-12-29 02:46:08"
         },
         "USD": {
           "buy": 6.6713,
           "sell": 6.6994,
-          "asOf": "2026-12-28 00:00:05"
+          "asOf": "2026-12-29 02:46:08"
         }
       },
       "source": "https://www.boc.cn/sourcedb/whpj/"
@@ -94,29 +94,29 @@ window.MONEY_FLOW_QUOTES = {
     "ccb": {
       "quotes": {
         "USD": {
-          "buy": 6.6693,
-          "sell": 6.7041,
-          "asOf": "2026-12-28 00:00:02"
+          "buy": 6.6644,
+          "sell": 6.6991,
+          "asOf": "2026-12-29 03:00:00"
         },
         "EUR": {
-          "buy": 7.1443,
-          "sell": 7.1923,
-          "asOf": "2026-12-28 05:08:09"
+          "buy": 7.1052,
+          "sell": 7.1529,
+          "asOf": "2026-12-29 05:03:59"
         },
         "GBP": {
-          "buy": 8.5287,
-          "sell": 8.5887,
-          "asOf": "2026-12-28 03:27:48"
+          "buy": 8.5048,
+          "sell": 8.5646,
+          "asOf": "2026-12-29 05:03:44"
         },
         "JPY": {
-          "buy": 0.041169,
-          "sell": 0.041483,
-          "asOf": "2026-12-28 05:01:01"
+          "buy": 0.040918,
+          "sell": 0.04123,
+          "asOf": "2026-12-29 05:03:58"
         },
         "HKD": {
-          "buy": 0.8515,
-          "sell": 0.8549,
-          "asOf": "2026-12-28 04:41:08"
+          "buy": 0.8509,
+          "sell": 0.8543,
+          "asOf": "2026-12-29 05:03:58"
         }
       },
       "source": "https://ebank1.ccb.com/chn/forex/exchange-quotations.shtml"
@@ -184,33 +184,33 @@ window.MONEY_FLOW_QUOTES = {
     "hsbc": {
       "quotes": {
         "USD": {
-          "buy": 6.64305283,
-          "sell": 6.72325405,
-          "asOf": "2026-12-25",
+          "buy": 6.65000176,
+          "sell": 6.71680087,
+          "asOf": "2026-12-28",
           "timePrecision": "day"
         },
         "HKD": {
-          "buy": 0.84744642,
-          "sell": 0.85778691,
-          "asOf": "2026-12-25",
+          "buy": 0.84871041,
+          "sell": 0.85691095,
+          "asOf": "2026-12-28",
           "timePrecision": "day"
         },
         "JPY": {
-          "buy": 0.04045326,
-          "sell": 0.04213379,
-          "asOf": "2026-12-25",
+          "buy": 0.04064895,
+          "sell": 0.04144933,
+          "asOf": "2026-12-28",
           "timePrecision": "day"
         },
         "GBP": {
-          "buy": 8.38827654,
-          "sell": 8.73566913,
-          "asOf": "2026-12-25",
+          "buy": 8.44275852,
+          "sell": 8.61854988,
+          "asOf": "2026-12-28",
           "timePrecision": "day"
         },
         "EUR": {
-          "buy": 7.01185073,
-          "sell": 7.3016631,
-          "asOf": "2026-12-25",
+          "buy": 7.07524309,
+          "sell": 7.21464804,
+          "asOf": "2026-12-28",
           "timePrecision": "day"
         }
       },
@@ -219,33 +219,33 @@ window.MONEY_FLOW_QUOTES = {
     "cib": {
       "quotes": {
         "EUR": {
-          "buy": 7.1238,
-          "sell": 7.181,
-          "asOf": "2026-12-28 05:10:11",
+          "buy": 7.1035,
+          "sell": 7.1605,
+          "asOf": "2026-12-29 05:08:18",
           "timeBasis": "observed"
         },
         "GBP": {
-          "buy": 8.516,
-          "sell": 8.5844,
-          "asOf": "2026-12-28 05:10:11",
+          "buy": 8.507,
+          "sell": 8.5753,
+          "asOf": "2026-12-29 05:08:18",
           "timeBasis": "observed"
         },
         "HKD": {
-          "buy": 0.8511,
-          "sell": 0.8544,
-          "asOf": "2026-12-28 05:10:11",
+          "buy": 0.8512,
+          "sell": 0.8545,
+          "asOf": "2026-12-29 05:08:18",
           "timeBasis": "observed"
         },
         "USD": {
-          "buy": 6.671,
-          "sell": 6.6964,
-          "asOf": "2026-12-28 05:10:11",
+          "buy": 6.6723,
+          "sell": 6.6977,
+          "asOf": "2026-12-29 05:08:18",
           "timeBasis": "observed"
         },
         "JPY": {
-          "buy": 0.0411,
-          "sell": 0.0414,
-          "asOf": "2026-12-28 05:10:11",
+          "buy": 0.0409,
+          "sell": 0.0412,
+          "asOf": "2026-12-29 05:08:18",
           "timeBasis": "observed"
         }
       },
@@ -283,19 +283,19 @@ window.MONEY_FLOW_QUOTES = {
     }
   },
   "unit": "CNY per 1 foreign currency",
-  "capturedAt": "2026-12-27T21:10:09+00:00",
+  "capturedAt": "2026-12-28T21:08:14+00:00",
   "offshoreUsd": {
     "bochk": {
       "quotes": {
         "CNH": {
-          "bidPerUsd": 6.6464,
-          "askPerUsd": 6.7222,
-          "asOf": "2026-12-28 05:07:55"
+          "bidPerUsd": 6.64291,
+          "askPerUsd": 6.71869,
+          "asOf": "2026-12-29 05:07:59"
         },
         "HKD": {
-          "bidPerUsd": 7.8146,
-          "askPerUsd": 7.8648,
-          "asOf": "2026-12-28 05:07:55"
+          "bidPerUsd": 7.8143,
+          "askPerUsd": 7.8645,
+          "asOf": "2026-12-29 05:07:59"
         }
       },
       "source": "https://www.bochk.com/whk/rates/exchangeRatesUSD/exchangeRatesUSD-input.action?lang=cn",
@@ -304,20 +304,20 @@ window.MONEY_FLOW_QUOTES = {
     "hang": {
       "quotes": {
         "HKD": {
-          "bidPerUsd": 7.811,
-          "askPerUsd": 7.869,
-          "asOf": "2026-12-27 02:07:00"
+          "bidPerUsd": 7.815,
+          "askPerUsd": 7.865,
+          "asOf": "2026-12-28 23:56:00"
         },
         "CNH": {
-          "bidPerUsd": 6.59768562,
-          "askPerUsd": 6.76728586,
-          "asOf": "2026-12-27 02:07:00",
+          "bidPerUsd": 6.61503301,
+          "askPerUsd": 6.74991418,
+          "asOf": "2026-12-28 23:56:00",
           "path": "via-HKD",
           "legs": {
-            "usdBuy": 7.811,
-            "usdSell": 7.869,
-            "cnhBuy": 1.1628,
-            "cnhSell": 1.1839
+            "usdBuy": 7.815,
+            "usdSell": 7.865,
+            "cnhBuy": 1.1652,
+            "cnhSell": 1.1814
           }
         }
       },
@@ -327,20 +327,20 @@ window.MONEY_FLOW_QUOTES = {
     "hsbc": {
       "quotes": {
         "HKD": {
-          "bidPerUsd": 7.8061,
+          "bidPerUsd": 7.8062,
           "askPerUsd": 7.8708,
-          "asOf": "2026-12-28 03:29:08"
+          "asOf": "2026-12-29 04:44:04"
         },
         "CNH": {
-          "bidPerUsd": 6.61253706,
-          "askPerUsd": 6.76185567,
-          "asOf": "2026-12-28 03:29:08",
+          "bidPerUsd": 6.61486315,
+          "askPerUsd": 6.75083626,
+          "asOf": "2026-12-29 04:44:04",
           "path": "via-HKD",
           "legs": {
-            "usdBuy": 7.8061,
+            "usdBuy": 7.8062,
             "usdSell": 7.8708,
-            "cnhBuy": 1.164,
-            "cnhSell": 1.1805
+            "cnhBuy": 1.1659,
+            "cnhSell": 1.1801
           }
         }
       },
@@ -373,9 +373,9 @@ window.MONEY_FLOW_QUOTES = {
     "ccb-asia": {
       "quotes": {
         "HKD": {
-          "bidPerUsd": 7.8143,
+          "bidPerUsd": 7.8146,
           "askPerUsd": 7.8629,
-          "asOf": "2026-12-24 23:43:57"
+          "asOf": "2026-12-28 23:43:59"
         }
       },
       "source": "https://www.asia.ccb.com/hongkong/personal/accounts/exchange_rate_enquiry.html",
@@ -386,9 +386,9 @@ window.MONEY_FLOW_QUOTES = {
     "ibkr": {
       "quotes": {
         "CNH": {
-          "bidPerUsd": 6.6941,
-          "askPerUsd": 6.69428,
-          "asOf": "2026-12-24 10:44:34.553",
+          "bidPerUsd": 6.68233,
+          "askPerUsd": 6.68241,
+          "asOf": "2026-12-29 05:08:11.391",
           "timeBasis": "snapshot",
           "marketDataAvailability": "RB",
           "quoteStatus": "live",
@@ -403,31 +403,23 @@ window.MONEY_FLOW_QUOTES = {
   "refreshFailures": {
     "icbc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
+      "attemptedAt": "2026-12-28T21:08:14+00:00"
     },
     "abc": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
+      "attemptedAt": "2026-12-28T21:08:14+00:00"
     },
     "comm": {
       "error": "URLError: <urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1011)>",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
+      "attemptedAt": "2026-12-28T21:08:14+00:00"
     },
     "icbc-asia": {
       "error": "CalledProcessError: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '8.0', 'https://papi.icbc.com.cn/rest/currencies/asia/foreign']' returned non-zero exit status 3",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
+      "attemptedAt": "2026-12-28T21:08:14+00:00"
     },
     "hang": {
       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
-    },
-    "ibkr": {
-      "error": "KeyError: '84'",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
-    },
-    "ccb-asia": {
-      "error": "ValueError: bank timestamp would regress",
-      "attemptedAt": "2026-12-27T21:10:09+00:00"
+      "attemptedAt": "2026-12-28T21:08:14+00:00"
     }
   }
 };
