@@ -1,78 +1,14 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-28T21:08:34+00:00",
+  "checkedAt": "2026-12-29T02:42:54+00:00",
   "asOf": "2026-12-29",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 14,
+    "warnings": 5,
     "unverified": 8
   },
   "datasets": [
-    {
-      "id": "source_refresh",
-      "label": "本次未更新的来源",
-      "asOf": null,
-      "dateRange": null,
-      "records": 0,
-      "issues": [
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006314：The read operation timed out；保留历史截至2026-12-25",
-          "affected": "fund:006314"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005741：The read operation timed out；保留历史截至2026-12-25",
-          "affected": "fund:005741"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:450001：The read operation timed out；保留历史截至2026-12-25",
-          "affected": "fund:450001"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:519198：Remote end closed connection without response；保留历史截至2026-12-25",
-          "affected": "fund:519198"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:070002：Remote end closed connection without response；保留历史截至2026-12-25",
-          "affected": "fund:070002"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:003133：Remote end closed connection without response；保留历史截至2026-12-25",
-          "affected": "fund:003133"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016558：The read operation timed out；保留历史截至2026-12-25",
-          "affected": "fund:016558"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-12-25",
-          "affected": "fx:CNY"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-25",
-          "affected": "158042"
-        }
-      ],
-      "status": "warning"
-    },
     {
       "id": "funds",
       "label": "海外基金",
@@ -195,7 +131,7 @@ var DATA_QUALITY={
         {
           "code": "fx_risk_incomplete",
           "severity": "warning",
-          "message": "完整人民币日风险缺少实际汇率（2025-04-21、2026-12-28）；未沿用美元风险或填补汇率",
+          "message": "完整人民币日风险缺少实际汇率（2025-04-21）；未沿用美元风险或填补汇率",
           "affected": [
             "标普500指数",
             "SPY",
