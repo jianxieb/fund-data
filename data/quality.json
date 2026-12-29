@@ -1,21 +1,673 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T02:42:54+00:00",
-  "asOf": "2026-12-29",
+  "checkedAt": "2026-12-29T21:09:54+00:00",
+  "asOf": "2026-12-30",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 5,
+    "warnings": 112,
     "unverified": 8
   },
   "datasets": [
     {
+      "id": "source_refresh",
+      "label": "本次未更新的来源",
+      "asOf": null,
+      "dateRange": null,
+      "records": 0,
+      "issues": [
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:539002：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-24",
+          "affected": "fund:539002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:100061：The read operation timed out；保留历史截至2026-12-25",
+          "affected": "fund:100061"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000179：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:000179"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000369：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:000369"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:000614：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:000614"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:001092：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:001092"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:004243：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:004243"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005613：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:005613"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:005676：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:005676"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006075：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-25",
+          "affected": "fund:006075"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006327：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:006327"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006328：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:006328"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:006479：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:006479"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:007844：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:007844"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:008401：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-25",
+          "affected": "fund:008401"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:008706：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
+          "affected": "fund:008706"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:008971：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:008971"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:009225：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:009225"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:009226：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:009226"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:009975：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:009975"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012752：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
+          "affected": "fund:012752"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012860：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:012860"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012864：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:012864"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012866：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:012866"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012868：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:012868"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:012870：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:012870"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:013945：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:013945"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:014978：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:014978"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:014982：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:014982"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:015016：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:015016"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:015300：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:015300"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016057：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016057"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016278：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016278"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016280：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016280"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016453：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016453"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016470：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016470"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:016533：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:016533"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:017028：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:017028"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:017030：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:017030"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:017093：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:017093"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:017895：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:017895"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018044：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018044"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018065：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018065"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018738：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018738"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018851：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018851"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018853：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018853"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018967：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:018967"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019118：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019118"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019173：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019173"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019305：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019305"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019442：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019442"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019495：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019495"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019525：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019525"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019548：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019548"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019736：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019736"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019737：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019737"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020515：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:020515"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:020516：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:020516"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021000：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021000"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021189：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021189"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021190：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021190"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021539：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021539"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021540：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021540"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021773：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021773"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021778：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021778"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:021838：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:021838"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:022525：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:022525"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:022664：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:022664"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023373：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
+          "affected": "fund:023373"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:023422：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
+          "affected": "fund:023422"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:024237：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:024237"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:026534：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:026534"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:026535：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:026535"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:118002：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:118002"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159100：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159100"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159329：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159329"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159502：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159502"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159518：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159518"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159529：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159529"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159561：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159561"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159605：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159605"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159607：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159607"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159687：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:159687"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:159822：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
+          "affected": "fund:159822"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:160140：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:160140"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:160141：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:160141"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:160416：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:160416"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:161126：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:161126"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:161127：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:161127"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:161128：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:161128"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:162411：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:162411"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:162415：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:162415"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:164906：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:164906"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513030：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513030"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513050：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513050"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513080：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513080"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513220：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513220"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513350：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513350"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513360：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513360"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513400：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513400"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:513730：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:513730"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:520580：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:520580"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:520830：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:520830"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:520870：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:520870"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:539003：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
+          "affected": "fund:539003"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:019710：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
+          "affected": "fund:019710"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:539001：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-28",
+          "affected": "fund:539001"
+        }
+      ],
+      "status": "warning"
+    },
+    {
       "id": "funds",
       "label": "海外基金",
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "dateRange": [
-        "2026-12-24",
-        "2026-12-25"
+        "2026-12-28",
+        "2026-12-28"
       ],
       "records": 46,
       "issues": [
@@ -78,10 +730,10 @@
     {
       "id": "overseas_stocks",
       "label": "海外个股",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "dateRange": [
-        "2026-12-28",
-        "2026-12-28"
+        "2026-12-29",
+        "2026-12-29"
       ],
       "records": 79,
       "issues": [
@@ -121,10 +773,10 @@
     {
       "id": "benchmarks",
       "label": "海外指数与ETF基准",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "dateRange": [
-        "2026-12-28",
-        "2026-12-28"
+        "2026-12-29",
+        "2026-12-29"
       ],
       "records": 41,
       "issues": [
@@ -178,10 +830,10 @@
     {
       "id": "domestic_funds",
       "label": "扩展基金研究池",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "dateRange": [
         "2026-12-04",
-        "2026-12-28"
+        "2026-12-29"
       ],
       "records": 1577,
       "issues": [
@@ -3028,10 +3680,10 @@
     {
       "id": "indices",
       "label": "国内指数",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "dateRange": [
-        "2026-12-28",
-        "2026-12-28"
+        "2026-12-29",
+        "2026-12-29"
       ],
       "records": 13,
       "issues": [
@@ -3049,10 +3701,10 @@
     {
       "id": "portfolio",
       "label": "组合每日历史",
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "dateRange": [
         "2026-12-04",
-        "2026-12-28"
+        "2026-12-29"
       ],
       "records": 1807,
       "issues": [],
