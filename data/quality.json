@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-30T01:25:47+00:00",
+  "checkedAt": "2026-12-30T01:55:11+00:00",
   "asOf": "2026-12-30",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 165,
+    "warnings": 203,
     "unverified": 8
   },
   "datasets": [
@@ -17,10 +17,232 @@
       "records": 0,
       "issues": [
         {
-          "code": "source_refresh_retained",
+          "code": "source_history_retained",
           "severity": "warning",
-          "message": "海外基金：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
-          "affected": "funds"
+          "message": "us:SPY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SPY"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VOO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:VOO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:IVV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:IVV"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SSO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SSO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:UPRO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:UPRO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QQQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QQQ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QQQM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QQQM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QLD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QLD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TQQQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:TQQQ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VTI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:VTI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VXUS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:VXUS"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SCHG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SCHG"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QUAL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QUAL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SCHD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SCHD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:VGT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:VGT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:XLK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:XLK"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SOXX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SOXX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SMH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SMH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:USD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:USD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SOXL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SOXL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QQQI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QQQI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SPYI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SPYI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:QYLD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:QYLD"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:JEPI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:JEPI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:JEPQ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:JEPQ"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SPMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SPMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:MTUM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:MTUM"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:XMMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:XMMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:FDMO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:FDMO"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:BOXX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:BOXX"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SGOV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SGOV"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:SHY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:SHY"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:IEI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:IEI"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:IEF：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:IEF"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TLH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:TLH"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TLT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:TLT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:GOVT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:GOVT"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "us:TIP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "us:TIP"
         },
         {
           "code": "source_history_retained",
@@ -495,6 +717,12 @@
           "severity": "warning",
           "message": "stock:ODFL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
           "affected": "stock:ODFL"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "fund:018064：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-28",
+          "affected": "fund:018064"
         },
         {
           "code": "source_history_retained",
