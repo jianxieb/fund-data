@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T21:09:54+00:00",
+  "checkedAt": "2026-12-30T01:25:47+00:00",
   "asOf": "2026-12-30",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 112,
+    "warnings": 165,
     "unverified": 8
   },
   "datasets": [
@@ -17,646 +17,490 @@ var DATA_QUALITY={
       "records": 0,
       "issues": [
         {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:539002：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-24",
-          "affected": "fund:539002"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:100061：The read operation timed out；保留历史截至2026-12-25",
-          "affected": "fund:100061"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000179：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:000179"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000369：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:000369"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000614：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:000614"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:001092：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:001092"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:004243：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:004243"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005613：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:005613"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005676：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:005676"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006075：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-25",
-          "affected": "fund:006075"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006327：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:006327"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006328：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:006328"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006479：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:006479"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:007844：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:007844"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008401：<urlopen error [Errno 104] Connection reset by peer>；保留历史截至2026-12-25",
-          "affected": "fund:008401"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008706：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
-          "affected": "fund:008706"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008971：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:008971"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009225：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:009225"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009226：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:009226"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009975：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:009975"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012752：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
-          "affected": "fund:012752"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012860：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:012860"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012864：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:012864"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012866：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:012866"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012868：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:012868"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012870：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:012870"
-        },
-        {
-          "code": "source_history_retained",
+          "code": "source_refresh_retained",
           "severity": "warning",
-          "message": "fund:013945：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:013945"
+          "message": "海外基金：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
+          "affected": "funds"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014978：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:014978"
+          "message": "stock:AAPL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:AAPL"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014982：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:014982"
+          "message": "stock:MSFT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MSFT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015016：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:015016"
+          "message": "stock:GOOGL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:GOOGL"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015300：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:015300"
+          "message": "stock:AMZN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:AMZN"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016057：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016057"
+          "message": "stock:META：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:META"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016278：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016278"
+          "message": "stock:AVGO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:AVGO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016280：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016280"
+          "message": "stock:NFLX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:NFLX"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016453：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016453"
+          "message": "stock:ORCL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ORCL"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016470：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016470"
+          "message": "stock:CRM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CRM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016533：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:016533"
+          "message": "stock:ADBE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ADBE"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017028：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:017028"
+          "message": "stock:INTU：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:INTU"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017030：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:017030"
+          "message": "stock:ADP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ADP"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017093：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:017093"
+          "message": "stock:V：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:V"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017895：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:017895"
+          "message": "stock:MA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MA"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018044：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018044"
+          "message": "stock:SPGI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:SPGI"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018065：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018065"
+          "message": "stock:COST：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:COST"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018738：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018738"
+          "message": "stock:WMT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:WMT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018851：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018851"
+          "message": "stock:PG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:PG"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018853：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018853"
+          "message": "stock:KO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:KO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018967：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:018967"
+          "message": "stock:PEP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:PEP"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019118：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019118"
+          "message": "stock:MCD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MCD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019173：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019173"
+          "message": "stock:HD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:HD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019305：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019305"
+          "message": "stock:JPM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:JPM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019442：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019442"
+          "message": "stock:BRK-B：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:BRK-B"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019495：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019495"
+          "message": "stock:LLY：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:LLY"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019525：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019525"
+          "message": "stock:JNJ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:JNJ"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019548：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019548"
+          "message": "stock:ABBV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ABBV"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019736：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019736"
+          "message": "stock:UNH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:UNH"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019737：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019737"
+          "message": "stock:ISRG：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ISRG"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020515：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:020515"
+          "message": "stock:ABT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ABT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020516：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:020516"
+          "message": "stock:XOM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:XOM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021000：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021000"
+          "message": "stock:CVX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CVX"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021189：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021189"
+          "message": "stock:NEE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:NEE"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021190：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021190"
+          "message": "stock:DUK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:DUK"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021539：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021539"
+          "message": "stock:PM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:PM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021540：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021540"
+          "message": "stock:O：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:O"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021773：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021773"
+          "message": "stock:VZ：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:VZ"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021778：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021778"
+          "message": "stock:CAT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CAT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021838：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:021838"
+          "message": "stock:DE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:DE"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022525：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:022525"
+          "message": "stock:GE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:GE"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022664：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:022664"
+          "message": "stock:ETN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ETN"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023373：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
-          "affected": "fund:023373"
+          "message": "stock:GEV：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:GEV"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023422：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
-          "affected": "fund:023422"
+          "message": "stock:AMD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:AMD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024237：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:024237"
+          "message": "stock:ANET：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ANET"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:026534：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:026534"
+          "message": "stock:PLTR：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:PLTR"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:026535：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:026535"
+          "message": "stock:CRWD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CRWD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:118002：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:118002"
+          "message": "stock:APP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:APP"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159100：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159100"
+          "message": "stock:HOOD：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:HOOD"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159329：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159329"
+          "message": "stock:ALAB：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ALAB"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159502：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159502"
+          "message": "stock:TXN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:TXN"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159518：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159518"
+          "message": "stock:QCOM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:QCOM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159529：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159529"
+          "message": "stock:AMAT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:AMAT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159561：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159561"
+          "message": "stock:LRCX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:LRCX"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159605：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159605"
+          "message": "stock:NVDA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:NVDA"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159607：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159607"
+          "message": "stock:TSM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:TSM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159687：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:159687"
+          "message": "stock:MU：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MU"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159822：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-24",
-          "affected": "fund:159822"
+          "message": "stock:LITE：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:LITE"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160140：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:160140"
+          "message": "stock:TSLA：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:TSLA"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160141：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:160141"
+          "message": "stock:SPCX：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:SPCX"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160416：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:160416"
+          "message": "stock:COHR：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:COHR"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161126：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:161126"
+          "message": "stock:RDDT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:RDDT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161127：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:161127"
+          "message": "stock:VRT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:VRT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161128：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:161128"
+          "message": "stock:CDNS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CDNS"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:162411：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:162411"
+          "message": "stock:KLAC：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:KLAC"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:162415：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:162415"
+          "message": "stock:FTNT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:FTNT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:164906：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:164906"
+          "message": "stock:NOW：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:NOW"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513030：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513030"
+          "message": "stock:MCO：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MCO"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513050：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513050"
+          "message": "stock:MSCI：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:MSCI"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513080：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513080"
+          "message": "stock:CTAS：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CTAS"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513220：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513220"
+          "message": "stock:ROP：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ROP"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513350：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513350"
+          "message": "stock:PH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:PH"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513360：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513360"
+          "message": "stock:FAST：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:FAST"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513400：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513400"
+          "message": "stock:CPRT：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:CPRT"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513730：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:513730"
+          "message": "stock:ADSK：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ADSK"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520580：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:520580"
+          "message": "stock:JBL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:JBL"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520830：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:520830"
+          "message": "stock:LIN：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:LIN"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520870：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:520870"
+          "message": "stock:WM：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:WM"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:539003：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-24",
-          "affected": "fund:539003"
+          "message": "stock:APH：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:APH"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019710：HTTP Error 502: Bad Gateway；保留历史截至2026-12-25",
-          "affected": "fund:019710"
+          "message": "stock:ODFL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-29",
+          "affected": "stock:ODFL"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:539001：本次历史接口未更新：HTTP Error 502: Bad Gateway；保留历史截至2026-12-28",
-          "affected": "fund:539001"
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-28",
+          "affected": "158042"
         }
       ],
       "status": "warning"
@@ -738,10 +582,106 @@ var DATA_QUALITY={
       "records": 79,
       "issues": [
         {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AAPL：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "AAPL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MSFT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MSFT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GOOGL：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "GOOGL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMZN：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "AMZN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "META：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "META"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AVGO：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "AVGO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NFLX：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "NFLX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ORCL：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ORCL"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "ORCL经营复核仅覆盖2026-08-31，最新财报2026-11-30尚待经营复核",
           "affected": "ORCL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CRM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CRM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADBE：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ADBE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "INTU：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "INTU"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADP：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ADP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "V：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "V"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MA：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "SPGI：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "SPGI"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "COST：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "COST"
         },
         {
           "code": "overseas_business_review_pending",
@@ -750,10 +690,250 @@ var DATA_QUALITY={
           "affected": "COST"
         },
         {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "WMT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "WMT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PG：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "PG"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "KO：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "KO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PEP：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "PEP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MCD：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MCD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "HD：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "HD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JPM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "JPM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "BRK-B：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "BRK-B"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LLY：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "LLY"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JNJ：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "JNJ"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ABBV：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ABBV"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "UNH：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "UNH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ISRG：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ISRG"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ABT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ABT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "XOM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "XOM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CVX：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CVX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NEE：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "NEE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "DUK：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "DUK"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "PM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "O：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "O"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "VZ：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "VZ"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CAT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CAT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "DE：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "DE"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "DE经营复核仅覆盖2026-08-02，最新财报2026-11-01尚待经营复核",
           "affected": "DE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GE：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "GE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ETN：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ETN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "GEV：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "GEV"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMD：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "AMD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ANET：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ANET"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PLTR：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "PLTR"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CRWD：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CRWD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "APP：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "APP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "HOOD：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "HOOD"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ALAB：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ALAB"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TXN：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "TXN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "QCOM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "QCOM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "AMAT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "AMAT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LRCX：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "LRCX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NVDA：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "NVDA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TSM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "TSM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MU：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MU"
         },
         {
           "code": "overseas_business_review_pending",
@@ -762,10 +942,148 @@ var DATA_QUALITY={
           "affected": "MU"
         },
         {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LITE：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "LITE"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "TSLA：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "TSLA"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "SPCX：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "SPCX"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "COHR：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "COHR"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "RDDT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "RDDT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "VRT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "VRT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CDNS：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CDNS"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "KLAC：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "KLAC"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "FTNT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "FTNT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "NOW：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "NOW"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MCO：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MCO"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "MSCI：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "MSCI"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CTAS：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CTAS"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ROP：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ROP"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "PH：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "PH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "FAST：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "FAST"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "CPRT：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "CPRT"
+        },
+        {
           "code": "overseas_business_review_pending",
           "severity": "unverified",
           "message": "CPRT经营复核仅覆盖2026-07-31，最新财报2026-10-31尚待经营复核",
           "affected": "CPRT"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ADSK：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ADSK"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "JBL：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "JBL"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "LIN：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "LIN"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "WM：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "WM"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "APH：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "APH"
+        },
+        {
+          "code": "overseas_source_regression",
+          "severity": "warning",
+          "message": "ODFL：priceAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；returnAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；riskAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；valuationAsOf 来源返回 2026-12-28，早于已发布的 2026-12-29；保留上一版",
+          "affected": "ODFL"
         }
       ],
       "status": "unverified"
