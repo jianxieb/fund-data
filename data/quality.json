@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T01:09:33+00:00",
+  "checkedAt": "2026-12-31T01:45:02+00:00",
   "asOf": "2026-12-31",
   "status": "unverified",
   "summary": {
@@ -16,12 +16,6 @@
       "dateRange": null,
       "records": 0,
       "issues": [
-        {
-          "code": "source_refresh_retained",
-          "severity": "warning",
-          "message": "国内指数：执行超过 90 秒，子进程已终止；该数据集不能视为更新成功。；保留已发布数据及原日期",
-          "affected": "indices"
-        },
         {
           "code": "source_history_retained",
           "severity": "warning",
@@ -723,6 +717,12 @@
           "severity": "warning",
           "message": "stock:ODFL：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "stock:ODFL"
+        },
+        {
+          "code": "source_refresh_retained",
+          "severity": "warning",
+          "message": "美股：IncompleteRead: 海外数据源访问失败；保留已发布数据及原日期",
+          "affected": "overseas_stocks"
         }
       ],
       "status": "warning"
