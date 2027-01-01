@@ -3,7 +3,7 @@ var UPDATE_STATUS={
   "datasets": {
     "funds": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:28:41+00:00",
+      "attemptedAt": "2027-01-01T01:56:01+00:00",
       "asOf": "2026-12-30",
       "records": 46,
       "requested": 46,
@@ -12,11 +12,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 79.13
+        "seconds": 55.6
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:28:41+00:00",
+        "attemptedAt": "2027-01-01T01:56:01+00:00",
         "asOf": "2026-12-30",
         "records": 46,
         "requested": 46,
@@ -25,23 +25,23 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 79.13
+          "seconds": 55.6
         }
       }
     },
     "indices": {
       "status": "failed",
-      "attemptedAt": "2027-01-01T01:27:49+00:00",
+      "attemptedAt": "2027-01-01T01:55:32+00:00",
       "exitCode": 1,
-      "seconds": 27.5,
+      "seconds": 26.51,
       "message": "000001 上证指数: available 2026-12-31\n000016 上证50: available 2026-12-31\n000300 沪深300: available 2026-12-31\n000905 中证500: available 2026-12-31\n000852 中证1000: available 2026-12-31\n932000 中证2000: available 2026-12-31\n399001 深证成指: cached 2026-12-30\n399006 创业板指: cached 2026-12-30\n000688 科创50: available 2026-12-31\n000698 科创100: available 2026-12-31\n899050 北证50: available 2026-12-31\n931643 科创创业50: available 2026-12-31\n8841431.WI 万得微盘股指数: unavailable 无日线\n{\"399001\": \"<urlopen error [Errno -5] No address associated with hostname>\", \"399006\": \"<urlopen error [Errno -5] No address associated with hostname>\"}\n\n本阶段未成功，已恢复页面数据：indices.js, index-history.json。\n",
       "error": "{\"399001\": \"<urlopen error [Errno -5] No address associated with hostname>\", \"399006\": \"<urlopen error [Errno -5] No address associated with hostname>\"}",
       "mode": "online",
       "lastOnlineAttempt": {
         "status": "failed",
-        "attemptedAt": "2027-01-01T01:27:49+00:00",
+        "attemptedAt": "2027-01-01T01:55:32+00:00",
         "exitCode": 1,
-        "seconds": 27.5,
+        "seconds": 26.51,
         "message": "000001 上证指数: available 2026-12-31\n000016 上证50: available 2026-12-31\n000300 沪深300: available 2026-12-31\n000905 中证500: available 2026-12-31\n000852 中证1000: available 2026-12-31\n932000 中证2000: available 2026-12-31\n399001 深证成指: cached 2026-12-30\n399006 创业板指: cached 2026-12-30\n000688 科创50: available 2026-12-31\n000698 科创100: available 2026-12-31\n899050 北证50: available 2026-12-31\n931643 科创创业50: available 2026-12-31\n8841431.WI 万得微盘股指数: unavailable 无日线\n{\"399001\": \"<urlopen error [Errno -5] No address associated with hostname>\", \"399006\": \"<urlopen error [Errno -5] No address associated with hostname>\"}\n\n本阶段未成功，已恢复页面数据：indices.js, index-history.json。\n",
         "error": "{\"399001\": \"<urlopen error [Errno -5] No address associated with hostname>\", \"399006\": \"<urlopen error [Errno -5] No address associated with hostname>\"}",
         "mode": "online"
@@ -49,39 +49,39 @@ var UPDATE_STATUS={
     },
     "screening": {
       "status": "checked",
-      "attemptedAt": "2027-01-01T01:31:23+00:00",
+      "attemptedAt": "2027-01-01T01:58:20+00:00",
       "exitCode": 0,
-      "seconds": 2.5,
+      "seconds": 1.87,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2027-01-01T01:31:23+00:00",
+        "attemptedAt": "2027-01-01T01:58:20+00:00",
         "exitCode": 0,
-        "seconds": 2.5,
+        "seconds": 1.87,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "quality": {
       "status": "checked",
-      "attemptedAt": "2027-01-01T01:31:34+00:00",
+      "attemptedAt": "2027-01-01T01:58:33+00:00",
       "exitCode": 0,
-      "seconds": 0.9,
+      "seconds": 0.69,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "checked",
-        "attemptedAt": "2027-01-01T01:31:34+00:00",
+        "attemptedAt": "2027-01-01T01:58:33+00:00",
         "exitCode": 0,
-        "seconds": 0.9,
+        "seconds": 0.69,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "research_funds": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:23+00:00",
+      "attemptedAt": "2027-01-01T01:58:20+00:00",
       "records": 395,
       "asOf": "2026-12-30",
       "failures": {},
@@ -90,11 +90,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 2.49
+        "seconds": 1.79
       },
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:23+00:00",
+        "attemptedAt": "2027-01-01T01:58:20+00:00",
         "records": 395,
         "asOf": "2026-12-30",
         "failures": {},
@@ -103,13 +103,13 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 2.49
+          "seconds": 1.79
         }
       }
     },
     "portfolio": {
       "status": "partial",
-      "attemptedAt": "2027-01-01T01:31:18+00:00",
+      "attemptedAt": "2027-01-01T01:58:16+00:00",
       "mode": "online",
       "records": 1807,
       "total": 1807,
@@ -5216,11 +5216,6 @@ var UPDATE_STATUS={
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310308.html"
         },
-        "fund:270023": {
-          "error": "本次历史接口未更新：The read operation timed out",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270023.html"
-        },
         "fund:007280": {
           "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
@@ -6427,2537 +6422,1772 @@ var UPDATE_STATUS={
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018442.html"
         },
         "fund:588020": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588020.html"
         },
         "fund:014854": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014854.html"
         },
         "fund:017794": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017794.html"
         },
         "fund:009707": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009707.html"
         },
         "fund:014915": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014915.html"
         },
         "fund:013840": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013840.html"
         },
         "fund:018411": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018411.html"
         },
         "fund:562660": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562660.html"
         },
         "fund:017639": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017639.html"
         },
         "fund:017801": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017801.html"
         },
         "fund:159665": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159665.html"
         },
         "fund:014736": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014736.html"
         },
         "fund:008326": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008326.html"
         },
         "fund:018177": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018177.html"
         },
         "fund:016485": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016485.html"
         },
         "fund:159519": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159519.html"
         },
         "fund:018300": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018300.html"
         },
         "fund:013107": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013107.html"
         },
         "fund:017573": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017573.html"
         },
         "fund:018611": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018611.html"
         },
         "fund:018868": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018868.html"
         },
         "fund:008988": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008988.html"
         },
         "fund:015967": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015967.html"
         },
         "fund:014611": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014611.html"
         },
         "fund:588460": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588460.html"
         },
         "fund:014341": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014341.html"
         },
         "fund:017075": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017075.html"
         },
         "fund:017644": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017644.html"
         },
         "fund:016237": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016237.html"
         },
         "fund:159667": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159667.html"
         },
         "fund:588260": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588260.html"
         },
         "fund:011369": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011369.html"
         },
         "fund:008657": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008657.html"
         },
         "fund:017086": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017086.html"
         },
         "fund:013721": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013721.html"
         },
         "fund:016370": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016370.html"
         },
         "fund:017960": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017960.html"
         },
         "fund:016372": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016372.html"
         },
         "fund:588030": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588030.html"
         },
         "fund:588220": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588220.html"
         },
         "fund:017744": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017744.html"
         },
         "fund:159690": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159690.html"
         },
         "fund:159663": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159663.html"
         },
         "fund:016729": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016729.html"
         },
         "fund:009931": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009931.html"
         },
         "fund:017737": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017737.html"
         },
         "fund:008009": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008009.html"
         },
         "fund:588190": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588190.html"
         },
         "fund:009189": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009189.html"
         },
         "fund:018294": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018294.html"
         },
         "fund:013369": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013369.html"
         },
         "fund:159811": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159811.html"
         },
         "fund:017192": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017192.html"
         },
         "fund:010761": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010761.html"
         },
         "fund:588120": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588120.html"
         },
-        "fund:164212": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164212.html"
-        },
         "fund:018167": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018167.html"
         },
         "fund:588100": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588100.html"
         },
         "fund:007872": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007872.html"
         },
         "fund:007305": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007305.html"
         },
         "fund:015096": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015096.html"
         },
         "fund:018325": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018325.html"
         },
         "fund:016157": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016157.html"
         },
         "fund:018194": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018194.html"
         },
         "fund:018124": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018124.html"
         },
         "fund:010391": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010391.html"
         },
         "fund:159532": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159532.html"
         },
         "fund:008980": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008980.html"
         },
         "fund:017723": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017723.html"
         },
         "fund:011144": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011144.html"
         },
         "fund:018122": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018122.html"
         },
         "fund:009891": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009891.html"
         },
         "fund:016507": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016507.html"
         },
         "fund:009062": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009062.html"
         },
         "fund:014807": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014807.html"
         },
-        "fund:501099": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-30",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501099.html"
-        },
         "fund:014191": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014191.html"
         },
         "fund:008528": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008528.html"
         },
         "fund:013238": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013238.html"
         },
         "fund:009644": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009644.html"
         },
         "fund:014023": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014023.html"
         },
         "fund:009008": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009008.html"
         },
-        "fund:506009": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-25",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_506009.html"
-        },
         "fund:510300": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510300.html"
         },
         "fund:000961": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000961.html"
         },
         "fund:510050": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510050.html"
         },
         "fund:510500": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510500.html"
         },
         "fund:512100": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512100.html"
         },
         "fund:563300": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_563300.html"
         },
         "fund:159338": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159338.html"
         },
         "fund:512010": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512010.html"
         },
         "fund:512170": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512170.html"
         },
         "fund:159992": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159992.html"
         },
         "fund:512290": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512290.html"
         },
         "fund:512800": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512800.html"
         },
         "fund:512000": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512000.html"
         },
         "fund:512200": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512200.html"
         },
         "fund:159928": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159928.html"
         },
         "fund:159996": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159996.html"
         },
         "fund:515170": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515170.html"
         },
         "fund:512690": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512690.html"
         },
         "fund:159995": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159995.html"
         },
         "fund:159998": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159998.html"
         },
         "fund:515230": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515230.html"
         },
         "fund:516510": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516510.html"
         },
         "fund:515070": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515070.html"
         },
         "fund:159869": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159869.html"
         },
         "fund:512660": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512660.html"
         },
         "fund:516800": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516800.html"
         },
         "fund:516110": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516110.html"
         },
         "fund:515400": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515400.html"
         },
         "fund:515790": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515790.html"
         },
         "fund:515700": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515700.html"
         },
         "fund:159755": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159755.html"
         },
         "fund:516160": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516160.html"
         },
         "fund:516150": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516150.html"
         },
         "fund:512400": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512400.html"
         },
         "fund:515210": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515210.html"
         },
         "fund:516220": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516220.html"
         },
         "fund:515220": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515220.html"
         },
         "fund:561360": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561360.html"
         },
         "fund:159666": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159666.html"
         },
         "fund:516970": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516970.html"
         },
         "fund:561170": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561170.html"
         },
         "fund:562510": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562510.html"
         },
         "fund:516550": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516550.html"
         },
         "fund:512450": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512450.html"
         },
         "fund:159787": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159787.html"
         },
         "fund:515150": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515150.html"
         },
         "fund:512580": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512580.html"
         },
         "fund:516070": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516070.html"
         },
         "fund:515250": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515250.html"
         },
         "fund:159611": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159611.html"
         },
         "fund:518880": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_518880.html"
         },
         "fund:159937": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159937.html"
         },
         "fund:159985": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159985.html"
         },
         "fund:511010": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_511010.html"
         },
         "fund:562360": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562360.html"
         },
         "fund:159593": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159593.html"
         },
         "fund:512070": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512070.html"
         },
         "fund:000071": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000071.html"
         },
-        "fund:000179": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000179.html"
-        },
-        "fund:000369": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000369.html"
-        },
-        "fund:000614": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000614.html"
-        },
-        "fund:001092": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001092.html"
-        },
-        "fund:004243": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004243.html"
-        },
-        "fund:005613": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005613.html"
-        },
         "fund:005675": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005675.html"
         },
-        "fund:005676": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005676.html"
-        },
-        "fund:006075": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006075.html"
-        },
         "fund:006263": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006263.html"
         },
-        "fund:006327": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006327.html"
-        },
-        "fund:006328": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006328.html"
-        },
         "fund:006381": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006381.html"
         },
-        "fund:006479": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006479.html"
-        },
-        "fund:007844": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007844.html"
-        },
-        "fund:008401": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008401.html"
-        },
-        "fund:008706": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008706.html"
-        },
-        "fund:008971": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008971.html"
-        },
-        "fund:009225": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009225.html"
-        },
-        "fund:009226": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009226.html"
-        },
-        "fund:009975": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009975.html"
-        },
         "fund:010789": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010789.html"
         },
         "fund:012348": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012348.html"
         },
         "fund:012349": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012349.html"
         },
         "fund:012570": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012570.html"
         },
         "fund:012571": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012571.html"
         },
-        "fund:012752": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012752.html"
-        },
         "fund:012804": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012804.html"
         },
         "fund:012805": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012805.html"
         },
-        "fund:012860": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012860.html"
-        },
-        "fund:012864": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012864.html"
-        },
-        "fund:012866": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012866.html"
-        },
-        "fund:012868": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012868.html"
-        },
-        "fund:012870": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012870.html"
-        },
         "fund:012979": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012979.html"
         },
         "fund:012980": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012980.html"
         },
         "fund:013127": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013127.html"
         },
         "fund:013128": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013128.html"
         },
         "fund:013171": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013171.html"
         },
         "fund:013172": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013172.html"
         },
         "fund:013308": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013308.html"
         },
         "fund:013309": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013309.html"
         },
         "fund:013402": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013402.html"
         },
         "fund:013403": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013403.html"
         },
-        "fund:013945": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013945.html"
-        },
         "fund:014424": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014424.html"
         },
         "fund:014425": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014425.html"
         },
         "fund:014438": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014438.html"
         },
         "fund:014439": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014439.html"
         },
-        "fund:014978": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014978.html"
-        },
-        "fund:014982": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014982.html"
-        },
-        "fund:015016": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015016.html"
-        },
         "fund:015282": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015282.html"
         },
         "fund:015283": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015283.html"
         },
-        "fund:015300": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015300.html"
-        },
         "fund:015310": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015310.html"
         },
         "fund:015311": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015311.html"
         },
         "fund:015546": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015546.html"
         },
-        "fund:016057": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016057.html"
-        },
-        "fund:016278": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016278.html"
-        },
-        "fund:016280": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016280.html"
-        },
-        "fund:016453": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016453.html"
-        },
-        "fund:016470": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016470.html"
-        },
-        "fund:016533": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016533.html"
-        },
         "fund:016970": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016970.html"
         },
         "fund:016971": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016971.html"
         },
-        "fund:017028": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017028.html"
-        },
-        "fund:017030": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017030.html"
-        },
-        "fund:017093": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017093.html"
-        },
-        "fund:017895": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017895.html"
-        },
-        "fund:018044": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018044.html"
-        },
-        "fund:018065": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018065.html"
-        },
         "fund:018078": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018078.html"
         },
         "fund:018079": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018079.html"
         },
         "fund:018200": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018200.html"
         },
         "fund:018201": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018201.html"
         },
         "fund:018432": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018432.html"
         },
         "fund:018433": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018433.html"
         },
         "fund:018475": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018475.html"
         },
         "fund:018476": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018476.html"
         },
         "fund:018523": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018523.html"
         },
         "fund:018524": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018524.html"
         },
         "fund:018577": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018577.html"
         },
         "fund:018578": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018578.html"
         },
-        "fund:018738": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018738.html"
-        },
-        "fund:018851": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018851.html"
-        },
-        "fund:018853": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018853.html"
-        },
-        "fund:018967": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018967.html"
-        },
         "fund:019102": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019102.html"
         },
         "fund:019103": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019103.html"
         },
-        "fund:019118": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019118.html"
-        },
-        "fund:019173": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019173.html"
-        },
-        "fund:019305": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019305.html"
-        },
-        "fund:019442": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019442.html"
-        },
         "fund:019454": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019454.html"
         },
         "fund:019455": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019455.html"
         },
-        "fund:019495": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019495.html"
-        },
-        "fund:019525": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019525.html"
-        },
-        "fund:019548": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019548.html"
-        },
         "fund:019670": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019670.html"
         },
         "fund:019671": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019671.html"
         },
-        "fund:019736": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019736.html"
-        },
-        "fund:019737": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019737.html"
-        },
         "fund:019936": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019936.html"
         },
         "fund:019937": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019937.html"
         },
-        "fund:020515": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020515.html"
-        },
-        "fund:020516": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020516.html"
-        },
         "fund:020621": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020621.html"
         },
         "fund:020622": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020622.html"
         },
         "fund:020634": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020634.html"
         },
         "fund:020635": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020635.html"
         },
         "fund:020712": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020712.html"
         },
         "fund:020713": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020713.html"
         },
         "fund:020743": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020743.html"
         },
         "fund:020744": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020744.html"
         },
         "fund:020988": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020988.html"
         },
         "fund:020989": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020989.html"
         },
-        "fund:021000": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021000.html"
-        },
         "fund:021044": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021044.html"
         },
         "fund:021045": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021045.html"
         },
         "fund:021053": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021053.html"
         },
-        "fund:021189": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021189.html"
-        },
-        "fund:021190": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021190.html"
-        },
-        "fund:021539": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021539.html"
-        },
-        "fund:021540": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021540.html"
-        },
         "fund:021583": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021583.html"
         },
         "fund:021584": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021584.html"
         },
         "fund:021633": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021633.html"
         },
         "fund:021634": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021634.html"
         },
         "fund:021658": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021658.html"
         },
         "fund:021659": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021659.html"
         },
-        "fund:021773": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021773.html"
-        },
-        "fund:021778": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021778.html"
-        },
-        "fund:021838": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021838.html"
-        },
         "fund:022005": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022005.html"
         },
         "fund:022121": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022121.html"
         },
         "fund:022122": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022122.html"
         },
         "fund:022325": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022325.html"
         },
         "fund:022326": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022326.html"
         },
-        "fund:022525": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022525.html"
-        },
         "fund:022647": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022647.html"
         },
-        "fund:022664": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022664.html"
-        },
         "fund:022680": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022680.html"
         },
         "fund:022681": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022681.html"
         },
         "fund:023034": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023034.html"
         },
         "fund:023035": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023035.html"
         },
         "fund:023073": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023073.html"
         },
         "fund:023074": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023074.html"
         },
         "fund:023242": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023242.html"
         },
         "fund:023243": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023243.html"
         },
-        "fund:023373": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023373.html"
-        },
-        "fund:023422": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023422.html"
-        },
         "fund:023763": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023763.html"
         },
         "fund:023764": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023764.html"
         },
         "fund:024055": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024055.html"
         },
         "fund:024056": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024056.html"
         },
         "fund:024148": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024148.html"
         },
         "fund:024149": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024149.html"
         },
         "fund:024166": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024166.html"
         },
         "fund:024167": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024167.html"
         },
-        "fund:024237": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024237.html"
-        },
         "fund:024393": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024393.html"
         },
         "fund:024394": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024394.html"
         },
         "fund:025330": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_025330.html"
         },
         "fund:026206": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026206.html"
         },
         "fund:026207": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026207.html"
         },
-        "fund:026534": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026534.html"
-        },
-        "fund:026535": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026535.html"
-        },
         "fund:027164": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027164.html"
         },
         "fund:027165": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027165.html"
         },
         "fund:027765": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027765.html"
         },
         "fund:027766": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027766.html"
         },
         "fund:110031": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110031.html"
         },
-        "fund:118002": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_118002.html"
-        },
         "fund:158042": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_158042.html"
         },
-        "fund:159100": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159100.html"
-        },
         "fund:159202": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159202.html"
         },
         "fund:159303": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159303.html"
         },
-        "fund:159329": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159329.html"
-        },
-        "fund:159502": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159502.html"
-        },
-        "fund:159518": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159518.html"
-        },
-        "fund:159529": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159529.html"
-        },
         "fund:159557": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159557.html"
         },
-        "fund:159561": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159561.html"
-        },
-        "fund:159605": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159605.html"
-        },
-        "fund:159607": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159607.html"
-        },
         "fund:159615": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159615.html"
         },
-        "fund:159687": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159687.html"
-        },
         "fund:159688": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159688.html"
         },
         "fund:159699": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159699.html"
         },
         "fund:159740": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159740.html"
         },
         "fund:159741": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159741.html"
         },
         "fund:159742": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159742.html"
         },
         "fund:159747": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159747.html"
         },
         "fund:159750": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159750.html"
         },
-        "fund:159822": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159822.html"
-        },
         "fund:159850": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159850.html"
         },
         "fund:159866": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159866.html"
         },
         "fund:159892": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159892.html"
         },
         "fund:159920": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159920.html"
         },
-        "fund:160140": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160140.html"
-        },
-        "fund:160141": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160141.html"
-        },
-        "fund:160416": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160416.html"
-        },
         "fund:160717": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160717.html"
         },
         "fund:160924": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160924.html"
         },
         "fund:161124": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161124.html"
         },
-        "fund:161126": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161126.html"
-        },
-        "fund:161127": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161127.html"
-        },
-        "fund:161128": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161128.html"
-        },
         "fund:161831": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161831.html"
         },
-        "fund:162411": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162411.html"
-        },
-        "fund:162415": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162415.html"
-        },
         "fund:164705": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164705.html"
         },
-        "fund:164906": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164906.html"
-        },
         "fund:510900": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510900.html"
         },
         "fund:513000": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513000.html"
         },
         "fund:513010": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513010.html"
         },
-        "fund:513030": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513030.html"
-        },
-        "fund:513050": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513050.html"
-        },
         "fund:513060": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513060.html"
         },
-        "fund:513080": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513080.html"
-        },
         "fund:513120": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513120.html"
         },
         "fund:513130": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513130.html"
         },
         "fund:513140": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513140.html"
         },
         "fund:513170": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513170.html"
         },
         "fund:513180": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513180.html"
         },
         "fund:513210": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513210.html"
         },
-        "fund:513220": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513220.html"
-        },
         "fund:513260": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513260.html"
         },
         "fund:513280": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513280.html"
         },
         "fund:513330": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513330.html"
         },
-        "fund:513350": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513350.html"
-        },
-        "fund:513360": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513360.html"
-        },
         "fund:513380": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513380.html"
         },
-        "fund:513400": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513400.html"
-        },
         "fund:513520": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513520.html"
         },
         "fund:513530": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513530.html"
         },
         "fund:513580": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513580.html"
         },
-        "fund:513730": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513730.html"
-        },
         "fund:513810": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513810.html"
         },
         "fund:513890": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513890.html"
         },
         "fund:513950": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513950.html"
         },
         "fund:513970": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513970.html"
         },
         "fund:520500": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520500.html"
         },
         "fund:520520": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520520.html"
         },
         "fund:520570": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520570.html"
         },
-        "fund:520580": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520580.html"
-        },
         "fund:520590": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520590.html"
         },
-        "fund:520830": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520830.html"
-        },
-        "fund:520870": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520870.html"
-        },
         "fund:520920": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520920.html"
         },
-        "fund:539003": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539003.html"
-        },
-        "fund:019710": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019710.html"
-        },
-        "fund:050025": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050025.html"
-        },
-        "fund:161125": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161125.html"
-        },
-        "fund:018064": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018064.html"
-        },
-        "fund:096001": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_096001.html"
-        },
-        "fund:017641": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017641.html"
-        },
-        "fund:007721": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007721.html"
-        },
-        "fund:513500": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513500.html"
-        },
-        "fund:159655": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159655.html"
-        },
-        "fund:159612": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159612.html"
-        },
-        "fund:513650": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513650.html"
-        },
-        "fund:160213": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160213.html"
-        },
-        "fund:270042": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270042.html"
-        },
-        "fund:040046": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_040046.html"
-        },
-        "fund:000834": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000834.html"
-        },
-        "fund:161130": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161130.html"
-        },
-        "fund:539001": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539001.html"
-        },
-        "fund:015299": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015299.html"
-        },
-        "fund:016055": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016055.html"
-        },
-        "fund:016532": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016532.html"
-        },
-        "fund:016452": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016452.html"
-        },
-        "fund:018043": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018043.html"
-        },
-        "fund:019172": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019172.html"
-        },
-        "fund:019547": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019547.html"
-        },
-        "fund:019524": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019524.html"
-        },
-        "fund:018966": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018966.html"
-        },
-        "fund:019441": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019441.html"
-        },
-        "fund:017091": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017091.html"
-        },
-        "fund:017894": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017894.html"
-        },
-        "fund:017436": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017436.html"
-        },
-        "fund:513100": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513100.html"
-        },
-        "fund:159941": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159941.html"
-        },
-        "fund:513300": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513300.html"
-        },
-        "fund:513390": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513390.html"
-        },
-        "fund:513110": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513110.html"
-        },
-        "fund:159660": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159660.html"
-        },
-        "fund:159501": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159501.html"
-        },
-        "fund:159659": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159659.html"
-        },
-        "fund:159513": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159513.html"
-        },
-        "fund:159696": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159696.html"
-        },
-        "fund:159632": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159632.html"
-        },
-        "fund:513870": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513870.html"
-        },
-        "fund:159509": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159509.html"
-        },
-        "fund:513290": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513290.html"
-        },
-        "fund:519981": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519981.html"
-        },
-        "fund:513850": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513850.html"
-        },
-        "fund:159577": {
-          "error": "本次标的历史刷新尚未完成",
-          "asOf": "2026-12-29",
-          "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159577.html"
-        },
         "fund:002236": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002236.html"
         },
         "fund:006593": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006593.html"
         },
         "fund:003016": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003016.html"
         },
         "fund:005994": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005994.html"
         },
         "fund:003986": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003986.html"
         },
         "fund:006048": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006048.html"
         },
         "fund:001050": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001050.html"
         },
         "fund:007028": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007028.html"
         },
         "fund:004945": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004945.html"
         },
         "fund:006611": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006611.html"
         },
         "fund:006214": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006214.html"
         },
         "fund:002311": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002311.html"
         },
         "fund:006682": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006682.html"
         },
         "fund:161017": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161017.html"
         },
         "fund:001556": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001556.html"
         },
         "fund:162216": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162216.html"
         },
         "fund:000478": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000478.html"
         },
         "fund:673100": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673100.html"
         },
         "fund:000656": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000656.html"
         },
         "fund:001074": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001074.html"
         },
         "fund:003015": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003015.html"
         },
         "fund:166802": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166802.html"
         },
         "fund:007044": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007044.html"
         },
         "fund:310318": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310318.html"
         },
         "fund:163407": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163407.html"
         },
         "fund:162213": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162213.html"
         },
         "fund:001015": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001015.html"
         },
         "fund:000312": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000312.html"
         },
         "fund:007275": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007275.html"
         },
         "fund:050002": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050002.html"
         },
         "fund:160807": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160807.html"
         },
         "fund:165310": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165310.html"
         },
         "fund:519116": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519116.html"
         },
         "fund:000311": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000311.html"
         },
         "fund:002310": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002310.html"
         },
         "fund:000512": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000512.html"
         },
         "fund:160706": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160706.html"
         },
         "fund:110030": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110030.html"
         },
         "fund:200002": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200002.html"
         },
         "fund:161121": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161121.html"
         },
         "fund:161723": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161723.html"
         },
         "fund:161029": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161029.html"
         },
         "fund:005788": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005788.html"
         },
         "fund:217027": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217027.html"
         },
         "fund:161039": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161039.html"
         },
         "fund:005313": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005313.html"
         },
         "fund:004194": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004194.html"
         },
         "fund:005561": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005561.html"
         },
         "fund:161907": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161907.html"
         },
         "fund:100032": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_100032.html"
         },
         "fund:213010": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213010.html"
         },
         "fund:519100": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519100.html"
         },
         "fund:163808": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163808.html"
         },
         "fund:410008": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410008.html"
         },
         "fund:310398": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310398.html"
         },
         "fund:006248": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006248.html"
         },
         "fund:050021": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050021.html"
         },
         "fund:001879": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001879.html"
         },
         "fund:110026": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110026.html"
         },
         "fund:161613": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161613.html"
         },
         "fund:001420": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001420.html"
         },
         "fund:159977": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159977.html"
         },
         "fund:159957": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159957.html"
         },
         "fund:159971": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159971.html"
         },
         "fund:159958": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159958.html"
         },
         "fund:159964": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159964.html"
         },
         "fund:159961": {
-          "error": "本次标的历史刷新尚未完成",
+          "error": "本次历史末日倒退，保留上一版已验证序列",
           "asOf": "2026-12-30",
           "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159961.html"
         },
@@ -8967,21 +8197,27 @@ var UPDATE_STATUS={
           "sourceUrl": null
         }
       },
-      "navUpdated": 2,
+      "navUpdated": 106,
       "navWarnings": {},
-      "returnsUpdated": 47,
+      "returnsUpdated": 146,
       "returnsRetained": {
         "001668": "本次曲线缺已核验收益窗口，保留原收益及其日期",
         "100055": "本次曲线缺已核验收益窗口，保留原收益及其日期",
         "160723": "本次曲线缺已核验收益窗口，保留原收益及其日期",
         "161129": "本次曲线缺已核验收益窗口，保留原收益及其日期",
         "002891": "本次曲线缺已核验收益窗口，保留原收益及其日期",
-        "006150": "本次曲线缺已核验收益窗口，保留原收益及其日期"
+        "006150": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "005613": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "160141": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "160416": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "161128": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "162411": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+        "520870": "本次曲线缺已核验收益窗口，保留原收益及其日期"
       },
       "message": "逐标的保存已验证历史；失败项保留原日期，收益与净值按同一份历史同步。",
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2027-01-01T01:31:18+00:00",
+        "attemptedAt": "2027-01-01T01:58:16+00:00",
         "mode": "online",
         "records": 1807,
         "total": 1807,
@@ -14088,11 +13324,6 @@ var UPDATE_STATUS={
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310308.html"
           },
-          "fund:270023": {
-            "error": "本次历史接口未更新：The read operation timed out",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270023.html"
-          },
           "fund:007280": {
             "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
@@ -15299,2537 +14530,1772 @@ var UPDATE_STATUS={
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018442.html"
           },
           "fund:588020": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588020.html"
           },
           "fund:014854": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014854.html"
           },
           "fund:017794": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017794.html"
           },
           "fund:009707": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009707.html"
           },
           "fund:014915": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014915.html"
           },
           "fund:013840": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013840.html"
           },
           "fund:018411": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018411.html"
           },
           "fund:562660": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562660.html"
           },
           "fund:017639": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017639.html"
           },
           "fund:017801": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017801.html"
           },
           "fund:159665": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159665.html"
           },
           "fund:014736": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014736.html"
           },
           "fund:008326": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008326.html"
           },
           "fund:018177": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018177.html"
           },
           "fund:016485": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016485.html"
           },
           "fund:159519": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159519.html"
           },
           "fund:018300": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018300.html"
           },
           "fund:013107": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013107.html"
           },
           "fund:017573": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017573.html"
           },
           "fund:018611": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018611.html"
           },
           "fund:018868": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018868.html"
           },
           "fund:008988": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008988.html"
           },
           "fund:015967": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015967.html"
           },
           "fund:014611": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014611.html"
           },
           "fund:588460": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588460.html"
           },
           "fund:014341": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014341.html"
           },
           "fund:017075": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017075.html"
           },
           "fund:017644": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017644.html"
           },
           "fund:016237": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016237.html"
           },
           "fund:159667": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159667.html"
           },
           "fund:588260": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588260.html"
           },
           "fund:011369": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011369.html"
           },
           "fund:008657": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008657.html"
           },
           "fund:017086": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017086.html"
           },
           "fund:013721": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013721.html"
           },
           "fund:016370": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016370.html"
           },
           "fund:017960": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017960.html"
           },
           "fund:016372": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016372.html"
           },
           "fund:588030": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588030.html"
           },
           "fund:588220": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588220.html"
           },
           "fund:017744": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017744.html"
           },
           "fund:159690": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159690.html"
           },
           "fund:159663": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159663.html"
           },
           "fund:016729": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016729.html"
           },
           "fund:009931": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009931.html"
           },
           "fund:017737": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017737.html"
           },
           "fund:008009": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008009.html"
           },
           "fund:588190": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588190.html"
           },
           "fund:009189": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009189.html"
           },
           "fund:018294": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018294.html"
           },
           "fund:013369": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013369.html"
           },
           "fund:159811": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159811.html"
           },
           "fund:017192": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017192.html"
           },
           "fund:010761": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010761.html"
           },
           "fund:588120": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588120.html"
           },
-          "fund:164212": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164212.html"
-          },
           "fund:018167": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018167.html"
           },
           "fund:588100": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_588100.html"
           },
           "fund:007872": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007872.html"
           },
           "fund:007305": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007305.html"
           },
           "fund:015096": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015096.html"
           },
           "fund:018325": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018325.html"
           },
           "fund:016157": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016157.html"
           },
           "fund:018194": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018194.html"
           },
           "fund:018124": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018124.html"
           },
           "fund:010391": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010391.html"
           },
           "fund:159532": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159532.html"
           },
           "fund:008980": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008980.html"
           },
           "fund:017723": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017723.html"
           },
           "fund:011144": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_011144.html"
           },
           "fund:018122": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018122.html"
           },
           "fund:009891": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009891.html"
           },
           "fund:016507": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016507.html"
           },
           "fund:009062": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009062.html"
           },
           "fund:014807": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014807.html"
           },
-          "fund:501099": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-30",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_501099.html"
-          },
           "fund:014191": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014191.html"
           },
           "fund:008528": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008528.html"
           },
           "fund:013238": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013238.html"
           },
           "fund:009644": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009644.html"
           },
           "fund:014023": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014023.html"
           },
           "fund:009008": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009008.html"
           },
-          "fund:506009": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-25",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_506009.html"
-          },
           "fund:510300": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510300.html"
           },
           "fund:000961": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000961.html"
           },
           "fund:510050": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510050.html"
           },
           "fund:510500": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510500.html"
           },
           "fund:512100": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512100.html"
           },
           "fund:563300": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_563300.html"
           },
           "fund:159338": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159338.html"
           },
           "fund:512010": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512010.html"
           },
           "fund:512170": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512170.html"
           },
           "fund:159992": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159992.html"
           },
           "fund:512290": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512290.html"
           },
           "fund:512800": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512800.html"
           },
           "fund:512000": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512000.html"
           },
           "fund:512200": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512200.html"
           },
           "fund:159928": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159928.html"
           },
           "fund:159996": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159996.html"
           },
           "fund:515170": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515170.html"
           },
           "fund:512690": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512690.html"
           },
           "fund:159995": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159995.html"
           },
           "fund:159998": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159998.html"
           },
           "fund:515230": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515230.html"
           },
           "fund:516510": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516510.html"
           },
           "fund:515070": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515070.html"
           },
           "fund:159869": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159869.html"
           },
           "fund:512660": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512660.html"
           },
           "fund:516800": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516800.html"
           },
           "fund:516110": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516110.html"
           },
           "fund:515400": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515400.html"
           },
           "fund:515790": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515790.html"
           },
           "fund:515700": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515700.html"
           },
           "fund:159755": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159755.html"
           },
           "fund:516160": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516160.html"
           },
           "fund:516150": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516150.html"
           },
           "fund:512400": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512400.html"
           },
           "fund:515210": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515210.html"
           },
           "fund:516220": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516220.html"
           },
           "fund:515220": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515220.html"
           },
           "fund:561360": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561360.html"
           },
           "fund:159666": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159666.html"
           },
           "fund:516970": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516970.html"
           },
           "fund:561170": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_561170.html"
           },
           "fund:562510": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562510.html"
           },
           "fund:516550": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516550.html"
           },
           "fund:512450": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512450.html"
           },
           "fund:159787": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159787.html"
           },
           "fund:515150": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515150.html"
           },
           "fund:512580": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512580.html"
           },
           "fund:516070": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_516070.html"
           },
           "fund:515250": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_515250.html"
           },
           "fund:159611": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159611.html"
           },
           "fund:518880": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_518880.html"
           },
           "fund:159937": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159937.html"
           },
           "fund:159985": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159985.html"
           },
           "fund:511010": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_511010.html"
           },
           "fund:562360": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_562360.html"
           },
           "fund:159593": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159593.html"
           },
           "fund:512070": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_512070.html"
           },
           "fund:000071": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000071.html"
           },
-          "fund:000179": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000179.html"
-          },
-          "fund:000369": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000369.html"
-          },
-          "fund:000614": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000614.html"
-          },
-          "fund:001092": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001092.html"
-          },
-          "fund:004243": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004243.html"
-          },
-          "fund:005613": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005613.html"
-          },
           "fund:005675": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005675.html"
           },
-          "fund:005676": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005676.html"
-          },
-          "fund:006075": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006075.html"
-          },
           "fund:006263": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006263.html"
           },
-          "fund:006327": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006327.html"
-          },
-          "fund:006328": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006328.html"
-          },
           "fund:006381": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006381.html"
           },
-          "fund:006479": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006479.html"
-          },
-          "fund:007844": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007844.html"
-          },
-          "fund:008401": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008401.html"
-          },
-          "fund:008706": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008706.html"
-          },
-          "fund:008971": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_008971.html"
-          },
-          "fund:009225": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009225.html"
-          },
-          "fund:009226": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009226.html"
-          },
-          "fund:009975": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_009975.html"
-          },
           "fund:010789": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_010789.html"
           },
           "fund:012348": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012348.html"
           },
           "fund:012349": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012349.html"
           },
           "fund:012570": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012570.html"
           },
           "fund:012571": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012571.html"
           },
-          "fund:012752": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012752.html"
-          },
           "fund:012804": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012804.html"
           },
           "fund:012805": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012805.html"
           },
-          "fund:012860": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012860.html"
-          },
-          "fund:012864": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012864.html"
-          },
-          "fund:012866": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012866.html"
-          },
-          "fund:012868": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012868.html"
-          },
-          "fund:012870": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012870.html"
-          },
           "fund:012979": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012979.html"
           },
           "fund:012980": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_012980.html"
           },
           "fund:013127": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013127.html"
           },
           "fund:013128": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013128.html"
           },
           "fund:013171": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013171.html"
           },
           "fund:013172": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013172.html"
           },
           "fund:013308": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013308.html"
           },
           "fund:013309": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013309.html"
           },
           "fund:013402": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013402.html"
           },
           "fund:013403": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013403.html"
           },
-          "fund:013945": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_013945.html"
-          },
           "fund:014424": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014424.html"
           },
           "fund:014425": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014425.html"
           },
           "fund:014438": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014438.html"
           },
           "fund:014439": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014439.html"
           },
-          "fund:014978": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014978.html"
-          },
-          "fund:014982": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_014982.html"
-          },
-          "fund:015016": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015016.html"
-          },
           "fund:015282": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015282.html"
           },
           "fund:015283": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015283.html"
           },
-          "fund:015300": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015300.html"
-          },
           "fund:015310": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015310.html"
           },
           "fund:015311": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015311.html"
           },
           "fund:015546": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015546.html"
           },
-          "fund:016057": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016057.html"
-          },
-          "fund:016278": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016278.html"
-          },
-          "fund:016280": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016280.html"
-          },
-          "fund:016453": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016453.html"
-          },
-          "fund:016470": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016470.html"
-          },
-          "fund:016533": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016533.html"
-          },
           "fund:016970": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016970.html"
           },
           "fund:016971": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016971.html"
           },
-          "fund:017028": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017028.html"
-          },
-          "fund:017030": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017030.html"
-          },
-          "fund:017093": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017093.html"
-          },
-          "fund:017895": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017895.html"
-          },
-          "fund:018044": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018044.html"
-          },
-          "fund:018065": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018065.html"
-          },
           "fund:018078": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018078.html"
           },
           "fund:018079": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018079.html"
           },
           "fund:018200": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018200.html"
           },
           "fund:018201": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018201.html"
           },
           "fund:018432": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018432.html"
           },
           "fund:018433": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018433.html"
           },
           "fund:018475": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018475.html"
           },
           "fund:018476": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018476.html"
           },
           "fund:018523": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018523.html"
           },
           "fund:018524": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018524.html"
           },
           "fund:018577": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018577.html"
           },
           "fund:018578": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018578.html"
           },
-          "fund:018738": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018738.html"
-          },
-          "fund:018851": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018851.html"
-          },
-          "fund:018853": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018853.html"
-          },
-          "fund:018967": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018967.html"
-          },
           "fund:019102": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019102.html"
           },
           "fund:019103": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019103.html"
           },
-          "fund:019118": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019118.html"
-          },
-          "fund:019173": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019173.html"
-          },
-          "fund:019305": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019305.html"
-          },
-          "fund:019442": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019442.html"
-          },
           "fund:019454": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019454.html"
           },
           "fund:019455": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019455.html"
           },
-          "fund:019495": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019495.html"
-          },
-          "fund:019525": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019525.html"
-          },
-          "fund:019548": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019548.html"
-          },
           "fund:019670": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019670.html"
           },
           "fund:019671": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019671.html"
           },
-          "fund:019736": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019736.html"
-          },
-          "fund:019737": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019737.html"
-          },
           "fund:019936": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019936.html"
           },
           "fund:019937": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019937.html"
           },
-          "fund:020515": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020515.html"
-          },
-          "fund:020516": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020516.html"
-          },
           "fund:020621": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020621.html"
           },
           "fund:020622": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020622.html"
           },
           "fund:020634": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020634.html"
           },
           "fund:020635": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020635.html"
           },
           "fund:020712": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020712.html"
           },
           "fund:020713": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020713.html"
           },
           "fund:020743": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020743.html"
           },
           "fund:020744": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020744.html"
           },
           "fund:020988": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020988.html"
           },
           "fund:020989": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_020989.html"
           },
-          "fund:021000": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021000.html"
-          },
           "fund:021044": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021044.html"
           },
           "fund:021045": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021045.html"
           },
           "fund:021053": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021053.html"
           },
-          "fund:021189": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021189.html"
-          },
-          "fund:021190": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021190.html"
-          },
-          "fund:021539": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021539.html"
-          },
-          "fund:021540": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021540.html"
-          },
           "fund:021583": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021583.html"
           },
           "fund:021584": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021584.html"
           },
           "fund:021633": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021633.html"
           },
           "fund:021634": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021634.html"
           },
           "fund:021658": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021658.html"
           },
           "fund:021659": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021659.html"
           },
-          "fund:021773": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021773.html"
-          },
-          "fund:021778": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021778.html"
-          },
-          "fund:021838": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_021838.html"
-          },
           "fund:022005": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022005.html"
           },
           "fund:022121": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022121.html"
           },
           "fund:022122": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022122.html"
           },
           "fund:022325": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022325.html"
           },
           "fund:022326": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022326.html"
           },
-          "fund:022525": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022525.html"
-          },
           "fund:022647": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022647.html"
           },
-          "fund:022664": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022664.html"
-          },
           "fund:022680": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022680.html"
           },
           "fund:022681": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_022681.html"
           },
           "fund:023034": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023034.html"
           },
           "fund:023035": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023035.html"
           },
           "fund:023073": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023073.html"
           },
           "fund:023074": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023074.html"
           },
           "fund:023242": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023242.html"
           },
           "fund:023243": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023243.html"
           },
-          "fund:023373": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023373.html"
-          },
-          "fund:023422": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023422.html"
-          },
           "fund:023763": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023763.html"
           },
           "fund:023764": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_023764.html"
           },
           "fund:024055": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024055.html"
           },
           "fund:024056": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024056.html"
           },
           "fund:024148": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024148.html"
           },
           "fund:024149": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024149.html"
           },
           "fund:024166": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024166.html"
           },
           "fund:024167": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024167.html"
           },
-          "fund:024237": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024237.html"
-          },
           "fund:024393": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024393.html"
           },
           "fund:024394": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_024394.html"
           },
           "fund:025330": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_025330.html"
           },
           "fund:026206": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026206.html"
           },
           "fund:026207": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026207.html"
           },
-          "fund:026534": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026534.html"
-          },
-          "fund:026535": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_026535.html"
-          },
           "fund:027164": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027164.html"
           },
           "fund:027165": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027165.html"
           },
           "fund:027765": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027765.html"
           },
           "fund:027766": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_027766.html"
           },
           "fund:110031": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110031.html"
           },
-          "fund:118002": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_118002.html"
-          },
           "fund:158042": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_158042.html"
           },
-          "fund:159100": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159100.html"
-          },
           "fund:159202": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159202.html"
           },
           "fund:159303": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159303.html"
           },
-          "fund:159329": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159329.html"
-          },
-          "fund:159502": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159502.html"
-          },
-          "fund:159518": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159518.html"
-          },
-          "fund:159529": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159529.html"
-          },
           "fund:159557": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159557.html"
           },
-          "fund:159561": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159561.html"
-          },
-          "fund:159605": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159605.html"
-          },
-          "fund:159607": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159607.html"
-          },
           "fund:159615": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159615.html"
           },
-          "fund:159687": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159687.html"
-          },
           "fund:159688": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159688.html"
           },
           "fund:159699": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159699.html"
           },
           "fund:159740": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159740.html"
           },
           "fund:159741": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159741.html"
           },
           "fund:159742": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159742.html"
           },
           "fund:159747": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159747.html"
           },
           "fund:159750": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159750.html"
           },
-          "fund:159822": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159822.html"
-          },
           "fund:159850": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159850.html"
           },
           "fund:159866": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159866.html"
           },
           "fund:159892": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159892.html"
           },
           "fund:159920": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159920.html"
           },
-          "fund:160140": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160140.html"
-          },
-          "fund:160141": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160141.html"
-          },
-          "fund:160416": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160416.html"
-          },
           "fund:160717": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160717.html"
           },
           "fund:160924": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160924.html"
           },
           "fund:161124": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161124.html"
           },
-          "fund:161126": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161126.html"
-          },
-          "fund:161127": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161127.html"
-          },
-          "fund:161128": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161128.html"
-          },
           "fund:161831": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161831.html"
           },
-          "fund:162411": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162411.html"
-          },
-          "fund:162415": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162415.html"
-          },
           "fund:164705": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164705.html"
           },
-          "fund:164906": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_164906.html"
-          },
           "fund:510900": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_510900.html"
           },
           "fund:513000": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513000.html"
           },
           "fund:513010": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513010.html"
           },
-          "fund:513030": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513030.html"
-          },
-          "fund:513050": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513050.html"
-          },
           "fund:513060": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513060.html"
           },
-          "fund:513080": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513080.html"
-          },
           "fund:513120": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513120.html"
           },
           "fund:513130": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513130.html"
           },
           "fund:513140": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513140.html"
           },
           "fund:513170": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513170.html"
           },
           "fund:513180": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513180.html"
           },
           "fund:513210": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513210.html"
           },
-          "fund:513220": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513220.html"
-          },
           "fund:513260": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513260.html"
           },
           "fund:513280": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513280.html"
           },
           "fund:513330": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513330.html"
           },
-          "fund:513350": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513350.html"
-          },
-          "fund:513360": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513360.html"
-          },
           "fund:513380": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513380.html"
           },
-          "fund:513400": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513400.html"
-          },
           "fund:513520": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513520.html"
           },
           "fund:513530": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513530.html"
           },
           "fund:513580": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513580.html"
           },
-          "fund:513730": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513730.html"
-          },
           "fund:513810": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513810.html"
           },
           "fund:513890": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513890.html"
           },
           "fund:513950": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513950.html"
           },
           "fund:513970": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513970.html"
           },
           "fund:520500": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520500.html"
           },
           "fund:520520": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520520.html"
           },
           "fund:520570": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520570.html"
           },
-          "fund:520580": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520580.html"
-          },
           "fund:520590": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520590.html"
           },
-          "fund:520830": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520830.html"
-          },
-          "fund:520870": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520870.html"
-          },
           "fund:520920": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_520920.html"
           },
-          "fund:539003": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539003.html"
-          },
-          "fund:019710": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019710.html"
-          },
-          "fund:050025": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050025.html"
-          },
-          "fund:161125": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161125.html"
-          },
-          "fund:018064": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018064.html"
-          },
-          "fund:096001": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_096001.html"
-          },
-          "fund:017641": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017641.html"
-          },
-          "fund:007721": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007721.html"
-          },
-          "fund:513500": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513500.html"
-          },
-          "fund:159655": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159655.html"
-          },
-          "fund:159612": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159612.html"
-          },
-          "fund:513650": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513650.html"
-          },
-          "fund:160213": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160213.html"
-          },
-          "fund:270042": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_270042.html"
-          },
-          "fund:040046": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_040046.html"
-          },
-          "fund:000834": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000834.html"
-          },
-          "fund:161130": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161130.html"
-          },
-          "fund:539001": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_539001.html"
-          },
-          "fund:015299": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_015299.html"
-          },
-          "fund:016055": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016055.html"
-          },
-          "fund:016532": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016532.html"
-          },
-          "fund:016452": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_016452.html"
-          },
-          "fund:018043": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018043.html"
-          },
-          "fund:019172": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019172.html"
-          },
-          "fund:019547": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019547.html"
-          },
-          "fund:019524": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019524.html"
-          },
-          "fund:018966": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_018966.html"
-          },
-          "fund:019441": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_019441.html"
-          },
-          "fund:017091": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017091.html"
-          },
-          "fund:017894": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017894.html"
-          },
-          "fund:017436": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_017436.html"
-          },
-          "fund:513100": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513100.html"
-          },
-          "fund:159941": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159941.html"
-          },
-          "fund:513300": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513300.html"
-          },
-          "fund:513390": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513390.html"
-          },
-          "fund:513110": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513110.html"
-          },
-          "fund:159660": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159660.html"
-          },
-          "fund:159501": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159501.html"
-          },
-          "fund:159659": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159659.html"
-          },
-          "fund:159513": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159513.html"
-          },
-          "fund:159696": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159696.html"
-          },
-          "fund:159632": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159632.html"
-          },
-          "fund:513870": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513870.html"
-          },
-          "fund:159509": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159509.html"
-          },
-          "fund:513290": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513290.html"
-          },
-          "fund:519981": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519981.html"
-          },
-          "fund:513850": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_513850.html"
-          },
-          "fund:159577": {
-            "error": "本次标的历史刷新尚未完成",
-            "asOf": "2026-12-29",
-            "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159577.html"
-          },
           "fund:002236": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002236.html"
           },
           "fund:006593": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006593.html"
           },
           "fund:003016": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003016.html"
           },
           "fund:005994": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005994.html"
           },
           "fund:003986": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003986.html"
           },
           "fund:006048": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006048.html"
           },
           "fund:001050": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001050.html"
           },
           "fund:007028": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007028.html"
           },
           "fund:004945": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004945.html"
           },
           "fund:006611": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006611.html"
           },
           "fund:006214": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006214.html"
           },
           "fund:002311": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002311.html"
           },
           "fund:006682": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006682.html"
           },
           "fund:161017": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161017.html"
           },
           "fund:001556": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001556.html"
           },
           "fund:162216": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162216.html"
           },
           "fund:000478": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000478.html"
           },
           "fund:673100": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_673100.html"
           },
           "fund:000656": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000656.html"
           },
           "fund:001074": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001074.html"
           },
           "fund:003015": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_003015.html"
           },
           "fund:166802": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_166802.html"
           },
           "fund:007044": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007044.html"
           },
           "fund:310318": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310318.html"
           },
           "fund:163407": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163407.html"
           },
           "fund:162213": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_162213.html"
           },
           "fund:001015": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001015.html"
           },
           "fund:000312": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000312.html"
           },
           "fund:007275": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_007275.html"
           },
           "fund:050002": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050002.html"
           },
           "fund:160807": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160807.html"
           },
           "fund:165310": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_165310.html"
           },
           "fund:519116": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519116.html"
           },
           "fund:000311": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000311.html"
           },
           "fund:002310": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_002310.html"
           },
           "fund:000512": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_000512.html"
           },
           "fund:160706": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_160706.html"
           },
           "fund:110030": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110030.html"
           },
           "fund:200002": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_200002.html"
           },
           "fund:161121": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161121.html"
           },
           "fund:161723": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161723.html"
           },
           "fund:161029": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161029.html"
           },
           "fund:005788": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005788.html"
           },
           "fund:217027": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_217027.html"
           },
           "fund:161039": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161039.html"
           },
           "fund:005313": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005313.html"
           },
           "fund:004194": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_004194.html"
           },
           "fund:005561": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_005561.html"
           },
           "fund:161907": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161907.html"
           },
           "fund:100032": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_100032.html"
           },
           "fund:213010": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_213010.html"
           },
           "fund:519100": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_519100.html"
           },
           "fund:163808": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_163808.html"
           },
           "fund:410008": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_410008.html"
           },
           "fund:310398": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_310398.html"
           },
           "fund:006248": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_006248.html"
           },
           "fund:050021": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_050021.html"
           },
           "fund:001879": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001879.html"
           },
           "fund:110026": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_110026.html"
           },
           "fund:161613": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_161613.html"
           },
           "fund:001420": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_001420.html"
           },
           "fund:159977": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159977.html"
           },
           "fund:159957": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159957.html"
           },
           "fund:159971": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159971.html"
           },
           "fund:159958": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159958.html"
           },
           "fund:159964": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159964.html"
           },
           "fund:159961": {
-            "error": "本次标的历史刷新尚未完成",
+            "error": "本次历史末日倒退，保留上一版已验证序列",
             "asOf": "2026-12-30",
             "sourceUrl": "https://fundf10.eastmoney.com/jjjz_159961.html"
           },
@@ -17839,23 +16305,29 @@ var UPDATE_STATUS={
             "sourceUrl": null
           }
         },
-        "navUpdated": 2,
+        "navUpdated": 106,
         "navWarnings": {},
-        "returnsUpdated": 47,
+        "returnsUpdated": 146,
         "returnsRetained": {
           "001668": "本次曲线缺已核验收益窗口，保留原收益及其日期",
           "100055": "本次曲线缺已核验收益窗口，保留原收益及其日期",
           "160723": "本次曲线缺已核验收益窗口，保留原收益及其日期",
           "161129": "本次曲线缺已核验收益窗口，保留原收益及其日期",
           "002891": "本次曲线缺已核验收益窗口，保留原收益及其日期",
-          "006150": "本次曲线缺已核验收益窗口，保留原收益及其日期"
+          "006150": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "005613": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "160141": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "160416": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "161128": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "162411": "本次曲线缺已核验收益窗口，保留原收益及其日期",
+          "520870": "本次曲线缺已核验收益窗口，保留原收益及其日期"
         },
         "message": "逐标的保存已验证历史；失败项保留原日期，收益与净值按同一份历史同步。"
       }
     },
     "overseas_stocks": {
       "status": "partial",
-      "attemptedAt": "2027-01-01T01:27:45+00:00",
+      "attemptedAt": "2027-01-01T01:55:36+00:00",
       "asOf": "2026-12-31",
       "records": 79,
       "metadataWarnings": [
@@ -18180,11 +16652,11 @@ var UPDATE_STATUS={
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 23.28
+        "seconds": 30.72
       },
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2027-01-01T01:27:45+00:00",
+        "attemptedAt": "2027-01-01T01:55:36+00:00",
         "asOf": "2026-12-31",
         "records": 79,
         "metadataWarnings": [
@@ -18509,117 +16981,127 @@ var UPDATE_STATUS={
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 23.28
+          "seconds": 30.72
         }
       }
     },
     "fund_actions": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:24+00:00",
+      "attemptedAt": "2027-01-01T01:58:21+00:00",
       "exitCode": 0,
-      "seconds": 0.16,
+      "seconds": 0.12,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:24+00:00",
+        "attemptedAt": "2027-01-01T01:58:21+00:00",
         "exitCode": 0,
-        "seconds": 0.16,
+        "seconds": 0.12,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "etf_distributions": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:29+00:00",
+      "attemptedAt": "2027-01-01T01:58:28+00:00",
       "exitCode": 0,
-      "seconds": 5.15,
+      "seconds": 6.62,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:29+00:00",
+        "attemptedAt": "2027-01-01T01:58:28+00:00",
         "exitCode": 0,
-        "seconds": 5.15,
+        "seconds": 6.62,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "return_indices": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:25+00:00",
+      "attemptedAt": "2027-01-01T01:58:23+00:00",
       "exitCode": 0,
-      "seconds": 1.52,
+      "seconds": 1.59,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:25+00:00",
+        "attemptedAt": "2027-01-01T01:58:23+00:00",
         "exitCode": 0,
-        "seconds": 1.52,
+        "seconds": 1.59,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "financial_events": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:32+00:00",
+      "attemptedAt": "2027-01-01T01:58:31+00:00",
       "exitCode": 0,
-      "seconds": 1.98,
+      "seconds": 3.11,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:32+00:00",
+        "attemptedAt": "2027-01-01T01:58:31+00:00",
         "exitCode": 0,
-        "seconds": 1.98,
+        "seconds": 3.11,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "bank_fx": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:27+00:00",
+      "attemptedAt": "2027-01-01T01:58:26+00:00",
       "exitCode": 0,
-      "seconds": 2.94,
+      "seconds": 4.63,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:27+00:00",
+        "attemptedAt": "2027-01-01T01:58:26+00:00",
         "exitCode": 0,
-        "seconds": 2.94,
+        "seconds": 4.63,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "crossborder": {
-      "status": "success",
-      "attemptedAt": "2027-01-01T01:31:30+00:00",
+      "status": "partial",
+      "attemptedAt": "2027-01-01T01:58:28+00:00",
       "records": 305,
-      "historyFailures": {},
+      "historyFailures": {
+        "158042": {
+          "error": "成交价历史：行情观测不足：158042.SZ",
+          "asOf": "2026-12-30"
+        }
+      },
       "message": "净值复用已发布且哈希核对的曲线；成交价失败保留原同期比较及日期。",
       "mode": "online",
       "execution": {
         "exitCode": 0,
-        "seconds": 6.37
+        "seconds": 7.02
       },
       "lastOnlineAttempt": {
-        "status": "success",
-        "attemptedAt": "2027-01-01T01:31:30+00:00",
+        "status": "partial",
+        "attemptedAt": "2027-01-01T01:58:28+00:00",
         "records": 305,
-        "historyFailures": {},
+        "historyFailures": {
+          "158042": {
+            "error": "成交价历史：行情观测不足：158042.SZ",
+            "asOf": "2026-12-30"
+          }
+        },
         "message": "净值复用已发布且哈希核对的曲线；成交价失败保留原同期比较及日期。",
         "mode": "online",
         "execution": {
           "exitCode": 0,
-          "seconds": 6.37
+          "seconds": 7.02
         }
       }
     },
     "fund_batch": {
       "status": "partial",
-      "attemptedAt": "2027-01-01T01:27:22+00:00",
+      "attemptedAt": "2027-01-01T01:55:05+00:00",
       "mode": "online",
       "records": 1,
       "requested": 1690,
@@ -20318,7 +18800,7 @@ var UPDATE_STATUS={
       "message": "批量取得最新净值及其原日期；缺项基金使用独立历史接口",
       "lastOnlineAttempt": {
         "status": "partial",
-        "attemptedAt": "2027-01-01T01:27:22+00:00",
+        "attemptedAt": "2027-01-01T01:55:05+00:00",
         "mode": "online",
         "records": 1,
         "requested": 1690,
@@ -22019,100 +20501,100 @@ var UPDATE_STATUS={
     },
     "benchmark_sync": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:20+00:00",
+      "attemptedAt": "2027-01-01T01:58:18+00:00",
       "exitCode": 0,
-      "seconds": 2.44,
+      "seconds": 1.85,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:20+00:00",
+        "attemptedAt": "2027-01-01T01:58:18+00:00",
         "exitCode": 0,
-        "seconds": 2.44,
+        "seconds": 1.85,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "portfolio_sync": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:18+00:00",
+      "attemptedAt": "2027-01-01T01:58:16+00:00",
       "exitCode": 0,
-      "seconds": 50.42,
+      "seconds": 34.64,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:18+00:00",
+        "attemptedAt": "2027-01-01T01:58:16+00:00",
         "exitCode": 0,
-        "seconds": 50.42,
+        "seconds": 34.64,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "benchmark_valuations": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:25+00:00",
+      "attemptedAt": "2027-01-01T01:58:22+00:00",
       "exitCode": 0,
-      "seconds": 0.94,
+      "seconds": 1.11,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:25+00:00",
+        "attemptedAt": "2027-01-01T01:58:22+00:00",
         "exitCode": 0,
-        "seconds": 0.94,
+        "seconds": 1.11,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "portfolio_stress": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:25+00:00",
+      "attemptedAt": "2027-01-01T01:58:22+00:00",
       "exitCode": 0,
-      "seconds": 0.84,
+      "seconds": 0.93,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:25+00:00",
+        "attemptedAt": "2027-01-01T01:58:22+00:00",
         "exitCode": 0,
-        "seconds": 0.84,
+        "seconds": 0.93,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "drop_highs": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:33+00:00",
+      "attemptedAt": "2027-01-01T01:58:32+00:00",
       "exitCode": 0,
-      "seconds": 0.76,
+      "seconds": 1.03,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:33+00:00",
+        "attemptedAt": "2027-01-01T01:58:32+00:00",
         "exitCode": 0,
-        "seconds": 0.76,
+        "seconds": 1.03,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     },
     "condition_vix": {
       "status": "success",
-      "attemptedAt": "2027-01-01T01:31:25+00:00",
+      "attemptedAt": "2027-01-01T01:58:22+00:00",
       "exitCode": 0,
-      "seconds": 0.75,
+      "seconds": 0.65,
       "mode": "online",
       "message": "执行成功；数据准确性与日期由质量报告单独说明。",
       "lastOnlineAttempt": {
         "status": "success",
-        "attemptedAt": "2027-01-01T01:31:25+00:00",
+        "attemptedAt": "2027-01-01T01:58:22+00:00",
         "exitCode": 0,
-        "seconds": 0.75,
+        "seconds": 0.65,
         "mode": "online",
         "message": "执行成功；数据准确性与日期由质量报告单独说明。"
       }
     }
   },
-  "checkedAt": "2027-01-01T01:31:34+00:00"
+  "checkedAt": "2027-01-01T01:58:33+00:00"
 };

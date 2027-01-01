@@ -1,11 +1,11 @@
 var DATA_QUALITY={
   "schemaVersion": 1,
-  "checkedAt": "2027-01-01T01:31:34+00:00",
+  "checkedAt": "2027-01-01T01:58:33+00:00",
   "asOf": "2027-01-01",
   "status": "unverified",
   "summary": {
     "errors": 0,
-    "warnings": 1854,
+    "warnings": 1701,
     "unverified": 8
   },
   "datasets": [
@@ -6145,12 +6145,6 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:270023：本次历史接口未更新：The read operation timed out；保留历史截至2026-12-29",
-          "affected": "fund:270023"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
           "message": "fund:007280：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007280"
         },
@@ -7597,3043 +7591,2125 @@ var DATA_QUALITY={
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588020：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588020：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588020"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014854：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014854：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014854"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017794：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017794：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017794"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009707：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009707：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009707"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014915：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014915：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014915"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013840：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013840：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013840"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018411：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018411：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018411"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:562660：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:562660：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:562660"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017639：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017639：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017639"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017801：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017801：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017801"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159665：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159665：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159665"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014736：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014736：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014736"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008326：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008326：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008326"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018177：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018177：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018177"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016485：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016485：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016485"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159519：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159519：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159519"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018300：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018300：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018300"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013107：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013107：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013107"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017573：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017573：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017573"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018611：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018611：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018868：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018868：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018868"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008988：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008988：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008988"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015967：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015967：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015967"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014611：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014611：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588460：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588460：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588460"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014341：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014341：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014341"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017075：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017075：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017075"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017644：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017644：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017644"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016237：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016237：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016237"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159667：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159667：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159667"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588260：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588260：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588260"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:011369：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:011369：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:011369"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008657：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008657：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008657"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017086：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017086：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017086"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013721：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013721：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013721"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016370：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016370：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016370"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017960：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017960：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017960"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016372：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016372：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016372"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588030：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588030：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588030"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588220：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588220：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588220"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017744：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017744：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017744"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159690：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159690：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159690"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159663：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159663：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159663"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016729：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016729：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016729"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009931：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009931：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009931"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017737：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017737：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017737"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008009：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008009：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008009"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588190：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588190：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588190"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009189：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009189：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009189"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018294：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018294：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018294"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013369：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013369：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013369"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159811：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159811：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159811"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017192：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017192：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017192"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:010761：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:010761：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:010761"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588120：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588120：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588120"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:164212：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:164212"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018167：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018167：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018167"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:588100：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:588100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:588100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:007872：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:007872：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007872"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:007305：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:007305：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007305"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015096：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015096：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015096"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018325：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018325：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018325"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016157：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016157：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016157"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018194：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018194：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018194"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018124：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018124：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018124"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:010391：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:010391：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:010391"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159532：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159532：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159532"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008980：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008980：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008980"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017723：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:017723：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:017723"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:011144：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:011144：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:011144"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018122：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018122：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018122"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009891：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009891：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009891"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016507：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016507：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016507"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009062：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009062：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009062"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014807：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014807：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014807"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:501099：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
-          "affected": "fund:501099"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:014191：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014191：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014191"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:008528：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:008528：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:008528"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013238：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013238：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013238"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009644：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009644：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009644"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014023：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014023：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014023"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:009008：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:009008：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:009008"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:506009：本次标的历史刷新尚未完成；保留历史截至2026-12-25",
-          "affected": "fund:506009"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:510300：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:510300：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:510300"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000961：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000961：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000961"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:510050：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:510050：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:510050"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:510500：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:510500：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:510500"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512100：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:563300：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:563300：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:563300"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159338：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159338：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159338"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512010：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512010：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512170：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512170：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159992：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159992：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159992"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512290：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512290：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512290"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512800：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512800：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512800"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512000：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512000：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512000"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512200：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512200：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512200"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159928：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159928：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159928"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159996：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159996：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159996"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515170：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515170：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512690：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512690：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512690"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159995：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159995：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159995"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159998：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159998：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159998"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515230：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515230：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515230"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516510：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516510：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516510"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515070：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515070：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515070"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159869：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159869：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159869"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512660：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512660：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512660"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516800：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516800：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516800"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516110：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516110：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516110"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515400：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515400：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515400"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515790：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515790：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515790"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515700：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515700：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515700"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159755：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159755：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159755"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516160：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516160：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516160"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516150：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516150：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516150"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512400：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512400：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512400"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515210：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515210：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515210"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516220：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516220：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516220"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515220：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515220：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515220"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:561360：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:561360：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:561360"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159666：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159666：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159666"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516970：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516970：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516970"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:561170：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:561170：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:561170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:562510：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:562510：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:562510"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516550：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516550：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516550"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512450：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512450：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512450"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159787：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159787：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159787"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515150：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515150：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515150"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512580：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512580：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512580"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:516070：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:516070：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:516070"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:515250：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:515250：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:515250"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159611：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159611：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:518880：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:518880：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:518880"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159937：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159937：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159937"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159985：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159985：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159985"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:511010：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:511010：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:511010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:562360：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:562360：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:562360"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159593：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159593：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159593"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:512070：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:512070：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:512070"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000071：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000071：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000071"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000179：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:000179"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000369：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:000369"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000614：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:000614"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:001092：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:001092"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:004243：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:004243"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005613：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:005613"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:005675：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:005675：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:005675"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005676：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:005676"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006075：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:006075"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006263：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006263：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006263"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006327：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:006327"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006328：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:006328"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:006381：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006381：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006381"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006479：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:006479"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:007844：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:007844"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008401：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:008401"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008706：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:008706"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:008971：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:008971"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009225：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:009225"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009226：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:009226"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:009975：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:009975"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:010789：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:010789：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:010789"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012348：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012348：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012348"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012349：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012349：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012349"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012570：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012570：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012570"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012571：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012571：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012571"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012752：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012752"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012804：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012804：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012804"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012805：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012805：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012805"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012860：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012860"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012864：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012864"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012866：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012866"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012868：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012868"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012870：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:012870"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:012979：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012979：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012979"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:012980：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:012980：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:012980"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013127：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013127：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013127"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013128：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013128：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013128"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013171：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013171：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013171"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013172：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013172：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013172"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013308：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013308：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013308"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013309：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013309：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013309"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013402：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013402：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013402"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013403：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:013403：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:013403"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:013945：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:013945"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:014424：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014424：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014424"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014425：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014425：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014425"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014438：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014438：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014438"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014439：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:014439：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:014439"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:014978：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:014978"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:014982：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:014982"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:015016：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:015016"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:015282：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015282：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015282"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015283：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015283：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015283"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015300：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:015300"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:015310：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015310：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015310"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015311：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015311：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015311"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:015546：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:015546：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:015546"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016057：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016057"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016278：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016278"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016280：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016280"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016453：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016453"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016470：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016470"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016533：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016533"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016970：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016970：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016970"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:016971：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:016971：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:016971"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:017028：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017028"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017030：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017030"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017093：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017093"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017895：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017895"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018044：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018044"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018065：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018065"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018078：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018078：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018078"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018079：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018079：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018079"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018200：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018200：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018200"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018201：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018201：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018201"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018432：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018432：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018432"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018433：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018433：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018433"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018475：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018475：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018475"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018476：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018476：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018476"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018523：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018523：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018523"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018524：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018524：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018524"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018577：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018577：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018577"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018578：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:018578：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:018578"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:018738：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018738"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018851：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018851"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018853：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018853"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018967：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018967"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019102：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019102：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019102"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019103：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019103：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019103"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019118：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019118"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019173：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019173"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019305：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019305"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019442：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019442"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019454：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019454：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019454"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019455：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019455：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019455"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019495：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019495"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019525：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019525"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019548：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019548"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019670：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019670：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019670"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019671：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019671：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019671"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019736：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019736"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019737：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019737"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019936：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019936：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019936"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:019937：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:019937：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:019937"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020515：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:020515"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:020516：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:020516"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:020621：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020621：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020621"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020622：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020622：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020622"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020634：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020634：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020634"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020635：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020635：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020635"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020712：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020712：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020712"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020713：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020713：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020713"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020743：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020743：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020743"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020744：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020744：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020744"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020988：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020988：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020988"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:020989：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:020989：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:020989"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021000：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021000"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021044：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021044：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021044"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021045：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021045：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021045"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021053：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021053：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021053"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021189：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021189"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021190：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021190"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021539：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021539"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021540：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021540"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021583：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021583：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021583"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021584：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021584：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021584"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021633：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021633：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021633"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021634：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021634：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021634"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021658：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021658：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021658"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021659：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:021659：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:021659"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:021773：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021773"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021778：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021778"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:021838：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:021838"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:022005：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022005：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022005"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022121：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022121：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022121"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022122：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022122：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022122"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022325：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022325：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022325"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022326：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022326：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022326"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022525：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:022525"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:022647：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022647：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022647"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022664：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:022664"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:022680：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022680：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022680"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:022681：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:022681：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:022681"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023034：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023034：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023034"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023035：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023035：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023035"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023073：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023073：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023073"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023074：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023074：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023074"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023242：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023242：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023242"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023243：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023243：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023243"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023373：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:023373"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:023422：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:023422"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:023763：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023763：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023763"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:023764：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:023764：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:023764"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024055：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024055：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024055"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024056：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024056：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024056"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024148：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024148：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024148"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024149：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024149：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024149"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024166：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024166：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024166"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024167：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024167：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024167"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024237：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:024237"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:024393：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024393：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024393"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:024394：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:024394：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:024394"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:025330：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:025330：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:025330"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:026206：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:026206：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:026206"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:026207：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:026207：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:026207"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:026534：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:026534"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:026535：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:026535"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:027164：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:027164：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:027164"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:027165：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:027165：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:027165"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:027765：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:027765：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:027765"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:027766：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:027766：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:027766"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:110031：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:110031：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:110031"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:118002：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:118002"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:158042：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:158042：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:158042"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159100：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159100"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159202：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159202：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159202"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159303：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159303：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159303"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159329：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159329"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159502：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159502"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159518：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159518"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159529：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159529"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159557：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159557：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159557"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159561：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159561"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159605：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159605"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159607：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159607"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159615：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159615：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159615"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159687：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159687"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159688：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159688：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159688"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159699：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159699：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159699"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159740：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159740：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159740"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159741：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159741：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159741"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159742：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159742：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159742"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159747：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159747：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159747"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159750：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159750：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159750"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159822：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159822"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159850：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159850：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159850"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159866：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159866：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159866"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159892：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159892：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159892"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159920：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159920：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159920"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160140：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:160140"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:160141：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:160141"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:160416：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:160416"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:160717：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:160717：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:160717"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160924：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:160924：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:160924"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161124：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161124：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161124"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161126：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:161126"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:161127：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:161127"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:161128：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:161128"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:161831：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161831：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161831"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:162411：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:162411"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:162415：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:162415"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:164705：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:164705：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:164705"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:164906：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:164906"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:510900：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:510900：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:510900"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513000：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513000：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513000"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513010：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513010：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513030：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513030"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513050：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513050"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513060：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513060：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513060"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513080：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513080"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513120：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513120：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513120"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513130：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513130：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513130"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513140：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513140：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513140"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513170：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513170：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513170"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513180：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513180：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513180"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513210：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513210：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513210"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513220：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513220"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513260：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513260：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513260"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513280：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513280：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513280"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513330：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513330：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513330"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513350：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513350"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513360：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513360"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513380：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513380：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513380"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513400：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513400"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513520：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513520：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513520"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513530：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513530：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513530"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513580：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513580：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513580"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513730：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513730"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513810：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513810：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513810"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513890：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513890：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513890"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513950：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513950：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513950"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:513970：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:513970：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:513970"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520500：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:520500：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:520500"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520520：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:520520：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:520520"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520570：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:520570：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:520570"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520580：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:520580"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:520590：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:520590：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:520590"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:520830：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:520830"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:520870：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:520870"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:520920：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:520920：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:520920"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:539003：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:539003"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019710：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019710"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:050025：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:050025"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:161125：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:161125"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018064：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018064"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:096001：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:096001"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017641：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017641"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:007721：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:007721"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513500：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513500"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159655：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159655"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159612：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159612"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513650：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513650"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:160213：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:160213"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:270042：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:270042"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:040046：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:040046"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:000834：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:000834"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:161130：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:161130"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:539001：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:539001"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:015299：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:015299"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016055：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016055"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016532：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016532"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:016452：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:016452"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018043：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018043"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019172：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019172"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019547：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019547"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019524：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019524"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:018966：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:018966"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:019441：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:019441"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017091：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017091"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017894：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017894"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:017436：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:017436"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513100：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513100"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159941：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159941"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513300：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513300"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513390：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513390"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513110：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513110"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159660：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159660"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159501：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159501"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159659：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159659"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159513：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159513"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159696：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159696"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159632：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159632"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513870：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513870"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159509：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159509"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513290：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513290"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:519981：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:519981"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:513850：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:513850"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:159577：本次标的历史刷新尚未完成；保留历史截至2026-12-29",
-          "affected": "fund:159577"
-        },
-        {
-          "code": "source_history_retained",
-          "severity": "warning",
-          "message": "fund:002236：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:002236：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:002236"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006593：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006593：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006593"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003016：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:003016：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:003016"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005994：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:005994：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:005994"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003986：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:003986：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:003986"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006048：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006048：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006048"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001050：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001050：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001050"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:007028：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:007028：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007028"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004945：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:004945：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:004945"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006611：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006611：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006611"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006214：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006214：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006214"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:002311：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:002311：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:002311"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006682：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006682：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006682"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161017：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161017：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161017"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001556：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001556：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001556"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:162216：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:162216：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:162216"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000478：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000478：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000478"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:673100：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:673100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:673100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000656：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000656：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000656"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001074：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001074：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001074"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:003015：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:003015：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:003015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:166802：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:166802：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:166802"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:007044：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:007044：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007044"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:310318：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:310318：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:310318"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:163407：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:163407：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:163407"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:162213：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:162213：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:162213"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001015：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001015：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001015"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000312：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000312：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000312"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:007275：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:007275：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:007275"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:050002：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:050002：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:050002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160807：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:160807：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:160807"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:165310：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:165310：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:165310"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:519116：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:519116：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:519116"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000311：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000311：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000311"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:002310：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:002310：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:002310"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:000512：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:000512：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:000512"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:160706：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:160706：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:160706"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:110030：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:110030：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:110030"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:200002：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:200002：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:200002"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161121：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161121：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161121"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161723：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161723：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161723"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161029：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161029：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161029"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005788：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:005788：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:005788"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:217027：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:217027：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:217027"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161039：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161039：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161039"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005313：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:005313：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:005313"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:004194：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:004194：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:004194"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:005561：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:005561：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:005561"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161907：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161907：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161907"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:100032：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:100032：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:100032"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:213010：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:213010：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:213010"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:519100：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:519100：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:519100"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:163808：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:163808：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:163808"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:410008：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:410008：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:410008"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:310398：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:310398：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:310398"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:006248：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:006248：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:006248"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:050021：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:050021：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:050021"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001879：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001879：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001879"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:110026：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:110026：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:110026"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:161613：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:161613：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:161613"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:001420：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:001420：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:001420"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159977：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159977：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159977"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159957：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159957：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159957"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159971：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159971：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159971"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159958：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159958：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159958"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159964：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159964：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159964"
         },
         {
           "code": "source_history_retained",
           "severity": "warning",
-          "message": "fund:159961：本次标的历史刷新尚未完成；保留历史截至2026-12-30",
+          "message": "fund:159961：本次历史末日倒退，保留上一版已验证序列；保留历史截至2026-12-30",
           "affected": "fund:159961"
         },
         {
@@ -10641,6 +9717,12 @@ var DATA_QUALITY={
           "severity": "warning",
           "message": "fx:CNY：本次汇率历史刷新尚未完成；保留历史截至2026-12-30",
           "affected": "fx:CNY"
+        },
+        {
+          "code": "source_history_retained",
+          "severity": "warning",
+          "message": "158042：成交价历史：行情观测不足：158042.SZ；保留历史截至2026-12-30",
+          "affected": "158042"
         }
       ],
       "status": "warning"
@@ -14153,7 +13235,7 @@ var DATA_QUALITY={
       "label": "组合每日历史",
       "asOf": "2026-12-31",
       "dateRange": [
-        "2026-12-25",
+        "2026-12-29",
         "2026-12-31"
       ],
       "records": 1807,
